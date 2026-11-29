@@ -7,8 +7,6 @@ namespace editor {
 class Action
 {
     public:
-        explicit Action () = default;
-
         Action ( Action const & ) = delete;
         Action &operator = ( Action const & ) = delete;
 
@@ -19,6 +17,9 @@ class Action
 
         virtual void Redo () noexcept;
         virtual void Undo () noexcept;
+
+    protected:
+        explicit Action () = default;
 };
 
 } // namespace editor

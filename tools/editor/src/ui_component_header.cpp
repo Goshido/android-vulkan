@@ -8,6 +8,57 @@
 
 namespace editor {
 
+namespace {
+
+class SetEditAction final : public Action
+{
+    private:
+        bool*       _property = nullptr;
+        bool        _before = false;
+        bool        _after = false;
+
+    public:
+        SetEditAction () = delete;
+
+        SetEditAction ( SetEditAction const & ) = delete;
+        SetEditAction &operator = ( SetEditAction const & ) = delete;
+
+        SetEditAction ( SetEditAction && ) = default;
+        SetEditAction &operator = ( SetEditAction && ) = default;
+
+        explicit SetEditAction ( bool &property ) noexcept;
+
+        ~SetEditAction () override = default;
+
+    private:
+        void Redo () noexcept override;
+        void Undo () noexcept override;
+};
+
+SetEditAction::SetEditAction ( bool &property ) noexcept:
+    _property ( &property ),
+    _before ( property ),
+    _after ( !property )
+{
+    // NOTHING
+}
+
+void SetEditAction::Redo () noexcept
+{
+    *_property = _after;
+    Workspace::Instance ().OnContentCommitted ();
+}
+
+void SetEditAction::Undo () noexcept
+{
+    *_property = _before;
+    Workspace::Instance ().OnContentCommitted ();
+}
+
+} // end of anonymous namespace
+
+//----------------------------------------------------------------------------------------------------------------------
+
 UIComponentHeader::UIComponentHeader ( DIVUIElement &parent,
     StringProperty &name,
     std::string_view glyph,
@@ -244,9 +295,10 @@ void UIComponentHeader::OnMouseButtonDown ( MouseButtonEvent const &event ) noex
         return;
     }
 
-    _edit = !_edit;
-    _underline.GetCSS ()._backgroundColor = _edit ? theme::PRESS_COLOR : theme::HOVER_COLOR;
-    _underline.Update ();
+    History &history = History::Instance ();
+    history.Begin ();
+    history.Append ( std::make_unique<SetEditAction> ( _edit ) );
+    history.End ();
 }
 
 void UIComponentHeader::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept

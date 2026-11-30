@@ -27,6 +27,17 @@ SkeletalMeshComponent::SkeletalMeshComponent ( SaveState::Container const &info 
     // FUCK
 }
 
+ComponentRef SkeletalMeshComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+{
+    // FUCK
+    return {};
+}
+
+void SkeletalMeshComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
+{
+    // FUCK
+}
+
 void SkeletalMeshComponent::Register ( Actor &actor ) noexcept
 {
     Component::Register ( actor );
@@ -43,11 +54,6 @@ void SkeletalMeshComponent::Save ( SaveState::Container &root ) const noexcept
 {
     Component::Save ( root );
     root.Write ( TYPE_KEY, TYPE );
-    // FUCK
-}
-
-void SkeletalMeshComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
-{
     // FUCK
 }
 

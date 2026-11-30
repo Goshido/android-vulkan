@@ -60,6 +60,11 @@ class Component
         virtual ~Component () = default;
 
         // Method must be called in derived class
+        [[nodiscard]] virtual ComponentRef Duplicate ( Actor &owner ) const noexcept = 0;
+
+        virtual void ShowProperties ( PropertyTool &propertyTool ) noexcept = 0;
+
+        // Method must be called in derived class
         virtual void Register ( Actor &actor ) noexcept;
 
         // Method must be called in derived class
@@ -69,8 +74,9 @@ class Component
         virtual void Deselect () noexcept;
 
         virtual void ActorTransformChanged () noexcept;
+
+        // Method must be called in derived class
         virtual void Save ( SaveState::Container &root ) const noexcept;
-        virtual void ShowProperties ( PropertyTool &propertyTool ) noexcept = 0;
 
         void SetName ( std::string &&name ) noexcept;
         [[nodiscard]] bool IsEditing () const noexcept;

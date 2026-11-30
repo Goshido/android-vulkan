@@ -27,6 +27,17 @@ TransformComponent::TransformComponent ( SaveState::Container const &info ) noex
     // FUCK
 }
 
+ComponentRef TransformComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+{
+    // FUCK
+    return {};
+}
+
+void TransformComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
+{
+    // FUCK
+}
+
 void TransformComponent::Register ( Actor &actor ) noexcept
 {
     Component::Register ( actor );
@@ -43,11 +54,6 @@ void TransformComponent::Save ( SaveState::Container &root ) const noexcept
 {
     Component::Save ( root );
     root.Write ( TYPE_KEY, TYPE );
-    // FUCK
-}
-
-void TransformComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
-{
     // FUCK
 }
 

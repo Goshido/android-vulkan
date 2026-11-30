@@ -27,6 +27,17 @@ PointLightComponent::PointLightComponent ( SaveState::Container const &info ) no
     // FUCK
 }
 
+ComponentRef PointLightComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+{
+    // FUCK
+    return {};
+}
+
+void PointLightComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
+{
+    // FUCK
+}
+
 void PointLightComponent::Register ( Actor &actor ) noexcept
 {
     Component::Register ( actor );
@@ -43,11 +54,6 @@ void PointLightComponent::Save ( SaveState::Container &root ) const noexcept
 {
     Component::Save ( root );
     root.Write ( TYPE_KEY, TYPE );
-    // FUCK
-}
-
-void PointLightComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
-{
     // FUCK
 }
 

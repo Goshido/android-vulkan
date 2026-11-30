@@ -27,6 +27,17 @@ SoundEmitterComponent::SoundEmitterComponent ( SaveState::Container const &info 
     // FUCK
 }
 
+ComponentRef SoundEmitterComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+{
+    // FUCK
+    return {};
+}
+
+void SoundEmitterComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
+{
+    // FUCK
+}
+
 void SoundEmitterComponent::Register ( Actor &actor ) noexcept
 {
     Component::Register ( actor );
@@ -43,11 +54,6 @@ void SoundEmitterComponent::Save ( SaveState::Container &root ) const noexcept
 {
     Component::Save ( root );
     root.Write ( TYPE_KEY, TYPE );
-    // FUCK
-}
-
-void SoundEmitterComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
-{
     // FUCK
 }
 

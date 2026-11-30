@@ -67,6 +67,17 @@ StaticMeshComponent::~StaticMeshComponent () noexcept
     }
 }
 
+ComponentRef StaticMeshComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+{
+    // FUCK
+    return {};
+}
+
+void StaticMeshComponent::ShowProperties ( PropertyTool &propertyTool ) noexcept
+{
+    propertyTool.Append ( _name, _collapse, _edit, glyph::COMPONENT_STATIC_MESH );
+}
+
 void StaticMeshComponent::Register ( Actor &actor ) noexcept
 {
     Component::Register ( actor );
@@ -101,11 +112,6 @@ void StaticMeshComponent::Save ( SaveState::Container &root ) const noexcept
     Component::Save ( root );
     root.Write ( TYPE_KEY, TYPE );
     root.Write ( MESH_KEY, _mesh->GetName () );
-}
-
-void StaticMeshComponent::ShowProperties ( PropertyTool &propertyTool ) noexcept
-{
-    propertyTool.Append ( _name, _collapse, _edit, glyph::COMPONENT_STATIC_MESH );
 }
 
 void StaticMeshComponent::LoadResources ( std::string_view mesh, std::string_view emission ) noexcept

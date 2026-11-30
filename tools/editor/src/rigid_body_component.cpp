@@ -27,6 +27,17 @@ RigidBodyComponent::RigidBodyComponent ( SaveState::Container const &info ) noex
     // FUCK
 }
 
+ComponentRef RigidBodyComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+{
+    // FUCK
+    return {};
+}
+
+void RigidBodyComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
+{
+    // FUCK
+}
+
 void RigidBodyComponent::Register ( Actor &actor ) noexcept
 {
     Component::Register ( actor );
@@ -43,11 +54,6 @@ void RigidBodyComponent::Save ( SaveState::Container &root ) const noexcept
 {
     Component::Save ( root );
     root.Write ( TYPE_KEY, TYPE );
-    // FUCK
-}
-
-void RigidBodyComponent::ShowProperties ( PropertyTool &/*propertyTool*/ ) noexcept
-{
     // FUCK
 }
 

@@ -36,13 +36,14 @@ class StaticMeshComponent final : public Component
         ~StaticMeshComponent () noexcept override;
 
     private:
+        [[nodiscard]] ComponentRef Duplicate ( Actor &owner ) const noexcept override;
+        void ShowProperties ( PropertyTool &propertyTool ) noexcept override;
         void Register ( Actor &actor ) noexcept override;
         void Unregister () noexcept override;
         void Select () noexcept override;
         void Deselect () noexcept override;
         void ActorTransformChanged () noexcept override;
         void Save ( SaveState::Container &root ) const noexcept override;
-        void ShowProperties ( PropertyTool &propertyTool ) noexcept override;
 
         void LoadResources ( std::string_view mesh, std::string_view emission ) noexcept;
 

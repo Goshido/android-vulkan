@@ -14,6 +14,12 @@ std::string operator + ( std::string &&left, StringProperty const &right ) noexc
     return left + right._value;
 }
 
+StringProperty::StringProperty ( StringProperty const &other ) noexcept:
+    _value ( other._value )
+{
+    // NOTHING
+}
+
 StringProperty &StringProperty::operator = ( std::string const &value ) noexcept
 {
     _value = value;

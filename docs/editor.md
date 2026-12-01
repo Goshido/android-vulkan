@@ -219,10 +219,10 @@ Build features:
 
 **Hotkey** | **Action**
 --- | ---
-`Ctrl+Z` | Undo
-`Ctrl+Shift+Z` | Redo
-`Ctrl+Shift+Alt+U` | Make _UI_ layout snapshot. The `.svg` file will be located in `%APPDATA%\Goshido Inc\Editor\Layout` directory
-`Ctrl+Shift+Alt+M` | Make _Vulkan_ memory snapshot. The `.json` file will be located in `%APPDATA%\Goshido Inc\Editor\Vulkan memory` directory. More about it is [here](./vulkan-memory-view.md)
+`Ctrl`&nbsp;+&nbsp;`Z` | Undo
+`Ctrl`&nbsp;+&nbsp;`Shift`&nbsp;+&nbsp;`Z` | Redo
+`Ctrl`&nbsp;+&nbsp;`Shift`&nbsp;+&nbsp;`Alt`&nbsp;+&nbsp;`U` | Make _UI_ layout snapshot. The `.svg` file will be located in `%APPDATA%\Goshido Inc\Editor\Layout` directory
+`Ctrl`&nbsp;+&nbsp;`Shift`&nbsp;+&nbsp;`Alt`&nbsp;+&nbsp;`M` | Make _Vulkan_ memory snapshot. The `.json` file will be located in `%APPDATA%\Goshido Inc\Editor\Vulkan memory` directory. More about it is [here](./vulkan-memory-view.md)
 
 [↬ table of content ⇧](#table-of-content)
 
@@ -230,11 +230,11 @@ Build features:
 
 **Hotkey** | **Context** | **Action**
 --- | --- | ---
-`MMB + WASD` | - | Free-fly mode: navigate the scene using first-person shooter controls
-Hold `LMB` + mouse move | - | Multi-selection
-`Ctrl+LMB` | Without multi-selection | Toggle selection
+`MMB`&nbsp;+&nbsp;`WASD` | - | Free-fly mode: navigate the scene using first-person shooter controls
+Hold&nbsp;`LMB`&nbsp;+&nbsp;mouse move | - | Multi-selection
+`Ctrl`&nbsp;+&nbsp;`LMB` | Without multi-selection | Toggle selection
 Hold `Ctrl` | Multi-selection is in progress | Remove from selection
-`Shift+LMB` | Without multi-selection | Toggle selection
+`Shift`&nbsp;+&nbsp;`LMB` | Without multi-selection | Toggle selection
 Hold `Shift` | Multi-selection is in progress | Append to selection
 `Esc` | Multi-selection is in progress | Cancel changes in selection
 
@@ -259,8 +259,9 @@ Hold `Shift` | Multi-selection is in progress | Append to selection
 --- | --- | ---
 `F1` | | Show/hide tool
 `LMB` | Cursor is above component header | Collapse/expand component
-`Ctrl+LMB` | Cursor is above component header | Toggle component selection
+`Ctrl`&nbsp;+&nbsp;`LMB` | Cursor is above component header | Toggle component selection
 `Del` | At least one component is selected | Delete components
+`Ctrl`&nbsp;+&nbsp;`D` | At least one component is selected | Duplicate components
 
 [↬ table of content ⇧](#table-of-content)
 

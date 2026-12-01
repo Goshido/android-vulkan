@@ -48,7 +48,7 @@ class Component
     public:
         Component () = delete;
 
-        Component ( Component const & ) = delete;
+        Component ( Component const &other ) noexcept;
         Component &operator = ( Component const & ) = delete;
 
         Component ( Component && ) = delete;
@@ -59,9 +59,7 @@ class Component
 
         virtual ~Component () = default;
 
-        // Method must be called in derived class
-        [[nodiscard]] virtual ComponentRef Duplicate ( Actor &owner ) const noexcept = 0;
-
+        [[nodiscard]] virtual ComponentRef Duplicate () const noexcept = 0;
         virtual void ShowProperties ( PropertyTool &propertyTool ) noexcept = 0;
 
         // Method must be called in derived class
@@ -79,6 +77,9 @@ class Component
         virtual void Save ( SaveState::Container &root ) const noexcept;
 
         void SetName ( std::string &&name ) noexcept;
+
+        void StartEditing () noexcept;
+        void StopEditing () noexcept;
         [[nodiscard]] bool IsEditing () const noexcept;
 
         static void InitSpawners () noexcept;

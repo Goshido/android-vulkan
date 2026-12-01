@@ -1,5 +1,4 @@
 #include <precompiled_headers.hpp>
-#include <av_assert.hpp>
 #include <glyphs.hpp>
 #include <mesh_storage.hpp>
 #include <property_tool.hpp>
@@ -29,10 +28,15 @@ StaticMeshComponent::StaticMeshComponent () noexcept:
     LoadResources ( DEFAULT_MESH, DEFAULT_ALBEDO );
 }
 
+StaticMeshComponent::StaticMeshComponent ( StaticMeshComponent const &other ) noexcept:
+    Component ( other )
+{
+    LoadResources ( other._mesh->GetName (), other._material._emission->_resource.GetName () );
+}
+
 StaticMeshComponent::StaticMeshComponent ( SaveState::Container const &info ) noexcept:
     Component ( info )
 {
-    AV_ASSERT ( _version == VERSION )
     LoadResources ( info.Read ( MESH_KEY, DEFAULT_MESH ), DEFAULT_ALBEDO );
 }
 
@@ -67,10 +71,9 @@ StaticMeshComponent::~StaticMeshComponent () noexcept
     }
 }
 
-ComponentRef StaticMeshComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef StaticMeshComponent::Duplicate () const noexcept
 {
-    // FUCK
-    return {};
+    return std::make_unique<StaticMeshComponent> ( *this );
 }
 
 void StaticMeshComponent::ShowProperties ( PropertyTool &propertyTool ) noexcept

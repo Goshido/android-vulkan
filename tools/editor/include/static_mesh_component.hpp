@@ -24,7 +24,7 @@ class StaticMeshComponent final : public Component
     public:
         explicit StaticMeshComponent () noexcept;
 
-        StaticMeshComponent ( StaticMeshComponent const & ) = delete;
+        StaticMeshComponent ( StaticMeshComponent const &other ) noexcept;
         StaticMeshComponent &operator = ( StaticMeshComponent const & ) = delete;
 
         StaticMeshComponent ( StaticMeshComponent && ) = delete;
@@ -36,7 +36,7 @@ class StaticMeshComponent final : public Component
         ~StaticMeshComponent () noexcept override;
 
     private:
-        [[nodiscard]] ComponentRef Duplicate ( Actor &owner ) const noexcept override;
+        [[nodiscard]] ComponentRef Duplicate () const noexcept override;
         void ShowProperties ( PropertyTool &propertyTool ) noexcept override;
         void Register ( Actor &actor ) noexcept override;
         void Unregister () noexcept override;

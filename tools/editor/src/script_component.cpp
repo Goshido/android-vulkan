@@ -27,7 +27,7 @@ ScriptComponent::ScriptComponent ( SaveState::Container const &info ) noexcept:
     // FUCK
 }
 
-ComponentRef ScriptComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef ScriptComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

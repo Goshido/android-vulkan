@@ -23,20 +23,21 @@ constexpr bool DEFAULT_SHOW = true;
 
 //----------------------------------------------------------------------------------------------------------------------
 
+struct Item final
+{
+    Actor*                  _actor = nullptr;
+    Actor::ComponentInfo    _componentInfo {};
+    Component const*        _key = nullptr;
+};
+
+using Items = std::vector<Item>;
+
+//----------------------------------------------------------------------------------------------------------------------
+
 class DeleteComponentAction final : public Action
 {
-    public:
-        struct Item final
-        {
-            Actor*                  _actor = nullptr;
-            Actor::ComponentInfo    _componentInfo {};
-            Component const*        _key = nullptr;
-        };
-
-        using Items = std::vector<Item>;
-
     private:
-        Items               _items {};
+        Items       _items {};
 
     public:
         DeleteComponentAction () = delete;
@@ -64,7 +65,7 @@ DeleteComponentAction::DeleteComponentAction ( Items &&items ) noexcept:
 
 void DeleteComponentAction::Redo () noexcept
 {
-    AV_TRACE ( "Redo delete component" )
+    AV_TRACE ( "Redo delete components" )
 
     for ( Item &item : _items )
         item._componentInfo = item._actor->Detach ( *item._key );
@@ -74,11 +75,70 @@ void DeleteComponentAction::Redo () noexcept
 
 void DeleteComponentAction::Undo () noexcept
 {
-    AV_TRACE ( "Undo delete component" )
+    AV_TRACE ( "Undo delete components" )
     auto const end = _items.rend ();
 
     for ( auto item = _items.rbegin (); item != end; ++item )
         ( *item )._actor->Attach ( std::move ( item->_componentInfo ) );
+
+    Workspace::Instance ().OnContentCommitted ();
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+class DuplicateComponentAction final : public Action
+{
+    private:
+        std::vector<Component*>     _donors {};
+        Items                       _duplicates {};
+
+    public:
+        DuplicateComponentAction () = delete;
+
+        DuplicateComponentAction ( DuplicateComponentAction const & ) = delete;
+        DuplicateComponentAction &operator = ( DuplicateComponentAction const & ) = delete;
+
+        DuplicateComponentAction ( DuplicateComponentAction && ) = default;
+        DuplicateComponentAction &operator = ( DuplicateComponentAction && ) = default;
+
+        explicit DuplicateComponentAction ( std::vector<Component*> &&donors, Items &&duplicates ) noexcept;
+
+        ~DuplicateComponentAction () override = default;
+
+    private:
+        void Redo () noexcept override;
+        void Undo () noexcept override;
+};
+
+DuplicateComponentAction::DuplicateComponentAction ( std::vector<Component*> &&donors, Items &&duplicates ) noexcept:
+    _donors ( std::move ( donors ) ),
+    _duplicates ( std::move ( duplicates ) )
+{
+    // NOTHING
+}
+
+void DuplicateComponentAction::Redo () noexcept
+{
+    AV_TRACE ( "Redo duplicate components" )
+
+    for ( Component* donor : _donors )
+        donor->StopEditing ();
+
+    for ( Item &duplicate : _duplicates )
+        duplicate._actor->Attach ( std::move ( duplicate._componentInfo ) );
+
+    Workspace::Instance ().OnContentCommitted ();
+}
+
+void DuplicateComponentAction::Undo () noexcept
+{
+    AV_TRACE ( "Undo duplicate components" )
+
+    for ( Item &duplicate : _duplicates )
+        duplicate._componentInfo = duplicate._actor->Detach ( *duplicate._key );
+
+    for ( Component* donor : _donors )
+        donor->StartEditing ();
 
     Workspace::Instance ().OnContentCommitted ();
 }
@@ -205,14 +265,13 @@ bool PropertyTool::DeleteComponents () noexcept
     if ( !_ui )
         return false;
 
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
-    DeleteComponentAction::Items items {};
+    Items items {};
 
-    for ( Actor* actor : actors )
+    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
     {
-        for ( ComponentRef &component : actor->GetComponents () )
+        for ( ComponentRef const &component : actor->GetComponents () )
         {
-            if ( Component *c = component.get (); c->IsEditing () )
+            if ( Component* const c = component.get (); c->IsEditing () )
             {
                 items.push_back (
                     {
@@ -230,6 +289,49 @@ bool PropertyTool::DeleteComponents () noexcept
     History &history = History::Instance ();
     history.Begin ();
     history.Append ( std::make_unique<DeleteComponentAction> ( std::move ( items ) ) );
+    history.End ();
+
+    return true;
+}
+
+bool PropertyTool::DuplicateComponents () noexcept
+{
+    AV_TRACE ( "Duplicate components" )
+
+    if ( !_ui )
+        return false;
+
+    std::vector<Component*> donors {};
+    Items duplicates {};
+
+    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
+    {
+        Actor::Components &components = actor->GetComponents ();
+        size_t count = components.size ();
+
+        for ( ComponentRef &component : components )
+        {
+            if ( Component* c = component.get (); c->IsEditing () )
+            {
+                donors.push_back ( c );
+
+                ComponentRef duplicate = c->Duplicate ();
+                Component const* d = duplicate.get ();
+
+                duplicates.push_back (
+                    {
+                        ._actor = actor,
+                        ._componentInfo { std::move ( duplicate ), count++ },
+                        ._key = d
+                    }
+                );
+            }
+        }
+    }
+
+    History &history = History::Instance ();
+    history.Begin ();
+    history.Append ( std::make_unique<DuplicateComponentAction> ( std::move ( donors ), std::move ( duplicates ) ) );
     history.End ();
 
     return true;

@@ -27,7 +27,7 @@ CameraComponent::CameraComponent ( SaveState::Container const &info ) noexcept:
     // FUCK
 }
 
-ComponentRef CameraComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef CameraComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

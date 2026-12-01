@@ -29,7 +29,7 @@ class StringProperty final : public Property
     public:
         explicit StringProperty () = default;
 
-        StringProperty ( StringProperty const & ) = delete;
+        StringProperty ( StringProperty const &other ) noexcept;
         StringProperty &operator = ( StringProperty const & ) = delete;
 
         StringProperty ( StringProperty && ) = delete;

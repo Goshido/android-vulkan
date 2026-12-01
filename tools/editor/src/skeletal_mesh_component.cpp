@@ -27,7 +27,7 @@ SkeletalMeshComponent::SkeletalMeshComponent ( SaveState::Container const &info 
     // FUCK
 }
 
-ComponentRef SkeletalMeshComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef SkeletalMeshComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

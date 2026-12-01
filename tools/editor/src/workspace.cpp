@@ -172,6 +172,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
 
     _delete = {};
     _deleteAlternative = {};
+    _duplicate = {};
     _openWorkspace = {};
     _saveWorkspace = {};
     _saveAsWorkspace = {};
@@ -2035,6 +2036,16 @@ void Workspace::InitHotkeys () noexcept
 
         [ &propertyTool = _propertyTool ] () noexcept {
             [[maybe_unused]] bool const handled = propertyTool.DeleteComponents ();
+        }
+    );
+
+    _duplicate = Hotkey ( eKey::KeyD,
+        false,
+        true,
+        false,
+
+        [ &propertyTool = _propertyTool ] () noexcept {
+            [[maybe_unused]] bool const handled = propertyTool.DuplicateComponents ();
         }
     );
 

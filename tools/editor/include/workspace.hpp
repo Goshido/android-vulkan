@@ -127,6 +127,7 @@ class Workspace final
 
         Hotkey                                          _delete {};
         Hotkey                                          _deleteAlternative {};
+        Hotkey                                          _duplicate {};
         Hotkey                                          _openWorkspace {};
         Hotkey                                          _saveWorkspace {};
         Hotkey                                          _saveAsWorkspace {};

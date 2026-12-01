@@ -27,7 +27,7 @@ ReflectionComponent::ReflectionComponent ( SaveState::Container const &info ) no
     // FUCK
 }
 
-ComponentRef ReflectionComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef ReflectionComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

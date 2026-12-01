@@ -27,7 +27,7 @@ TransformComponent::TransformComponent ( SaveState::Container const &info ) noex
     // FUCK
 }
 
-ComponentRef TransformComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef TransformComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

@@ -27,7 +27,7 @@ PointLightComponent::PointLightComponent ( SaveState::Container const &info ) no
     // FUCK
 }
 
-ComponentRef PointLightComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef PointLightComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

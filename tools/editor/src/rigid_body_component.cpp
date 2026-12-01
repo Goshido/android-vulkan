@@ -27,7 +27,7 @@ RigidBodyComponent::RigidBodyComponent ( SaveState::Container const &info ) noex
     // FUCK
 }
 
-ComponentRef RigidBodyComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef RigidBodyComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

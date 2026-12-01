@@ -33,6 +33,18 @@ constexpr std::string_view SCALE_KEY = "scale";
 
 Component::Spawners Component::_spawners {};
 
+Component::Component ( Component const &other ) noexcept:
+    _name ( other._name ),
+    _rotation ( other._rotation ),
+    _scale ( other._scale ),
+    _location ( other._location ),
+    _version ( other._version ),
+    _collapse ( other._collapse ),
+    _edit ( other._edit )
+{
+    // NOTHING
+}
+
 Component::Component ( uint32_t version, std::string &&name ) noexcept:
     _name ( std::move ( name ) ),
     _version ( version ),
@@ -90,6 +102,16 @@ void Component::Save ( SaveState::Container &root ) const noexcept
 void Component::SetName ( std::string &&name ) noexcept
 {
     _name = std::move ( name );
+}
+
+void Component::StartEditing () noexcept
+{
+    _edit = true;
+}
+
+void Component::StopEditing () noexcept
+{
+    _edit = false;
 }
 
 bool Component::IsEditing () const noexcept

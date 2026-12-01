@@ -27,7 +27,7 @@ SoundEmitterComponent::SoundEmitterComponent ( SaveState::Container const &info 
     // FUCK
 }
 
-ComponentRef SoundEmitterComponent::Duplicate ( Actor &/*owner*/ ) const noexcept
+ComponentRef SoundEmitterComponent::Duplicate () const noexcept
 {
     // FUCK
     return {};

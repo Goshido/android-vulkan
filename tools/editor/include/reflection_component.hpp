@@ -26,7 +26,7 @@ class ReflectionComponent final : public Component
         ~ReflectionComponent () = default;
 
     private:
-        [[nodiscard]] ComponentRef Duplicate ( Actor &owner ) const noexcept override;
+        [[nodiscard]] ComponentRef Duplicate () const noexcept override;
         void ShowProperties ( PropertyTool &propertyTool ) noexcept override;
         void Register ( Actor &actor ) noexcept override;
         void Unregister () noexcept override;

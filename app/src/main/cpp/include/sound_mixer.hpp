@@ -26,17 +26,17 @@ namespace android_vulkan {
 class SoundMixer final
 {
     private:
-        using Decompressors = std::unordered_set<PCMStreamer*>;
+        using Decompressors = std::unordered_set<PCMStreamer *>;
         using ActionHandler = void ( * ) ( AAudioStream &stream ) noexcept;
 
         struct ActionInfo final
         {
             ActionHandler                               _handler = nullptr;
-            AAudioStream*                               _stream = nullptr;
+            AAudioStream                                *_stream = nullptr;
         };
 
         class StreamInfo;
-        using StreamList = std::list<StreamInfo*>;
+        using StreamList = std::list<StreamInfo *>;
 
         class StreamInfo final
         {
@@ -45,9 +45,9 @@ class SoundMixer final
                 bool                                    _fillSilence = true;
 
             public:
-                SoundEmitter*                           _emitter = nullptr;
-                SoundMixer*                             _mixer = nullptr;
-                AAudioStream*                           _stream = nullptr;
+                SoundEmitter                            *_emitter = nullptr;
+                SoundMixer                              *_mixer = nullptr;
+                AAudioStream                            *_stream = nullptr;
                 StreamList::iterator                    _used {};
 
             public:
@@ -70,16 +70,16 @@ class SoundMixer final
                 void Modify ( bool fillSilence ) noexcept;
         };
 
-        using StreamMap = std::unordered_map<SoundEmitter*, StreamInfo*>;
+        using StreamMap = std::unordered_map<SoundEmitter *, StreamInfo *>;
 
     private:
-        constexpr static auto TOTAL_SOUND_CHANNELS = static_cast<size_t> ( eSoundChannel::Speech ) + 1U;
+        constexpr static auto TOTAL_SOUND_CHANNELS = static_cast<size_t> ( eSoundChannel::Speech ) + 1UZ;
 
         std::vector<ActionInfo>                         _actionQueue {};
 
         int32_t                                         _bufferFrameCount = std::numeric_limits<int32_t>::min ();
         size_t                                          _bufferSampleCount = std::numeric_limits<size_t>::max ();
-        AAudioStreamBuilder*                            _builder = nullptr;
+        AAudioStreamBuilder                             *_builder = nullptr;
         float                                           _channelVolume[ TOTAL_SOUND_CHANNELS ] {};
         Decompressors                                   _decompressors {};
 
@@ -96,7 +96,7 @@ class SoundMixer final
 
         StreamMap                                       _streamMap {};
         std::vector<StreamInfo>                         _streamInfo {};
-        std::deque<AAudioStream*>                       _streamToResume {};
+        std::deque<AAudioStream *>                      _streamToResume {};
 
         StreamList                                      _free {};
         StreamList                                      _stopping {};
@@ -150,7 +150,7 @@ class SoundMixer final
         void UnregisterDecompressor ( PCMStreamer &streamer ) noexcept;
 
         // Method returns true if "result" equals AAUDIO_OK. Otherwise method returns false.
-        static bool CheckAAudioResult ( aaudio_result_t result, char const* from, char const* message ) noexcept;
+        static bool CheckAAudioResult ( aaudio_result_t result, char const *from, char const *message ) noexcept;
 
         [[nodiscard]] constexpr static int32_t GetChannelCount () noexcept
         {
@@ -169,26 +169,26 @@ class SoundMixer final
 
     private:
         [[nodiscard]] bool CreateHardwareStreams () noexcept;
-        [[nodiscard]] std::optional<AAudioStream*> CreateStream ( StreamInfo &streamInfo ) noexcept;
+        [[nodiscard]] std::optional<AAudioStream *> CreateStream ( StreamInfo &streamInfo ) noexcept;
 
         void RecreateSoundStream ( AAudioStream &stream ) noexcept;
         [[nodiscard]] bool ResolveBufferSize () noexcept;
-        [[nodiscard]] bool SetStreamBufferSize ( AAudioStream &stream, char const* where ) const noexcept;
+        [[nodiscard]] bool SetStreamBufferSize ( AAudioStream &stream, char const *where ) const noexcept;
         [[nodiscard]] bool ValidateStream ( AAudioStream &stream ) const noexcept;
 
-        static void ErrorCallback ( AAudioStream* stream, void* userData, aaudio_result_t err );
+        static void ErrorCallback ( AAudioStream *stream, void *userData, aaudio_result_t err );
 
         static void ExecutePause ( AAudioStream &stream ) noexcept;
         static void ExecutePlay ( AAudioStream &stream ) noexcept;
         static void ExecuteStop ( AAudioStream &stream ) noexcept;
 
-        [[nodiscard]] static aaudio_data_callback_result_t PCMCallback ( AAudioStream* stream,
-            void* userData,
-            void* audioData,
+        [[nodiscard]] static aaudio_data_callback_result_t PCMCallback ( AAudioStream *stream,
+            void *userData,
+            void *audioData,
             int32_t numFrames
         );
 
-        static void PrintStreamInfo ( AAudioStream &stream, char const* header ) noexcept;
+        static void PrintStreamInfo ( AAudioStream &stream, char const *header ) noexcept;
 };
 
 } // namespace android_vulkan

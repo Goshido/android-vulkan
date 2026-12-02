@@ -84,19 +84,19 @@ class Renderer final
             .depth = 65535U
         };
 
-        size_t                                              _maxDescriptorSetSampledImages = 96U;
-        size_t                                              _maxDescriptorSetStorageBuffers = 24U;
-        size_t                                              _maxDescriptorSetStorageImages = 24U;
+        size_t                                              _maxDescriptorSetSampledImages = 96UZ;
+        size_t                                              _maxDescriptorSetStorageBuffers = 24UZ;
+        size_t                                              _maxDescriptorSetStorageImages = 24UZ;
         float                                               _maxSamplerAnisotropy = 1.0F;
-        size_t                                              _maxPerStageResources = 128U;
-        size_t                                              _maxUniformBufferRange = 16384U;
-        size_t                                              _minStorageBufferOffsetAlignment = 0U;
-        size_t                                              _minUniformBufferOffsetAlignment = 0U;
-        size_t                                              _nonCoherentAtomSize = 0U;
-        size_t                                              _samplerDescriptorSize = 0U;
-        size_t                                              _sampledImageDescriptorSize = 0U;
-        size_t                                              _storageBufferDescriptorSize = 0U;
-        size_t                                              _storageImageDescriptorSize = 0U;
+        size_t                                              _maxPerStageResources = 128UZ;
+        size_t                                              _maxUniformBufferRange = 16384UZ;
+        size_t                                              _minStorageBufferOffsetAlignment = 0UZ;
+        size_t                                              _minUniformBufferOffsetAlignment = 0UZ;
+        size_t                                              _nonCoherentAtomSize = 0UZ;
+        size_t                                              _samplerDescriptorSize = 0UZ;
+        size_t                                              _sampledImageDescriptorSize = 0UZ;
+        size_t                                              _storageBufferDescriptorSize = 0UZ;
+        size_t                                              _storageImageDescriptorSize = 0UZ;
 
         MemoryAllocator                                     _memoryAllocator {};
 
@@ -164,7 +164,7 @@ class Renderer final
 
         [[nodiscard]] bool CreateShader ( VkShaderModule &shader,
             std::string &&shaderFile,
-            char const* errorMessage
+            char const *errorMessage
         ) const noexcept;
 
         [[nodiscard]] bool FinishAllJobs () noexcept;
@@ -228,16 +228,16 @@ class Renderer final
             VkDeviceSize &offset,
             VkMemoryRequirements const &requirements,
             VkMemoryPropertyFlags memoryProperties,
-            char const* errorMessage
+            char const *errorMessage
         ) noexcept;
 
         void FreeMemory ( VkDeviceMemory memory, VkDeviceSize offset ) noexcept;
 
-        [[nodiscard]] bool MapMemory ( void* &ptr,
+        [[nodiscard]] bool MapMemory ( void *&ptr,
             VkDeviceMemory memory,
             VkDeviceSize offset,
-            char const* from,
-            char const* message
+            char const *from,
+            char const *message
         ) noexcept;
 
         void UnmapMemory ( VkDeviceMemory memory ) noexcept;
@@ -246,23 +246,23 @@ class Renderer final
         [[maybe_unused]] void MakeVulkanMemorySnapshot () noexcept;
 
         [[nodiscard]] static bool CheckExtensionCommon ( std::set<std::string> const &allExtensions,
-            char const* extension,
+            char const *extension,
             bool initLogs
         ) noexcept;
 
         // Method returns true if "result" equals VK_SUCCESS. Otherwise method returns false.
-        [[nodiscard]] static bool CheckVkResult ( VkResult result, char const* from, char const* message ) noexcept;
+        [[nodiscard]] static bool CheckVkResult ( VkResult result, char const *from, char const *message ) noexcept;
 
         [[nodiscard]] static VkImageAspectFlags ResolveImageViewAspect ( VkFormat format ) noexcept;
-        [[nodiscard]] static char const* ResolveVkFormat ( VkFormat format ) noexcept;
+        [[nodiscard]] static char const *ResolveVkFormat ( VkFormat format ) noexcept;
 
 #ifdef AV_ENABLE_VVL
 
         [[nodiscard]] static VkBool32 VKAPI_PTR OnVulkanDebugUtils (
             VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
             VkDebugUtilsMessageTypeFlagsEXT messageTypes,
-            VkDebugUtilsMessengerCallbackDataEXT const* pCallbackData,
-            void* pUserData
+            VkDebugUtilsMessengerCallbackDataEXT const *pCallbackData,
+            void *pUserData
         );
 
 #endif // AV_ENABLE_VVL
@@ -313,18 +313,18 @@ class Renderer final
 
 #endif // AV_ENABLE_VVL
 
-        [[nodiscard]] static bool CheckFeature ( VkBool32 feature, char const* name, bool initLogs ) noexcept;
-        [[nodiscard]] static std::span<char const* const> GetDeviceExtensions () noexcept;
-        [[nodiscard]] static std::span<char const* const> GetInstanceExtensions () noexcept;
-        [[nodiscard]] static std::span<std::pair<VkFormat, char const* const> const> GetRequiredFormats () noexcept;
+        [[nodiscard]] static bool CheckFeature ( VkBool32 feature, char const *name, bool initLogs ) noexcept;
+        [[nodiscard]] static std::span<char const *const> GetDeviceExtensions () noexcept;
+        [[nodiscard]] static std::span<char const *const> GetInstanceExtensions () noexcept;
+        [[nodiscard]] static std::span<std::pair<VkFormat, char const *const> const> GetRequiredFormats () noexcept;
         [[nodiscard]] static VkPhysicalDeviceFeatures2 GetRequiredPhysicalDeviceFeatures () noexcept;
         [[nodiscard]] static VulkanVersion GetRequiredVulkanVersion () noexcept;
         [[nodiscard]] static VkImageUsageFlags GetSwapchainUsage () noexcept;
 
         [[nodiscard]] static bool PrintCoreExtensions () noexcept;
-        static void PrintFloatProp ( char const* indent, char const* name, float value ) noexcept;
-        static void PrintFloatVec2Prop ( char const* indent, char const* name, float const* value ) noexcept;
-        static void PrintINT32Prop ( char const* indent, char const* name, int32_t value ) noexcept;
+        static void PrintFloatProp ( char const *indent, char const *name, float value ) noexcept;
+        static void PrintFloatVec2Prop ( char const *indent, char const *name, float const *value ) noexcept;
+        static void PrintINT32Prop ( char const *indent, char const *name, int32_t value ) noexcept;
         [[nodiscard]] static bool PrintInstanceLayerInfo () noexcept;
         static void PrintPhysicalDeviceCommonProps ( VkPhysicalDeviceProperties const &props ) noexcept;
 
@@ -341,46 +341,46 @@ class Renderer final
         ) noexcept;
 
         static void PrintPhysicalDeviceSparse ( VkPhysicalDeviceSparseProperties const &sparse ) noexcept;
-        static void PrintSizeProp ( char const* indent, char const* name, size_t value ) noexcept;
-        static void PrintUINT32Prop ( char const* indent, char const* name, uint32_t value ) noexcept;
-        static void PrintUINT32Vec2Prop ( char const* indent, char const* name, uint32_t const* value ) noexcept;
-        static void PrintUINT32Vec3Prop ( char const* indent, char const* name, uint32_t const* value ) noexcept;
-        static void PrintUTF8Prop ( char const* indent, char const* name, char const* value ) noexcept;
-        static void PrintVkBool32Prop ( char const* indent, char const* name, VkBool32 value ) noexcept;
-        static void PrintVkExtent2DProp ( char const* indent, char const* name, VkExtent2D const &value ) noexcept;
-        static void PrintVkExtent3DProp ( char const* indent, char const* name, VkExtent3D const &value ) noexcept;
+        static void PrintSizeProp ( char const *indent, char const *name, size_t value ) noexcept;
+        static void PrintUINT32Prop ( char const *indent, char const *name, uint32_t value ) noexcept;
+        static void PrintUINT32Vec2Prop ( char const *indent, char const *name, uint32_t const *value ) noexcept;
+        static void PrintUINT32Vec3Prop ( char const *indent, char const *name, uint32_t const *value ) noexcept;
+        static void PrintUTF8Prop ( char const *indent, char const *name, char const *value ) noexcept;
+        static void PrintVkBool32Prop ( char const *indent, char const *name, VkBool32 value ) noexcept;
+        static void PrintVkExtent2DProp ( char const *indent, char const *name, VkExtent2D const &value ) noexcept;
+        static void PrintVkExtent3DProp ( char const *indent, char const *name, VkExtent3D const &value ) noexcept;
 
         static void PrintVkExtensionProp ( uint32_t extensionIndex,
-            char const* category,
+            char const *category,
             VkExtensionProperties const &extension
         ) noexcept;
 
-        static void PrintVkFlagsProp ( char const* indent,
-            char const* name,
+        static void PrintVkFlagsProp ( char const *indent,
+            char const *name,
             VkFlags flags,
-            std::span<std::pair<uint32_t, char const*> const> flagSet
+            std::span<std::pair<uint32_t, char const *> const> flagSet
         ) noexcept;
 
-        static void PrintVkHandler ( char const* indent, char const* name, void* handler ) noexcept;
+        static void PrintVkHandler ( char const *indent, char const *name, void *handler ) noexcept;
         static void PrintVkLayerProperties ( uint32_t layerIndex, VkLayerProperties const &layer ) noexcept;
         static void PrintVkPresentModeProp ( uint32_t modeIndex, VkPresentModeKHR mode ) noexcept;
         static void PrintVkSurfaceCapabilities ( VkSurfaceCapabilitiesKHR const &caps ) noexcept;
         static void PrintVkSurfaceFormatKHRProp ( uint32_t formatIndex, VkSurfaceFormatKHR const &format ) noexcept;
-        static void PrintVkVersion ( char const* indent, char const* name, uint32_t version ) noexcept;
+        static void PrintVkVersion ( char const *indent, char const *name, uint32_t version ) noexcept;
 
-        [[nodiscard]] static char const* ResolvePhysicalDeviceType ( VkPhysicalDeviceType type ) noexcept;
-        [[nodiscard]] static char const* ResolveVkColorSpaceKHR ( VkColorSpaceKHR colorSpace ) noexcept;
+        [[nodiscard]] static char const *ResolvePhysicalDeviceType ( VkPhysicalDeviceType type ) noexcept;
+        [[nodiscard]] static char const *ResolveVkColorSpaceKHR ( VkColorSpaceKHR colorSpace ) noexcept;
 
-        [[nodiscard]] static char const* ResolveVkCompositeAlpha (
+        [[nodiscard]] static char const *ResolveVkCompositeAlpha (
             VkCompositeAlphaFlagBitsKHR compositeAlpha
         ) noexcept;
 
-        [[nodiscard]] static char const* ResolveVkPresentModeKHR ( VkPresentModeKHR mode ) noexcept;
-        [[nodiscard]] static char const* ResolveVkResult ( VkResult result ) noexcept;
-        [[nodiscard]] static char const* ResolveVkSurfaceTransform ( VkSurfaceTransformFlagsKHR transform ) noexcept;
+        [[nodiscard]] static char const *ResolveVkPresentModeKHR ( VkPresentModeKHR mode ) noexcept;
+        [[nodiscard]] static char const *ResolveVkResult ( VkResult result ) noexcept;
+        [[nodiscard]] static char const *ResolveVkSurfaceTransform ( VkSurfaceTransformFlagsKHR transform ) noexcept;
 
         [[nodiscard]] static std::string StringifyVkFlags ( VkFlags flags,
-            std::span<std::pair<uint32_t, char const*> const> flagSet
+            std::span<std::pair<uint32_t, char const *> const> flagSet
         ) noexcept;
 };
 

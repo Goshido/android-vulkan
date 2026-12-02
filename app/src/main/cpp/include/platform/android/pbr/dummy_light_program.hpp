@@ -27,18 +27,18 @@ class DummyLightProgram final : public DummyProgram
         void Destroy ( VkDevice device ) noexcept override;
 
     private:
-        [[nodiscard]] VkPipelineColorBlendStateCreateInfo const* InitColorBlendInfo (
+        [[nodiscard]] VkPipelineColorBlendStateCreateInfo const *InitColorBlendInfo (
             VkPipelineColorBlendStateCreateInfo &info,
-            VkPipelineColorBlendAttachmentState* attachments
+            VkPipelineColorBlendAttachmentState *attachments
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineDepthStencilStateCreateInfo const* InitDepthStencilInfo (
+        [[nodiscard]] VkPipelineDepthStencilStateCreateInfo const *InitDepthStencilInfo (
             VkPipelineDepthStencilStateCreateInfo &info
         ) const noexcept override;
 
         [[nodiscard]] VkPipelineLayout InitLayout ( VkDevice device ) noexcept override;
 
-        [[nodiscard]] VkPipelineRasterizationStateCreateInfo const* InitRasterizationInfo (
+        [[nodiscard]] VkPipelineRasterizationStateCreateInfo const *InitRasterizationInfo (
             VkPipelineRasterizationStateCreateInfo &info
         ) const noexcept override;
 };

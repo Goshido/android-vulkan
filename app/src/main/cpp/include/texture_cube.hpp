@@ -9,14 +9,14 @@ namespace android_vulkan {
 
 struct TextureCubeData final
 {
-    char const*     _xPlusFile;
-    char const*     _xMinusFile;
+    char const      *_xPlusFile;
+    char const      *_xMinusFile;
 
-    char const*     _yPlusFile;
-    char const*     _yMinusFile;
+    char const      *_yPlusFile;
+    char const      *_yMinusFile;
 
-    char const*     _zPlusFile;
-    char const*     _zMinusFile;
+    char const      *_zPlusFile;
+    char const      *_zMinusFile;
 };
 
 class TextureCube final
@@ -29,12 +29,17 @@ class TextureCube final
         VkDeviceSize        _imageOffset = std::numeric_limits<VkDeviceSize>::max ();
         VkImageView         _imageView = VK_NULL_HANDLE;
 
-        uint8_t             _mipLevels = 0U;
-        VkExtent2D          _resolution { .width = 0U, .height = 0U };
+        VkExtent2D          _resolution
+        {
+            .width = 0U,
+            .height = 0U
+        };
 
         VkBuffer            _transfer = VK_NULL_HANDLE;
         VkDeviceMemory      _transferMemory = VK_NULL_HANDLE;
         VkDeviceSize        _transferOffset = std::numeric_limits<VkDeviceSize>::max ();
+
+        uint8_t             _mipLevels = UINT8_C ( 0 );
 
     public:
         TextureCube () = default;

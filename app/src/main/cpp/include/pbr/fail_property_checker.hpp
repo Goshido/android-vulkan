@@ -18,7 +18,7 @@ class FailPropertyChecker final : public PropertyChecker
         FailPropertyChecker ( FailPropertyChecker && ) = delete;
         FailPropertyChecker &operator = ( FailPropertyChecker && ) = delete;
 
-        explicit FailPropertyChecker ( char const* css, Property::eType property ) noexcept;
+        explicit FailPropertyChecker ( char const *css, Property::eType property ) noexcept;
 
         ~FailPropertyChecker () override = default;
 

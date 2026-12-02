@@ -20,8 +20,8 @@ namespace pbr {
 class ScriptableRaycastResult final
 {
     private:
-        GXVec3*     _normal = nullptr;
-        GXVec3*     _point = nullptr;
+        GXVec3      *_normal = nullptr;
+        GXVec3      *_point = nullptr;
 
     public:
         ScriptableRaycastResult () = default;

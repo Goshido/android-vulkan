@@ -20,7 +20,7 @@ class MeshManager final
     private:
         std::unordered_map<std::string_view, MeshRef>       _meshStorage {};
 
-        static MeshManager*                                 _instance;
+        static MeshManager                                  *_instance;
         static std::mutex                                   _mutex;
 
     public:
@@ -30,7 +30,7 @@ class MeshManager final
         MeshManager ( MeshManager && ) = delete;
         MeshManager &operator = ( MeshManager && ) = delete;
 
-        [[nodiscard]] MeshRef LoadMesh ( android_vulkan::Renderer &renderer, char const* fileName ) noexcept;
+        [[nodiscard]] MeshRef LoadMesh ( android_vulkan::Renderer &renderer, char const *fileName ) noexcept;
 
         [[nodiscard]] static MeshManager &GetInstance () noexcept;
         static void Destroy ( android_vulkan::Renderer &renderer ) noexcept;

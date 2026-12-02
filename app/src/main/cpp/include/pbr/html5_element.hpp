@@ -39,7 +39,7 @@ class HTML5Element
 
         virtual ~HTML5Element () = default;
 
-        [[nodiscard]] virtual bool ApplyCSS ( char const* html, CSSParser const &css ) noexcept;
+        [[nodiscard]] virtual bool ApplyCSS ( char const *html, CSSParser const &css ) noexcept;
         [[nodiscard]] HTML5Tag GetTag () const noexcept;
 
     protected:

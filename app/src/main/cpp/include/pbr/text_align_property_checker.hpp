@@ -11,7 +11,7 @@ namespace pbr {
 class TextAlignPropertyChecker final : public PropertyChecker
 {
     private:
-        TextAlignProperty::eValue&      _target;
+        TextAlignProperty::eValue       &_target;
 
     public:
         TextAlignPropertyChecker () = delete;
@@ -22,7 +22,7 @@ class TextAlignPropertyChecker final : public PropertyChecker
         TextAlignPropertyChecker ( TextAlignPropertyChecker && ) = delete;
         TextAlignPropertyChecker &operator = ( TextAlignPropertyChecker && ) = delete;
 
-        explicit TextAlignPropertyChecker ( char const* css, TextAlignProperty::eValue &target ) noexcept;
+        explicit TextAlignPropertyChecker ( char const *css, TextAlignProperty::eValue &target ) noexcept;
 
         ~TextAlignPropertyChecker () override = default;
 

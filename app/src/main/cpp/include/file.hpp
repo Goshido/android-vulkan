@@ -32,7 +32,7 @@ class File final
 
         explicit File ( std::string &&filePath ) noexcept;
         explicit File ( std::string_view filePath ) noexcept;
-        explicit File ( char const* filePath ) noexcept;
+        explicit File ( char const *filePath ) noexcept;
 
         ~File () = default;
 

@@ -32,7 +32,7 @@ class Whitespace final
 
         [[nodiscard]] static bool IsWhitespace ( char32_t character ) noexcept;
 
-        [[nodiscard]] static ParseResult Skip ( char const* where, Stream stream ) noexcept;
+        [[nodiscard]] static ParseResult Skip ( char const *where, Stream stream ) noexcept;
         [[nodiscard]] static std::u32string_view Skip ( std::u32string_view stream ) noexcept;
 };
 

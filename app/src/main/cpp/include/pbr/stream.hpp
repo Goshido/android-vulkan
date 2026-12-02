@@ -36,7 +36,7 @@ class Stream final
         ~Stream () = default;
 
         void Init ( Data data, size_t line ) noexcept;
-        [[nodiscard]] bool ExpectNotEmpty ( char const* streamSource, char const* where ) const noexcept;
+        [[nodiscard]] bool ExpectNotEmpty ( char const *streamSource, char const *where ) const noexcept;
 };
 
 } // namespace pbr

@@ -22,15 +22,15 @@ class UILayer final
         struct LayoutStatus final
         {
             bool                                _hasChanges = true;
-            size_t                              _neededUIVertices = 0U;
+            size_t                              _neededUIVertices = 0UZ;
         };
 
     private:
-        ScriptableDIVUIElement*                 _body = nullptr;
+        ScriptableDIVUIElement                  *_body = nullptr;
         CSSParser                               _css {};
         std::vector<float>                      _lineHeights { 1U, 0.0F };
 
-        static std::unordered_set<UILayer*>     _uiLayers;
+        static std::unordered_set<UILayer *>    _uiLayers;
 
     public:
         UILayer () = delete;
@@ -71,11 +71,11 @@ class UILayer final
             std::u32string const &id
         ) noexcept;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnHide ( lua_State* state );
-        [[nodiscard]] static int OnIsVisible ( lua_State* state );
-        [[nodiscard]] static int OnShow ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnHide ( lua_State *state );
+        [[nodiscard]] static int OnIsVisible ( lua_State *state );
+        [[nodiscard]] static int OnShow ( lua_State *state );
 };
 
 } // namespace pbr

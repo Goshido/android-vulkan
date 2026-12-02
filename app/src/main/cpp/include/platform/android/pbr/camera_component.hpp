@@ -27,7 +27,7 @@ class CameraComponent final : public Component
         CameraComponent ( CameraComponent && ) = delete;
         CameraComponent &operator = ( CameraComponent && ) = delete;
 
-        explicit CameraComponent ( CameraComponentDesc const &desc, uint8_t const* data ) noexcept;
+        explicit CameraComponent ( CameraComponentDesc const &desc, uint8_t const *data ) noexcept;
         explicit CameraComponent ( std::string &&name ) noexcept;
 
         ~CameraComponent () override = default;
@@ -46,10 +46,10 @@ class CameraComponent final : public Component
     private:
         [[nodiscard]] ComponentRef &GetReference () noexcept override;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnSetAspectRatio ( lua_State* state );
-        [[nodiscard]] static int OnSetLocal ( lua_State* state );
-        [[nodiscard]] static int OnSetProjection ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnSetAspectRatio ( lua_State *state );
+        [[nodiscard]] static int OnSetLocal ( lua_State *state );
+        [[nodiscard]] static int OnSetProjection ( lua_State *state );
 };
 
 } // namespace pbr

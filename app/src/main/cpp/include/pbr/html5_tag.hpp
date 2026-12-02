@@ -55,7 +55,7 @@ class HTML5Tag final
 
         [[nodiscard]] bool operator == ( eTag tag ) const noexcept;
 
-        [[nodiscard]] char const* ToString () const noexcept;
+        [[nodiscard]] char const *ToString () const noexcept;
 
         [[nodiscard]] static std::optional<HTML5Tag> Parse ( std::string_view string ) noexcept;
 };

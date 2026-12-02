@@ -28,7 +28,7 @@ class CommonCSSRule final
 
         ~CommonCSSRule () = default;
 
-        [[nodiscard]] static ParseResult Parse ( char const* css,
+        [[nodiscard]] static ParseResult Parse ( char const *css,
             Stream stream,
             eType type,
             CSSRules &cssRules

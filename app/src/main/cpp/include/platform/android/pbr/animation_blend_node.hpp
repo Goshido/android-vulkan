@@ -24,10 +24,10 @@ class AnimationBlendNode final : public JointProviderNode
 
     private:
         float                                                               _blendFactor = 0.0F;
-        JointProviderNode*                                                  _inputA = nullptr;
-        JointProviderNode*                                                  _inputB = nullptr;
+        JointProviderNode                                                   *_inputA = nullptr;
+        JointProviderNode                                                   *_inputB = nullptr;
 
-        static std::unordered_map<AnimationBlendNode const*, Reference>     _abNodes;
+        static std::unordered_map<AnimationBlendNode const *, Reference>     _abNodes;
 
     public:
         AnimationBlendNode () = default;
@@ -47,12 +47,12 @@ class AnimationBlendNode final : public JointProviderNode
         [[nodiscard]] Result GetJoint ( std::string const &name ) noexcept override;
         void Update ( lua_State &vm, float deltaTime ) noexcept override;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
 
-        [[nodiscard]] static int OnSetBlendFactor ( lua_State* state );
-        [[nodiscard]] static int OnSetInputA ( lua_State* state );
-        [[nodiscard]] static int OnSetInputB ( lua_State* state );
+        [[nodiscard]] static int OnSetBlendFactor ( lua_State *state );
+        [[nodiscard]] static int OnSetInputA ( lua_State *state );
+        [[nodiscard]] static int OnSetInputB ( lua_State *state );
 };
 
 } // namespace pbr

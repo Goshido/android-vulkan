@@ -33,10 +33,10 @@ class ScriptableLogger final
         static void Register ( lua_State &vm ) noexcept;
 
     private:
-        [[nodiscard]] static int OnLogDebug ( lua_State* vm );
-        [[nodiscard]] static int OnLogError ( lua_State* vm );
-        [[nodiscard]] static int OnLogInfo ( lua_State* vm );
-        [[nodiscard]] static int OnLogWarning ( lua_State* vm );
+        [[nodiscard]] static int OnLogDebug ( lua_State *vm );
+        [[nodiscard]] static int OnLogError ( lua_State *vm );
+        [[nodiscard]] static int OnLogInfo ( lua_State *vm );
+        [[nodiscard]] static int OnLogWarning ( lua_State *vm );
 };
 
 } // namespace pbr

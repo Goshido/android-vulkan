@@ -7,7 +7,7 @@
 
 namespace pbr {
 
-constexpr static char const* COMPUTE_SHADER_ENTRY_POINT = "CS";
+constexpr static char const *COMPUTE_SHADER_ENTRY_POINT = "CS";
 
 //----------------------------------------------------------------------------------------------------------------------
 

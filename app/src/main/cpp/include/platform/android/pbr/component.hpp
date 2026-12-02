@@ -29,9 +29,9 @@ class Component
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
     protected:
@@ -61,9 +61,9 @@ class Component
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         static void Register ( lua_State &vm ) noexcept;
@@ -77,93 +77,93 @@ class Component
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateStaticMesh ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreatePointLight ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateReflection ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateRigidBody ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateScript ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateSoundEmitterGlobal ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateSoundEmitterSpatial ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateTransform ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static ComponentRef CreateUnknown ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             size_t &dataRead,
             ComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
-        [[nodiscard]] static int OnGetName ( lua_State* state );
+        [[nodiscard]] static int OnGetName ( lua_State *state );
 };
 
 } // namespace pbr

@@ -42,14 +42,14 @@ class DIVHTML5Element final : public HTML5Element
         [[nodiscard]] HTML5Children &GetChildren () noexcept;
         [[nodiscard]] std::u32string &GetID () noexcept;
 
-        [[nodiscard]] static std::optional<Result> Parse ( char const* html,
+        [[nodiscard]] static std::optional<Result> Parse ( char const *html,
             Stream stream,
-            char const* assetRoot,
+            char const *assetRoot,
             std::unordered_set<std::u32string> &idRegistry
         ) noexcept;
 
     private:
-        [[nodiscard]] bool ApplyCSS ( char const* html, CSSParser const &css ) noexcept override;
+        [[nodiscard]] bool ApplyCSS ( char const *html, CSSParser const &css ) noexcept override;
 };
 
 } // namespace pbr

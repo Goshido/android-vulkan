@@ -7,8 +7,8 @@
 
 namespace pbr {
 
-constexpr char const* VERTEX_SHADER_ENTRY_POINT = "VS";
-constexpr char const* FRAGMENT_SHADER_ENTRY_POINT = "PS";
+constexpr char const *VERTEX_SHADER_ENTRY_POINT = "VS";
+constexpr char const *FRAGMENT_SHADER_ENTRY_POINT = "PS";
 
 //----------------------------------------------------------------------------------------------------------------------
 
@@ -30,36 +30,36 @@ class GraphicsProgramBase : public Program
         explicit GraphicsProgramBase ( size_t pushConstantSize ) noexcept;
         virtual ~GraphicsProgramBase () = default;
 
-        [[nodiscard]] virtual VkPipelineColorBlendStateCreateInfo const* InitColorBlendInfo (
+        [[nodiscard]] virtual VkPipelineColorBlendStateCreateInfo const *InitColorBlendInfo (
             VkPipelineColorBlendStateCreateInfo &info,
-            VkPipelineColorBlendAttachmentState* attachments
+            VkPipelineColorBlendAttachmentState *attachments
         ) const noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineDepthStencilStateCreateInfo const* InitDepthStencilInfo (
+        [[nodiscard]] virtual VkPipelineDepthStencilStateCreateInfo const *InitDepthStencilInfo (
             VkPipelineDepthStencilStateCreateInfo &info
         ) const noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineDynamicStateCreateInfo const* InitDynamicStateInfo (
-            VkPipelineDynamicStateCreateInfo* info
+        [[nodiscard]] virtual VkPipelineDynamicStateCreateInfo const *InitDynamicStateInfo (
+            VkPipelineDynamicStateCreateInfo *info
         ) const noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineInputAssemblyStateCreateInfo const* InitInputAssemblyInfo (
+        [[nodiscard]] virtual VkPipelineInputAssemblyStateCreateInfo const *InitInputAssemblyInfo (
             VkPipelineInputAssemblyStateCreateInfo &info
         ) const noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineMultisampleStateCreateInfo const* InitMultisampleInfo (
+        [[nodiscard]] virtual VkPipelineMultisampleStateCreateInfo const *InitMultisampleInfo (
             VkPipelineMultisampleStateCreateInfo &info
         ) const noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineRasterizationStateCreateInfo const* InitRasterizationInfo (
+        [[nodiscard]] virtual VkPipelineRasterizationStateCreateInfo const *InitRasterizationInfo (
             VkPipelineRasterizationStateCreateInfo &info
         ) const noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineViewportStateCreateInfo const* InitViewportInfo (
+        [[nodiscard]] virtual VkPipelineViewportStateCreateInfo const *InitViewportInfo (
             VkPipelineViewportStateCreateInfo &info,
-            VkRect2D* scissorInfo,
-            VkViewport* viewportInfo,
-            VkExtent2D const* viewport
+            VkRect2D *scissorInfo,
+            VkViewport *viewportInfo,
+            VkExtent2D const *viewport
         ) const noexcept = 0;
 };
 

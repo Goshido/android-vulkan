@@ -32,13 +32,13 @@ class DIVUIElementBase final : public E
         GXVec2                  _canvasSize {};
         GXVec2                  _canvasTopLeftOffset {};
 
-        std::deque<E*>          _children {};
+        std::deque<E *>         _children {};
         bool                    _hasBackground = false;
         bool                    _hasChanges = false;
         GXVec2                  _marginTopLeft {};
 
         std::vector<float>      _lineHeights {};
-        size_t                  _parentLine = 0U;
+        size_t                  _parentLine = 0UZ;
 
         S0                      _stream0[ U::GetVerticesPerRectangle() ] {};
         S1                      _stream1[ U::GetVerticesPerRectangle() ] {};
@@ -52,8 +52,8 @@ class DIVUIElementBase final : public E
         DIVUIElementBase ( DIVUIElementBase && ) = default;
         DIVUIElementBase &operator = ( DIVUIElementBase && ) = delete;
 
-        explicit DIVUIElementBase ( E const* parent, CSSComputedValues &&css ) noexcept;
-        explicit DIVUIElementBase ( E const* parent, CSSComputedValues &&css, std::string &&name ) noexcept;
+        explicit DIVUIElementBase ( E const *parent, CSSComputedValues &&css ) noexcept;
+        explicit DIVUIElementBase ( E const *parent, CSSComputedValues &&css, std::string &&name ) noexcept;
 
         ~DIVUIElementBase () override = default;
 

@@ -22,7 +22,7 @@ class PositionPropertyChecker final : public PropertyChecker
         PositionPropertyChecker ( PositionPropertyChecker && ) = delete;
         PositionPropertyChecker &operator = ( PositionPropertyChecker && ) = delete;
 
-        explicit PositionPropertyChecker ( char const* css, PositionProperty::eValue &target ) noexcept;
+        explicit PositionPropertyChecker ( char const *css, PositionProperty::eValue &target ) noexcept;
 
         ~PositionPropertyChecker () override = default;
 

@@ -27,7 +27,7 @@ class FontFaceCSSRule final
 
         ~FontFaceCSSRule () = default;
 
-        [[nodiscard]] static ParseResult Parse ( char const* css,
+        [[nodiscard]] static ParseResult Parse ( char const *css,
             Stream stream,
             std::string const &assetRoot,
             std::unordered_map<std::u32string, std::string> &fonts

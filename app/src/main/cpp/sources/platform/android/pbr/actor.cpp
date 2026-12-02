@@ -103,9 +103,9 @@ namespace {
 
 int Actor::_appendComponentFromNativeIndex = std::numeric_limits<int>::max ();
 int Actor::_makeActorIndex = std::numeric_limits<int>::max ();
-Actor::DestroyHander Actor::_destroyHandlers[ static_cast<size_t> ( ClassID::COUNT ) ] = {};
-Actor::RegisterFromNativeHander Actor::_registerFromNativeHandlers[ static_cast<size_t> ( ClassID::COUNT ) ] = {};
-Actor::RegisterFromScriptHander Actor::_registerFromScriptHandlers[ static_cast<size_t> ( ClassID::COUNT ) ] = {};
+Actor::DestroyHandler Actor::_destroyHandlers[ static_cast<size_t> ( ClassID::COUNT ) ] = {};
+Actor::RegisterFromNativeHandler Actor::_registerFromNativeHandlers[ static_cast<size_t> ( ClassID::COUNT ) ] = {};
+Actor::RegisterFromScriptHandler Actor::_registerFromScriptHandlers[ static_cast<size_t> ( ClassID::COUNT ) ] = {};
 Actor::SpawnActors Actor::_spawnActors {};
 
 Actor::Actor ( std::string &&name ) noexcept:
@@ -130,7 +130,7 @@ void Actor::AppendComponent ( ComponentRef &component ) noexcept
 
 void Actor::DestroyComponent ( Component &component ) noexcept
 {
-    DestroyHander const handler = _destroyHandlers[ static_cast<size_t> ( component.GetClassID () ) ];
+    DestroyHandler const handler = _destroyHandlers[ static_cast<size_t> ( component.GetClassID () ) ];
 
     // C++ calling method by pointer syntax.
     ( this->*handler ) ( component );

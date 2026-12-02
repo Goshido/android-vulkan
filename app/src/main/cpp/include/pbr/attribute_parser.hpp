@@ -52,12 +52,12 @@ class AttributeParser final
 
         ~AttributeParser () = delete;
 
-        [[nodiscard]] static std::optional<Result> Parse ( char const* html, Stream stream ) noexcept;
-        [[nodiscard]] static char const* ToString ( eAttribute attribute ) noexcept;
+        [[nodiscard]] static std::optional<Result> Parse ( char const *html, Stream stream ) noexcept;
+        [[nodiscard]] static char const *ToString ( eAttribute attribute ) noexcept;
 
-        [[nodiscard]] static std::optional<std::unordered_set<std::u32string>> Tokenize ( char const* html,
+        [[nodiscard]] static std::optional<std::unordered_set<std::u32string>> Tokenize ( char const *html,
             size_t line,
-            char const* entity,
+            char const *entity,
             std::u32string const &value
         ) noexcept;
 };

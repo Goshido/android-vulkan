@@ -19,22 +19,22 @@ class PCMStreamerOGG final : public PCMStreamer
         struct PCMData final
         {
             bool                    _lastBuffer = false;
-            size_t                  _sampleCount = 0U;
+            size_t                  _sampleCount = 0UZ;
             std::vector<PCMType>    _samples {};
         };
 
-        constexpr static size_t     BUFFER_COUNT = 2U;
+        constexpr static size_t     BUFFER_COUNT = 2UZ;
 
     private:
-        size_t                      _activeBufferIndex = 0U;
+        size_t                      _activeBufferIndex = 0UZ;
         PCMData                     _pcmBuffers[ BUFFER_COUNT ]{};
-        std::atomic_uint8_t         _readyBuffers = 0U;
+        std::atomic_uint8_t         _readyBuffers = UINT8_C ( 0 );
 
         OggVorbis_File              _fileOGG {};
         bool                        _isFileOpen = false;
         bool                        _looped = false;
         std::mutex                  _mutex {};
-        ogg_int64_t                 _positionOGG = 0;
+        ogg_int64_t                 _positionOGG = 0LL;
 
     public:
         PCMStreamerOGG () = delete;
@@ -50,7 +50,7 @@ class PCMStreamerOGG final : public PCMStreamer
         ~PCMStreamerOGG () override;
 
         // Method returns true if "result" equals 0. Otherwise method returns false.
-        static bool CheckVorbisResult ( int result, char const* from, char const* message ) noexcept;
+        static bool CheckVorbisResult ( int result, char const *from, char const *message ) noexcept;
 
     private:
         void GetNextBuffer ( std::span<PCMType> buffer, Gain left, Gain right ) noexcept override;
@@ -62,14 +62,14 @@ class PCMStreamerOGG final : public PCMStreamer
 
         // ogg I/O:
         [[nodiscard]] int CloseInternal () noexcept;
-        [[nodiscard]] size_t ReadInternal ( void* ptr, size_t size, size_t count) noexcept;
+        [[nodiscard]] size_t ReadInternal ( void *ptr, size_t size, size_t count) noexcept;
         [[nodiscard]] int SeekInternal (ogg_int64_t offset, int whence ) noexcept;
         [[nodiscard]] long TellInternal () const noexcept;
 
-        [[nodiscard]] static int Close ( void* datasource );
-        [[nodiscard]] static size_t Read ( void* ptr, size_t size, size_t count, void* datasource );
-        [[nodiscard]] static int Seek ( void* datasource, ogg_int64_t offset, int whence );
-        [[nodiscard]] static long Tell ( void* datasource );
+        [[nodiscard]] static int Close ( void *datasource );
+        [[nodiscard]] static size_t Read ( void *ptr, size_t size, size_t count, void *datasource );
+        [[nodiscard]] static int Seek ( void *datasource, ogg_int64_t offset, int whence );
+        [[nodiscard]] static long Tell ( void *datasource );
 };
 
 } // namespace android_vulkan

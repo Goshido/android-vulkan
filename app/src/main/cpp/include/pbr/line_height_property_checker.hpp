@@ -22,7 +22,7 @@ class LineHeightPropertyChecker final : public PropertyChecker
         LineHeightPropertyChecker ( LineHeightPropertyChecker && ) = delete;
         LineHeightPropertyChecker &operator = ( LineHeightPropertyChecker && ) = delete;
 
-        explicit LineHeightPropertyChecker ( char const* css,
+        explicit LineHeightPropertyChecker ( char const *css,
             LengthValue &target
         ) noexcept;
 

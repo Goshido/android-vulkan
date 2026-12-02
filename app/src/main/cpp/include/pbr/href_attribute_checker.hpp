@@ -16,7 +16,7 @@ namespace pbr {
 class HREFAttributeChecker final : public AttributeChecker
 {
     private:
-        char const*     _assetRoot = nullptr;
+        char const      *_assetRoot = nullptr;
         std::string     &_target;
 
     public:
@@ -28,7 +28,7 @@ class HREFAttributeChecker final : public AttributeChecker
         HREFAttributeChecker ( HREFAttributeChecker && ) = delete;
         HREFAttributeChecker &operator = ( HREFAttributeChecker && ) = delete;
 
-        explicit HREFAttributeChecker ( char const *html, std::string &target, char const* assetRoot ) noexcept;
+        explicit HREFAttributeChecker ( char const *html, std::string &target, char const *assetRoot ) noexcept;
 
         ~HREFAttributeChecker () override = default;
 

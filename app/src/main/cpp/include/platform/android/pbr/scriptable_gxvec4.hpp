@@ -22,14 +22,14 @@ class ScriptableGXVec4 final
     private:
         struct Item final
         {
-            Item*       _previous;
-            Item*       _next;
+            Item        *_previous;
+            Item        *_next;
             GXVec4      _vec4;
         };
 
     private:
-        static Item*    _free;
-        static Item*    _used;
+        static Item     *_free;
+        static Item     *_used;
 
     public:
         ScriptableGXVec4 () = delete;
@@ -45,15 +45,15 @@ class ScriptableGXVec4 final
         static void Init ( lua_State &vm ) noexcept;
         static void Destroy () noexcept;
 
-        [[nodiscard]] static GXVec4 &Extract ( lua_State* state, int idx ) noexcept;
+        [[nodiscard]] static GXVec4 &Extract ( lua_State *state, int idx ) noexcept;
 
     private:
-        static void Insert ( Item* item, Item* &list ) noexcept;
+        static void Insert ( Item *item, Item *&list ) noexcept;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
-        [[nodiscard]] static int OnInit ( lua_State* state );
-        [[nodiscard]] static int OnToString ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
+        [[nodiscard]] static int OnInit ( lua_State *state );
+        [[nodiscard]] static int OnToString ( lua_State *state );
 };
 
 } // namespace pbr

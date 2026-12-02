@@ -50,18 +50,18 @@ class ScriptableGamepad final
 
         struct KeyContext final
         {
-            ScriptableGamepad*              _instance = nullptr;
+            ScriptableGamepad               *_instance = nullptr;
             android_vulkan::eGamepadKey     _key = android_vulkan::eGamepadKey::A;
             eType                           _type = eType::KeyUp;
         };
 
         struct AnalogContext final
         {
-            ScriptableGamepad*              _instance = nullptr;
+            ScriptableGamepad               *_instance = nullptr;
             eType                           _type = eType::LeftStick;
         };
 
-        using ActionHandler = void ( ScriptableGamepad::* ) ( Action const &action,
+        using ActionHandler = void ( ScriptableGamepad:: * ) ( Action const &action,
             lua_State &vm,
             int sceneHandleIndex,
             int onInputIndex
@@ -70,14 +70,14 @@ class ScriptableGamepad final
     private:
         constexpr static size_t             TOTAL_KEYS = android_vulkan::TOTAL_GAMEPAD_KEYS;
         constexpr static size_t             TOTAL_STATES = android_vulkan::TOTAL_GAMEPAD_KEY_STATES;
-        constexpr static size_t             LEFT_INDEX = 0U;
-        constexpr static size_t             RIGHT_INDEX = 1U;
+        constexpr static size_t             LEFT_INDEX = 0UZ;
+        constexpr static size_t             RIGHT_INDEX = 1UZ;
 
         ActionHandler                       _actionHandlers[ static_cast<size_t> ( eType::COUNT ) ] {};
 
         KeyContext                          _keyContexts[ TOTAL_KEYS * TOTAL_STATES ] {};
-        AnalogContext                       _stickContexts[ 2U ] {};
-        AnalogContext                       _triggerContexts[ 2U ] {};
+        AnalogContext                       _stickContexts[ 2UZ ] {};
+        AnalogContext                       _triggerContexts[ 2UZ ] {};
 
         std::mutex                          _mutex {};
 
@@ -121,9 +121,9 @@ class ScriptableGamepad final
         [[nodiscard]] static bool AllocateStickInputEvent ( int &eventIndex, lua_State &vm, eType type ) noexcept;
         [[nodiscard]] static bool AllocateTriggerInputEvent ( int &eventIndex, lua_State &vm, eType type ) noexcept;
 
-        static void OnKey ( void* context ) noexcept;
-        static void OnStick ( void* context, float x, float y ) noexcept;
-        static void OnTrigger ( void* context, float value ) noexcept;
+        static void OnKey ( void *context ) noexcept;
+        static void OnStick ( void *context, float x, float y ) noexcept;
+        static void OnTrigger ( void *context, float value ) noexcept;
 };
 
 } // namespace pbr

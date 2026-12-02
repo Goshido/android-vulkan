@@ -49,7 +49,7 @@ class ImageUIElement final : public UIElement
         bool                        _isInlineBlock;
 
         GXVec2                      _canvasTopLeftOffset {};
-        size_t                      _parentLine = 0U;
+        size_t                      _parentLine = 0UZ;
         GXVec2                      _parentSize {};
 
     public:
@@ -62,13 +62,13 @@ class ImageUIElement final : public UIElement
         ImageUIElement &operator = ( ImageUIElement && ) = delete;
 
         explicit ImageUIElement ( bool &success,
-            UIElement const* parent,
+            UIElement const *parent,
             std::string &&asset,
             CSSComputedValues &&css
         ) noexcept;
 
         explicit ImageUIElement ( bool &success,
-            UIElement const* parent,
+            UIElement const *parent,
             std::string &&asset,
             CSSComputedValues &&css,
             std::string &&name

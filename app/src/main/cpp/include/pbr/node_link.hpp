@@ -16,7 +16,7 @@ namespace pbr {
 struct NodeLink
 {
     private:
-        std::deque<NodeLink*>       _nodes {};
+        std::deque<NodeLink *>      _nodes {};
 
     public:
         NodeLink () = default;
@@ -30,8 +30,8 @@ struct NodeLink
         virtual ~NodeLink () = default;
 
     public:
-        void RegisterNode ( NodeLink* node ) noexcept;
-        void UnregisterNode ( NodeLink* node ) noexcept;
+        void RegisterNode ( NodeLink *node ) noexcept;
+        void UnregisterNode ( NodeLink *node ) noexcept;
 
     protected:
         void UnregisterSelf () noexcept;

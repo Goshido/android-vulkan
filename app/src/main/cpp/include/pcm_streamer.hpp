@@ -18,7 +18,7 @@ class SoundEmitter;
 class PCMStreamer
 {
     public:
-        constexpr static int16_t INTEGER_DIVISION_SCALE = std::numeric_limits<int16_t>::max () - 1U;
+        constexpr static int16_t INTEGER_DIVISION_SCALE = std::numeric_limits<int16_t>::max () - INT16_C ( 1 );
 
         using PCMType = int16_t;
         using OnStopRequest = void ( * ) ( SoundEmitter &emitter ) noexcept;
@@ -51,27 +51,27 @@ class PCMStreamer
     protected:
         struct Consume final
         {
-            size_t                  _bufferSampleCount = 0U;
+            size_t                  _bufferSampleCount = 0UZ;
             bool                    _lastPCMBuffer = false;
-            size_t                  _pcmSampleCount = 0U;
+            size_t                  _pcmSampleCount = 0UZ;
         };
 
         struct Info final
         {
-            uint8_t                 _bytesPerChannelSample = 2U;
-            uint8_t                 _channelCount = 1U;
+            uint8_t                 _bytesPerChannelSample = UINT8_C ( 2 );
+            uint8_t                 _channelCount = UINT8_C ( 1 );
             uint32_t                _sampleRate = 44100U;
         };
 
-        using ReadHandler = Consume ( PCMStreamer::* ) ( std::span<PCMType> buffer,
+        using ReadHandler = Consume ( PCMStreamer:: * ) ( std::span<PCMType> buffer,
             Gain &leftGain,
             Gain &rightGain,
-            PCMType const* pcm,
+            PCMType const *pcm,
             bool lastPCMBuffer
         ) const noexcept;
 
-        using LoopHandler = void ( PCMStreamer::* ) ( std::span<PCMType> buffer,
-            PCMType const* pcm,
+        using LoopHandler = void ( PCMStreamer:: * ) ( std::span<PCMType> buffer,
+            PCMType const *pcm,
             Consume consume,
             Gain leftGain,
             Gain rightGain
@@ -85,10 +85,10 @@ class PCMStreamer
         SoundEmitter                &_soundEmitter;
         SoundStorage::SoundFile     _soundFile {};
 
-        size_t                      _offset = 0U;
+        size_t                      _offset = 0UZ;
         LoopHandler                 _loopHandler = &PCMStreamer::HandleLoopedMono;
         ReadHandler                 _readHandler = &PCMStreamer::HandleMono;
-        size_t                      _sampleCount = 0U;
+        size_t                      _sampleCount = 0UZ;
 
     public:
         PCMStreamer () = delete;
@@ -122,21 +122,21 @@ class PCMStreamer
 
     private:
         void HandleLoopedMono ( std::span<PCMType> buffer,
-            PCMType const* pcm,
+            PCMType const *pcm,
             Consume consume,
             Gain leftGain,
             Gain rightGain
         ) noexcept;
 
         void HandleLoopedStereo ( std::span<PCMType> buffer,
-            PCMType const* pcm,
+            PCMType const *pcm,
             Consume consume,
             Gain leftGain,
             Gain rightGain
         ) noexcept;
 
         void HandleNonLooped ( std::span<PCMType> buffer,
-            PCMType const* pcm,
+            PCMType const *pcm,
             Consume consume,
             Gain leftGain,
             Gain rightGain
@@ -145,14 +145,14 @@ class PCMStreamer
         [[nodiscard]] Consume HandleMono ( std::span<PCMType> buffer,
             Gain &leftGain,
             Gain &rightGain,
-            PCMType const* pcm,
+            PCMType const *pcm,
             bool lastPCMBuffer
         ) const noexcept;
 
         [[nodiscard]] Consume HandleStereo ( std::span<PCMType> buffer,
             Gain &leftGain,
             Gain &rightGain,
-            PCMType const* pcm,
+            PCMType const *pcm,
             bool lastPCMBuffer
         ) const noexcept;
 

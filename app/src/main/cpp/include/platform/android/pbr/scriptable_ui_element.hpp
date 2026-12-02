@@ -25,7 +25,7 @@ namespace pbr {
 class ScriptableUIElement
 {
     private:
-        using Storage = std::unordered_map<ScriptableUIElement const*, std::unique_ptr<ScriptableUIElement>>;
+        using Storage = std::unordered_map<ScriptableUIElement const *, std::unique_ptr<ScriptableUIElement>>;
 
     private:
         static Storage      _uiElements;
@@ -50,10 +50,10 @@ class ScriptableUIElement
         explicit ScriptableUIElement () = default;
 
     private:
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnHide ( lua_State* state );
-        [[nodiscard]] static int OnIsVisible ( lua_State* state );
-        [[nodiscard]] static int OnShow ( lua_State* state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnHide ( lua_State *state );
+        [[nodiscard]] static int OnIsVisible ( lua_State *state );
+        [[nodiscard]] static int OnShow ( lua_State *state );
 };
 
 } // namespace pbr

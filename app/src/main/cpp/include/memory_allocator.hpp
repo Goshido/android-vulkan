@@ -26,27 +26,27 @@ class MemoryAllocator final
 
                 struct Block final
                 {
-                    Block*                                  _blockChainPrevious = nullptr;
-                    Block*                                  _blockChainNext = nullptr;
+                    Block                                   *_blockChainPrevious = nullptr;
+                    Block                                   *_blockChainNext = nullptr;
 
-                    Block*                                  _freePrevious = nullptr;
-                    Block*                                  _freeNext = nullptr;
+                    Block                                   *_freePrevious = nullptr;
+                    Block                                   *_freeNext = nullptr;
 
-                    Offset                                  _offset = 0U;
-                    VkDeviceSize                            _size = 0U;
+                    Offset                                  _offset = 0UZ;
+                    VkDeviceSize                            _size = 0UZ;
                 };
 
                 struct Blocks final
                 {
-                    Block*                                  _head = nullptr;
-                    Block*                                  _tail = nullptr;
+                    Block                                   *_head = nullptr;
+                    Block                                   *_tail = nullptr;
                 };
 
             private:
-                Block*                                      _blockChain = nullptr;
+                Block                                       *_blockChain = nullptr;
                 Blocks                                      _freeBlocks {};
                 VkDeviceMemory                              _memory = VK_NULL_HANDLE;
-                std::unordered_map<Offset, Block*>          _usedBlocks {};
+                std::unordered_map<Offset, Block *>         _usedBlocks {};
 
             public:
                 Chunk () = default;
@@ -82,7 +82,7 @@ class MemoryAllocator final
                     VkMemoryPropertyFlags properties
                 ) noexcept;
 
-                [[nodiscard]] Block* AppendFreeBlock ( Offset offset, VkDeviceSize size ) noexcept;
+                [[nodiscard]] Block *AppendFreeBlock ( Offset offset, VkDeviceSize size ) noexcept;
                 void RemoveFreeBlock ( Block &block ) noexcept;
 
                 void LinkFreeBlock ( Block &block ) noexcept;
@@ -94,10 +94,10 @@ class MemoryAllocator final
         struct ChunkInfo final
         {
             Chunks::iterator                                _chunk;
-            Chunks*                                         _chunks;
+            Chunks                                          *_chunks;
             bool                                            _isStaging;
             size_t                                          _mapCounter;
-            void*                                           _mapPointer;
+            void                                            *_mapPointer;
         };
 
     private:
@@ -124,14 +124,14 @@ class MemoryAllocator final
         void Init ( VkPhysicalDeviceMemoryProperties const &properties ) noexcept;
         void Destroy ( VkDevice device ) noexcept;
 
-        void MakeSnapshot ( char const* directory ) noexcept;
+        void MakeSnapshot ( char const *directory ) noexcept;
 
-        [[nodiscard]] bool MapMemory ( void* &ptr,
+        [[nodiscard]] bool MapMemory ( void *&ptr,
             VkDevice device,
             VkDeviceMemory memory,
             VkDeviceSize offset,
-            char const* from,
-            char const* message
+            char const *from,
+            char const *message
         ) noexcept;
 
         void UnmapMemory ( VkDevice device, VkDeviceMemory memory ) noexcept;
@@ -148,7 +148,7 @@ class MemoryAllocator final
             size_t memoryIndex,
             size_t idChunks,
             VkMemoryPropertyFlags props,
-            char const* type
+            char const *type
         ) noexcept;
 };
 

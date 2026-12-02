@@ -17,9 +17,6 @@ namespace pbr {
 class HTML5Parser final
 {
     private:
-        bool                                    _bodyElementParsed = false;
-        bool                                    _headElementParsed = false;
-
         std::unordered_set<std::u32string>      _bodyClasses {};
         HTML5Children                           _bodyChildren {};
 
@@ -54,6 +51,9 @@ class HTML5Parser final
         std::u32string                          _bodyID {};
         CSSParser                               _css {};
 
+        bool                                    _bodyElementParsed = false;
+        bool                                    _headElementParsed = false;
+
     public:
         HTML5Parser () = default;
 
@@ -70,12 +70,12 @@ class HTML5Parser final
         [[nodiscard]] std::u32string &GetBodyID () noexcept;
         [[nodiscard]] CSSParser &GetCSSParser () noexcept;
 
-        [[nodiscard]] bool Parse ( char const* html, Stream stream, char const* assetRoot ) noexcept;
+        [[nodiscard]] bool Parse ( char const *html, Stream stream, char const *assetRoot ) noexcept;
 
     private:
-        [[nodiscard]] ParseResult ParseBodyElement ( char const* html, Stream stream, char const* assetRoot ) noexcept;
-        [[nodiscard]] bool ParseHTMLElement ( char const* html, Stream stream, char const* assetRoot ) noexcept;
-        [[nodiscard]] ParseResult ParseHeadElement ( char const* html, Stream stream, char const* assetRoot ) noexcept;
+        [[nodiscard]] ParseResult ParseBodyElement ( char const *html, Stream stream, char const *assetRoot ) noexcept;
+        [[nodiscard]] bool ParseHTMLElement ( char const *html, Stream stream, char const *assetRoot ) noexcept;
+        [[nodiscard]] ParseResult ParseHeadElement ( char const *html, Stream stream, char const *assetRoot ) noexcept;
 };
 
 } // namespace pbr

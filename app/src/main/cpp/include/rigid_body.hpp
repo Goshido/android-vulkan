@@ -39,7 +39,7 @@ class RigidBody final
         float                       _mass;
         float                       _massInverse;
 
-        Physics*                    _physics;
+        Physics                     *_physics;
         GXQuat                      _rotation;
 
         ShapeRef                    _shape;

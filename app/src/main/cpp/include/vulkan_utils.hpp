@@ -86,7 +86,7 @@ class VulkanGroup final
 
         ~VulkanGroup () noexcept;
 
-        void IssueGroup ( char const* name ) noexcept;
+        void IssueGroup ( char const *name ) noexcept;
 };
 
 } // namespace android_vulkan

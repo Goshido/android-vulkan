@@ -22,8 +22,8 @@ class Core final
 {
     private:
         using Timestamp = std::chrono::time_point<std::chrono::steady_clock>;
-        using CommandHandler = bool ( Core::* ) () noexcept;
-        using RendererBodyHandler = void ( Core::* ) () noexcept;
+        using CommandHandler = bool ( Core:: * ) () noexcept;
+        using RendererBodyHandler = void ( Core:: * ) () noexcept;
 
         enum class eCommand : uint8_t
         {
@@ -46,9 +46,9 @@ class Core final
         jobject                     _activity = nullptr;
         jobject                     _assetManager = nullptr;
         jmethodID                   _finishMethod = nullptr;
-        JavaVM*                     _vm = nullptr;
+        JavaVM                      *_vm = nullptr;
 
-        ANativeWindow*              _nativeWindow = nullptr;
+        ANativeWindow               *_nativeWindow = nullptr;
 
         std::vector<eCommand>       _readQueue {};
         std::vector<eCommand>       _writeQueue {};
@@ -68,7 +68,7 @@ class Core final
         Core ( Core && ) = delete;
         Core &operator = ( Core && ) = delete;
 
-        explicit Core ( JNIEnv* env,
+        explicit Core ( JNIEnv *env,
             jobject activity,
             jobject assetManager,
             std::string &&cacheDirectory,
@@ -77,7 +77,7 @@ class Core final
 
         ~Core () = default;
 
-        void OnAboutDestroy ( JNIEnv* env ) noexcept;
+        void OnAboutDestroy ( JNIEnv *env ) noexcept;
 
         [[nodiscard]] bool OnKeyDown ( int32_t key ) const noexcept;
         [[nodiscard]] bool OnKeyUp ( int32_t key ) const noexcept;
@@ -88,7 +88,7 @@ class Core final
         void OnLeftTrigger ( float value ) const noexcept;
         void OnRightTrigger ( float value ) const noexcept;
 
-        void OnSurfaceCreated ( JNIEnv* env, jobject surface ) noexcept;
+        void OnSurfaceCreated ( JNIEnv *env, jobject surface ) noexcept;
         void OnSurfaceDestroyed () noexcept;
 
         [[nodiscard]] static std::string const &GetCacheDirectory () noexcept;
@@ -108,7 +108,7 @@ class Core final
 
         void UpdateFPS ( Timestamp now ) noexcept;
 
-        static void OnHomeUp ( void* context ) noexcept;
+        static void OnHomeUp ( void *context ) noexcept;
 };
 
 } // namespace android_vulkan

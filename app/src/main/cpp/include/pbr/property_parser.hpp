@@ -23,12 +23,12 @@ class PropertyParser final
     public:
         struct Result final
         {
-            Stream                                                              _newStream;
-            Property::eType                                                     _property;
+            Stream              _newStream;
+            Property::eType     _property;
 
             // The value is trimmed from any whitespace characters from start and end.
             // The value can not be empty.
-            std::u32string                                                      _value;
+            std::u32string      _value;
         };
 
     public:
@@ -42,8 +42,8 @@ class PropertyParser final
 
         ~PropertyParser () = delete;
 
-        [[nodiscard]] static std::optional<Result> Parse ( char const* css, Stream stream ) noexcept;
-        [[nodiscard]] static char const* ToString ( Property::eType property ) noexcept;
+        [[nodiscard]] static std::optional<Result> Parse ( char const *css, Stream stream ) noexcept;
+        [[nodiscard]] static char const *ToString ( Property::eType property ) noexcept;
 
         [[nodiscard]] static std::list<std::u32string> TokenizeGeneric ( std::u32string const &value ) noexcept;
         [[nodiscard]] static std::list<std::u32string_view> TokenizeGeneric ( std::u32string_view value ) noexcept;

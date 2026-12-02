@@ -27,8 +27,8 @@ class ScriptableMaterial final
         static std::vector<VkCommandBuffer>                         _commandBuffers;
         static VkCommandPool                                        _commandPool;
         static std::vector<VkFence>                                 _fences;
-        static std::unordered_map<Material const*, MaterialRef>     _materials;
-        static android_vulkan::Renderer*                            _renderer;
+        static std::unordered_map<Material const *, MaterialRef>    _materials;
+        static android_vulkan::Renderer                             *_renderer;
 
     public:
         ScriptableMaterial () = delete;
@@ -52,8 +52,8 @@ class ScriptableMaterial final
     private:
         [[nodiscard]] static bool AllocateCommandBuffers ( size_t amount ) noexcept;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
 };
 
 } // namespace pbr

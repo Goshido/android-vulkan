@@ -33,12 +33,12 @@ class AnimationGraph final : public NodeLink
 
     private:
         using Reference = std::unique_ptr<AnimationGraph>;
-        using Graphs = std::unordered_map<AnimationGraph const*, Reference>;
+        using Graphs = std::unordered_map<AnimationGraph const *, Reference>;
 
         class Buffer final
         {
             private:
-                VkMappedMemoryRange                     _range
+                VkMappedMemoryRange             _range
                 {
                     .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
                     .pNext = nullptr,
@@ -48,8 +48,8 @@ class AnimationGraph final : public NodeLink
                 };
 
             public:
-                VkBuffer                                _buffer = VK_NULL_HANDLE;
-                android_vulkan::BoneJoint*              _poseSkin = nullptr;
+                VkBuffer                        _buffer = VK_NULL_HANDLE;
+                android_vulkan::BoneJoint       *_poseSkin = nullptr;
 
             public:
                 explicit Buffer () = default;
@@ -68,24 +68,24 @@ class AnimationGraph final : public NodeLink
         };
 
     private:
-        JointProviderNode*                              _inputNode = nullptr;
-        Joints                                          _inverseBindTransforms {};
-        bool                                            _isSleep = true;
-        VkDeviceSize                                    _jointSize = 0U;
-        std::vector<std::string>                        _names {};
-        Joints                                          _referenceTransforms {};
-        std::vector<int32_t>                            _parents {};
-        Joints                                          _poseLocal {};
-        Joints                                          _poseGlobal {};
+        JointProviderNode                       *_inputNode = nullptr;
+        Joints                                  _inverseBindTransforms {};
+        bool                                    _isSleep = true;
+        VkDeviceSize                            _jointSize = 0UZ;
+        std::vector<std::string>                _names {};
+        Joints                                  _referenceTransforms {};
+        std::vector<int32_t>                    _parents {};
+        Joints                                  _poseLocal {};
+        Joints                                  _poseGlobal {};
 
-        Buffer                                          _buffers[ FIF_COUNT ];
-        std::string                                     _skeletonName {};
+        Buffer                                  _buffers[ FIF_COUNT ];
+        std::string                             _skeletonName {};
 
-        static size_t                                   _changedGraphCount;
-        static Graphs                                   _graphs;
-        static size_t                                   _lastCommandBufferIndex;
-        static android_vulkan::Renderer*                _renderer;
-        static std::list<Reference>                     _toDelete[ FIF_COUNT ];
+        static size_t                           _changedGraphCount;
+        static Graphs                           _graphs;
+        static size_t                           _lastCommandBufferIndex;
+        static android_vulkan::Renderer         *_renderer;
+        static std::list<Reference>             _toDelete[ FIF_COUNT ];
 
     public:
         AnimationGraph () = delete;
@@ -115,11 +115,11 @@ class AnimationGraph final : public NodeLink
 
         static void FreeUnusedResources ( size_t commandBufferIndex ) noexcept;
 
-        [[nodiscard]] static int OnAwake ( lua_State* state );
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnSetInput ( lua_State* state );
-        [[nodiscard]] static int OnSleep ( lua_State* state );
+        [[nodiscard]] static int OnAwake ( lua_State *state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnSetInput ( lua_State *state );
+        [[nodiscard]] static int OnSleep ( lua_State *state );
 };
 
 } // namespace pbr

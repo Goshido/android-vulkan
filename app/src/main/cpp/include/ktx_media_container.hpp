@@ -15,7 +15,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace android_vulkan {
 
-constexpr size_t const MAX_MIPS = 20U;
+constexpr size_t const MAX_MIPS = 20UZ;
 
 // Note color space is defined in ktx container itself and can be fully trusted.
 // The KTXv1 format is described here: https://www.khronos.org/opengles/sdk/tools/KTX/file_format_spec
@@ -26,11 +26,11 @@ class KTXMediaContainer final
         using ReadHander = uint32_t ( * ) ( uint32_t value );
 
     private:
-        std::unique_ptr<File>       _file = {};
+        std::unique_ptr<File>       _file {};
         VkFormat                    _format = VK_FORMAT_UNDEFINED;
-        uint8_t                     _mipCount = 0U;
+        uint8_t                     _mipCount = UINT8_C ( 0 );
         MipInfo                     _mips[ MAX_MIPS ] {};
-        VkDeviceSize                _totalSize = 0U;
+        VkDeviceSize                _totalSize = 0UZ;
 
     public:
         explicit KTXMediaContainer () = default;
@@ -55,10 +55,10 @@ class KTXMediaContainer final
         [[nodiscard]] bool Init ( std::string_view fileName ) noexcept;
 
     private:
-        void ExtractMips ( uint8_t const* rawData, size_t size, KTXHeader const &header, ReadHander reader ) noexcept;
+        void ExtractMips ( uint8_t const *rawData, size_t size, KTXHeader const &header, ReadHander reader ) noexcept;
 
         [[nodiscard]] bool CheckField ( uint32_t field,
-            char const* name,
+            char const *name,
             uint32_t expected,
             ReadHander reader
         ) noexcept;
@@ -69,7 +69,7 @@ class KTXMediaContainer final
         [[nodiscard]] bool ResolveFormat ( uint32_t glInternalFormat, VkFormat &format, ReadHander reader ) noexcept;
         [[nodiscard]] bool ResolveReader ( ReadHander &reader, uint32_t endianness ) noexcept;
 
-        [[nodiscard]] static uint8_t const* GetMipmapData ( uint8_t const* rawData,
+        [[nodiscard]] static uint8_t const *GetMipmapData ( uint8_t const *rawData,
             KTXHeader const &header,
             ReadHander reader
         ) noexcept;

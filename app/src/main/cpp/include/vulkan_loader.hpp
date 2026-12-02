@@ -16,7 +16,7 @@ namespace android_vulkan {
 class VulkanLoader final
 {
     private:
-        void*       _vulkan = nullptr;
+        void    *_vulkan = nullptr;
 
     public:
         VulkanLoader () = default;

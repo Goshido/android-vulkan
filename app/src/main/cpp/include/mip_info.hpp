@@ -16,7 +16,7 @@ namespace android_vulkan {
 struct MipInfo final
 {
     VkDeviceSize        _size;
-    uint8_t const*      _data;
+    uint8_t const       *_data;
     VkExtent2D          _resolution;
 };
 

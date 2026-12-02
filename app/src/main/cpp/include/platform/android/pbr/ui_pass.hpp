@@ -61,14 +61,14 @@ class UIPass final
         class BufferStream final
         {
             private:
-                constexpr static size_t UI_VERTEX_INDEX = 1U;
+                constexpr static size_t UI_VERTEX_INDEX = 1UZ;
 
             private:
                 VkBuffer                                _buffer = VK_NULL_HANDLE;
-                uint8_t*                                _data = nullptr;
+                uint8_t                                 *_data = nullptr;
                 VkDeviceMemory                          _memory = VK_NULL_HANDLE;
                 VkDeviceSize                            _memoryOffset = 0U;
-                VkDeviceSize                            _offsets[ 2U ] = { 0U, 0U };
+                VkDeviceSize                            _offsets[ 2UZ ] = { 0U, 0U };
 
             public:
                 explicit BufferStream () = default;
@@ -90,9 +90,9 @@ class UIPass final
         class ImageDescriptorSets final
         {
             public:
-                size_t                                  _commitIndex = 0U;
-                size_t                                  _startIndex = 0U;
-                size_t                                  _written = 0U;
+                size_t                                  _commitIndex = 0UZ;
+                size_t                                  _startIndex = 0UZ;
+                size_t                                  _written = 0UZ;
 
                 std::vector<VkDescriptorSet>            _descriptorSets {};
                 UIPassImageDescriptorSetLayout          _layout {};
@@ -138,7 +138,7 @@ class UIPass final
 
         struct Job final
         {
-            Texture2DRef const*                         _texture = nullptr;
+            Texture2DRef const                          *_texture = nullptr;
             uint32_t                                    _vertices = 0U;
         };
 
@@ -159,18 +159,19 @@ class UIPass final
         ImageDescriptorSets                             _imageDescriptorSets {};
         InUseImageTracker                               _inUseImageTracker {};
 
-        size_t                                          _readVertexIndex = 0U;
-        size_t                                          _writeVertexIndex = 0U;
+        size_t                                          _readVertexIndex = 0UZ;
+        size_t                                          _writeVertexIndex = 0UZ;
 
         FontStorage                                     _fontStorage {};
 
-        bool                                            _isTransformChanged = false;
         std::vector<Job>                                _jobs {};
-
+        
         BufferStream                                    _uiVertices {};
-
+        
         UIProgram                                       _program {};
         VkDescriptorSet                                 _transformDescriptorSet = VK_NULL_HANDLE;
+
+        bool                                            _isTransformChanged = false;
 
         UniformPool                                     _uniformPool
         {
@@ -226,27 +227,22 @@ class UIPass final
             size_t framebufferIndex
         ) noexcept;
 
-        [[nodiscard]] constexpr static size_t GetVerticesPerRectangle () noexcept
-        {
-            return 6U;
-        }
-
-        static void AppendImage ( UIVertexStream0* stream0,
-            UIVertexStream1* stream1,
+        static void AppendImage ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
             GXColorUNORM color,
             GXVec2 const &topLeft,
             GXVec2 const &bottomRight
         ) noexcept;
 
-        static void AppendRectangle ( UIVertexStream0* stream0,
-            UIVertexStream1* stream1,
+        static void AppendRectangle ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
             GXColorUNORM color,
             GXVec2 const &topLeft,
             GXVec2 const &bottomRight
         ) noexcept;
 
-        static void AppendText ( UIVertexStream0* stream0,
-            UIVertexStream1* stream1,
+        static void AppendText ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
             GXColorUNORM color,
             GXVec2 const &topLeft,
             GXVec2 const &bottomRight,
@@ -257,6 +253,11 @@ class UIPass final
 
         static void ReleaseImage ( Texture2DRef const &image ) noexcept;
         [[nodiscard]] static std::optional<Texture2DRef const> RequestImage ( std::string const &asset ) noexcept;
+
+        [[nodiscard]] constexpr static size_t GetVerticesPerRectangle () noexcept
+        {
+            return 6UZ;
+        }
 
     private:
         void SubmitNonImage ( size_t usedVertices ) noexcept;

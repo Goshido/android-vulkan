@@ -61,7 +61,7 @@ class CubeMapManager final
         std::unordered_set<std::string_view>                                _knownFiles {};
         std::list<std::string>                                              _stringStorage {};
 
-        static CubeMapManager*                                              _instance;
+        static CubeMapManager                                               *_instance;
         static std::mutex                                                   _mutex;
 
     public:
@@ -85,7 +85,7 @@ class CubeMapManager final
         ~CubeMapManager () = default;
 
         void DestroyInternal ( android_vulkan::Renderer &renderer ) noexcept;
-        [[nodiscard]] std::string_view GetStringView ( char const* string ) noexcept;
+        [[nodiscard]] std::string_view GetStringView ( char const *string ) noexcept;
 };
 
 } // namespace pbr

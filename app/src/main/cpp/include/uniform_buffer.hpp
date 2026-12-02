@@ -12,8 +12,8 @@ namespace android_vulkan {
 class UniformBuffer final
 {
     private:
-        VkDeviceSize                _size = 0U;
-        size_t                      _index = 0U;
+        VkDeviceSize                _size = 0UZ;
+        size_t                      _index = 0UZ;
 
         std::vector<VkBuffer>       _buffers {};
         VkDeviceMemory              _memory = VK_NULL_HANDLE;
@@ -34,7 +34,7 @@ class UniformBuffer final
         [[nodiscard]] VkDeviceSize GetSize () const noexcept;
 
         [[nodiscard]] bool Init ( android_vulkan::Renderer &renderer, size_t size, size_t amount ) noexcept;
-        [[nodiscard]] VkBuffer Update ( VkCommandBuffer commandBuffer, uint8_t const* data ) noexcept;
+        [[nodiscard]] VkBuffer Update ( VkCommandBuffer commandBuffer, uint8_t const *data ) noexcept;
 };
 
 } // namespace android_vulkan

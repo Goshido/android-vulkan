@@ -62,13 +62,13 @@ class Camera final
         void Update ( float deltaTime ) noexcept;
 
     private:
-        static void OnADown ( void* context ) noexcept;
-        static void OnAUp ( void* context ) noexcept;
-        static void OnXDown ( void* context ) noexcept;
-        static void OnXUp ( void* context ) noexcept;
-        static void OnLeftStick ( void* context, float horizontal, float vertical ) noexcept;
-        static void OnRightStick ( void* context, float horizontal, float vertical ) noexcept;
-        static void OnRightTrigger ( void* context, float push ) noexcept;
+        static void OnADown ( void *context ) noexcept;
+        static void OnAUp ( void *context ) noexcept;
+        static void OnXDown ( void *context ) noexcept;
+        static void OnXUp ( void *context ) noexcept;
+        static void OnLeftStick ( void *context, float horizontal, float vertical ) noexcept;
+        static void OnRightStick ( void *context, float horizontal, float vertical ) noexcept;
+        static void OnRightTrigger ( void *context, float push ) noexcept;
 };
 
 } // namespace pbr

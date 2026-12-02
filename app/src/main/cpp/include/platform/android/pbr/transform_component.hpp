@@ -24,7 +24,7 @@ class TransformComponent final : public Component
         TransformComponent ( TransformComponent && ) = delete;
         TransformComponent &operator = ( TransformComponent && ) = delete;
 
-        explicit TransformComponent ( TransformComponentDesc const &desc, uint8_t const* data ) noexcept;
+        explicit TransformComponent ( TransformComponentDesc const &desc, uint8_t const *data ) noexcept;
 
         ~TransformComponent () override = default;
 
@@ -35,8 +35,8 @@ class TransformComponent final : public Component
     private:
         [[nodiscard]] ComponentRef &GetReference () noexcept override;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnGetTransform ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnGetTransform ( lua_State *state );
 };
 
 } // namespace pbr

@@ -27,7 +27,7 @@ class TextHTML5Element final : public HTML5Element
 
         [[nodiscard]] std::u32string &GetText () noexcept;
 
-        [[nodiscard]] static std::optional<Result> Parse ( char const* html, Stream stream ) noexcept;
+        [[nodiscard]] static std::optional<Result> Parse ( char const *html, Stream stream ) noexcept;
 };
 
 } // namespace pbr

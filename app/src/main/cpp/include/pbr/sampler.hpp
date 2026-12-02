@@ -29,7 +29,7 @@ class Sampler final
 
         ~Sampler () = default;
 
-        [[nodiscard]] bool Init ( VkDevice device, VkSamplerCreateInfo const &info, char const* name ) noexcept;
+        [[nodiscard]] bool Init ( VkDevice device, VkSamplerCreateInfo const &info, char const *name ) noexcept;
         void Destroy ( VkDevice device ) noexcept;
 
         [[nodiscard]] VkSampler const &GetSampler () const noexcept;

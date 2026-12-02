@@ -20,7 +20,7 @@ class AttributeChecker
 
     protected:
         eAttribute const    _attribute;
-        char const*         _html;
+        char const          *_html;
 
     public:
         AttributeChecker () = delete;
@@ -34,7 +34,7 @@ class AttributeChecker
         [[nodiscard]] bool IsDetected () const noexcept;
 
     protected:
-        explicit AttributeChecker ( char const* html, eAttribute attribute ) noexcept;
+        explicit AttributeChecker ( char const *html, eAttribute attribute ) noexcept;
         virtual ~AttributeChecker () = default;
 
         // Child classed must call this method. true means that the 'result' should be checked by child implementation.

@@ -23,11 +23,11 @@ class SkeletalMeshComponent final : public RenderableComponent, public Transform
             MeshRef                                         _skinMesh {};
         };
 
-        using SkeletalMeshes = std::unordered_map<Component const*, ComponentRef>;
+        using SkeletalMeshes = std::unordered_map<Component const *, ComponentRef>;
 
     private:
-        Actor*                                              _actor = nullptr;
-        AnimationGraph*                                     _animationGraph = nullptr;
+        Actor                                               *_actor = nullptr;
+        AnimationGraph                                      *_animationGraph = nullptr;
 
         GXColorUNORM                                        _color0;
         GXColorUNORM                                        _color1;
@@ -47,7 +47,7 @@ class SkeletalMeshComponent final : public RenderableComponent, public Transform
 
         static size_t                                       _lastCommandBufferIndex;
         static SkinProgram                                  _program;
-        static android_vulkan::Renderer*                    _renderer;
+        static android_vulkan::Renderer                     *_renderer;
         static SkeletalMeshes                               _skeletalMeshes;
         static SkinPool                                     _skinPool;
         static std::list<Usage>                             _toDelete[ FIF_COUNT ];
@@ -62,9 +62,9 @@ class SkeletalMeshComponent final : public RenderableComponent, public Transform
         SkeletalMeshComponent &operator = ( SkeletalMeshComponent && ) = delete;
 
         SkeletalMeshComponent ( bool &success,
-            char const* mesh,
-            char const* skin,
-            char const* skeleton,
+            char const *mesh,
+            char const *skin,
+            char const *skeleton,
             std::string &&name
         ) noexcept;
 
@@ -95,17 +95,17 @@ class SkeletalMeshComponent final : public RenderableComponent, public Transform
 
         static void FreeUnusedResources ( size_t commandBufferIndex ) noexcept;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnSetAnimationGraph ( lua_State* state );
-        [[nodiscard]] static int OnSetColor0 ( lua_State* state );
-        [[nodiscard]] static int OnSetColor1 ( lua_State* state );
-        [[nodiscard]] static int OnSetColor2 ( lua_State* state );
-        [[nodiscard]] static int OnSetEmission ( lua_State* state );
-        [[nodiscard]] static int OnGetLocal ( lua_State* state );
-        [[nodiscard]] static int OnSetLocal ( lua_State* state );
-        [[nodiscard]] static int OnSetMaterial ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnSetAnimationGraph ( lua_State *state );
+        [[nodiscard]] static int OnSetColor0 ( lua_State *state );
+        [[nodiscard]] static int OnSetColor1 ( lua_State *state );
+        [[nodiscard]] static int OnSetColor2 ( lua_State *state );
+        [[nodiscard]] static int OnSetEmission ( lua_State *state );
+        [[nodiscard]] static int OnGetLocal ( lua_State *state );
+        [[nodiscard]] static int OnSetLocal ( lua_State *state );
+        [[nodiscard]] static int OnSetMaterial ( lua_State *state );
 };
 
 } // namespace pbr

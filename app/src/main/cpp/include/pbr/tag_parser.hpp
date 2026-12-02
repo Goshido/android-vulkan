@@ -28,8 +28,8 @@ class TagParser final
 
         ~TagParser () = delete;
 
-        [[nodiscard]] static std::optional<Result> IsEndTag ( char const* html, Stream stream ) noexcept;
-        [[nodiscard]] static std::optional<Result> Parse ( char const* html, Stream stream ) noexcept;
+        [[nodiscard]] static std::optional<Result> IsEndTag ( char const *html, Stream stream ) noexcept;
+        [[nodiscard]] static std::optional<Result> Parse ( char const *html, Stream stream ) noexcept;
 };
 
 } // namespace pbr

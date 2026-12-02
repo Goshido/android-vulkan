@@ -13,7 +13,7 @@ namespace pbr {
 class StaticMeshComponent final : public RenderableComponent, public Transformable
 {
     private:
-        Actor*                                                          _actor = nullptr;
+        Actor                                                           *_actor = nullptr;
         GXColorUNORM                                                    _color0;
         GXColorUNORM                                                    _color1;
         GXColorUNORM                                                    _color2;
@@ -30,8 +30,8 @@ class StaticMeshComponent final : public RenderableComponent, public Transformab
         static VkCommandPool                                            _commandPool;
         static std::vector<VkFence>                                     _fences;
         static int                                                      _registerComponentIndex;
-        static android_vulkan::Renderer*                                _renderer;
-        static std::unordered_map<Component const*, ComponentRef>       _staticMeshes;
+        static android_vulkan::Renderer                                 *_renderer;
+        static std::unordered_map<Component const *, ComponentRef>      _staticMeshes;
 
     public:
         StaticMeshComponent () = delete;
@@ -47,25 +47,25 @@ class StaticMeshComponent final : public RenderableComponent, public Transformab
             bool &success,
             size_t &commandBufferConsumed,
             StaticMeshComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         // "commandBuffer" array MUST contain at least 5 free command buffers.
         explicit StaticMeshComponent ( android_vulkan::Renderer &renderer,
             bool &success,
             size_t &commandBufferConsumed,
-            char const* mesh,
-            char const* material,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences,
+            char const *mesh,
+            char const *material,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences,
             std::string &&name
         ) noexcept;
 
         explicit StaticMeshComponent ( android_vulkan::Renderer &renderer,
             bool &success,
-            char const* mesh,
+            char const *mesh,
             MaterialRef &material
         ) noexcept;
 
@@ -101,16 +101,16 @@ class StaticMeshComponent final : public RenderableComponent, public Transformab
 
         [[nodiscard]] static bool AllocateCommandBuffers ( size_t amount ) noexcept;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnSetColor0 ( lua_State* state );
-        [[nodiscard]] static int OnSetColor1 ( lua_State* state );
-        [[nodiscard]] static int OnSetColor2 ( lua_State* state );
-        [[nodiscard]] static int OnSetEmission ( lua_State* state );
-        [[nodiscard]] static int OnGetLocal ( lua_State* state );
-        [[nodiscard]] static int OnSetLocal ( lua_State* state );
-        [[nodiscard]] static int OnSetMaterial ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnSetColor0 ( lua_State *state );
+        [[nodiscard]] static int OnSetColor1 ( lua_State *state );
+        [[nodiscard]] static int OnSetColor2 ( lua_State *state );
+        [[nodiscard]] static int OnSetEmission ( lua_State *state );
+        [[nodiscard]] static int OnGetLocal ( lua_State *state );
+        [[nodiscard]] static int OnSetLocal ( lua_State *state );
+        [[nodiscard]] static int OnSetMaterial ( lua_State *state );
 };
 
 } // namespace pbr

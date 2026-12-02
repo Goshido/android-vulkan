@@ -22,7 +22,7 @@ class LengthPropertyChecker final : public PropertyChecker
         LengthPropertyChecker ( LengthPropertyChecker && ) = delete;
         LengthPropertyChecker &operator = ( LengthPropertyChecker && ) = delete;
 
-        explicit LengthPropertyChecker ( char const* css,
+        explicit LengthPropertyChecker ( char const *css,
             Property::eType property,
             LengthValue &target
         ) noexcept;

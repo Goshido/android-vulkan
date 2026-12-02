@@ -37,7 +37,7 @@ class SRCPropertyChecker final : public PropertyChecker
         SRCPropertyChecker ( SRCPropertyChecker && ) = delete;
         SRCPropertyChecker &operator = ( SRCPropertyChecker && ) = delete;
 
-        explicit SRCPropertyChecker ( char const* css, std::string &target, std::string const &assetRoot ) noexcept;
+        explicit SRCPropertyChecker ( char const *css, std::string &target, std::string const &assetRoot ) noexcept;
 
         ~SRCPropertyChecker () override = default;
 

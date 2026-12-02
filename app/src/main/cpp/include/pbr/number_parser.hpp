@@ -34,7 +34,7 @@ class NumberParser final
 
         ~NumberParser () = delete;
 
-        [[nodiscard]] static std::optional<Result> Parse ( char const* css,
+        [[nodiscard]] static std::optional<Result> Parse ( char const *css,
             size_t line,
             std::u32string_view value
         ) noexcept;

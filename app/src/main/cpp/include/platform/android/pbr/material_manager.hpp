@@ -27,22 +27,22 @@ class MaterialManager final
         class StaticInitializer;
 
     private:
-        using Handler = MaterialRef ( MaterialManager::* ) ( android_vulkan::Renderer &renderer,
+        using Handler = MaterialRef ( MaterialManager:: * ) ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             MaterialHeader const &header,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         using Storage = std::unordered_map<std::string_view, Texture2DRef>;
 
     private:
         Storage                                     _textureStorage {};
-        std::deque<android_vulkan::Texture2D*>      _toFreeTransferResource {};
+        std::deque<android_vulkan::Texture2D *>     _toFreeTransferResource {};
 
         static Handler                              _handlers[ static_cast<size_t> ( eMaterialTypeDesc::COUNT ) ];
-        static MaterialManager*                     _instance;
+        static MaterialManager                      *_instance;
         static std::mutex                           _mutex;
 
     public:
@@ -57,9 +57,9 @@ class MaterialManager final
         // Note commandBuffers must point to at least 4 free command buffers.
         [[nodiscard]] MaterialRef LoadMaterial ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
-            char const* fileName,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            char const *fileName,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] static MaterialManager &GetInstance () noexcept;
@@ -77,28 +77,28 @@ class MaterialManager final
         [[nodiscard]] MaterialRef CreateOpaqueMaterial ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             MaterialHeader const &header,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         [[nodiscard]] MaterialRef CreateStippleMaterial ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             MaterialHeader const &header,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 
         void DestroyInternal ( android_vulkan::Renderer &renderer ) noexcept;
 
         [[nodiscard]] Texture2DRef LoadTexture ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
-            uint8_t const* data,
+            uint8_t const *data,
             uint64_t nameOffset,
             android_vulkan::eColorSpace space,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences
         ) noexcept;
 };
 

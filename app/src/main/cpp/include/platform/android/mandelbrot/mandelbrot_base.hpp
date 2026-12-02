@@ -24,10 +24,10 @@ class MandelbrotBase : public android_vulkan::Game
             VkSemaphore                 _renderEnd = VK_NULL_HANDLE;
         };
 
-        constexpr static size_t         FIF_COUNT = 2U;
+        constexpr static size_t         FIF_COUNT = 2UZ;
 
         std::vector<CommandInfo>        _commandInfo {};
-        size_t                          _writeCommandInfoIndex = 0U;
+        size_t                          _writeCommandInfoIndex = 0UZ;
 
         std::vector<FramebufferInfo>    _framebufferInfo{};
 
@@ -39,7 +39,7 @@ class MandelbrotBase : public android_vulkan::Game
         VkShaderModule                  _vertexShader = VK_NULL_HANDLE;
 
         VkShaderModule                  _fragmentShader = VK_NULL_HANDLE;
-        char const*                     _fragmentShaderSpirV;
+        char const                      *_fragmentShaderSpirV;
 
     public:
         MandelbrotBase () = delete;
@@ -51,7 +51,7 @@ class MandelbrotBase : public android_vulkan::Game
         MandelbrotBase &operator = ( MandelbrotBase && ) = delete;
 
     protected:
-        explicit MandelbrotBase ( char const* fragmentShaderFile ) noexcept;
+        explicit MandelbrotBase ( char const *fragmentShaderFile ) noexcept;
         ~MandelbrotBase () override = default;
 
         [[nodiscard]] bool OnFrame ( android_vulkan::Renderer &renderer, double deltaTime ) noexcept override;

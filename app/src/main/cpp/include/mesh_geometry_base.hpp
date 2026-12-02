@@ -28,8 +28,8 @@ class MeshGeometryBase
     protected:
         struct StreamInfo final
         {
-            size_t                  _offset = 0U;
-            size_t                  _range = 0U;
+            size_t                  _offset = 0UZ;
+            size_t                  _range = 0UZ;
         };
 
         struct Allocation final
@@ -41,15 +41,15 @@ class MeshGeometryBase
 
         struct UploadJob final
         {
-            void const*             _data = nullptr;
-            VkDeviceSize            _dstOffset = 0U;
-            VkDeviceSize            _size = 0U;
+            void const              *_data = nullptr;
+            VkDeviceSize            _dstOffset = 0UZ;
+            VkDeviceSize            _size = 0UZ;
         };
 
         using UploadJobs = std::span<UploadJob const>;
 
     protected:
-        constexpr static size_t INDEX16_LIMIT = 1U << 16U;
+        constexpr static size_t INDEX16_LIMIT = 1UZ << 16UZ;
         constexpr static size_t const INDEX_SIZES[] = { sizeof ( uint16_t ), sizeof ( uint32_t ) };
 
     protected:

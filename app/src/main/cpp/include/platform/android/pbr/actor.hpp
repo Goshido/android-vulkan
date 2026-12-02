@@ -32,33 +32,33 @@ class Actor final
         class StaticInitializer;
 
     private:
-        using DestroyHander = void ( Actor::* ) ( Component &component ) noexcept;
+        using DestroyHandler = void ( Actor:: * ) ( Component &component ) noexcept;
 
-        using RegisterFromNativeHander = void ( Actor::* ) ( ComponentRef &component,
+        using RegisterFromNativeHandler = void ( Actor:: * ) ( ComponentRef &component,
             ComponentList &renderable,
             android_vulkan::Physics &physics,
             lua_State &vm
         ) noexcept;
 
-        using RegisterFromScriptHander = void ( Actor::* ) ( ComponentRef &component,
+        using RegisterFromScriptHandler = void ( Actor:: * ) ( ComponentRef &component,
             ComponentList &renderable,
             android_vulkan::Physics &physics
         ) noexcept;
 
-        using SpawnActors = std::unordered_map<Actor const*, ActorRef>;
+        using SpawnActors = std::unordered_map<Actor const *, ActorRef>;
 
     private:
         std::deque<ComponentRef>            _components {};
         std::string                         _name;
-        Scene*                              _scene = nullptr;
+        Scene                               *_scene = nullptr;
         TransformableList                   _transformableComponents {};
 
         static int                          _appendComponentFromNativeIndex;
         static int                          _makeActorIndex;
 
-        static DestroyHander                _destroyHandlers[ static_cast<size_t> ( ClassID::COUNT ) ];
-        static RegisterFromNativeHander     _registerFromNativeHandlers[ static_cast<size_t> ( ClassID::COUNT ) ];
-        static RegisterFromScriptHander     _registerFromScriptHandlers[ static_cast<size_t> ( ClassID::COUNT ) ];
+        static DestroyHandler               _destroyHandlers[ static_cast<size_t> ( ClassID::COUNT ) ];
+        static RegisterFromNativeHandler    _registerFromNativeHandlers[ static_cast<size_t> ( ClassID::COUNT ) ];
+        static RegisterFromScriptHandler    _registerFromScriptHandlers[ static_cast<size_t> ( ClassID::COUNT ) ];
 
         static SpawnActors                  _spawnActors;
 
@@ -72,7 +72,7 @@ class Actor final
         Actor &operator = ( Actor && ) = delete;
 
         explicit Actor ( std::string &&name ) noexcept;
-        explicit Actor ( ActorDesc const &desc, uint8_t const* data ) noexcept;
+        explicit Actor ( ActorDesc const &desc, uint8_t const *data ) noexcept;
 
         ~Actor () = default;
 
@@ -221,11 +221,11 @@ class Actor final
 
         void RemoveComponent ( Component const &component ) noexcept;
 
-        [[nodiscard]] static int OnAppendComponent ( lua_State* state );
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnGetName ( lua_State* state );
+        [[nodiscard]] static int OnAppendComponent ( lua_State *state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnGetName ( lua_State *state );
 };
 
 } // namespace pbr

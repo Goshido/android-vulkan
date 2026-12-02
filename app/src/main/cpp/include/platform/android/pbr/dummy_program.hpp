@@ -36,35 +36,35 @@ class DummyProgram : public GraphicsProgram
         [[nodiscard]] VkPipelineLayout InitLayoutInternal ( VkDevice device, VkDescriptorSetLayout descriptorSetLayout ) noexcept;
 
     private:
-        [[nodiscard]] VkPipelineDynamicStateCreateInfo const* InitDynamicStateInfo (
-            VkPipelineDynamicStateCreateInfo* info
+        [[nodiscard]] VkPipelineDynamicStateCreateInfo const *InitDynamicStateInfo (
+            VkPipelineDynamicStateCreateInfo *info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo const* InitInputAssemblyInfo (
+        [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo const *InitInputAssemblyInfo (
             VkPipelineInputAssemblyStateCreateInfo &info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineMultisampleStateCreateInfo const* InitMultisampleInfo (
+        [[nodiscard]] VkPipelineMultisampleStateCreateInfo const *InitMultisampleInfo (
             VkPipelineMultisampleStateCreateInfo &info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineViewportStateCreateInfo const* InitViewportInfo (
+        [[nodiscard]] VkPipelineViewportStateCreateInfo const *InitViewportInfo (
             VkPipelineViewportStateCreateInfo &info,
-            VkRect2D* scissorInfo,
-            VkViewport* viewportInfo,
-            VkExtent2D const* viewport
+            VkRect2D *scissorInfo,
+            VkViewport *viewportInfo,
+            VkExtent2D const *viewport
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineShaderStageCreateInfo const* InitShaderInfo ( android_vulkan::Renderer const &renderer,
+        [[nodiscard]] VkPipelineShaderStageCreateInfo const *InitShaderInfo ( android_vulkan::Renderer const &renderer,
             SpecializationData specializationData,
-            VkSpecializationInfo* specializationInfo,
-            VkPipelineShaderStageCreateInfo* sourceInfo
+            VkSpecializationInfo *specializationInfo,
+            VkPipelineShaderStageCreateInfo *sourceInfo
         ) noexcept override;
 
-        [[nodiscard]] VkPipelineVertexInputStateCreateInfo const* InitVertexInputInfo (
+        [[nodiscard]] VkPipelineVertexInputStateCreateInfo const *InitVertexInputInfo (
             VkPipelineVertexInputStateCreateInfo &info,
-            VkVertexInputAttributeDescription* attributes,
-            VkVertexInputBindingDescription* binds
+            VkVertexInputAttributeDescription *attributes,
+            VkVertexInputBindingDescription *binds
         ) const noexcept override;
 };
 

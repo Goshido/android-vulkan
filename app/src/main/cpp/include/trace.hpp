@@ -22,12 +22,12 @@ class Trace final
         Trace ( Trace && ) = delete;
         Trace &operator = ( Trace && ) = delete;
 
-        explicit Trace ( char const* name ) noexcept;
+        explicit Trace ( char const *name ) noexcept;
 
         ~Trace () noexcept;
 };
 
-void SetThreadName ( char const* name ) noexcept;
+void SetThreadName ( char const *name ) noexcept;
 
 } // namespace android_vulkan
 

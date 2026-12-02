@@ -51,7 +51,7 @@ class ExposureProgram final : public ComputeProgram
 
         [[nodiscard]] VkPipelineShaderStageCreateInfo InitShaderInfo ( android_vulkan::Renderer const &renderer,
             SpecializationData specializationData,
-            VkSpecializationInfo* specializationInfo
+            VkSpecializationInfo *specializationInfo
         ) noexcept override;
 };
 

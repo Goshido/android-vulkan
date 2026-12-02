@@ -16,7 +16,7 @@ namespace pbr {
 class ImageAttributeChecker final : public AttributeChecker
 {
     private:
-        char const*     _assetRoot = nullptr;
+        char const      *_assetRoot = nullptr;
         std::string     &_target;
 
     public:
@@ -28,7 +28,7 @@ class ImageAttributeChecker final : public AttributeChecker
         ImageAttributeChecker ( ImageAttributeChecker && ) = delete;
         ImageAttributeChecker &operator = ( ImageAttributeChecker && ) = delete;
 
-        explicit ImageAttributeChecker ( char const *html, std::string &target, char const* assetRoot ) noexcept;
+        explicit ImageAttributeChecker ( char const *html, std::string &target, char const *assetRoot ) noexcept;
 
         ~ImageAttributeChecker () override = default;
 

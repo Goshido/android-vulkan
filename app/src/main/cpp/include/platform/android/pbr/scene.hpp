@@ -20,22 +20,22 @@ class Scene final
     private:
         std::deque<ActorRef>                            _actors {};
 
-        CameraComponent*                                _camera = nullptr;
+        CameraComponent                                 *_camera = nullptr;
         CameraComponent                                 _defaultCamera { "Default Camera" };
         MaterialRef                                     _defaultMaterial {};
 
         android_vulkan::EPA                             _epa {};
         ScriptableGamepad                               _gamepad {};
         std::vector<android_vulkan::Penetration>        _penetrations {};
-        android_vulkan::Physics*                        _physics = nullptr;
+        android_vulkan::Physics                         *_physics = nullptr;
         ScriptablePenetration                           _scriptablePenetration {};
         ScriptableRaycastResult                         _scriptableRaycastResult {};
-        android_vulkan::ShapeRef                        _shapeBoxes[ 2U ] = {};
+        android_vulkan::ShapeRef                        _shapeBoxes[ 2UZ ] = {};
         android_vulkan::SoundMixer                      _soundMixer {};
         std::vector<android_vulkan::RigidBodyRef>       _sweepTestResult {};
 
         ComponentList                                   _renderableList {};
-        RenderSession*                                  _renderSession = nullptr;
+        RenderSession                                   *_renderSession = nullptr;
         UILayerList                                     _uiLayerList {};
 
         lua_Number                                      _aspectRatio = 1.0F;
@@ -52,7 +52,7 @@ class Scene final
 
         int                                             _sceneHandle = std::numeric_limits<int>::max ();
 
-        lua_State*                                      _vm = nullptr;
+        lua_State                                       *_vm = nullptr;
 
     public:
         Scene () = default;
@@ -94,7 +94,7 @@ class Scene final
         void OnUpdateAnimations ( float deltaTime, size_t commandBufferIndex ) noexcept;
 
         [[nodiscard]] bool LoadScene ( android_vulkan::Renderer &renderer,
-            char const* scene,
+            char const *scene,
             VkCommandPool commandPool
         ) noexcept;
 
@@ -130,31 +130,31 @@ class Scene final
 
         static void FreeTransferResources ( android_vulkan::Renderer &renderer ) noexcept;
 
-        [[nodiscard]] static int OnAppendActor ( lua_State* state );
-        [[nodiscard]] static int OnAppendUILayer ( lua_State* state );
-        [[nodiscard]] static int OnDetachUILayer ( lua_State* state );
-        [[nodiscard]] static int OnGetPenetrationBox ( lua_State* state );
-        [[nodiscard]] static int OnGetPhysicsToRendererScaleFactor ( lua_State* state );
-        [[nodiscard]] static int OnGetRendererToPhysicsScaleFactor ( lua_State* state );
+        [[nodiscard]] static int OnAppendActor ( lua_State *state );
+        [[nodiscard]] static int OnAppendUILayer ( lua_State *state );
+        [[nodiscard]] static int OnDetachUILayer ( lua_State *state );
+        [[nodiscard]] static int OnGetPenetrationBox ( lua_State *state );
+        [[nodiscard]] static int OnGetPhysicsToRendererScaleFactor ( lua_State *state );
+        [[nodiscard]] static int OnGetRendererToPhysicsScaleFactor ( lua_State *state );
 
-        [[nodiscard]] static int OnGetRenderTargetAspectRatio ( lua_State* state );
-        [[nodiscard]] static int OnGetRenderTargetWidth ( lua_State* state );
-        [[nodiscard]] static int OnGetRenderTargetHeight ( lua_State* state );
+        [[nodiscard]] static int OnGetRenderTargetAspectRatio ( lua_State *state );
+        [[nodiscard]] static int OnGetRenderTargetWidth ( lua_State *state );
+        [[nodiscard]] static int OnGetRenderTargetHeight ( lua_State *state );
 
-        [[nodiscard]] static int OnOverlapTestBoxBox ( lua_State* state );
+        [[nodiscard]] static int OnOverlapTestBoxBox ( lua_State *state );
 
-        [[nodiscard]] static int OnQuit ( lua_State* state );
-        [[nodiscard]] static int OnRaycast ( lua_State* state );
-        [[nodiscard]] static int OnSetActiveCamera ( lua_State* state );
-        [[nodiscard]] static int OnSetBrightness ( lua_State* state );
-        [[nodiscard]] static int OnSetExposureCompensation ( lua_State* state );
-        [[nodiscard]] static int OnSetExposureMaximumBrightness ( lua_State* state );
-        [[nodiscard]] static int OnSetExposureMinimumBrightness ( lua_State* state );
-        [[nodiscard]] static int OnSetEyeAdaptationSpeed ( lua_State* state );
-        [[nodiscard]] static int OnSetSoundChannelVolume ( lua_State* state );
-        [[nodiscard]] static int OnSetSoundListenerTransform ( lua_State* state );
-        [[nodiscard]] static int OnSetSoundMasterVolume ( lua_State* state );
-        [[nodiscard]] static int OnSweepTestBox ( lua_State* state );
+        [[nodiscard]] static int OnQuit ( lua_State *state );
+        [[nodiscard]] static int OnRaycast ( lua_State *state );
+        [[nodiscard]] static int OnSetActiveCamera ( lua_State *state );
+        [[nodiscard]] static int OnSetBrightness ( lua_State *state );
+        [[nodiscard]] static int OnSetExposureCompensation ( lua_State *state );
+        [[nodiscard]] static int OnSetExposureMaximumBrightness ( lua_State *state );
+        [[nodiscard]] static int OnSetExposureMinimumBrightness ( lua_State *state );
+        [[nodiscard]] static int OnSetEyeAdaptationSpeed ( lua_State *state );
+        [[nodiscard]] static int OnSetSoundChannelVolume ( lua_State *state );
+        [[nodiscard]] static int OnSetSoundListenerTransform ( lua_State *state );
+        [[nodiscard]] static int OnSetSoundMasterVolume ( lua_State *state );
+        [[nodiscard]] static int OnSweepTestBox ( lua_State *state );
 };
 
 } // namespace pbr

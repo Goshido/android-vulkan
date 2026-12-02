@@ -33,17 +33,17 @@ class GraphicsProgram : public GraphicsProgramBase
 
         [[nodiscard]] virtual VkPipelineLayout InitLayout ( VkDevice device ) noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineShaderStageCreateInfo const* InitShaderInfo (
+        [[nodiscard]] virtual VkPipelineShaderStageCreateInfo const *InitShaderInfo (
             android_vulkan::Renderer const &renderer,
             SpecializationData specializationData,
-            VkSpecializationInfo* specializationInfo,
-            VkPipelineShaderStageCreateInfo* sourceInfo
+            VkSpecializationInfo *specializationInfo,
+            VkPipelineShaderStageCreateInfo *sourceInfo
         ) noexcept = 0;
 
-        [[nodiscard]] virtual VkPipelineVertexInputStateCreateInfo const* InitVertexInputInfo (
+        [[nodiscard]] virtual VkPipelineVertexInputStateCreateInfo const *InitVertexInputInfo (
             VkPipelineVertexInputStateCreateInfo &info,
-            VkVertexInputAttributeDescription* attributes,
-            VkVertexInputBindingDescription* binds
+            VkVertexInputAttributeDescription *attributes,
+            VkVertexInputBindingDescription *binds
         ) const noexcept = 0;
 
         void DestroyShaderModules ( VkDevice device ) noexcept;

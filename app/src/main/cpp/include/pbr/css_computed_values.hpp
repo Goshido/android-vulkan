@@ -57,7 +57,7 @@ struct CSSComputedValues final
     LengthValue                         _width;
     LengthValue                         _height;
 
-    [[nodiscard]] bool ApplyCSS ( char const* html,
+    [[nodiscard]] bool ApplyCSS ( char const *html,
         CSSParser const &css,
         std::unordered_set<std::u32string> const &classes,
         std::u32string const &id

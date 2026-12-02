@@ -22,7 +22,7 @@ class Texture2D final
 
         VkImage                                 _image = VK_NULL_HANDLE;
         VkDeviceMemory                          _imageDeviceMemory = VK_NULL_HANDLE;
-        VkDeviceSize                            _imageMemoryOffset = 0U;
+        VkDeviceSize                            _imageMemoryOffset = 0UZ;
         VkImageView                             _imageView = VK_NULL_HANDLE;
 
         VkExtent2D                              _resolution
@@ -33,11 +33,11 @@ class Texture2D final
 
         VkBuffer                                _transfer = VK_NULL_HANDLE;
         VkDeviceMemory                          _transferDeviceMemory = VK_NULL_HANDLE;
-        VkDeviceSize                            _transferMemoryOffset = 0U;
+        VkDeviceSize                            _transferMemoryOffset = 0UZ;
 
         std::unique_ptr<KTXMediaContainer>      _ktx {};
         std::string                             _fileName {};
-        uint8_t                                 _mipLevels = 0U;
+        uint8_t                                 _mipLevels = UINT8_C ( 0 );
         bool                                    _isGenerateMipmaps = false;
 
     public:
@@ -98,7 +98,7 @@ class Texture2D final
         ) noexcept;
 
         [[nodiscard]] bool UploadToStagingBuffer ( Renderer &renderer,
-            uint8_t const* data,
+            uint8_t const *data,
             size_t size,
             VkExtent2D const &resolution,
             VkFormat format,
@@ -128,7 +128,7 @@ class Texture2D final
         ) noexcept;
 
         [[nodiscard]] bool CreateTransferResources ( Renderer &renderer,
-            uint8_t* &mappedBuffer,
+            uint8_t *&mappedBuffer,
             VkDeviceSize size
         ) noexcept;
 
@@ -137,7 +137,7 @@ class Texture2D final
         [[nodiscard]] bool UploadCompressedToStagingBuffer ( Renderer &renderer, std::string const &fileName ) noexcept;
 
         [[nodiscard]] bool UploadDataUncompressedToStagingBuffer ( Renderer &renderer,
-            uint8_t const* data,
+            uint8_t const *data,
             size_t size,
             bool isGenerateMipmaps,
             VkImageCreateInfo const &imageInfo

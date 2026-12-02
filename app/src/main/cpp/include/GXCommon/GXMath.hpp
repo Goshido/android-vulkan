@@ -1,4 +1,4 @@
-// version 1.111
+// version 1.112
 
 #ifndef GX_MATH_HPP
 #define GX_MATH_HPP
@@ -1063,9 +1063,9 @@ class [[maybe_unused]] GXProjectionInfiniteFarClipPlanes final
 [[maybe_unused]] void GXGetTangentBitangent ( GXVec3 &outTangent,
     GXVec3 &outBitangent,
     uint8_t vertexID,
-    uint8_t const* vertices,
+    uint8_t const *vertices,
     size_t vertexStride,
-    uint8_t const* uvs,
+    uint8_t const *uvs,
     size_t uvStride
 ) noexcept;
 

@@ -15,7 +15,7 @@ namespace pbr {
 class PointLightPass final
 {
     public:
-        using PointLightInfo = std::pair<PointLight*, android_vulkan::TextureCube const*>;
+        using PointLightInfo = std::pair<PointLight *, android_vulkan::TextureCube const *>;
 
     private:
         using Interact = std::pair<LightRef, ShadowCasters>;
@@ -33,7 +33,7 @@ class PointLightPass final
         VkRenderPassBeginInfo                   _shadowmapRenderPassInfo {};
         std::vector<PointLightShadowmapInfo>    _shadowmaps {};
 
-        size_t                                  _usedShadowmaps = 0U;
+        size_t                                  _usedShadowmaps = 0UZ;
 
     public:
         PointLightPass () = delete;

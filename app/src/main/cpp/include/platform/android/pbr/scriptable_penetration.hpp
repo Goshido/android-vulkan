@@ -10,7 +10,7 @@ namespace pbr {
 class ScriptablePenetration final
 {
     private:
-        std::vector<GXVec3*>    _normals {};
+        std::vector<GXVec3 *>       _normals {};
 
     public:
         ScriptablePenetration () = default;

@@ -52,7 +52,7 @@ class MandelbrotLUTColor final : public MandelbrotBase
 
         [[nodiscard]] bool UploadLUTSamples ( android_vulkan::Renderer &renderer ) noexcept;
 
-        static void InitLUTSamples ( uint8_t* samples ) noexcept;
+        static void InitLUTSamples ( uint8_t *samples ) noexcept;
 };
 
 } // namespace mandelbrot

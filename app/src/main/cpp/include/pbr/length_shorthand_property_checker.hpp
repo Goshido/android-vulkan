@@ -25,7 +25,7 @@ class LengthShorthandPropertyChecker final : public PropertyChecker
         LengthShorthandPropertyChecker ( LengthShorthandPropertyChecker && ) = delete;
         LengthShorthandPropertyChecker &operator = ( LengthShorthandPropertyChecker && ) = delete;
 
-        explicit LengthShorthandPropertyChecker ( char const* css,
+        explicit LengthShorthandPropertyChecker ( char const *css,
             Property::eType property,
             LengthValue &top,
             LengthValue &right,

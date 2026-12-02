@@ -23,7 +23,7 @@ class ScriptableDIVUIElement final : public ScriptableUIElement
         ScriptableDIVUIElement &operator = ( ScriptableDIVUIElement && ) = delete;
 
         explicit ScriptableDIVUIElement ( bool &success,
-            UIElement const* parent,
+            UIElement const *parent,
             lua_State &vm,
             int errorHandlerIdx,
             CSSComputedValues &&css

@@ -16,29 +16,29 @@ class UIElementBase
         struct ApplyInfo final
         {
             GXVec2                          _canvasSize {};
-            F*                              _fontStorage = nullptr;
+            F                               *_fontStorage = nullptr;
 
             bool                            _hasChanges = false;
             std::vector<float>*             _lineHeights = nullptr;
             GXVec2                          _parentPaddingExtent {};
             GXVec2                          _pen {};
-            android_vulkan::Renderer*       _renderer = nullptr;
-            size_t                          _vertices = 0U;
+            android_vulkan::Renderer        *_renderer = nullptr;
+            size_t                          _vertices = 0UZ;
         };
 
         struct SubmitInfo final
         {
-            P*                              _uiPass = 0U;
+            P                               *_uiPass = nullptr;
             S                               _uiBufferStreams {};
         };
 
         struct UpdateInfo final
         {
-            F*                              _fontStorage = nullptr;
+            F                               *_fontStorage = nullptr;
 
-            size_t                          _line = 0U;
+            size_t                          _line = 0UZ;
             float                           _lineHeight = 0.0F;
-            float const*                    _parentLineHeights = nullptr;
+            float const                     *_parentLineHeights = nullptr;
             GXVec2                          _parentSize {};
             GXVec2                          _parentTopLeft {};
             GXVec2                          _pen {};
@@ -55,7 +55,7 @@ class UIElementBase
         bool                                _visibilityChanged = true;
 
     public:
-        UIElementBase const*                _parent = nullptr;
+        UIElementBase const                 *_parent = nullptr;
 
     public:
         UIElementBase () = delete;
@@ -92,12 +92,12 @@ class UIElementBase
         [[nodiscard]] float ResolveLineHeight ( F::Font font ) const noexcept;
 
     protected:
-        explicit UIElementBase ( bool visible, UIElementBase const* parent ) noexcept;
-        explicit UIElementBase ( bool visible, UIElementBase const* parent, std::string &&name ) noexcept;
-        explicit UIElementBase ( bool visible, UIElementBase const* parent, CSSComputedValues &&css ) noexcept;
+        explicit UIElementBase ( bool visible, UIElementBase const *parent ) noexcept;
+        explicit UIElementBase ( bool visible, UIElementBase const *parent, std::string &&name ) noexcept;
+        explicit UIElementBase ( bool visible, UIElementBase const *parent, CSSComputedValues &&css ) noexcept;
 
         explicit UIElementBase ( bool visible,
-            UIElementBase const* parent,
+            UIElementBase const *parent,
             CSSComputedValues &&css,
             std::string &&name
         ) noexcept;

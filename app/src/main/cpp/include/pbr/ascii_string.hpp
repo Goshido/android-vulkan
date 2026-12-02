@@ -19,9 +19,9 @@ class ASCIIString final
     public:
         enum class eParseMode : uint16_t
         {
-            Alphanumeric = 0U,
-            Letters = 1U,
-            LettersAndDashes = 2
+            Alphanumeric = UINT16_C ( 0 ),
+            Letters = UINT16_C ( 1 ),
+            LettersAndDashes = UINT16_C ( 2 )
         };
 
         struct Result final
@@ -45,7 +45,7 @@ class ASCIIString final
         ~ASCIIString () = default;
 
         static void ToLower ( std::string_view string ) noexcept;
-        [[nodiscard]] static std::optional<Result> Parse ( char const* where, Stream stream, eParseMode mode ) noexcept;
+        [[nodiscard]] static std::optional<Result> Parse ( char const *where, Stream stream, eParseMode mode ) noexcept;
 
     private:
         [[nodiscard]] static bool CheckAlphanumeric ( char32_t c ) noexcept;

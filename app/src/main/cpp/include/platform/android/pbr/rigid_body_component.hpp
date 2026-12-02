@@ -12,11 +12,11 @@ namespace pbr {
 class RigidBodyComponent final : public Component
 {
     private:
-        Actor*                                                          _actor;
+        Actor                                                           *_actor;
         android_vulkan::RigidBodyRef                                    _rigidBody;
 
         static int                                                      _registerRigidBodyComponentIndex;
-        static std::unordered_map<Component const*, ComponentRef>       _rigidBodies;
+        static std::unordered_map<Component const *, ComponentRef>      _rigidBodies;
 
     public:
         RigidBodyComponent () = delete;
@@ -29,7 +29,7 @@ class RigidBodyComponent final : public Component
 
         explicit RigidBodyComponent ( size_t &dataRead,
             RigidBodyComponentDesc const &desc,
-            uint8_t const* data
+            uint8_t const *data
         ) noexcept;
 
         explicit RigidBodyComponent ( std::string &&name ) noexcept;
@@ -58,17 +58,17 @@ class RigidBodyComponent final : public Component
 
         void Setup ( android_vulkan::ShapeRef &shape, bool forceAwake ) noexcept;
 
-        [[nodiscard]] static int OnAddForce ( lua_State* state );
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnGetLocation ( lua_State* state );
-        [[nodiscard]] static int OnSetLocation ( lua_State* state );
-        [[nodiscard]] static int OnSetShapeBox ( lua_State* state );
-        [[nodiscard]] static int OnSetShapeSphere ( lua_State* state );
-        [[nodiscard]] static int OnGetTransform ( lua_State* state );
-        [[nodiscard]] static int OnGetVelocityLinear ( lua_State* state );
-        [[nodiscard]] static int OnSetVelocityLinear ( lua_State* state );
+        [[nodiscard]] static int OnAddForce ( lua_State *state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnGetLocation ( lua_State *state );
+        [[nodiscard]] static int OnSetLocation ( lua_State *state );
+        [[nodiscard]] static int OnSetShapeBox ( lua_State *state );
+        [[nodiscard]] static int OnSetShapeSphere ( lua_State *state );
+        [[nodiscard]] static int OnGetTransform ( lua_State *state );
+        [[nodiscard]] static int OnGetVelocityLinear ( lua_State *state );
+        [[nodiscard]] static int OnSetVelocityLinear ( lua_State *state );
 
         static void OnTransformUpdate ( android_vulkan::RigidBody::Context context,
             GXVec3 const &location,

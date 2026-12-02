@@ -19,7 +19,7 @@ class PropertyChecker
         bool                        _detected = false;
 
     protected:
-        char const*                 _css;
+        char const                  *_css;
         Property::eType const       _property;
 
     public:
@@ -37,7 +37,7 @@ class PropertyChecker
         [[nodiscard]] bool IsDetected () const noexcept;
 
     protected:
-        explicit PropertyChecker ( char const* css, Property::eType property ) noexcept;
+        explicit PropertyChecker ( char const *css, Property::eType property ) noexcept;
         virtual ~PropertyChecker () = default;
 };
 

@@ -22,7 +22,7 @@ class DisplayPropertyChecker final : public PropertyChecker
         DisplayPropertyChecker ( DisplayPropertyChecker && ) = delete;
         DisplayPropertyChecker &operator = ( DisplayPropertyChecker && ) = delete;
 
-        explicit DisplayPropertyChecker ( char const* css, DisplayProperty::eValue &target ) noexcept;
+        explicit DisplayPropertyChecker ( char const *css, DisplayProperty::eValue &target ) noexcept;
 
         ~DisplayPropertyChecker () override = default;
 

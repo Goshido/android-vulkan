@@ -26,7 +26,7 @@ class DoctypeParser final
 
         ~DoctypeParser () = default;
 
-        [[nodiscard]] static ParseResult Parse ( char const* html, Stream stream ) noexcept;
+        [[nodiscard]] static ParseResult Parse ( char const *html, Stream stream ) noexcept;
 };
 
 } // namespace pbr

@@ -23,7 +23,7 @@ class ScriptableTextUIElement final : public ScriptableUIElement
         ScriptableTextUIElement &operator = ( ScriptableTextUIElement && ) = delete;
 
         explicit ScriptableTextUIElement ( bool &success,
-            UIElement const* parent,
+            UIElement const *parent,
             lua_State &vm,
             int errorHandlerIdx,
             std::u32string &&text
@@ -37,9 +37,9 @@ class ScriptableTextUIElement final : public ScriptableUIElement
         static void Init ( lua_State &vm ) noexcept;
 
     private:
-        [[nodiscard]] static int OnSetColorHSV ( lua_State* state );
-        [[nodiscard]] static int OnSetColorRGB ( lua_State* state );
-        [[nodiscard]] static int OnSetText ( lua_State* state );
+        [[nodiscard]] static int OnSetColorHSV ( lua_State *state );
+        [[nodiscard]] static int OnSetColorRGB ( lua_State *state );
+        [[nodiscard]] static int OnSetText ( lua_State *state );
 };
 
 } // namespace pbr

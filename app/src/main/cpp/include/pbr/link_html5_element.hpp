@@ -34,9 +34,9 @@ class LinkHTML5Element final
 
         ~LinkHTML5Element () = delete;
 
-        [[nodiscard]] static std::optional<Result> Parse ( char const* html,
+        [[nodiscard]] static std::optional<Result> Parse ( char const *html,
             Stream stream,
-            const char* assetRoot
+            const char *assetRoot
         ) noexcept;
 };
 

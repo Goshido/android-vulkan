@@ -27,8 +27,8 @@ class ReflectionComponent final : public RenderableComponent, public Transformab
         explicit ReflectionComponent ( android_vulkan::Renderer &renderer,
             size_t &commandBufferConsumed,
             ReflectionComponentDesc const &desc,
-            uint8_t const* data,
-            VkCommandBuffer const* commandBuffers
+            uint8_t const *data,
+            VkCommandBuffer const *commandBuffers
         ) noexcept;
 
         ~ReflectionComponent () override = default;

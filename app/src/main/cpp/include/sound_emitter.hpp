@@ -27,7 +27,7 @@ class SoundEmitter
         };
 
     protected:
-        SoundMixer*                     _mixer = nullptr;
+        SoundMixer                      *_mixer = nullptr;
         std::unique_ptr<PCMStreamer>    _streamer {};
         float                           _volume = 1.0F;
 

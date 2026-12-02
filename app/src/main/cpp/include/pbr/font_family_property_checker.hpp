@@ -27,7 +27,7 @@ class FontFamilyPropertyChecker final : public PropertyChecker
         FontFamilyPropertyChecker ( FontFamilyPropertyChecker && ) = delete;
         FontFamilyPropertyChecker &operator = ( FontFamilyPropertyChecker && ) = delete;
 
-        explicit FontFamilyPropertyChecker ( char const* css, std::u32string &target ) noexcept;
+        explicit FontFamilyPropertyChecker ( char const *css, std::u32string &target ) noexcept;
 
         ~FontFamilyPropertyChecker () override = default;
 

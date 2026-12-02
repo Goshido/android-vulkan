@@ -20,9 +20,9 @@ namespace pbr {
 class RenderSession final
 {
     private:
-        using LightHandler = void ( RenderSession::* ) ( LightRef &light ) noexcept;
+        using LightHandler = void ( RenderSession:: * ) ( LightRef &light ) noexcept;
 
-        using MeshHandler = void ( RenderSession::* ) ( MeshRef &mesh,
+        using MeshHandler = void ( RenderSession:: * ) ( MeshRef &mesh,
             MaterialRef const &material,
             GXMat4 const &local,
             GXAABB const &worldBounds,
@@ -42,7 +42,7 @@ class RenderSession final
         bool                                    _brightnessChanged = false;
 
         CommandInfo                             _commandInfo[ FIF_COUNT ];
-        size_t                                  _writingCommandInfo = 0U;
+        size_t                                  _writingCommandInfo = 0UZ;
 
         GXMat4                                  _cvvToView {};
         GXMat4                                  _view {};
@@ -58,11 +58,11 @@ class RenderSession final
         GBuffer                                 _gBuffer {};
         GeometryPass                            _geometryPass {};
 
-        LightHandler                            _lightHandlers[ 3U ] {};
+        LightHandler                            _lightHandlers[ 3UZ ] {};
         LightPass                               _lightPass {};
 
-        MeshHandler                             _meshHandlers[ 2U ] {};
-        size_t                                  _opaqueMeshCount = 0U;
+        MeshHandler                             _meshHandlers[ 2UZ ] {};
+        size_t                                  _opaqueMeshCount = 0UZ;
 
         PresentPass                             _presentRenderPass {};
 

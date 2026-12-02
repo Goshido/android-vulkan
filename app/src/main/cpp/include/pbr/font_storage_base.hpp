@@ -19,16 +19,16 @@ GX_RESTORE_WARNING_STATE
 
 namespace pbr {
 
-constexpr static inline uint16_t FONT_ATLAS_RESOLUTION = 1024U;
+constexpr static inline uint16_t FONT_ATLAS_RESOLUTION = UINT16_C ( 1024 );
 
 template <typename G>
 using GlyphStorage = std::unordered_map<char32_t, G>;
 
 struct FontAtlasLine final
 {
-    uint16_t    _height = 0U;
-    uint16_t    _x = 0U;
-    uint16_t    _y = 0U;
+    uint16_t    _height = UINT16_C ( 0 );
+    uint16_t    _x = UINT16_C ( 0 );
+    uint16_t    _y = UINT16_C ( 0 );
 };
 
 class FontStagingBufferBase
@@ -42,9 +42,9 @@ class FontStagingBufferBase
 
     public:
         VkBuffer            _buffer = VK_NULL_HANDLE;
-        uint8_t*            _data = nullptr;
+        uint8_t             *_data = nullptr;
         VkDeviceMemory      _memory = VK_NULL_HANDLE;
-        VkDeviceSize        _memoryOffset = 0U;
+        VkDeviceSize        _memoryOffset = 0UZ;
 
         FontAtlasLine       _endLine {};
         FontAtlasLine       _startLine {};
@@ -140,7 +140,7 @@ class FontStorageBase
         struct MakeFontInfo final
         {
             FT_Face                                     _face = nullptr;
-            EMFontMetrics*                              _metrics = nullptr;
+            EMFontMetrics                               *_metrics = nullptr;
         };
 
         using MakeFontResult = std::optional<MakeFontInfo>;
@@ -200,7 +200,7 @@ class FontStorageBase
         [[nodiscard]] bool InitBase () noexcept;
         void DestroyBase ( android_vulkan::Renderer &renderer ) noexcept;
 
-        [[nodiscard]] std::optional<S*> GetStagingBuffer (
+        [[nodiscard]] std::optional<S *> GetStagingBuffer (
             android_vulkan::Renderer &renderer
         ) noexcept;
 
@@ -219,7 +219,7 @@ class FontStorageBase
 
         [[nodiscard]] MakeFontResult MakeFontInternal ( std::string_view font, uint32_t size ) noexcept;
 
-        [[nodiscard]] static bool CheckFTResult ( FT_Error result, char const* from, char const* message ) noexcept;
+        [[nodiscard]] static bool CheckFTResult ( FT_Error result, char const *from, char const *message ) noexcept;
         [[nodiscard]] static FontHash MakeFontHash ( std::string_view font, uint32_t size ) noexcept;
         [[nodiscard]] static std::optional<EMFontMetrics> ResolveEMFontMetrics ( FT_Face face ) noexcept;
 };

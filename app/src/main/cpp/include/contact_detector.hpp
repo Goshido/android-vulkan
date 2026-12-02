@@ -14,7 +14,7 @@ namespace android_vulkan {
 class ContactDetector final
 {
     private:
-        using FirstContactData = std::pair<ContactManifold*, Contact*>;
+        using FirstContactData = std::pair<ContactManifold *, Contact *>;
 
     private:
         CyrusBeck               _cyrusBeck;

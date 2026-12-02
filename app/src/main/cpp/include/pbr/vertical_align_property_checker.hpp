@@ -22,7 +22,7 @@ class VerticalAlignPropertyChecker final : public PropertyChecker
         VerticalAlignPropertyChecker ( VerticalAlignPropertyChecker && ) = delete;
         VerticalAlignPropertyChecker &operator = ( VerticalAlignPropertyChecker && ) = delete;
 
-        explicit VerticalAlignPropertyChecker ( char const* css, VerticalAlignProperty::eValue &target ) noexcept;
+        explicit VerticalAlignPropertyChecker ( char const *css, VerticalAlignProperty::eValue &target ) noexcept;
 
         ~VerticalAlignPropertyChecker () override = default;
 

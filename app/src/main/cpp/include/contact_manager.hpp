@@ -19,8 +19,8 @@ struct VelocitySolverData final
 {
     float       _b = 0.0F;
     float       _effectiveMass {};
-    GXVec6      _j[ 2U ] {};
-    GXVec6      _mj[ 2U ] {};
+    GXVec6      _j[ 2UZ ] {};
+    GXVec6      _mj[ 2UZ ] {};
     float       _lambda {};
 };
 
@@ -52,19 +52,19 @@ struct ContactManifold final
     RigidBodyRef                    _bodyA {};
     RigidBodyRef                    _bodyB {};
 
-    size_t                          _contactCount = 0U;
-    Contact*                        _contacts = nullptr;
+    size_t                          _contactCount = 0UZ;
+    Contact                         *_contacts = nullptr;
 
     bool                            _warmStartIsUsed = true;
 
-    [[maybe_unused]] uint16_t       _epaSteps = 0U;
-    [[maybe_unused]] uint16_t       _gjkSteps = 0U;
+    [[maybe_unused]] uint16_t       _epaSteps = UINT16_C ( 0 );
+    [[maybe_unused]] uint16_t       _gjkSteps = UINT16_C ( 0 );
 };
 
 class ContactManager final
 {
     private:
-        using Key = std::pair<RigidBody*, RigidBody*>;
+        using Key = std::pair<RigidBody *, RigidBody *>;
         using Set = std::pair<std::vector<ContactManifold>, std::vector<Contact>>;
 
         class Hasher final
@@ -84,13 +84,13 @@ class ContactManager final
                 [[nodiscard]] size_t operator () ( Key const &me ) const noexcept;
 
             private:
-                std::hash<void const*>      _hashServer {};
+                std::hash<void const *>     _hashServer {};
         };
 
-        using Mapper = std::unordered_map<Key, ContactManifold*, Hasher>;
+        using Mapper = std::unordered_map<Key, ContactManifold *, Hasher>;
 
     private:
-        std::array<Set, 2U>                 _sets {};
+        std::array<Set, 2UZ>                _sets {};
         Mapper                              _warmStartMapper {};
         std::vector<size_t>                 _indices;
 

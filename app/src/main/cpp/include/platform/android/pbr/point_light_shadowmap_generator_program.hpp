@@ -52,50 +52,50 @@ class PointLightShadowmapGeneratorProgram final : public GraphicsProgram
         void SetDescriptorSet ( VkCommandBuffer commandBuffer, VkDescriptorSet set ) const noexcept;
 
     private:
-        [[nodiscard]] VkPipelineColorBlendStateCreateInfo const* InitColorBlendInfo (
+        [[nodiscard]] VkPipelineColorBlendStateCreateInfo const *InitColorBlendInfo (
             VkPipelineColorBlendStateCreateInfo &info,
-            VkPipelineColorBlendAttachmentState* attachments
+            VkPipelineColorBlendAttachmentState *attachments
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineDepthStencilStateCreateInfo const* InitDepthStencilInfo (
+        [[nodiscard]] VkPipelineDepthStencilStateCreateInfo const *InitDepthStencilInfo (
             VkPipelineDepthStencilStateCreateInfo &info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineDynamicStateCreateInfo const* InitDynamicStateInfo (
-            VkPipelineDynamicStateCreateInfo* info
+        [[nodiscard]] VkPipelineDynamicStateCreateInfo const *InitDynamicStateInfo (
+            VkPipelineDynamicStateCreateInfo *info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo const* InitInputAssemblyInfo (
+        [[nodiscard]] VkPipelineInputAssemblyStateCreateInfo const *InitInputAssemblyInfo (
             VkPipelineInputAssemblyStateCreateInfo &info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineMultisampleStateCreateInfo const* InitMultisampleInfo (
+        [[nodiscard]] VkPipelineMultisampleStateCreateInfo const *InitMultisampleInfo (
             VkPipelineMultisampleStateCreateInfo &info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineRasterizationStateCreateInfo const* InitRasterizationInfo (
+        [[nodiscard]] VkPipelineRasterizationStateCreateInfo const *InitRasterizationInfo (
             VkPipelineRasterizationStateCreateInfo &info
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineViewportStateCreateInfo const* InitViewportInfo (
+        [[nodiscard]] VkPipelineViewportStateCreateInfo const *InitViewportInfo (
             VkPipelineViewportStateCreateInfo &info,
-            VkRect2D* scissorInfo,
-            VkViewport* viewportInfo,
-            VkExtent2D const* viewport
+            VkRect2D *scissorInfo,
+            VkViewport *viewportInfo,
+            VkExtent2D const *viewport
         ) const noexcept override;
 
         [[nodiscard]] VkPipelineLayout InitLayout ( VkDevice device ) noexcept override;
 
-        [[nodiscard]] VkPipelineShaderStageCreateInfo const* InitShaderInfo ( android_vulkan::Renderer const &renderer,
+        [[nodiscard]] VkPipelineShaderStageCreateInfo const *InitShaderInfo ( android_vulkan::Renderer const &renderer,
             SpecializationData specializationData,
-            VkSpecializationInfo* specializationInfo,
-            VkPipelineShaderStageCreateInfo* sourceInfo
+            VkSpecializationInfo *specializationInfo,
+            VkPipelineShaderStageCreateInfo *sourceInfo
         ) noexcept override;
 
-        [[nodiscard]] VkPipelineVertexInputStateCreateInfo const* InitVertexInputInfo (
+        [[nodiscard]] VkPipelineVertexInputStateCreateInfo const *InitVertexInputInfo (
             VkPipelineVertexInputStateCreateInfo &info,
-            VkVertexInputAttributeDescription* attributes,
-            VkVertexInputBindingDescription* binds
+            VkVertexInputAttributeDescription *attributes,
+            VkVertexInputBindingDescription *binds
         ) const noexcept override;
 };
 

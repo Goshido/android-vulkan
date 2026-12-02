@@ -23,7 +23,7 @@ class ScriptableImageUIElement final : public ScriptableUIElement
         ScriptableImageUIElement &operator = ( ScriptableImageUIElement && ) = delete;
 
         explicit ScriptableImageUIElement ( bool &success,
-            UIElement const* parent,
+            UIElement const *parent,
             lua_State &vm,
             int errorHandlerIdx,
             std::string &&asset,

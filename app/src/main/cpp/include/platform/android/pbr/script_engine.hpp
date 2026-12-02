@@ -24,11 +24,11 @@ namespace pbr {
 class ScriptEngine final
 {
     private:
-        using Deleter = void ( * ) ( lua_State* state ) noexcept;
+        using Deleter = void ( * ) ( lua_State *state ) noexcept;
 
     private:
         std::unique_ptr<lua_State, Deleter>     _vm { nullptr, &ScriptEngine::Free };
-        static ScriptEngine*                    _instance;
+        static ScriptEngine                     *_instance;
 
     public:
         ScriptEngine ( ScriptEngine const & ) = delete;
@@ -74,19 +74,19 @@ class ScriptEngine final
         void InitLogFacility () const noexcept;
         [[nodiscard]] bool InitCustomLoader () const noexcept;
 
-        static void Free ( lua_State* state ) noexcept;
+        static void Free ( lua_State *state ) noexcept;
 
-        [[nodiscard]] static bool LoadScript ( lua_State* vm,
+        [[nodiscard]] static bool LoadScript ( lua_State *vm,
             std::string_view const &physicalPath,
             std::string_view const &logicalPath
         ) noexcept;
 
         // Lua VM handlers.
-        [[nodiscard]] static void* OnAlloc ( void* ud, void* ptr, size_t osize, size_t nsize );
-        [[nodiscard]] static int OnErrorHandler ( lua_State* state );
-        [[nodiscard]] static int OnPanic ( lua_State* state );
-        [[nodiscard]] static int OnRequire ( lua_State* state );
-        static void OnWarning ( void* ud, char const* message, int tocont );
+        [[nodiscard]] static void *OnAlloc ( void *ud, void *ptr, size_t osize, size_t nsize );
+        [[nodiscard]] static int OnErrorHandler ( lua_State *state );
+        [[nodiscard]] static int OnPanic ( lua_State *state );
+        [[nodiscard]] static int OnRequire ( lua_State *state );
+        static void OnWarning ( void *ud, char const *message, int tocont );
 };
 
 } // namespace pbr

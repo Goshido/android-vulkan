@@ -15,7 +15,7 @@ class TextUIElementBase : public E
     private:
         struct Line final
         {
-            size_t                      _glyphs = 0U;
+            size_t                      _glyphs = 0UZ;
             int32_t                     _length = 0;
         };
 
@@ -25,7 +25,7 @@ class TextUIElementBase : public E
             std::vector<float>          _lineHeights {};
             GXVec2                      _penIn {};
             GXVec2                      _penOut {};
-            size_t                      _vertices = 0U;
+            size_t                      _vertices = 0UZ;
 
             void Clear () noexcept;
             [[nodiscard]] bool Run ( E::ApplyInfo &info ) noexcept;
@@ -83,18 +83,18 @@ class TextUIElementBase : public E
         TextUIElementBase ( TextUIElementBase && ) = default;
         TextUIElementBase &operator = ( TextUIElementBase && ) = delete;
 
-        explicit TextUIElementBase ( bool visible, E const* parent, std::u32string &&text ) noexcept;
+        explicit TextUIElementBase ( bool visible, E const *parent, std::u32string &&text ) noexcept;
 
         explicit TextUIElementBase ( bool visible,
-            E const* parent,
+            E const *parent,
             std::u32string &&text,
             std::string &&name
         ) noexcept;
 
-        explicit TextUIElementBase ( bool visible, E const* parent, std::string_view text ) noexcept;
+        explicit TextUIElementBase ( bool visible, E const *parent, std::string_view text ) noexcept;
 
         explicit TextUIElementBase ( bool visible,
-            E const* parent,
+            E const *parent,
             std::string_view text,
             std::string &&name
         ) noexcept;
@@ -103,7 +103,7 @@ class TextUIElementBase : public E
 
         void SetColor ( ColorValue const &color ) noexcept;
         void SetColor ( GXColorUNORM color ) noexcept;
-        void SetText ( char const* text ) noexcept;
+        void SetText ( char const *text ) noexcept;
         void SetText ( std::string_view text ) noexcept;
         void SetText ( std::u32string_view text ) noexcept;
 

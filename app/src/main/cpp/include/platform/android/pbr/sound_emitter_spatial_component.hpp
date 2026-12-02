@@ -13,12 +13,12 @@ namespace pbr {
 class SoundEmitterSpatialComponent final : public Component
 {
     private:
-        Actor*                                                          _actor = nullptr;
+        Actor                                                           *_actor = nullptr;
         android_vulkan::SoundEmitterSpatial                             _soundEmitter {};
 
         static int                                                      _registerComponentIndex;
-        static std::unordered_map<Component const*, ComponentRef>       _soundEmitters;
-        static android_vulkan::SoundMixer*                              _soundMixer;
+        static std::unordered_map<Component const *, ComponentRef>      _soundEmitters;
+        static android_vulkan::SoundMixer                               *_soundMixer;
 
     public:
         SoundEmitterSpatialComponent () = delete;
@@ -31,7 +31,7 @@ class SoundEmitterSpatialComponent final : public Component
 
         explicit SoundEmitterSpatialComponent ( bool &success,
             SoundEmitterSpatialComponentDesc const &desc,
-            uint8_t const* data
+            uint8_t const *data
         ) noexcept;
 
         explicit SoundEmitterSpatialComponent ( android_vulkan::eSoundChannel channel, std::string &&name ) noexcept;
@@ -58,18 +58,18 @@ class SoundEmitterSpatialComponent final : public Component
     private:
         [[nodiscard]] ComponentRef &GetReference () noexcept override;
 
-        [[nodiscard]] static int OnCreate ( lua_State* state );
-        [[nodiscard]] static int OnDestroy ( lua_State* state );
-        [[nodiscard]] static int OnGarbageCollected ( lua_State* state );
-        [[nodiscard]] static int OnGetVolume ( lua_State* state );
-        [[nodiscard]] static int OnIsPlaying ( lua_State* state );
-        [[nodiscard]] static int OnPause ( lua_State* state );
-        [[nodiscard]] static int OnPlay ( lua_State* state );
-        [[nodiscard]] static int OnSetDistance ( lua_State* state );
-        [[nodiscard]] static int OnSetLocation ( lua_State* state );
-        [[nodiscard]] static int OnSetSoundAsset ( lua_State* state );
-        [[nodiscard]] static int OnSetVolume ( lua_State* state );
-        [[nodiscard]] static int OnStop ( lua_State* state );
+        [[nodiscard]] static int OnCreate ( lua_State *state );
+        [[nodiscard]] static int OnDestroy ( lua_State *state );
+        [[nodiscard]] static int OnGarbageCollected ( lua_State *state );
+        [[nodiscard]] static int OnGetVolume ( lua_State *state );
+        [[nodiscard]] static int OnIsPlaying ( lua_State *state );
+        [[nodiscard]] static int OnPause ( lua_State *state );
+        [[nodiscard]] static int OnPlay ( lua_State *state );
+        [[nodiscard]] static int OnSetDistance ( lua_State *state );
+        [[nodiscard]] static int OnSetLocation ( lua_State *state );
+        [[nodiscard]] static int OnSetSoundAsset ( lua_State *state );
+        [[nodiscard]] static int OnSetVolume ( lua_State *state );
+        [[nodiscard]] static int OnStop ( lua_State *state );
 };
 
 } // namespace pbr

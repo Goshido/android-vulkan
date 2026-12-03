@@ -5,7 +5,7 @@
 
 namespace pbr {
 
-LengthPropertyChecker::LengthPropertyChecker ( char const* css,
+LengthPropertyChecker::LengthPropertyChecker ( char const *css,
     Property::eType property,
     LengthValue &target
 ) noexcept:

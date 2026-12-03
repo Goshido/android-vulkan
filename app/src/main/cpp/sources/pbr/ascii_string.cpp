@@ -23,17 +23,17 @@ constexpr char32_t DIGIT_9 = U'9';
 
 void ASCIIString::ToLower ( std::string_view string ) noexcept
 {
-    char* n = const_cast<char*> ( string.data () );
+    char *n = const_cast<char *> ( string.data () );
     size_t const count = string.size ();
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         char &s = n[ i ];
         s = static_cast<char> ( std::tolower ( static_cast<int> ( s ) ) );
     }
 }
 
-std::optional<ASCIIString::Result> ASCIIString::Parse ( char const* where, Stream stream, eParseMode mode ) noexcept
+std::optional<ASCIIString::Result> ASCIIString::Parse ( char const *where, Stream stream, eParseMode mode ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( where, "pbr::ASCIIString::Parse" ) )
         return std::nullopt;
@@ -60,7 +60,7 @@ std::optional<ASCIIString::Result> ASCIIString::Parse ( char const* where, Strea
     }
 
     size_t size = 1U;
-    Stream s ( stream._data.subspan ( 1U ), stream._line );
+    Stream s ( stream._data.subspan ( 1UZ ), stream._line );
 
     for ( ; ; )
     {
@@ -71,7 +71,7 @@ std::optional<ASCIIString::Result> ASCIIString::Parse ( char const* where, Strea
             return Result
             {
                 ._newStream = {},
-                ._target = std::string_view ( reinterpret_cast<char const*> ( n.data () ), n.size () )
+                ._target = std::string_view ( reinterpret_cast<char const *> ( n.data () ), n.size () )
             };
         }
 
@@ -89,12 +89,12 @@ std::optional<ASCIIString::Result> ASCIIString::Parse ( char const* where, Strea
             return Result
             {
                 ._newStream = Stream ( stream._data.subspan ( size ), stream._line ),
-                ._target = std::string_view ( reinterpret_cast<char const*> ( n.data () ), n.size () )
+                ._target = std::string_view ( reinterpret_cast<char const *> ( n.data () ), n.size () )
             };
         }
 
         ++size;
-        s = Stream ( s._data.subspan ( 1U ), stream._line );
+        s = Stream ( s._data.subspan ( 1UZ ), stream._line );
     }
 }
 

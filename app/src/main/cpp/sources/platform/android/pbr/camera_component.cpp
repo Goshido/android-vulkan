@@ -42,14 +42,14 @@ CameraComponent::CameraComponent () noexcept:
 }
 
 // NOLINTNEXTLINE - uninitialized fields
-CameraComponent::CameraComponent ( CameraComponentDesc const &desc, uint8_t const* data ) noexcept:
+CameraComponent::CameraComponent ( CameraComponentDesc const &desc, uint8_t const *data ) noexcept:
     Component ( ClassID::Camera )
 {
     // Sanity checks.
     static_assert ( sizeof ( desc._localMatrix ) == sizeof ( GXMat4 ) );
     AV_ASSERT ( desc._formatVersion == CAMERA_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
     std::memcpy ( _local._data, &desc._localMatrix, sizeof ( _local ) );
 
     SetProjection ( desc._fieldOfViewRadians, 1.0F, desc._zNear );
@@ -157,29 +157,29 @@ ComponentRef &CameraComponent::GetReference () noexcept
     return dummy;
 }
 
-int CameraComponent::OnCreate ( lua_State* /*state*/ )
+int CameraComponent::OnCreate ( lua_State */*state*/ )
 {
     // TODO
     return 0;
 }
 
-int CameraComponent::OnSetAspectRatio ( lua_State* state )
+int CameraComponent::OnSetAspectRatio ( lua_State *state )
 {
-    auto &self = *static_cast<CameraComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<CameraComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetAspectRatio ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int CameraComponent::OnSetLocal ( lua_State* state )
+int CameraComponent::OnSetLocal ( lua_State *state )
 {
-    auto &self = *static_cast<CameraComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<CameraComponent *> ( lua_touserdata ( state, 1 ) );
     self._local = ScriptableGXMat4::Extract ( state, 2 );
     return 0;
 }
 
-int CameraComponent::OnSetProjection ( lua_State* state )
+int CameraComponent::OnSetProjection ( lua_State *state )
 {
-    auto &self = *static_cast<CameraComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<CameraComponent *> ( lua_touserdata ( state, 1 ) );
 
     self.SetProjection ( static_cast<float> ( lua_tonumber ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) ),

@@ -23,7 +23,7 @@ std::unordered_map<std::u32string_view, LengthValue::eType> const g_types =
 
 //----------------------------------------------------------------------------------------------------------------------
 
-std::optional<LengthValue> LengthValueParser::Parse ( char const* css,
+std::optional<LengthValue> LengthValueParser::Parse ( char const *css,
     size_t line,
     std::u32string_view value,
     bool allowCalc
@@ -50,7 +50,7 @@ std::optional<LengthValue> LengthValueParser::Parse ( char const* css,
     return std::nullopt;
 }
 
-std::optional<LengthValue> LengthValueParser::ParseCalc ( char const* css,
+std::optional<LengthValue> LengthValueParser::ParseCalc ( char const *css,
     size_t line,
     std::u32string_view value
 ) noexcept
@@ -173,11 +173,11 @@ std::optional<LengthValue> LengthValueParser::ParseCalc ( char const* css,
     return std::optional<LengthValue> { LengthValue ( firstType->second, firstNumber->_value, std::move ( rest ) ) };
 }
 
-void LengthValueParser::ReportError ( char const* css,
+void LengthValueParser::ReportError ( char const *css,
     size_t line,
     bool includeSpecialTypes,
     std::u32string_view errorType,
-    char const* where
+    char const *where
 ) noexcept
 {
     std::string supported {};

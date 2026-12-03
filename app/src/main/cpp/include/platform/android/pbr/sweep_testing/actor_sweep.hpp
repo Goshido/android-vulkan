@@ -47,8 +47,8 @@ class ActorSweep final
     private:
         void UpdateLocation ( float deltaTime ) noexcept;
 
-        static void OnLeftStick ( void* context, float horizontal, float vertical ) noexcept;
-        static void OnRightStick ( void* context, float horizontal, float vertical ) noexcept;
+        static void OnLeftStick ( void *context, float horizontal, float vertical ) noexcept;
+        static void OnRightStick ( void *context, float horizontal, float vertical ) noexcept;
 };
 
 } // namespace pbr::sweep_testing

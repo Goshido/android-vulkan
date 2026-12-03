@@ -115,18 +115,18 @@ float VelocitySolver::ComputeBaumgarteTerm ( GXVec3 const &wA,
 
 [[maybe_unused]] void VelocitySolver::DebugContactInManifold ( ContactManager const &contactManager ) noexcept
 {
-    static size_t manifolds = 0U;
-    static std::array<size_t, 8U> histogram = { 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U };
+    static size_t manifolds = 0UZ;
+    static std::array<size_t, 8UZ> histogram = { 0UZ, 0UZ, 0UZ, 0UZ, 0UZ, 0UZ, 0UZ, 0UZ };
 
     for ( auto &manifold : contactManager.GetContactManifolds () )
     {
         AV_ASSERT ( manifold._contactCount > 0U )
         AV_ASSERT ( manifold._contactCount <= histogram.size () )
         ++manifolds;
-        ++( histogram[ manifold._contactCount - 1U ] );
+        ++( histogram[ manifold._contactCount - 1UZ ] );
     }
 
-    if ( manifolds == 0U )
+    if ( manifolds == 0UZ )
         return;
 
     constexpr char const format[] =
@@ -137,33 +137,33 @@ R"__(Manifold variety:
     float const a = 1.0F / static_cast<float> ( manifolds );
 
     auto conv = [ & ] ( size_t v ) noexcept -> float {
-        return a * static_cast<float> ( 100U * v );
+        return a * static_cast<float> ( 100UZ * v );
     };
 
     android_vulkan::LogDebug ( format,
-        conv ( histogram[ 0U ] ),
-        conv ( histogram[ 1U ] ),
-        conv ( histogram[ 2U ] ),
-        conv ( histogram[ 3U ] ),
-        conv ( histogram[ 4U ] ),
-        conv ( histogram[ 5U ] ),
-        conv ( histogram[ 6U ] ),
-        conv ( histogram[ 7U ] )
+        conv ( histogram[ 0UZ ] ),
+        conv ( histogram[ 1UZ ] ),
+        conv ( histogram[ 2UZ ] ),
+        conv ( histogram[ 3UZ ] ),
+        conv ( histogram[ 4UZ ] ),
+        conv ( histogram[ 5UZ ] ),
+        conv ( histogram[ 6UZ ] ),
+        conv ( histogram[ 7UZ ] )
     );
 }
 
 [[maybe_unused]] void VelocitySolver::DebugWarmStart ( ContactManager const &contactManager ) noexcept
 {
-    size_t totalContacts = 0U;
-    size_t warmStarted = 0U;
+    size_t totalContacts = 0UZ;
+    size_t warmStarted = 0UZ;
 
     for ( auto &manifold : contactManager.GetContactManifolds () )
     {
         totalContacts += manifold._contactCount;
-        Contact const* contacts = manifold._contacts;
+        Contact const *contacts = manifold._contacts;
         size_t contactCount = manifold._contactCount;
 
-        for ( size_t i = 0U; i < contactCount; ++i )
+        for ( size_t i = 0UZ; i < contactCount; ++i )
         {
             if ( contacts[ i ]._warmStarted )
             {
@@ -189,7 +189,7 @@ void VelocitySolver::PreparePair ( ContactManifold &manifold ) noexcept
 {
     RigidBody &bodyA = *manifold._bodyA.get ();
     RigidBody &bodyB = *manifold._bodyB.get ();
-    Contact* contacts = manifold._contacts;
+    Contact *contacts = manifold._contacts;
 
     GXVec3 const &cmA = bodyA.GetLocation ();
     GXVec3 const &cmB = bodyB.GetLocation ();
@@ -287,7 +287,7 @@ void VelocitySolver::PrepareSingle ( ContactManifold &manifold ) noexcept
     RigidBody &bodyDynamic = *manifold._bodyA.get ();
     RigidBody const &bodyKinematic = *manifold._bodyB.get ();
 
-    Contact* contacts = manifold._contacts;
+    Contact *contacts = manifold._contacts;
 
     GXVec3 const &cmDynamic = bodyDynamic.GetLocation ();
     GXMat3 const &invInertiaTensor = bodyDynamic.GetInertiaTensorInverse ();
@@ -306,19 +306,19 @@ void VelocitySolver::PrepareSingle ( ContactManifold &manifold ) noexcept
         GXVec3 neg ( axis );
         neg.Reverse ();
 
-        data._j[ 0U ].From ( neg, crossA );
-        data._j[ 1U ].From ( axis, crossB );
+        data._j[ 0UZ ].From ( neg, crossA );
+        data._j[ 1UZ ].From ( axis, crossB );
 
         GXVec3 beta {};
         invInertiaTensor.MultiplyMatrixVector ( beta, crossA );
 
         GXVec3 alpha {};
         alpha.Multiply ( neg, invMass );
-        data._mj[ 0U ].From ( alpha, beta );
-        data._effectiveMass = -1.0F / data._j[ 0U ].DotProduct ( data._mj[ 0U ] );
+        data._mj[ 0UZ ].From ( alpha, beta );
+        data._effectiveMass = -1.0F / data._j[ 0UZ ].DotProduct ( data._mj[ 0UZ ] );
     };
 
-    for ( size_t i = 0U; i < manifold._contactCount; ++i )
+    for ( size_t i = 0UZ; i < manifold._contactCount; ++i )
     {
         Contact &contact = contacts[ i ];
 
@@ -335,7 +335,7 @@ void VelocitySolver::PrepareSingle ( ContactManifold &manifold ) noexcept
 
     // Apply warm start impulses.
 
-    for ( size_t i = 0U; i < manifold._contactCount; ++i )
+    for ( size_t i = 0UZ; i < manifold._contactCount; ++i )
     {
         Contact &contact = contacts[ i ];
         UpdateVelocitySingle ( bodyDynamic, contact._dataN, bodyDynamic.GetVelocities (), contact._dataN._lambda );
@@ -411,13 +411,13 @@ void VelocitySolver::SolvePairNormal ( ContactManifold &manifold, float stabiliz
         data._lambda = std::max ( 0.0F, data._lambda + l );
         l = data._lambda - oldLambda;
 
-        vwADelta.Sum ( vwADelta, l, data._mj[ 0U ] );
-        vwBDelta.Sum ( vwBDelta, l, data._mj[ 1U ] );
+        vwADelta.Sum ( vwADelta, l, data._mj[ 0UZ ] );
+        vwBDelta.Sum ( vwBDelta, l, data._mj[ 1UZ ] );
     };
 
-    Contact* contacts = manifold._contacts;
+    Contact *contacts = manifold._contacts;
 
-    for ( size_t i = 0U; i < manifold._contactCount; ++i )
+    for ( size_t i = 0UZ; i < manifold._contactCount; ++i )
         solve ( contacts[ i ] );
 
     GXVec6 vw2A {};
@@ -443,8 +443,8 @@ void VelocitySolver::SolveSingleFriction ( ContactManifold &manifold ) noexcept
     auto solve = [ & ] ( VelocitySolverData &data, float limitMin, float limitMax ) noexcept {
         GXVec6 const vw1Dynamic = bodyDynamic.GetVelocities ();
 
-        float const d0 = data._j[ 0U ].DotProduct ( vw1Dynamic );
-        float const d1 = data._j[ 1U ].DotProduct ( vwKinematic );
+        float const d0 = data._j[ 0UZ ].DotProduct ( vw1Dynamic );
+        float const d1 = data._j[ 1UZ ].DotProduct ( vwKinematic );
 
         float l = data._effectiveMass * ( d0 + d1 );
         float const oldLambda = data._lambda;
@@ -454,7 +454,7 @@ void VelocitySolver::SolveSingleFriction ( ContactManifold &manifold ) noexcept
         UpdateVelocitySingle ( bodyDynamic, data, vw1Dynamic, l );
     };
 
-    for ( size_t i = 0U; i < manifold._contactCount; ++i )
+    for ( size_t i = 0UZ; i < manifold._contactCount; ++i )
     {
         Contact &contact = manifold._contacts[ i ];
 
@@ -497,20 +497,20 @@ void VelocitySolver::SolveSingleNormal ( ContactManifold &manifold, float stabil
             stabilizationFactor
         );
 
-        float const d0 = data._j[ 0U ].DotProduct ( vwDynamic );
-        float const d1 = data._j[ 1U ].DotProduct ( vwKinematic );
+        float const d0 = data._j[ 0UZ ].DotProduct ( vwDynamic );
+        float const d1 = data._j[ 1UZ ].DotProduct ( vwKinematic );
 
         float l = data._effectiveMass * ( d0 + d1 + data._b );
         float const oldLambda = data._lambda;
         data._lambda = std::max ( 0.0F, data._lambda + l );
         l = data._lambda - oldLambda;
 
-        vwDelta.Sum ( vwDelta, l, data._mj[ 0U ] );
+        vwDelta.Sum ( vwDelta, l, data._mj[ 0UZ ] );
     };
 
-    Contact* contacts = manifold._contacts;
+    Contact *contacts = manifold._contacts;
 
-    for ( size_t i = 0U; i < manifold._contactCount; ++i )
+    for ( size_t i = 0UZ; i < manifold._contactCount; ++i )
         solve ( contacts[ i ] );
 
     GXVec6 vw2 {};
@@ -540,10 +540,10 @@ void VelocitySolver::UpdateVelocityPair ( RigidBody &bodyA,
 ) noexcept
 {
     GXVec6 vw2A {};
-    vw2A.Sum ( vw1A, lambda, data._mj[ 0U ] );
+    vw2A.Sum ( vw1A, lambda, data._mj[ 0UZ ] );
 
     GXVec6 vw2B {};
-    vw2B.Sum ( vw1B, lambda, data._mj[ 1U ] );
+    vw2B.Sum ( vw1B, lambda, data._mj[ 1UZ ] );
 
     bodyA.SetVelocities ( vw2A );
     bodyB.SetVelocities ( vw2B );
@@ -556,7 +556,7 @@ void VelocitySolver::UpdateVelocitySingle ( RigidBody &body,
 ) noexcept
 {
     GXVec6 vw2 {};
-    vw2.Sum ( vw1, lambda, data._mj[ 0U ] );
+    vw2.Sum ( vw1, lambda, data._mj[ 0UZ ] );
     body.SetVelocities ( vw2 );
 }
 

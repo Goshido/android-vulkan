@@ -6,7 +6,7 @@
 
 namespace pbr {
 
-LengthShorthandPropertyChecker::LengthShorthandPropertyChecker ( char const* css,
+LengthShorthandPropertyChecker::LengthShorthandPropertyChecker ( char const *css,
     Property::eType property,
     LengthValue &top,
     LengthValue &right,
@@ -34,16 +34,16 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process ( PropertyParser
 
     switch ( values.size () )
     {
-        case 1U:
+        case 1UZ:
         return Process1Value ( values.front (), line );
 
-        case 2U:
+        case 2UZ:
         return Process2Values ( values, line );
 
-        case 3U:
+        case 3UZ:
         return Process3Values ( values, line );
 
-        case 4U:
+        case 4UZ:
         return Process4Values ( values, line );
 
         default:

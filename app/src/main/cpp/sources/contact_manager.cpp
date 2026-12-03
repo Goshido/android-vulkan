@@ -24,9 +24,9 @@ size_t ContactManager::Hasher::operator () ( Key const &me ) const noexcept
     // Hash function is based on Boost implementation:
     // https://www.boost.org/doc/libs/1_55_0/doc/html/hash/reference.html#boost.hash_combine
 
-    size_t hash = 0U;
+    size_t hash = 0UZ;
 
-    auto const hashCombine = [ this, &hash ] ( RigidBody const* body ) noexcept
+    auto const hashCombine = [ this, &hash ] ( RigidBody const *body ) noexcept
     {
         constexpr size_t magic = 0x9E3779B9U;
         hash ^= _hashServer ( body ) + magic + ( hash << 6U ) + ( hash >> 2U );
@@ -172,16 +172,16 @@ void ContactManager::Warm ( ContactManifold &manifold ) noexcept
     }
 
     ContactManifold const &cache = *findResult->second;
-    Contact const* cacheContacts = cache._contacts;
+    Contact const *cacheContacts = cache._contacts;
 
     _indices.clear ();
     _indices.resize ( cache._contactCount );
     std::iota ( _indices.begin (), _indices.end (), 0U );
 
     size_t const contactCount = manifold._contactCount;
-    Contact* contacts = manifold._contacts;
+    Contact *contacts = manifold._contacts;
 
-    for ( size_t i = 0U; i < contactCount; ++i )
+    for ( size_t i = 0UZ; i < contactCount; ++i )
     {
         Contact &contact = contacts[ i ];
 
@@ -239,7 +239,7 @@ void ContactManager::SimplifyManifold ( ContactManifold &manifold ) noexcept
     // simulation. Most of the time 4 is enough. Basic idea is to select 4 contact points which will produce
     // the shape with maximum area possible.
 
-    Contact* contacts = manifold._contacts;
+    Contact *contacts = manifold._contacts;
 
     _indices.clear ();
     _indices.resize ( manifold._contactCount );
@@ -291,13 +291,13 @@ void ContactManager::SimplifyManifold ( ContactManifold &manifold ) noexcept
 
     // Note you might guess why don't just use normal from the first contact point. But unfortunately we can't do that
     // reliably. We have to recalculate normal because it's unknown which in winding order contact points are.
-    GXVec3 const &o = contacts[ 0U ]._pointA;
+    GXVec3 const &o = contacts[ 0UZ ]._pointA;
 
     GXVec3 ab {};
-    ab.Subtract ( contacts[ 1U ]._pointA, o );
+    ab.Subtract ( contacts[ 1UZ ]._pointA, o );
 
     GXVec3 ac {};
-    ac.Subtract ( contacts[ 2U ]._pointA, o );
+    ac.Subtract ( contacts[ 2UZ ]._pointA, o );
 
     GXVec3 normal {};
     normal.CrossProduct ( ab, ac );
@@ -358,12 +358,12 @@ void ContactManager::SimplifyManifold ( ContactManifold &manifold ) noexcept
 
     Grabber const contactD ( contacts[ *search ] );
 
-    contactA.Apply ( contacts[ 0U ] );
-    contactB.Apply ( contacts[ 1U ] );
-    contactC.Apply ( contacts[ 2U ] );
-    contactD.Apply ( contacts[ 3U ] );
+    contactA.Apply ( contacts[ 0UZ ] );
+    contactB.Apply ( contacts[ 1UZ ] );
+    contactC.Apply ( contacts[ 2UZ ] );
+    contactD.Apply ( contacts[ 3UZ ] );
 
-    manifold._contactCount = 4U;
+    manifold._contactCount = 4UZ;
 }
 
 void ContactManager::SwapSets () noexcept

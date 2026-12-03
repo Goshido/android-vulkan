@@ -49,7 +49,7 @@ bool FontStagingBufferBase::Init ( android_vulkan::Renderer &renderer ) noexcept
             "Can't bind memory"
         ) &&
 
-        renderer.MapMemory ( reinterpret_cast<void* &> ( _data ),
+        renderer.MapMemory ( reinterpret_cast<void *&> ( _data ),
             _memory,
             _memoryOffset,
             "pbr::FontStagingBufferBase::Init",
@@ -67,7 +67,7 @@ void FontStagingBufferBase::Destroy ( android_vulkan::Renderer &renderer ) noexc
 
     if ( _memory != VK_NULL_HANDLE ) [[likely]]
     {
-        renderer.FreeMemory ( std::exchange ( _memory, VK_NULL_HANDLE ), std::exchange ( _memoryOffset, 0U ) );
+        renderer.FreeMemory ( std::exchange ( _memory, VK_NULL_HANDLE ), std::exchange ( _memoryOffset, 0UZ ) );
     }
 }
 

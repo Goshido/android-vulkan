@@ -25,7 +25,7 @@ namespace {
 
 } // end of anonymous namespace
 
-std::unordered_map<AnimationPlayerNode const*, AnimationPlayerNode::Reference> AnimationPlayerNode::_apNodes {};
+std::unordered_map<AnimationPlayerNode const *, AnimationPlayerNode::Reference> AnimationPlayerNode::_apNodes {};
 
 void AnimationPlayerNode::Init ( lua_State &vm ) noexcept
 {
@@ -102,7 +102,7 @@ void AnimationPlayerNode::Update ( lua_State &vm, float deltaTime ) noexcept
 
     _prevFrame = intP;
 
-    size_t const frameCases[] = { intP + 1U, 0U };
+    size_t const frameCases[] = { intP + 1UZ, 0UZ };
     _nextFrame = frameCases[ static_cast<size_t> ( _lastFrame == intP ) ];
 
     if ( _events.empty () ) [[likely]]
@@ -173,7 +173,7 @@ bool AnimationPlayerNode::LoadAnimation ( std::string &&animationTrack ) noexcep
 
     _time = 0.0F;
     size_t const frameCount = _track.GetFrameCount ();
-    _lastFrame = frameCount - 1U;
+    _lastFrame = frameCount - 1UZ;
 
     auto const f = static_cast<float> ( frameCount );
     _trackDuration = f / _track.GetFPS ();
@@ -181,7 +181,7 @@ bool AnimationPlayerNode::LoadAnimation ( std::string &&animationTrack ) noexcep
     return true;
 }
 
-int AnimationPlayerNode::SetEvent ( lua_State* state ) noexcept
+int AnimationPlayerNode::SetEvent ( lua_State *state ) noexcept
 {
     if ( !lua_checkstack ( state, 4 ) ) [[unlikely]]
     {
@@ -263,7 +263,7 @@ int AnimationPlayerNode::SetEvent ( lua_State* state ) noexcept
     return 1;
 }
 
-int AnimationPlayerNode::OnCreate ( lua_State* state )
+int AnimationPlayerNode::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -272,20 +272,20 @@ int AnimationPlayerNode::OnCreate ( lua_State* state )
     }
 
     auto ap = std::make_unique<AnimationPlayerNode> ();
-    AnimationPlayerNode* handle = ap.get ();
+    AnimationPlayerNode *handle = ap.get ();
     _apNodes.emplace ( handle, std::move ( ap ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int AnimationPlayerNode::OnDestroy ( lua_State* state )
+int AnimationPlayerNode::OnDestroy ( lua_State *state )
 {
-    auto* handle = static_cast<AnimationPlayerNode*> ( lua_touserdata ( state, 1 ) );
+    auto *handle = static_cast<AnimationPlayerNode *> ( lua_touserdata ( state, 1 ) );
     handle->UnregisterSelf ();
 
     [[maybe_unused]] auto const result = _apNodes.erase ( handle );
-    AV_ASSERT ( result > 0U )
+    AV_ASSERT ( result > 0UZ )
 
     lua_getglobal ( state, GLOBAL_TABLE );
     lua_pushlightuserdata ( state, handle );
@@ -296,7 +296,7 @@ int AnimationPlayerNode::OnDestroy ( lua_State* state )
     return 0;
 }
 
-int AnimationPlayerNode::OnLoadAnimation ( lua_State* state )
+int AnimationPlayerNode::OnLoadAnimation ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -304,7 +304,7 @@ int AnimationPlayerNode::OnLoadAnimation ( lua_State* state )
         return 0;
     }
 
-    char const* animation = lua_tostring ( state, 2 );
+    char const *animation = lua_tostring ( state, 2 );
 
     if ( !animation ) [[unlikely]]
     {
@@ -313,20 +313,20 @@ int AnimationPlayerNode::OnLoadAnimation ( lua_State* state )
         return 1;
     }
 
-    auto &self = *static_cast<AnimationPlayerNode*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<AnimationPlayerNode *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.LoadAnimation ( animation ) );
     return 1;
 }
 
-int AnimationPlayerNode::OnSetEvent ( lua_State* state )
+int AnimationPlayerNode::OnSetEvent ( lua_State *state )
 {
-    auto &self = *static_cast<AnimationPlayerNode*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<AnimationPlayerNode *> ( lua_touserdata ( state, 1 ) );
     return self.SetEvent ( state );
 }
 
-int AnimationPlayerNode::OnSetPlaybackSpeed ( lua_State* state )
+int AnimationPlayerNode::OnSetPlaybackSpeed ( lua_State *state )
 {
-    auto &self = *static_cast<AnimationPlayerNode*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<AnimationPlayerNode *> ( lua_touserdata ( state, 1 ) );
     self._playbackSpeed = static_cast<float> ( lua_tonumber ( state, 2 ) );
     return 0;
 }

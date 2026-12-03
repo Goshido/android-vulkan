@@ -10,14 +10,14 @@
 
 namespace pbr {
 
-ParseResult FontFaceCSSRule::Parse ( char const* css,
+ParseResult FontFaceCSSRule::Parse ( char const *css,
     Stream stream,
     std::string const &assetRoot,
     std::unordered_map<std::u32string, std::string> &fonts
 ) noexcept
 {
     size_t const l = stream._line;
-    constexpr std::string_view const ruleName = "font-face";
+    constexpr std::string_view ruleName = "font-face";
     size_t const size = ruleName.size ();
 
     if ( stream._data.size () < ruleName.size () )

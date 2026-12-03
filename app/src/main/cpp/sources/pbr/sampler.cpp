@@ -7,7 +7,7 @@
 
 namespace pbr {
 
-bool Sampler::Init ( VkDevice device, VkSamplerCreateInfo const &info, [[maybe_unused]] char const* name ) noexcept
+bool Sampler::Init ( VkDevice device, VkSamplerCreateInfo const &info, [[maybe_unused]] char const *name ) noexcept
 {
     AV_ASSERT ( _sampler == VK_NULL_HANDLE )
 

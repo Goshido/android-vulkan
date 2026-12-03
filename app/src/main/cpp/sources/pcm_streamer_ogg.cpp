@@ -72,19 +72,19 @@ PCMStreamerOGG::~PCMStreamerOGG ()
 }
 
 bool PCMStreamerOGG::CheckVorbisResult ( int result,
-    char const* from,
-    char const* message
+    char const *from,
+    char const *message
 ) noexcept
 {
     if ( result == 0 )
         return true;
 
-    constexpr size_t size = 128U;
+    constexpr size_t size = 128UZ;
     char unknown[ size ];
 
     // IIFE pattern.
-    char const* err = [] ( int result, char* unknown ) noexcept -> char const* {
-        static std::unordered_map<int, char const*> const map
+    char const *err = [] ( int result, char *unknown ) noexcept -> char const * {
+        static std::unordered_map<int, char const *> const map
         {
             { OV_FALSE, "OV_FALSE" },
             { OV_EOF, "OV_EOF" },
@@ -116,10 +116,10 @@ bool PCMStreamerOGG::CheckVorbisResult ( int result,
 void PCMStreamerOGG::GetNextBuffer ( std::span<PCMType> buffer, Gain left, Gain right ) noexcept
 {
     PCMData const &data = _pcmBuffers[ _activeBufferIndex ];
-    PCMType const* pcm = data._samples.data ();
+    PCMType const *pcm = data._samples.data ();
 
     // Spinlock to decompress data.
-    while ( _readyBuffers.load () == 0U );
+    while ( _readyBuffers.load () == UINT8_C ( 0 ) );
 
     _sampleCount = data._sampleCount;
 
@@ -131,9 +131,9 @@ void PCMStreamerOGG::GetNextBuffer ( std::span<PCMType> buffer, Gain left, Gain 
 
             Consume
             {
-                ._bufferSampleCount = 0U,
+                ._bufferSampleCount = 0UZ,
                 ._lastPCMBuffer = data._lastBuffer,
-                ._pcmSampleCount = 0U
+                ._pcmSampleCount = 0UZ
             },
 
             left,
@@ -151,8 +151,8 @@ void PCMStreamerOGG::GetNextBuffer ( std::span<PCMType> buffer, Gain left, Gain 
         // Expectation: this is thread shared code. This should work without race condition while decompressor has
         // enough time to fill next PCM buffer. Available time is the period when active PCM buffer is consuming by
         // sound tract.
-        _activeBufferIndex = ( _activeBufferIndex + 1U ) % BUFFER_COUNT;
-        _readyBuffers.fetch_sub ( 1U );
+        _activeBufferIndex = ( _activeBufferIndex + 1UZ ) % BUFFER_COUNT;
+        _readyBuffers.fetch_sub ( UINT8_C ( 1 ) );
     }
 
     // C++ calling method by pointer syntax.
@@ -178,7 +178,7 @@ void PCMStreamerOGG::OnDecompress () noexcept
     auto const fill = [ this ] ( PCMData &data, long bufferBytes ) noexcept -> bool {
         int bitstream;
         long read = 0;
-        char* buffer = reinterpret_cast<char*> ( data._samples.data () );
+        char *buffer = reinterpret_cast<char *> ( data._samples.data () );
         data._lastBuffer = false;
 
         while ( read < bufferBytes )
@@ -229,15 +229,15 @@ void PCMStreamerOGG::OnDecompress () noexcept
 
     auto const bufferBytes = static_cast<long> ( sizeof ( PCMType ) * _pcmBuffers->_samples.size () );
 
-    if ( readyBuffer == 0U )
+    if ( readyBuffer == UINT8_C ( 0 ) )
     {
-        if ( !fill ( _pcmBuffers[ 0U ], bufferBytes ) )
+        if ( !fill ( _pcmBuffers[ 0UZ ], bufferBytes ) )
             return;
 
         readyBuffer = 1U;
     }
 
-    if ( !fill ( _pcmBuffers[ ( _activeBufferIndex + 1U ) % BUFFER_COUNT ], bufferBytes ) )
+    if ( !fill ( _pcmBuffers[ ( _activeBufferIndex + 1UZ ) % BUFFER_COUNT ], bufferBytes ) )
         return;
 
     _readyBuffers.store ( readyBuffer + 1U );
@@ -261,8 +261,8 @@ bool PCMStreamerOGG::Reset () noexcept
         return false;
     }
 
-    _activeBufferIndex = 0U;
-    _readyBuffers.store ( 0U );
+    _activeBufferIndex = 0UZ;
+    _readyBuffers.store ( UINT8_C ( 0 ) );
 
     return true;
 }
@@ -294,7 +294,7 @@ std::optional<PCMStreamer::Info> PCMStreamerOGG::ResolveInfo ( bool looped, size
         return std::nullopt;
     }
 
-    vorbis_info const* info = ov_info ( &_fileOGG, 0 );
+    vorbis_info const *info = ov_info ( &_fileOGG, 0 );
 
     if ( !AllocateDecompressBuffers ( static_cast<size_t> ( info->channels ), samplesPerBurst ) )
     {
@@ -314,9 +314,9 @@ std::optional<PCMStreamer::Info> PCMStreamerOGG::ResolveInfo ( bool looped, size
 
 bool PCMStreamerOGG::AllocateDecompressBuffers ( size_t channels, size_t samplesPerBurst ) noexcept
 {
-    static_assert ( SoundMixer::GetChannelCount () == 2U );
+    static_assert ( SoundMixer::GetChannelCount () == 2 );
 
-    if ( channels < 1U || channels > 2U )
+    if ( channels < 1UZ || channels > 2UZ )
     {
         LogError ( "PCMStreamerOGG::AllocateDecompressBuffers - Unsupported channel amount %zu.", channels );
         return false;
@@ -341,7 +341,7 @@ int PCMStreamerOGG::CloseInternal () noexcept
     return 0;
 }
 
-size_t PCMStreamerOGG::ReadInternal ( void* ptr, size_t size, size_t count ) noexcept
+size_t PCMStreamerOGG::ReadInternal ( void *ptr, size_t size, size_t count ) noexcept
 {
     size_t const requested = size * count;
     size_t const rest = _soundFile->size () - static_cast<size_t> ( _positionOGG );
@@ -387,29 +387,29 @@ long PCMStreamerOGG::TellInternal () const noexcept
     return static_cast<long> ( _positionOGG );
 }
 
-int PCMStreamerOGG::Close ( void* datasource )
+int PCMStreamerOGG::Close ( void *datasource )
 {
-    auto &streamer = *static_cast<PCMStreamerOGG*> ( datasource );
+    auto &streamer = *static_cast<PCMStreamerOGG *> ( datasource );
     return streamer.CloseInternal ();
 }
 
-size_t PCMStreamerOGG::Read ( void* ptr, size_t size, size_t count, void* datasource )
+size_t PCMStreamerOGG::Read ( void *ptr, size_t size, size_t count, void *datasource )
 {
     // Note return value should be similar to std::fread.
     // https://en.cppreference.com/w/cpp/io/c/fread
-    auto &streamer = *static_cast<PCMStreamerOGG*> ( datasource );
+    auto &streamer = *static_cast<PCMStreamerOGG *> ( datasource );
     return streamer.ReadInternal ( ptr, size, count );
 }
 
-int PCMStreamerOGG::Seek ( void* datasource, ogg_int64_t offset, int whence )
+int PCMStreamerOGG::Seek ( void *datasource, ogg_int64_t offset, int whence )
 {
-    auto &streamer = *static_cast<PCMStreamerOGG*> ( datasource );
+    auto &streamer = *static_cast<PCMStreamerOGG *> ( datasource );
     return streamer.SeekInternal ( offset, whence );
 }
 
-long PCMStreamerOGG::Tell ( void* datasource )
+long PCMStreamerOGG::Tell ( void *datasource )
 {
-    auto const &streamer = *static_cast<PCMStreamerOGG const*> ( datasource );
+    auto const &streamer = *static_cast<PCMStreamerOGG const *> ( datasource );
     return streamer.TellInternal ();
 }
 

@@ -23,7 +23,7 @@ void MemoryAllocator::Chunk::FreeMemory ( VkDeviceSize offset ) noexcept
     auto const findResult = _usedBlocks.find ( offset );
     AV_ASSERT ( findResult != _usedBlocks.cend () )
 
-    Block* block = findResult->second;
+    Block *block = findResult->second;
     _usedBlocks.erase ( findResult );
 
     // "block" could be merged with other free blocks. So there are 4 cases:
@@ -39,7 +39,7 @@ void MemoryAllocator::Chunk::FreeMemory ( VkDeviceSize offset ) noexcept
     // Note "_freePrevious" and "_freeNext" could be nullptr if there is only one empty block in chunk.
     // So it's needed to check "_freeBlocks" link as well.
 
-    if ( Block* before = block->_blockChainPrevious; before )
+    if ( Block *before = block->_blockChainPrevious; before )
     {
         if ( ( before->_freePrevious != nullptr ) | ( _freeBlocks._head == before ) )
         {
@@ -49,7 +49,7 @@ void MemoryAllocator::Chunk::FreeMemory ( VkDeviceSize offset ) noexcept
         }
     }
 
-    if ( Block* after = block->_blockChainNext; after )
+    if ( Block *after = block->_blockChainNext; after )
     {
         if ( ( after->_freePrevious != nullptr ) | ( _freeBlocks._head == after ) )
         {
@@ -75,7 +75,7 @@ bool MemoryAllocator::Chunk::Init ( VkDevice device, size_t memoryTypeIndex, VkM
         ._blockChainNext = nullptr,
         ._freePrevious = nullptr,
         ._freeNext = nullptr,
-        ._offset = 0U,
+        ._offset = 0UZ,
         ._size = BYTES_PER_CHUNK
     };
 
@@ -91,11 +91,11 @@ void MemoryAllocator::Chunk::Destroy ( VkDevice device ) noexcept
         return;
 
     vkFreeMemory ( device, std::exchange ( _memory, VK_NULL_HANDLE ), nullptr );
-    Block* b = _blockChain;
+    Block *b = _blockChain;
 
     while ( b )
     {
-        Block* p = b;
+        Block *p = b;
         b = b->_blockChainNext;
         delete p;
     }
@@ -115,27 +115,27 @@ bool MemoryAllocator::Chunk::IsUsed () const noexcept
 void MemoryAllocator::Chunk::MakeJSONChunk ( std::string &json, size_t idChunks, size_t idChunk ) const noexcept
 {
     char buffer[ 256U ];
-    Offset offset = 0U;
-    VkDeviceSize size = 0U;
+    Offset offset = 0UZ;
+    VkDeviceSize size = 0UZ;
 
-    char idChunksString[ 32U ];
+    char idChunksString[ 32UZ ];
     std::snprintf ( idChunksString, std::size ( idChunksString ), "%zu", idChunks );
 
-    char idChunkString[ 32U ];
+    char idChunkString[ 32UZ ];
     std::snprintf ( idChunkString, std::size ( idChunkString ), "%zu", idChunk );
 
     // This improve visualization in chrome://tracing by separating two and more sequentially used blocks.
-    constexpr Offset separator = 1U;
+    constexpr Offset separator = 1UZ;
 
-    constexpr char const* cases[] = { "Free", "Used" };
+    constexpr char const *cases[] = { "Free", "Used" };
 
-    for ( Block const* block = _blockChain; block; block = block->_blockChainNext )
+    for ( Block const *block = _blockChain; block; block = block->_blockChainNext )
     {
         // By convention only used block has "_freePrevious" and "_freeNext" as nullptr.
         // Note "_freePrevious" and "_freeNext" could be nullptr if there is only one empty block in chunk.
         // So it's needed to check "_freeBlocks" link as well.
         auto const idx = static_cast<size_t> ( ( block->_freePrevious == nullptr ) & ( _freeBlocks._head != block ) );
-        char const* blockType = cases[ idx ];
+        char const *blockType = cases[ idx ];
 
         // Branchless optimization: Free block produces "idx" == 0U, used block produces "idx" == 1U.
         size += block->_size * static_cast<VkDeviceSize> ( idx );
@@ -173,7 +173,7 @@ void MemoryAllocator::Chunk::MakeJSONChunk ( std::string &json, size_t idChunks,
 
     constexpr double toPercent = 100.0 / static_cast<double> ( BYTES_PER_CHUNK );
 
-    char buffer2[ 32U ];
+    char buffer2[ 32UZ ];
     constexpr double toKB = 1.0 / static_cast<double> ( BYTES_PER_KILOBYTE );
     constexpr double toMB = 1.0 / static_cast<double> ( BYTES_PER_MEGABYTE );
     constexpr double toGB = 1.0 / static_cast<double> ( BYTES_PER_GIGABYTE );
@@ -214,11 +214,11 @@ bool MemoryAllocator::Chunk::TryAllocateMemory ( VkDeviceMemory &memory,
         return false;
     }
 
-    for ( Block* block = _freeBlocks._head; block; block = block->_freeNext )
+    for ( Block *block = _freeBlocks._head; block; block = block->_freeNext )
     {
         Offset const freeBlockOffset = block->_offset;
         auto const size = static_cast<size_t> ( block->_size );
-        auto* ptr = reinterpret_cast<void*> ( freeBlockOffset );
+        auto *ptr = reinterpret_cast<void *> ( freeBlockOffset );
         size_t space = size;
 
         if ( !ptr )
@@ -265,8 +265,8 @@ bool MemoryAllocator::Chunk::TryAllocateMemory ( VkDeviceMemory &memory,
         if ( size_t const before = size - space; before )
         {
             // There is an empty space in front of occupied memory block because of alignment.
-            Block* freeBlock = AppendFreeBlock ( freeBlockOffset, static_cast<VkDeviceSize> ( before ) );
-            Block* prev = block->_blockChainPrevious;
+            Block *freeBlock = AppendFreeBlock ( freeBlockOffset, static_cast<VkDeviceSize> ( before ) );
+            Block *prev = block->_blockChainPrevious;
 
             if ( prev )
                 prev->_blockChainNext = freeBlock;
@@ -281,8 +281,8 @@ bool MemoryAllocator::Chunk::TryAllocateMemory ( VkDeviceMemory &memory,
         if ( size_t const left = space - static_cast<size_t> ( requirements.size ); left )
         {
             // There is an empty space after occupied memory block.
-            Block* freeBlock = AppendFreeBlock ( resultOffset + requirements.size, static_cast<VkDeviceSize> ( left ) );
-            Block* next = block->_blockChainNext;
+            Block *freeBlock = AppendFreeBlock ( resultOffset + requirements.size, static_cast<VkDeviceSize> ( left ) );
+            Block *next = block->_blockChainNext;
 
             if ( next )
                 next->_blockChainPrevious = freeBlock;
@@ -301,9 +301,9 @@ bool MemoryAllocator::Chunk::TryAllocateMemory ( VkDeviceMemory &memory,
     return false;
 }
 
-MemoryAllocator::Chunk::Block* MemoryAllocator::Chunk::AppendFreeBlock ( Offset offset, VkDeviceSize size ) noexcept
+MemoryAllocator::Chunk::Block *MemoryAllocator::Chunk::AppendFreeBlock ( Offset offset, VkDeviceSize size ) noexcept
 {
-    auto* block = new Block
+    auto *block = new Block
     {
         ._blockChainPrevious = nullptr,
         ._blockChainNext = nullptr,
@@ -319,8 +319,8 @@ MemoryAllocator::Chunk::Block* MemoryAllocator::Chunk::AppendFreeBlock ( Offset 
 
 void MemoryAllocator::Chunk::RemoveFreeBlock ( Block &block ) noexcept
 {
-    Block* p = block._blockChainPrevious;
-    Block* n = block._blockChainNext;
+    Block *p = block._blockChainPrevious;
+    Block *n = block._blockChainNext;
 
     if ( p )
         p->_blockChainNext = n;
@@ -338,12 +338,12 @@ void MemoryAllocator::Chunk::LinkFreeBlock ( Block &block ) noexcept
 {
     VkDeviceSize const size = block._size;
 
-    for ( Block* freeBlock = _freeBlocks._head; freeBlock; freeBlock = freeBlock->_freeNext )
+    for ( Block *freeBlock = _freeBlocks._head; freeBlock; freeBlock = freeBlock->_freeNext )
     {
         if ( size > freeBlock->_size )
             continue;
 
-        Block* before = freeBlock->_freePrevious;
+        Block *before = freeBlock->_freePrevious;
         block._freePrevious = before;
         block._freeNext = freeBlock;
         freeBlock->_freePrevious = &block;
@@ -378,8 +378,8 @@ void MemoryAllocator::Chunk::LinkFreeBlock ( Block &block ) noexcept
 
 void MemoryAllocator::Chunk::UnlinkFreeBlock ( Block &block ) noexcept
 {
-    Block* p = block._freePrevious;
-    Block* n = block._freeNext;
+    Block *p = block._freePrevious;
+    Block *n = block._freeNext;
 
     if ( p )
         p->_freeNext = n;
@@ -413,7 +413,7 @@ void MemoryAllocator::FreeMemory ( VkDevice device,
     // Optimization: preserving last staging chunk...
 
     bool const isSkip = AV_BITWISE ( chunkInfo._chunk->IsUsed () ) |
-        AV_BITWISE ( chunkInfo._isStaging & ( _stagingMemory.size () < 2U ) );
+        AV_BITWISE ( chunkInfo._isStaging & ( _stagingMemory.size () < 2UZ ) );
 
     if ( isSkip )
         return;
@@ -451,7 +451,7 @@ void MemoryAllocator::Destroy ( VkDevice device ) noexcept
     _chunkMap.clear ();
 }
 
-void MemoryAllocator::MakeSnapshot ( char const* directory ) noexcept
+void MemoryAllocator::MakeSnapshot ( char const *directory ) noexcept
 {
     // See chrome://tracing JSON format here:
     // https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/edit
@@ -475,7 +475,7 @@ void MemoryAllocator::MakeSnapshot ( char const* directory ) noexcept
         size_t idChunks,
         Chunks const &chunks,
         VkMemoryPropertyFlags flags,
-        char const* type
+        char const *type
     ) noexcept {
         if ( chunks.empty () )
             return;
@@ -494,7 +494,7 @@ void MemoryAllocator::MakeSnapshot ( char const* directory ) noexcept
         }
     };
 
-    VkMemoryType const* memoryTypes = _properties.memoryTypes;
+    VkMemoryType const *memoryTypes = _properties.memoryTypes;
 
     dump ( _stagingMemoryTypeIndex,
         VK_MAX_MEMORY_TYPES,
@@ -504,7 +504,7 @@ void MemoryAllocator::MakeSnapshot ( char const* directory ) noexcept
         "STAGING"
     );
 
-    for ( size_t i = 0U; i < _properties.memoryTypeCount; ++i )
+    for ( size_t i = 0UZ; i < _properties.memoryTypeCount; ++i )
         dump ( i, i, _notStagedMemory[ i ], memoryTypes[ i ].propertyFlags, "NON STAGING" );
 
     constexpr std::string_view end = "]}";
@@ -531,12 +531,12 @@ void MemoryAllocator::MakeSnapshot ( char const* directory ) noexcept
     report.write ( json.data (), static_cast<std::streamsize> ( json.size () ) );
 }
 
-bool MemoryAllocator::MapMemory ( void* &ptr,
+bool MemoryAllocator::MapMemory ( void *&ptr,
     VkDevice device,
     VkDeviceMemory memory,
     VkDeviceSize offset,
-    char const* from,
-    char const* message
+    char const *from,
+    char const *message
 ) noexcept
 {
     std::lock_guard const lock ( _mutex );
@@ -545,14 +545,14 @@ bool MemoryAllocator::MapMemory ( void* &ptr,
     AV_ASSERT ( findResult != _chunkMap.end () )
     ChunkInfo &chunkInfo = findResult->second;
 
-    if ( ++chunkInfo._mapCounter > 1U )
+    if ( ++chunkInfo._mapCounter > 1UZ )
     {
-        ptr = static_cast<uint8_t*> ( chunkInfo._mapPointer ) + offset;
+        ptr = static_cast<uint8_t *> ( chunkInfo._mapPointer ) + offset;
         return true;
     }
 
     bool const result = Renderer::CheckVkResult (
-        vkMapMemory ( device, memory, 0U, BYTES_PER_CHUNK, 0U, &chunkInfo._mapPointer ),
+        vkMapMemory ( device, memory, 0UZ, BYTES_PER_CHUNK, 0U, &chunkInfo._mapPointer ),
         from,
         message
     );
@@ -560,7 +560,7 @@ bool MemoryAllocator::MapMemory ( void* &ptr,
     if ( !result ) [[unlikely]]
         return false;
 
-    ptr = static_cast<uint8_t*> ( chunkInfo._mapPointer ) + offset;
+    ptr = static_cast<uint8_t *> ( chunkInfo._mapPointer ) + offset;
     return true;
 }
 
@@ -643,10 +643,10 @@ bool MemoryAllocator::TryAllocateMemory ( VkDeviceMemory &memory,
 void MemoryAllocator::MakeJSONChunks ( std::string &json,
     size_t memoryIndex,
     size_t idChunks,
-    VkMemoryPropertyFlags props, char const* type
+    VkMemoryPropertyFlags props, char const *type
 ) noexcept
 {
-    char buffer[ 256U ];
+    char buffer[ 256UZ ];
 
     json.append ( buffer,
         static_cast<size_t> (

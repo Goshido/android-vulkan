@@ -111,7 +111,7 @@ constexpr char const INDENT_2[] = "        ";
 
 bool Renderer::CreateShader ( VkShaderModule &shader,
     std::string &&shaderFile,
-    char const* errorMessage
+    char const *errorMessage
 ) const noexcept
 {
     File vertexShader ( shaderFile );
@@ -127,7 +127,7 @@ bool Renderer::CreateShader ( VkShaderModule &shader,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = spirV.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( spirV.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( spirV.data () )
     };
 
     return CheckVkResult ( vkCreateShaderModule ( _device, &shaderModuleCreateInfo, nullptr, &shader ),
@@ -149,7 +149,7 @@ bool Renderer::DeployNativeSurface ( WindowHandle nativeWindow ) noexcept
         .sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR,
         .pNext = nullptr,
         .flags = 0U,
-        .window = reinterpret_cast<ANativeWindow*> ( nativeWindow )
+        .window = reinterpret_cast<ANativeWindow *> ( nativeWindow )
     };
 
     return CheckVkResult (
@@ -202,7 +202,7 @@ void Renderer::DeployValidationFeatures ( VkInstanceCreateInfo &instanceCreateIn
     // [2024/08/28] Starting from VVL v1.3.290 3ffe98fe2781166df58903c18a71af7b717365aa
     // it's needed to additionaly activate 'syncval_shader_accesses_heuristic' to use sync validation.
     // See https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/8467
-    constexpr static char const* const vvlLayerName = "VK_LAYER_KHRONOS_validation";
+    constexpr static char const *const vvlLayerName = "VK_LAYER_KHRONOS_validation";
     constexpr static VkBool32 enable = VK_TRUE;
 
     // [2026/06/23] From <VVL repo>/layers/layer_options.cpp
@@ -278,9 +278,9 @@ void Renderer::DeployValidationFeatures ( VkInstanceCreateInfo &instanceCreateIn
 
 #endif // AV_ENABLE_VVL
 
-std::span<char const* const> Renderer::GetDeviceExtensions () noexcept
+std::span<char const *const> Renderer::GetDeviceExtensions () noexcept
 {
-    constexpr static char const* extensions[] =
+    constexpr static char const *extensions[] =
     {
         VK_EXT_SCALAR_BLOCK_LAYOUT_EXTENSION_NAME,
         VK_KHR_CREATE_RENDERPASS_2_EXTENSION_NAME,
@@ -294,10 +294,10 @@ std::span<char const* const> Renderer::GetDeviceExtensions () noexcept
     return extensions;
 }
 
-std::span<char const* const> Renderer::GetInstanceExtensions () noexcept
+std::span<char const *const> Renderer::GetInstanceExtensions () noexcept
 {
 
-    constexpr static char const* extensions[] =
+    constexpr static char const *extensions[] =
     {
 
 #ifdef AV_ENABLE_VVL
@@ -376,9 +376,9 @@ void Renderer::GetPlatformFeatureProperties () noexcept
     // NOTHING
 }
 
-std::span<std::pair<VkFormat, char const* const> const> Renderer::GetRequiredFormats () noexcept
+std::span<std::pair<VkFormat, char const *const> const> Renderer::GetRequiredFormats () noexcept
 {
-    constexpr static std::pair<VkFormat, char const* const> const formats[] =
+    constexpr static std::pair<VkFormat, char const *const> const formats[] =
     {
         { VK_FORMAT_A2R10G10B10_UNORM_PACK32, "VK_FORMAT_A2R10G10B10_UNORM_PACK32" },
         { VK_FORMAT_ASTC_6x6_SRGB_BLOCK, "VK_FORMAT_ASTC_6x6_SRGB_BLOCK" },
@@ -411,7 +411,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceFloat16Int8FeaturesKHR float16Int8Features
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT16_INT8_FEATURES_KHR,
-        .pNext = const_cast<VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures*> ( &separateDSLayoutFeatures ),
+        .pNext = const_cast<VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures *> ( &separateDSLayoutFeatures ),
         .shaderFloat16 = VK_TRUE,
         .shaderInt8 = VK_FALSE
     };
@@ -419,14 +419,14 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceScalarBlockLayoutFeaturesEXT scalarBlockFeatures
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES_EXT,
-        .pNext = const_cast<VkPhysicalDeviceFloat16Int8FeaturesKHR*> ( &float16Int8Features ),
+        .pNext = const_cast<VkPhysicalDeviceFloat16Int8FeaturesKHR *> ( &float16Int8Features ),
         .scalarBlockLayout = VK_TRUE
     };
 
     constexpr static VkPhysicalDeviceVulkan11Features features11
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES,
-        .pNext = const_cast<VkPhysicalDeviceScalarBlockLayoutFeaturesEXT*> ( &scalarBlockFeatures ),
+        .pNext = const_cast<VkPhysicalDeviceScalarBlockLayoutFeaturesEXT *> ( &scalarBlockFeatures ),
         .storageBuffer16BitAccess = VK_FALSE,
         .uniformAndStorageBuffer16BitAccess = VK_FALSE,
         .storagePushConstant16 = VK_FALSE,
@@ -444,7 +444,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     return
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2,
-        .pNext = const_cast<VkPhysicalDeviceVulkan11Features*> ( &features11 ),
+        .pNext = const_cast<VkPhysicalDeviceVulkan11Features *> ( &features11 ),
 
         .features
         {

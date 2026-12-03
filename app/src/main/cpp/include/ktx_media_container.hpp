@@ -23,7 +23,7 @@ class KTXMediaContainer final
 {
     private:
         // Function pointer type declaration.
-        using ReadHander = uint32_t ( * ) ( uint32_t value );
+        using ReadHandler = uint32_t ( * ) ( uint32_t value );
 
     private:
         std::unique_ptr<File>       _file {};
@@ -55,23 +55,23 @@ class KTXMediaContainer final
         [[nodiscard]] bool Init ( std::string_view fileName ) noexcept;
 
     private:
-        void ExtractMips ( uint8_t const *rawData, size_t size, KTXHeader const &header, ReadHander reader ) noexcept;
+        void ExtractMips ( uint8_t const *rawData, size_t size, KTXHeader const &header, ReadHandler reader ) noexcept;
 
         [[nodiscard]] bool CheckField ( uint32_t field,
             char const *name,
             uint32_t expected,
-            ReadHander reader
+            ReadHandler reader
         ) noexcept;
 
         [[nodiscard]] bool CheckSignature ( KTXHeader const &header ) noexcept;
         [[nodiscard]] bool CheckSize ( size_t size ) noexcept;
 
-        [[nodiscard]] bool ResolveFormat ( uint32_t glInternalFormat, VkFormat &format, ReadHander reader ) noexcept;
-        [[nodiscard]] bool ResolveReader ( ReadHander &reader, uint32_t endianness ) noexcept;
+        [[nodiscard]] bool ResolveFormat ( uint32_t glInternalFormat, VkFormat &format, ReadHandler reader ) noexcept;
+        [[nodiscard]] bool ResolveReader ( ReadHandler &reader, uint32_t endianness ) noexcept;
 
         [[nodiscard]] static uint8_t const *GetMipmapData ( uint8_t const *rawData,
             KTXHeader const &header,
-            ReadHander reader
+            ReadHandler reader
         ) noexcept;
 
         // Endianness help functions.

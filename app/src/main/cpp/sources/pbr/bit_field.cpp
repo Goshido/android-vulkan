@@ -28,8 +28,8 @@ constexpr size_t INITIAL_CAPACITY = 104'857U;
 
 //----------------------------------------------------------------------------------------------------------------------
 
-BitField::Item* BitField::_free = nullptr;
-BitField::Item* BitField::_used = nullptr;
+BitField::Item *BitField::_free = nullptr;
+BitField::Item *BitField::_used = nullptr;
 
 void BitField::Init ( lua_State &vm ) noexcept
 {
@@ -96,12 +96,12 @@ void BitField::Init ( lua_State &vm ) noexcept
 
 void BitField::Destroy () noexcept
 {
-    constexpr auto free = [] ( Item* &head ) noexcept {
-        Item* item = head;
+    constexpr auto free = [] ( Item *&head ) noexcept {
+        Item *item = head;
 
         while ( item )
         {
-            Item* d = item;
+            Item *d = item;
             item = item->_next;
             delete d;
         }
@@ -113,15 +113,15 @@ void BitField::Destroy () noexcept
     free ( _used );
 }
 
-uint32_t BitField::Extract ( lua_State* state, int idx ) noexcept
+uint32_t BitField::Extract ( lua_State *state, int idx ) noexcept
 {
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, idx ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, idx ) );
     return item._bitField;
 }
 
 BitField::Item &BitField::AllocateResult () noexcept
 {
-    Item* result = _free;
+    Item *result = _free;
 
     if ( !result ) [[unlikely]]
     {
@@ -138,7 +138,7 @@ BitField::Item &BitField::AllocateResult () noexcept
     return *result;
 }
 
-void BitField::Insert ( Item* item, Item* &list ) noexcept
+void BitField::Insert ( Item *item, Item *&list ) noexcept
 {
     item->_previous = nullptr;
     item->_next = list;
@@ -149,7 +149,7 @@ void BitField::Insert ( Item* item, Item* &list ) noexcept
     list = item;
 }
 
-int BitField::OnAnd ( lua_State* state )
+int BitField::OnAnd ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -157,8 +157,8 @@ int BitField::OnAnd ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     Item &result = AllocateResult ();
 
     result._bitField = self._bitField & other._bitField;
@@ -166,15 +166,15 @@ int BitField::OnAnd ( lua_State* state )
     return 1;
 }
 
-int BitField::OnClone ( lua_State* state )
+int BitField::OnClone ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &source = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &source = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     self._bitField = source._bitField;
     return 0;
 }
 
-int BitField::OnCreate ( lua_State* state )
+int BitField::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -188,12 +188,12 @@ int BitField::OnCreate ( lua_State* state )
     return 1;
 }
 
-int BitField::OnDestroy ( lua_State* state )
+int BitField::OnDestroy ( lua_State *state )
 {
-    auto* item = static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto *item = static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
-    Item* p = item->_previous;
-    Item* n = item->_next;
+    Item *p = item->_previous;
+    Item *n = item->_next;
 
     if ( p )
         p->_next = n;
@@ -202,14 +202,14 @@ int BitField::OnDestroy ( lua_State* state )
         n->_previous = p;
 
     // Branchless optimization.
-    Item* cases[ 2U ] = { _used, n };
+    Item *cases[ 2UZ ] = { _used, n };
     _used = cases[ static_cast<size_t> ( item == _used ) ];
 
     Insert ( item, _free );
     return 0;
 }
 
-int BitField::OnEqual ( lua_State* state )
+int BitField::OnEqual ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -217,13 +217,13 @@ int BitField::OnEqual ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     lua_pushboolean ( state, self._bitField == other._bitField );
     return 1;
 }
 
-int BitField::OnNot ( lua_State* state )
+int BitField::OnNot ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -231,7 +231,7 @@ int BitField::OnNot ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     Item &result = AllocateResult ();
 
     result._bitField = ~self._bitField;
@@ -239,7 +239,7 @@ int BitField::OnNot ( lua_State* state )
     return 1;
 }
 
-int BitField::OnOr ( lua_State* state )
+int BitField::OnOr ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -247,8 +247,8 @@ int BitField::OnOr ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     Item &result = AllocateResult ();
 
     result._bitField = self._bitField | other._bitField;
@@ -256,16 +256,16 @@ int BitField::OnOr ( lua_State* state )
     return 1;
 }
 
-int BitField::OnResetAllBits ( lua_State* state )
+int BitField::OnResetAllBits ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._bitField = 0U;
     return 0;
 }
 
-int BitField::OnResetBit ( lua_State* state )
+int BitField::OnResetBit ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     auto const bit = static_cast<uint32_t> ( lua_tointeger ( state, 2 ) );
 
     if ( bit < BIT_COUNT ) [[likely]]
@@ -282,16 +282,16 @@ int BitField::OnResetBit ( lua_State* state )
     return 0;
 }
 
-int BitField::OnSetAllBits ( lua_State* state )
+int BitField::OnSetAllBits ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._bitField = std::numeric_limits<uint32_t>::max ();
     return 0;
 }
 
-int BitField::OnSetBit ( lua_State* state )
+int BitField::OnSetBit ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     auto const bit = static_cast<uint32_t> ( lua_tointeger ( state, 2 ) );
 
     if ( bit < BIT_COUNT ) [[likely]]
@@ -308,7 +308,7 @@ int BitField::OnSetBit ( lua_State* state )
     return 0;
 }
 
-int BitField::OnXor ( lua_State* state )
+int BitField::OnXor ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -316,8 +316,8 @@ int BitField::OnXor ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     Item &result = AllocateResult ();
 
     result._bitField = self._bitField ^ other._bitField;

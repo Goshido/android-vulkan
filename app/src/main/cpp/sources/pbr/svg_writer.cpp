@@ -133,7 +133,7 @@ SVGWriter::~SVGWriter () noexcept
 void SVGWriter::AddRect ( std::string_view name, GXVec2 const &topLeft, GXVec2 const &bottomRight ) noexcept
 {
     constexpr auto colorCount = static_cast<uint32_t> ( COLORS.size () );
-    char const* color = COLORS[ std::exchange ( _color, ( _color + 1U ) % colorCount ) ].data ();
+    char const *color = COLORS[ std::exchange ( _color, ( _color + 1U ) % colorCount ) ].data ();
 
     GXVec2 size {};
     size.Subtract ( bottomRight, topLeft );
@@ -145,8 +145,8 @@ void SVGWriter::AddRect ( std::string_view name, GXVec2 const &topLeft, GXVec2 c
     GXVec2 location {};
     location.Sum ( topLeft, compensateBorderOffset );
 
-    char const* n = name.data ();
-    char const* suffix = "";
+    char const *n = name.data ();
+    char const *suffix = "";
     char buffer[ 64UZ ];
     std::string key ( name );
 
@@ -168,10 +168,10 @@ void SVGWriter::AddRect ( std::string_view name, GXVec2 const &topLeft, GXVec2 c
             color,
             n,
             suffix,
-            size._data[ 0U ],
-            size._data[ 1U ],
-            location._data[ 0U ],
-            location._data[ 1U ]
+            size._data[ 0UZ ],
+            size._data[ 1UZ ],
+            location._data[ 0UZ ],
+            location._data[ 1UZ ]
         )
     );
 

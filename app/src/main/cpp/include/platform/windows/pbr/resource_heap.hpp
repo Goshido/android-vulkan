@@ -27,7 +27,7 @@ class ResourceHeap final
             public:
                 VkBuffer                                _buffer = VK_NULL_HANDLE;
                 VkDeviceMemory                          _memory = VK_NULL_HANDLE;
-                VkDeviceSize                            _offset = 0U;
+                VkDeviceSize                            _offset = 0UZ;
 
             public:
                 explicit Buffer () = default;
@@ -80,16 +80,16 @@ class ResourceHeap final
                 std::vector<VkBufferMemoryBarrier2>     _barriers {};
                 std::vector<VkBufferCopy>               _copy {};
 
-                size_t                                  _readIndex = 0U;
-                size_t                                  _writeIndex = 0U;
-                size_t                                  _written = 0U;
+                size_t                                  _readIndex = 0UZ;
+                size_t                                  _writeIndex = 0UZ;
+                size_t                                  _written = 0UZ;
 
-                VkDeviceSize                            _gpuResourceOffset = 0U;
-                VkDeviceSize                            _resourceSize = 0U;
+                VkDeviceSize                            _gpuResourceOffset = 0UZ;
+                VkDeviceSize                            _resourceSize = 0UZ;
 
                 Buffer                                  _stagingBuffer {};
-                size_t                                  _stagingBufferSize = 0U;
-                uint8_t*                                _stagingMemory = nullptr;
+                size_t                                  _stagingBufferSize = 0UZ;
+                uint8_t                                 *_stagingMemory = nullptr;
 
                 VkDependencyInfo                        _dependency
                 {
@@ -126,10 +126,10 @@ class ResourceHeap final
 
                 [[nodiscard]] VkBuffer GetStagingBuffer () const noexcept;
                 [[nodiscard]] size_t GetStagingBufferSize () const noexcept;
-                [[nodiscard]] uint8_t* GetStagingMemory () const noexcept;
+                [[nodiscard]] uint8_t *GetStagingMemory () const noexcept;
 
                 void Upload ( VkCommandBuffer commandBuffer ) noexcept;
-                [[nodiscard]] void* Push ( uint32_t resourceIndex, size_t descriptorSize ) noexcept;
+                [[nodiscard]] void *Push ( uint32_t resourceIndex, size_t descriptorSize ) noexcept;
         };
 
     private:
@@ -144,9 +144,9 @@ class ResourceHeap final
         Slots                                           _nonUISlots {};
         Slots                                           _uiSlots {};
 
-        size_t                                          _bufferSize = 0U;
-        size_t                                          _sampledImageSize = 0U;
-        size_t                                          _storageImageSize = 0U;
+        size_t                                          _bufferSize = 0UZ;
+        size_t                                          _sampledImageSize = 0UZ;
+        size_t                                          _storageImageSize = 0UZ;
 
         Write                                           _write {};
         std::mutex                                      _mutex {};
@@ -198,7 +198,7 @@ class ResourceHeap final
         ) noexcept;
 
         [[nodiscard]] std::optional<uint32_t> RegisterImage ( Slots &slots,
-            char const* heap,
+            char const *heap,
             VkDevice device,
             VkDescriptorType type,
             VkImageView view,

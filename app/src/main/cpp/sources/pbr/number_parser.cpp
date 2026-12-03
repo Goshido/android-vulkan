@@ -5,7 +5,7 @@
 
 namespace pbr {
 
-std::optional<NumberParser::Result> NumberParser::Parse ( char const* css,
+std::optional<NumberParser::Result> NumberParser::Parse ( char const *css,
     size_t line,
     std::u32string_view value
 ) noexcept

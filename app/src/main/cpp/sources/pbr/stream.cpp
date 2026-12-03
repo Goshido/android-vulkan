@@ -18,7 +18,7 @@ void Stream::Init ( Data data, size_t line ) noexcept
     _line = line;
 }
 
-bool Stream::ExpectNotEmpty ( char const* streamSource, char const* where ) const noexcept
+bool Stream::ExpectNotEmpty ( char const *streamSource, char const *where ) const noexcept
 {
     if ( !_data.empty () )
         return true;

@@ -1,4 +1,4 @@
-// version 1.19
+// version 1.20
 
 #include <precompiled_headers.hpp>
 #include <GXCommon/GXMath.hpp>
@@ -95,7 +95,7 @@ namespace {
     float32x4_t const tmp = vaddq_f32 ( vld1q_f32 ( a._data ), vld1q_f32 ( b._data ) );
 
     vst1_f32 ( _data, vget_low_f32 ( tmp ) );
-    vst1_lane_f32 ( _data + 2U, vget_high_f32 ( tmp ), 0 );
+    vst1_lane_f32 ( _data + 2UZ, vget_high_f32 ( tmp ), 0 );
 }
 
 [[maybe_unused]] void GXVec3::Sum ( GXVec3 const &a, float bScale, GXVec3 const &b ) noexcept
@@ -105,7 +105,7 @@ namespace {
     float32x4_t const tmp = vfmaq_n_f32 ( vld1q_f32 ( a._data ), vld1q_f32 ( b._data ), bScale );
 
     vst1_f32 ( _data, vget_low_f32 ( tmp ) );
-    vst1_lane_f32 ( _data + 2U, vget_high_f32 ( tmp ), 0 );
+    vst1_lane_f32 ( _data + 2UZ, vget_high_f32 ( tmp ), 0 );
 }
 
 [[maybe_unused]] void GXVec3::Subtract ( GXVec3 const &a, GXVec3 const &b ) noexcept
@@ -115,7 +115,7 @@ namespace {
     float32x4_t const tmp = vsubq_f32 ( vld1q_f32 ( a._data ), vld1q_f32 ( b._data ) );
 
     vst1_f32 ( _data, vget_low_f32 ( tmp ) );
-    vst1_lane_f32 ( _data + 2U, vget_high_f32 ( tmp ), 0 );
+    vst1_lane_f32 ( _data + 2UZ, vget_high_f32 ( tmp ), 0 );
 }
 
 [[maybe_unused]] void GXVec3::Multiply ( GXVec3 const &a, float scale ) noexcept
@@ -125,7 +125,7 @@ namespace {
     float32x4_t const tmp = vmulq_n_f32 ( vld1q_f32 ( a._data ), scale );
 
     vst1_f32 ( _data, vget_low_f32 ( tmp ) );
-    vst1_lane_f32 ( _data + 2U, vget_high_f32 ( tmp ), 0 );
+    vst1_lane_f32 ( _data + 2UZ, vget_high_f32 ( tmp ), 0 );
 }
 
 [[maybe_unused]] void GXVec3::Multiply ( GXVec3 const &a, GXVec3 const &b ) noexcept
@@ -135,19 +135,19 @@ namespace {
     float32x4_t const tmp = vmulq_f32 ( vld1q_f32 ( a._data ), vld1q_f32 ( b._data ) );
 
     vst1_f32 ( _data, vget_low_f32 ( tmp ) );
-    vst1_lane_f32 ( _data + 2U, vget_high_f32 ( tmp ), 0 );
+    vst1_lane_f32 ( _data + 2UZ, vget_high_f32 ( tmp ), 0 );
 }
 
 [[maybe_unused]] float GXVec3::DotProduct ( GXVec3 const &other ) const noexcept
 {
     constexpr uint32_t max32U = std::numeric_limits<uint32_t>::max ();
-    constexpr uint32_t const maskData[ 4U ] = { max32U, max32U, max32U, 0U };
+    constexpr uint32_t const maskData[ 4UZ ] = { max32U, max32U, max32U, 0U };
     uint32x4_t const mask = vld1q_u32 ( maskData );
 
-    uint32x4_t const tmpA = vld1q_u32 ( reinterpret_cast<uint32_t const*> ( _data ) );
+    uint32x4_t const tmpA = vld1q_u32 ( reinterpret_cast<uint32_t const *> ( _data ) );
     float32x4_t const a = vreinterpretq_u32_f32 ( vandq_u32 ( tmpA, mask ) );
 
-    uint32x4_t const tmpB = vld1q_u32 ( reinterpret_cast<uint32_t const*> ( other._data ) );
+    uint32x4_t const tmpB = vld1q_u32 ( reinterpret_cast<uint32_t const *> ( other._data ) );
     float32x4_t const b = vreinterpretq_u32_f32 ( vandq_u32 ( tmpB, mask ) );
 
     return vaddvq_f32 ( vmulq_f32 ( a, b ) );
@@ -192,7 +192,7 @@ namespace {
     float32x4_t const tmp = vfmaq_n_f32 ( s, vsubq_f32 ( vld1q_f32 ( finish._data ), s ), interpolationFactor );
 
     vst1_f32 ( _data, vget_low_f32 ( tmp ) );
-    vst1_lane_f32 ( _data + 2U, vget_high_f32 ( tmp ), 0 );
+    vst1_lane_f32 ( _data + 2UZ, vget_high_f32 ( tmp ), 0 );
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -957,58 +957,58 @@ namespace {
 
 [[maybe_unused]] bool GXAABB::IsOverlapped ( GXAABB const &other ) const noexcept
 {
-    float32_t const* minBounds = _min._data;
-    float32_t const* maxBounds = _max._data;
+    float32_t const *minBounds = _min._data;
+    float32_t const *maxBounds = _max._data;
 
-    float32_t const* otherMinBounds = other._min._data;
-    float32_t const* otherMaxBounds = other._max._data;
+    float32_t const *otherMinBounds = other._min._data;
+    float32_t const *otherMaxBounds = other._max._data;
 
-    float32_t const leftAData[ 4U ] = { minBounds[ 0U ], minBounds[ 1U ], minBounds[ 2U ], otherMinBounds[ 0U ] };
+    float32_t const leftAData[ 4UZ ] = { minBounds[ 0UZ ], minBounds[ 1UZ ], minBounds[ 2UZ ], otherMinBounds[ 0UZ ] };
 
-    float32_t const rightAData[ 4U ] =
+    float32_t const rightAData[ 4UZ ] =
     {
-        otherMaxBounds[ 0U ],
-        otherMaxBounds[ 1U ],
-        otherMaxBounds[ 2U ],
-        maxBounds[ 0U ]
+        otherMaxBounds[ 0UZ ],
+        otherMaxBounds[ 1UZ ],
+        otherMaxBounds[ 2UZ ],
+        maxBounds[ 0UZ ]
     };
 
     return AABBIsOverlapped ( vld1q_f32 ( leftAData ),
-        vld1_f32 ( otherMinBounds + 1U ),
+        vld1_f32 ( otherMinBounds + 1UZ ),
         vld1q_f32 ( rightAData ),
-        vld1_f32 ( maxBounds + 1U )
+        vld1_f32 ( maxBounds + 1UZ )
     );
 }
 
 [[maybe_unused]] bool GXAABB::IsOverlapped ( GXVec3 const &point ) const noexcept
 {
-    float32_t const* minBounds = _min._data;
-    float32_t const* maxBounds = _max._data;
+    float32_t const *minBounds = _min._data;
+    float32_t const *maxBounds = _max._data;
 
-    float32_t const* p = point._data;
+    float32_t const *p = point._data;
 
-    float32_t const leftAData[ 4U ] = { minBounds[ 0U ], minBounds[ 1U ], minBounds[ 2U ], p[ 0U ] };
-    float32_t const rightAData[ 4U ] = { p[ 0U ], p[ 1U ], p[ 2U ], maxBounds[ 0U ] };
+    float32_t const leftAData[ 4UZ ] = { minBounds[ 0UZ ], minBounds[ 1UZ ], minBounds[ 2UZ ], p[ 0UZ ] };
+    float32_t const rightAData[ 4UZ ] = { p[ 0UZ ], p[ 1UZ ], p[ 2UZ ], maxBounds[ 0UZ ] };
 
     return AABBIsOverlapped ( vld1q_f32 ( leftAData ),
-        vld1_f32 ( p + 1U ),
+        vld1_f32 ( p + 1UZ ),
         vld1q_f32 ( rightAData ),
-        vld1_f32 ( maxBounds + 1U )
+        vld1_f32 ( maxBounds + 1UZ )
     );
 }
 
 [[maybe_unused]] bool GXAABB::IsOverlapped ( float x, float y, float z ) const noexcept
 {
-    float32_t const* minBounds = _min._data;
-    float32_t const* maxBounds = _max._data;
+    float32_t const *minBounds = _min._data;
+    float32_t const *maxBounds = _max._data;
 
-    float32_t const leftAData[ 4U ] = { minBounds[ 0U ], minBounds[ 1U ], minBounds[ 2U ], x };
-    float32_t const leftBData[ 4U ] = { y, z };
-    float32_t const rightAData[ 4U ] = { x, y, z, maxBounds[ 0U ] };
+    float32_t const leftAData[ 4UZ ] = { minBounds[ 0UZ ], minBounds[ 1UZ ], minBounds[ 2UZ ], x };
+    float32_t const leftBData[ 4UZ ] = { y, z };
+    float32_t const rightAData[ 4UZ ] = { x, y, z, maxBounds[ 0UZ ] };
 
     return AABBIsOverlapped ( vld1q_f32 ( leftAData ),
         vld1_f32 ( leftBData ),
         vld1q_f32 ( rightAData ),
-        vld1_f32 ( maxBounds + 1U )
+        vld1_f32 ( maxBounds + 1UZ )
     );
 }

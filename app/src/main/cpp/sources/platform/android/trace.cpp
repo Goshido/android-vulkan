@@ -8,7 +8,7 @@
 
 namespace android_vulkan {
 
-Trace::Trace ( char const* name ) noexcept
+Trace::Trace ( char const *name ) noexcept
 {
     ATrace_beginSection ( name );
 }
@@ -20,7 +20,7 @@ Trace::~Trace () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void SetThreadName ( char const* /*name*/ ) noexcept
+void SetThreadName ( char const */*name*/ ) noexcept
 {
     // TODO
 }

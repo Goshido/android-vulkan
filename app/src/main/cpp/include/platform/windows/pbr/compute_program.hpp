@@ -18,7 +18,7 @@ class ComputeProgram : public ComputeProgramBase
         ComputeProgram ( ComputeProgram && ) = delete;
         ComputeProgram &operator = ( ComputeProgram && ) = delete;
 
-        void SetPushConstants ( VkCommandBuffer commandBuffer, void const* constants ) const noexcept;
+        void SetPushConstants ( VkCommandBuffer commandBuffer, void const *constants ) const noexcept;
 
     protected:
         explicit ComputeProgram ( size_t pushConstantSize ) noexcept;
@@ -29,7 +29,7 @@ class ComputeProgram : public ComputeProgramBase
         [[nodiscard]] virtual VkPipelineShaderStageCreateInfo InitShaderInfo ( std::vector<uint8_t> &cs,
             VkShaderModuleCreateInfo &moduleInfo,
             SpecializationData specializationData,
-            VkSpecializationInfo* specializationInfo
+            VkSpecializationInfo *specializationInfo
         ) noexcept = 0;
 };
 

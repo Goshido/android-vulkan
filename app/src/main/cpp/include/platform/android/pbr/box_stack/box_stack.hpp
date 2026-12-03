@@ -60,12 +60,12 @@ class BoxStack final : public android_vulkan::Game
         void OnSwapchainDestroyed ( android_vulkan::Renderer &renderer ) noexcept override;
 
         [[nodiscard]] bool AppendCuboid ( android_vulkan::Renderer &renderer,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences,
             size_t &commandBufferConsumed,
             std::string &&tag,
             ComponentRef &visual,
-            char const* material,
+            char const *material,
             GXColorUNORM color,
             android_vulkan::RigidBodyRef &physical,
             float x,
@@ -85,8 +85,8 @@ class BoxStack final : public android_vulkan::Game
 
         void InitColors () noexcept;
 
-        static void OnLeftBumper ( void* context ) noexcept;
-        static void OnRightBumper ( void* context ) noexcept;
+        static void OnLeftBumper ( void *context ) noexcept;
+        static void OnRightBumper ( void *context ) noexcept;
 
         static void UpdateCuboid ( ComponentRef &cuboid, android_vulkan::RigidBodyRef &body ) noexcept;
 };

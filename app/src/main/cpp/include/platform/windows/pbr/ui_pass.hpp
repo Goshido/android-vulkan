@@ -26,14 +26,14 @@ class UIPass final
         {
             VkBuffer                        _buffer = VK_NULL_HANDLE;
             VkDeviceMemory                  _memory = VK_NULL_HANDLE;
-            char const*                     _name = nullptr;
-            VkDeviceSize                    _memoryOffset = 0U;
+            char const                      *_name = nullptr;
+            VkDeviceSize                    _memoryOffset = 0UZ;
 
             [[nodiscard]] bool Init ( android_vulkan::Renderer &renderer,
                 size_t size,
                 VkBufferUsageFlags usage,
                 VkMemoryPropertyFlags memoryProperties,
-                char const* name
+                char const *name
             ) noexcept;
 
             void Destroy ( android_vulkan::Renderer &renderer ) noexcept;
@@ -42,15 +42,15 @@ class UIPass final
         class BufferStream final
         {
             private:
-                uint8_t*                    _data = nullptr;
+                uint8_t                     *_data = nullptr;
 
                 Buffer                      _staging {};
                 Buffer                      _gpuBuffer {};
 
-                VkDeviceAddress             _bdaStream0 = 0U;
-                VkDeviceAddress             _bdaStream1 = 0U;
+                VkDeviceAddress             _bdaStream0 = 0UZ;
+                VkDeviceAddress             _bdaStream1 = 0UZ;
 
-                VkBufferMemoryBarrier2      _barriers[ 2U ]
+                VkBufferMemoryBarrier2      _barriers[ 2UZ ]
                 {
                     {
                         .sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER_2,
@@ -62,8 +62,8 @@ class UIPass final
                         .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
                         .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
                         .buffer = VK_NULL_HANDLE,
-                        .offset = 0U,
-                        .size = 0U
+                        .offset = 0UZ,
+                        .size = 0UZ
                     },
                     {
                         .sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER_2,
@@ -75,8 +75,8 @@ class UIPass final
                         .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
                         .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
                         .buffer = VK_NULL_HANDLE,
-                        .offset = 0U,
-                        .size = 0U
+                        .offset = 0UZ,
+                        .size = 0UZ
                     }
                 };
 
@@ -137,8 +137,8 @@ class UIPass final
         uint16_t                            _textLUT = ResourceHeap::INVALID_UI_IMAGE;
         InUseImageTracker                   _inUseImageTracker {};
 
-        size_t                              _readVertexIndex = 0U;
-        size_t                              _writeVertexIndex = 0U;
+        size_t                              _readVertexIndex = 0UZ;
+        size_t                              _writeVertexIndex = 0UZ;
         uint32_t                            _vertices = 0U;
         std::vector<uint16_t>               _usedImages {};
 
@@ -196,23 +196,23 @@ class UIPass final
             return 6U;
         }
 
-        static void AppendImage ( UIVertexStream0* stream0,
-            UIVertexStream1* stream1,
+        static void AppendImage ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
             GXColorUNORM color,
             GXVec2 const &topLeft,
             GXVec2 const &bottomRight,
             uint16_t image
         ) noexcept;
 
-        static void AppendRectangle ( UIVertexStream0* stream0,
-            UIVertexStream1* stream1,
+        static void AppendRectangle ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
             GXColorUNORM color,
             GXVec2 const &topLeft,
             GXVec2 const &bottomRight
         ) noexcept;
 
-        static void AppendText ( UIVertexStream0* stream0,
-            UIVertexStream1* stream1,
+        static void AppendText ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
             GXColorUNORM color,
             GXVec2 const &topLeft,
             GXVec2 const &bottomRight,

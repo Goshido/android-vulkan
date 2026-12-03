@@ -50,7 +50,7 @@ constexpr char32_t PLUS = U'+';
 
 //----------------------------------------------------------------------------------------------------------------------
 
-std::optional<PropertyParser::Result> PropertyParser::Parse ( char const* html, Stream stream ) noexcept
+std::optional<PropertyParser::Result> PropertyParser::Parse ( char const *html, Stream stream ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( html, "pbr::PropertyParser::Parse" ) )
         return std::nullopt;
@@ -174,7 +174,7 @@ std::optional<PropertyParser::Result> PropertyParser::Parse ( char const* html, 
     };
 }
 
-char const* PropertyParser::ToString ( Property::eType type ) noexcept
+char const *PropertyParser::ToString ( Property::eType type ) noexcept
 {
     switch ( type )
     {

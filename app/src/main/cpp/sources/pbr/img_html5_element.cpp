@@ -61,9 +61,9 @@ std::u32string &IMGHTML5Element::GetID () noexcept
     return _id;
 }
 
-std::optional<HTML5Element::Result> IMGHTML5Element::Parse ( char const* html,
+std::optional<HTML5Element::Result> IMGHTML5Element::Parse ( char const *html,
     Stream stream,
-    char const* assetRoot,
+    char const *assetRoot,
     std::unordered_set<std::u32string> &idRegistry
 ) noexcept
 {
@@ -142,7 +142,7 @@ std::optional<HTML5Element::Result> IMGHTML5Element::Parse ( char const* html,
 
     size_t const rest = stream._data.size ();
 
-    if ( rest < 2U )
+    if ( rest < 2UZ )
     {
         android_vulkan::LogError ( "pbr::IMGHTML5Element::Parse - %s:%zu: Unexpected stream end.",
             html,
@@ -152,7 +152,7 @@ std::optional<HTML5Element::Result> IMGHTML5Element::Parse ( char const* html,
         return std::nullopt;
     }
 
-    uint8_t const* d = stream._data.data ();
+    uint8_t const *d = stream._data.data ();
     constexpr char const end[] = { '/', '>' };
 
     if ( std::memcmp ( d, end, std::size ( end ) ) == 0 )
@@ -164,7 +164,7 @@ std::optional<HTML5Element::Result> IMGHTML5Element::Parse ( char const* html,
                 std::move ( assetPath )
             ),
 
-            ._newStream = Stream ( stream._data.subspan ( 2U ), stream._line )
+            ._newStream = Stream ( stream._data.subspan ( 2UZ ), stream._line )
         };
     }
 
@@ -186,11 +186,11 @@ std::optional<HTML5Element::Result> IMGHTML5Element::Parse ( char const* html,
             std::move ( assetPath )
         ),
 
-        ._newStream = Stream ( stream._data.subspan ( 1U ), stream._line )
+        ._newStream = Stream ( stream._data.subspan ( 1UZ ), stream._line )
     };
 }
 
-bool IMGHTML5Element::ApplyCSS ( char const* html, CSSParser const &css ) noexcept
+bool IMGHTML5Element::ApplyCSS ( char const *html, CSSParser const &css ) noexcept
 {
     return _cssComputedValues.ApplyCSS ( html, css, _classes, _id );
 }

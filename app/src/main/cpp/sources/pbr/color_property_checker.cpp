@@ -166,7 +166,7 @@ std::unordered_map<std::u32string, GXColorUNORM> const ColorPropertyChecker::_co
     { U"yellowgreen", { 0x9AU, 0xCDU, 0x32U, 0xFFU } }
 };
 
-ColorPropertyChecker::ColorPropertyChecker ( char const* css, Property::eType property, ColorValue &target ) noexcept:
+ColorPropertyChecker::ColorPropertyChecker ( char const *css, Property::eType property, ColorValue &target ) noexcept:
     PropertyChecker ( css, property ),
     _target ( target )
 {
@@ -198,7 +198,7 @@ PropertyChecker::Result ColorPropertyChecker::Process ( PropertyParser::Result &
     size_t const l = result._newStream._line;
 
     if ( c == U'#' )
-        return HandleHEXColor ( value.substr ( 1U ), l );
+        return HandleHEXColor ( value.substr ( 1UZ ), l );
 
     if ( auto const res = HandleRGBColor ( value, l ); res == std::nullopt || *res )
         return res;
@@ -217,16 +217,18 @@ PropertyChecker::Result ColorPropertyChecker::Process ( PropertyParser::Result &
 
 PropertyChecker::Result ColorPropertyChecker::HandleHEXColor ( std::u32string_view value, size_t line ) noexcept
 {
-    if ( value.size () == 6U )
+    size_t const count = value.size ();
+
+    if ( count == 6UZ )
         return HandleHEXColor6 ( value, line );
 
-    if ( value.size () == 8U )
+    if ( count == 8UZ )
         return HandleHEXColor8 ( value, line );
 
-    if ( value.size () == 3U )
+    if ( count == 3UZ )
         return HandleHEXColor3 ( value, line );
 
-    if ( value.size () == 4U )
+    if ( count == 4UZ ) [[likely]]
         return HandleHEXColor4 ( value, line );
 
     android_vulkan::LogError ( "pbr::ColorPropertyChecker::HandleHEXColor - %s:%zu: Expected HEX color with "
@@ -240,9 +242,9 @@ PropertyChecker::Result ColorPropertyChecker::HandleHEXColor ( std::u32string_vi
 
 PropertyChecker::Result ColorPropertyChecker::HandleHEXColor3 ( std::u32string_view value, size_t line ) noexcept
 {
-    auto const r = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0U ] ) ) );
-    auto const g = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1U ] ) ) );
-    auto const b = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2U ] ) ) );
+    auto const r = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0UZ ] ) ) );
+    auto const g = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1UZ ] ) ) );
+    auto const b = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2UZ ] ) ) );
 
     bool const c0 = IsHEX ( r );
     bool const c1 = IsHEX ( g );
@@ -265,10 +267,10 @@ PropertyChecker::Result ColorPropertyChecker::HandleHEXColor3 ( std::u32string_v
 
 PropertyChecker::Result ColorPropertyChecker::HandleHEXColor4 ( std::u32string_view value, size_t line ) noexcept
 {
-    auto const r = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0U ] ) ) );
-    auto const g = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1U ] ) ) );
-    auto const b = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2U ] ) ) );
-    auto const a = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 3U ] ) ) );
+    auto const r = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0UZ ] ) ) );
+    auto const g = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1UZ ] ) ) );
+    auto const b = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2UZ ] ) ) );
+    auto const a = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 3UZ ] ) ) );
 
     bool const c0 = IsHEX ( r );
     bool const c1 = IsHEX ( g );
@@ -292,12 +294,12 @@ PropertyChecker::Result ColorPropertyChecker::HandleHEXColor4 ( std::u32string_v
 
 PropertyChecker::Result ColorPropertyChecker::HandleHEXColor6 ( std::u32string_view value, size_t line ) noexcept
 {
-    auto const rH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0U ] ) ) );
-    auto const rL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1U ] ) ) );
-    auto const gH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2U ] ) ) );
-    auto const gL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 3U ] ) ) );
-    auto const bH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 4U ] ) ) );
-    auto const bL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 5U ] ) ) );
+    auto const rH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0UZ ] ) ) );
+    auto const rL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1UZ ] ) ) );
+    auto const gH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2UZ ] ) ) );
+    auto const gL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 3UZ ] ) ) );
+    auto const bH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 4UZ ] ) ) );
+    auto const bL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 5UZ ] ) ) );
 
     bool const c0H = IsHEX ( rH );
     bool const c0L = IsHEX ( rL );
@@ -323,14 +325,14 @@ PropertyChecker::Result ColorPropertyChecker::HandleHEXColor6 ( std::u32string_v
 
 PropertyChecker::Result ColorPropertyChecker::HandleHEXColor8 ( std::u32string_view value, size_t line ) noexcept
 {
-    auto const rH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0U ] ) ) );
-    auto const rL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1U ] ) ) );
-    auto const gH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2U ] ) ) );
-    auto const gL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 3U ] ) ) );
-    auto const bH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 4U ] ) ) );
-    auto const bL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 5U ] ) ) );
-    auto const aH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 6U ] ) ) );
-    auto const aL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 7U ] ) ) );
+    auto const rH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 0UZ ] ) ) );
+    auto const rL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 1UZ ] ) ) );
+    auto const gH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 2UZ ] ) ) );
+    auto const gL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 3UZ ] ) ) );
+    auto const bH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 4UZ ] ) ) );
+    auto const bL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 5UZ ] ) ) );
+    auto const aH = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 6UZ ] ) ) );
+    auto const aL = static_cast<char32_t> ( std::tolower ( static_cast<int> ( value[ 7UZ ] ) ) );
 
     bool const c0H = IsHEX ( rH );
     bool const c0L = IsHEX ( rL );
@@ -733,8 +735,8 @@ ColorPropertyChecker::ParseResult ColorPropertyChecker::ParseParameter ( size_t 
         return std::nullopt;
     }
 
-    char32_t const* v = value.data ();
-    value = value.substr ( 1U );
+    char32_t const *v = value.data ();
+    value = value.substr ( 1UZ );
 
     auto const begin = value.cbegin ();
     auto const end = value.cend ();
@@ -765,7 +767,7 @@ ColorPropertyChecker::ParseResult ColorPropertyChecker::ParseParameter ( size_t 
     {
         return ParseInfo
         {
-            ._value = std::u32string_view ( v, idx + 1U ),
+            ._value = std::u32string_view ( v, idx + 1UZ ),
             ._tail = value
         };
     }

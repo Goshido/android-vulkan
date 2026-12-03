@@ -15,7 +15,7 @@ void PCMStreamer::OnDecompress () noexcept
 
 bool PCMStreamer::Reset () noexcept
 {
-    _offset = 0U;
+    _offset = 0UZ;
     return true;
 }
 
@@ -41,7 +41,7 @@ bool PCMStreamer::SetSoundAsset ( SoundStorage &soundStorage,
     if ( result == std::nullopt || !IsFormatSupported ( file, *result ) )
         return false;
 
-    _offset = 0U;
+    _offset = 0UZ;
 
     bool const isStereo = result->_channelCount > 1U;
     constexpr ReadHandler const readHandlers[] = { &PCMStreamer::HandleMono, &PCMStreamer::HandleStereo };
@@ -60,7 +60,7 @@ bool PCMStreamer::SetSoundAsset ( SoundStorage &soundStorage,
 }
 
 void PCMStreamer::HandleNonLooped ( std::span<PCMType> buffer,
-    PCMType const* /*pcm*/,
+    PCMType const */*pcm*/,
     Consume consume,
     Gain /*leftGain*/,
     Gain /*rightGain*/
@@ -70,7 +70,7 @@ void PCMStreamer::HandleNonLooped ( std::span<PCMType> buffer,
     size_t const rest = bufferSamples - consume._bufferSampleCount;
     _offset += consume._pcmSampleCount;
 
-    if ( rest > 0U )
+    if ( rest > 0UZ )
     {
         std::memset ( buffer.data () + ( bufferSamples - rest ), 0, rest * sizeof ( PCMType ) );
         return;
@@ -79,7 +79,7 @@ void PCMStreamer::HandleNonLooped ( std::span<PCMType> buffer,
     if ( _offset < _sampleCount )
         return;
 
-    _offset = 0U;
+    _offset = 0UZ;
 
     if ( consume._lastPCMBuffer )
     {
@@ -97,7 +97,7 @@ PCMStreamer::PCMStreamer ( SoundEmitter &soundEmitter, OnStopRequest callback, b
 
 bool PCMStreamer::IsFormatSupported ( std::string_view const file, Info const &info ) noexcept
 {
-    if ( info._sampleRate != static_cast<int32_t> ( SoundMixer::GetSampleRate () ) )
+    if ( info._sampleRate != static_cast<int32_t> ( SoundMixer::GetSampleRate () ) ) [[unlikely]]
     {
         LogError ( "PCMStreamer::IsFormatSupported - Unsupported %" PRIu32 " sample rate. Please re-encode sound as "
                 "16 bit mono|stereo signed with %" PRIi32 " sample rate. File: %s",
@@ -109,7 +109,7 @@ bool PCMStreamer::IsFormatSupported ( std::string_view const file, Info const &i
         return false;
     }
 
-    if ( info._channelCount == 0U | info._channelCount > 2U )
+    if ( info._channelCount == UINT8_C ( 0 ) | info._channelCount > UINT8_C ( 2 ) ) [[unlikely]]
     {
         LogError ( "PCMStreamer::IsFormatSupported - Unsupported %hhu channel count. Please re-encode sound as "
             "16 bit mono|stereo signed. File: %s",
@@ -120,7 +120,7 @@ bool PCMStreamer::IsFormatSupported ( std::string_view const file, Info const &i
         return false;
     }
 
-    if ( info._channelCount == 1U & info._bytesPerChannelSample != 2U )
+    if ( info._channelCount == UINT8_C ( 1 ) & info._bytesPerChannelSample != UINT8_C ( 2 ) ) [[unlikely]]
     {
         LogError ( "PCMStreamer::IsFormatSupported - %u bits mono sound is not supported. Please re-encode sound as "
             "signed 16 bits mono. File: %s",
@@ -131,7 +131,7 @@ bool PCMStreamer::IsFormatSupported ( std::string_view const file, Info const &i
         return false;
     }
 
-    if ( info._channelCount == 2U & info._bytesPerChannelSample != 2U )
+    if ( info._channelCount == UINT8_C ( 2 ) & info._bytesPerChannelSample != UINT8_C ( 2 ) ) [[unlikely]]
     {
         LogError ( "PCMStreamer::IsFormatSupported - %u bits stereo sound is not supported. Please re-encode sound as "
             "signed 16 bits stereo. File: %s",
@@ -142,7 +142,10 @@ bool PCMStreamer::IsFormatSupported ( std::string_view const file, Info const &i
         return false;
     }
 
-    if ( ( info._channelCount == 1U | info._channelCount == 2U ) & ( info._bytesPerChannelSample == 2U ) )
+    bool const check = ( info._channelCount == UINT8_C ( 1 ) | info._channelCount == UINT8_C ( 2 ) ) &
+        ( info._bytesPerChannelSample == UINT8_C ( 2 ) );
+
+    if ( check ) [[likely]]
         return true;
 
     constexpr char const format[] =

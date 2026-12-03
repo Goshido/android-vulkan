@@ -45,7 +45,7 @@ std::optional<HTML5Tag> HTML5Tag::Parse ( std::string_view string ) noexcept
     return HTML5Tag ( i->second );
 }
 
-char const* HTML5Tag::ToString () const noexcept
+char const *HTML5Tag::ToString () const noexcept
 {
     return _names.find ( _tag )->second.data ();
 }

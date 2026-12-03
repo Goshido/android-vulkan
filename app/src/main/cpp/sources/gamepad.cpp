@@ -10,7 +10,7 @@ Gamepad &Gamepad::GetInstance () noexcept
     return gamepad;
 }
 
-void Gamepad::BindKey ( void* context, KeyHandler handler, eGamepadKey key, eButtonState state ) noexcept
+void Gamepad::BindKey ( void *context, KeyHandler handler, eGamepadKey key, eButtonState state ) noexcept
 {
     std::lock_guard const lock ( _mutex );
 
@@ -66,7 +66,7 @@ void Gamepad::UnbindKey ( eGamepadKey key, eButtonState state ) noexcept
     }
 }
 
-void Gamepad::BindLeftStick ( void* context, StickHandler handler ) noexcept
+void Gamepad::BindLeftStick ( void *context, StickHandler handler ) noexcept
 {
     std::lock_guard const lock ( _mutex );
     _leftStick._context = context;
@@ -80,7 +80,7 @@ void Gamepad::UnbindLeftStick () noexcept
     _leftStick._handler = nullptr;
 }
 
-void Gamepad::BindRightStick ( void* context, StickHandler handler ) noexcept
+void Gamepad::BindRightStick ( void *context, StickHandler handler ) noexcept
 {
     std::lock_guard const lock ( _mutex );
     _rightStick._context = context;
@@ -94,7 +94,7 @@ void Gamepad::UnbindRightStick () noexcept
     _rightStick._handler = nullptr;
 }
 
-[[maybe_unused]] void Gamepad::BindLeftTrigger ( void* context, TriggerHandler handler ) noexcept
+[[maybe_unused]] void Gamepad::BindLeftTrigger ( void *context, TriggerHandler handler ) noexcept
 {
     std::lock_guard const lock ( _mutex );
     _leftTrigger._context = context;
@@ -108,7 +108,7 @@ void Gamepad::UnbindRightStick () noexcept
     _leftTrigger._handler = nullptr;
 }
 
-void Gamepad::BindRightTrigger ( void* context, TriggerHandler handler ) noexcept
+void Gamepad::BindRightTrigger ( void *context, TriggerHandler handler ) noexcept
 {
     std::lock_guard const lock ( _mutex );
     _rightTrigger._context = context;

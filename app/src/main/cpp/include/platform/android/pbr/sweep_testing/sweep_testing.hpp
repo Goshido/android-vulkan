@@ -21,8 +21,8 @@ class SweepTesting final : public android_vulkan::Game
         };
 
     private:
-        constexpr static size_t                         GRID_X = 4U;
-        constexpr static size_t                         GRID_Z = 4U;
+        constexpr static size_t                         GRID_X = 4UZ;
+        constexpr static size_t                         GRID_Z = 4UZ;
 
         std::array<ActorBody, GRID_X * GRID_Z>          _bodies {};
         Camera                                          _camera {};
@@ -65,7 +65,7 @@ class SweepTesting final : public android_vulkan::Game
         [[nodiscard]] bool CreateScene ( android_vulkan::Renderer &renderer ) noexcept;
         void DoSweepTest () noexcept;
 
-        static void OnSwitchControls ( void* context ) noexcept;
+        static void OnSwitchControls ( void *context ) noexcept;
 };
 
 } // namespace pbr::sweep_testing

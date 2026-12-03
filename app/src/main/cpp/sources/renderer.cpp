@@ -17,13 +17,13 @@ constexpr char const INDENT_1[] = "    ";
 constexpr char const INDENT_2[] = "        ";
 constexpr char const INDENT_3[] = "            ";
 
-constexpr char const* UNKNOWN_RESULT = "UNKNOWN";
+constexpr char const *UNKNOWN_RESULT = "UNKNOWN";
 
-constexpr auto ANTISPAM_DELAY = std::chrono::milliseconds ( 1U );
+constexpr auto ANTISPAM_DELAY = std::chrono::milliseconds ( 1UZ );
 
 //----------------------------------------------------------------------------------------------------------------------
 
-constexpr std::pair<uint32_t, char const*> const g_vkCompositeAlphaFlagBitsKHRMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkCompositeAlphaFlagBitsKHRMapper[] =
 {
     { static_cast<uint32_t> ( VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR ), "VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR" },
     { static_cast<uint32_t> ( VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR ), "VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR" },
@@ -39,7 +39,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkCompositeAlphaFlagBitsKHRMa
     }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkFormatFeatureFlagBitsMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkFormatFeatureFlagBitsMapper[] =
 {
     { static_cast<uint32_t> ( VK_FORMAT_FEATURE_BLIT_DST_BIT ), "VK_FORMAT_FEATURE_BLIT_DST_BIT" },
     { static_cast<uint32_t> ( VK_FORMAT_FEATURE_BLIT_SRC_BIT ), "VK_FORMAT_FEATURE_BLIT_SRC_BIT" },
@@ -140,13 +140,13 @@ constexpr std::pair<uint32_t, char const*> const g_vkFormatFeatureFlagBitsMapper
     { static_cast<uint32_t> ( VK_FORMAT_FEATURE_VERTEX_BUFFER_BIT ), "VK_FORMAT_FEATURE_VERTEX_BUFFER_BIT" }
 };
 
-constexpr std::pair<uint32_t, char const*> g_vkMemoryHeapFlagBitsMapper[] =
+constexpr std::pair<uint32_t, char const *> g_vkMemoryHeapFlagBitsMapper[] =
 {
     { static_cast<uint32_t> ( VK_MEMORY_HEAP_DEVICE_LOCAL_BIT ), "VK_MEMORY_HEAP_DEVICE_LOCAL_BIT" },
     { static_cast<uint32_t> ( VK_MEMORY_HEAP_MULTI_INSTANCE_BIT ), "VK_MEMORY_HEAP_MULTI_INSTANCE_BIT" }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkMemoryPropertyFlagBitsMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkMemoryPropertyFlagBitsMapper[] =
 {
     { static_cast<uint32_t> ( VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT ), "VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT" },
     { static_cast<uint32_t> ( VK_MEMORY_PROPERTY_HOST_CACHED_BIT ), "VK_MEMORY_PROPERTY_HOST_CACHED_BIT" },
@@ -166,7 +166,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkMemoryPropertyFlagBitsMappe
     }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkImageUsageFlagBitsMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkImageUsageFlagBitsMapper[] =
 {
     { static_cast<uint32_t> ( VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT ), "VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT" },
     { static_cast<uint32_t> ( VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT ), "VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT" },
@@ -188,7 +188,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkImageUsageFlagBitsMapper[] 
     }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkSampleCountFlagMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkSampleCountFlagMapper[] =
 {
     { static_cast<uint32_t> ( VK_SAMPLE_COUNT_1_BIT ), "VK_SAMPLE_COUNT_1_BIT" },
     { static_cast<uint32_t> ( VK_SAMPLE_COUNT_2_BIT ), "VK_SAMPLE_COUNT_2_BIT" },
@@ -199,7 +199,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkSampleCountFlagMapper[] =
     { static_cast<uint32_t> ( VK_SAMPLE_COUNT_64_BIT ), "VK_SAMPLE_COUNT_64_BIT" }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkQueueFlagMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkQueueFlagMapper[] =
 {
     { static_cast<uint32_t> ( VK_QUEUE_COMPUTE_BIT ), "VK_QUEUE_COMPUTE_BIT" },
     { static_cast<uint32_t> ( VK_QUEUE_GRAPHICS_BIT ), "VK_QUEUE_GRAPHICS_BIT" },
@@ -208,7 +208,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkQueueFlagMapper[] =
     { static_cast<uint32_t> ( VK_QUEUE_TRANSFER_BIT ), "VK_QUEUE_TRANSFER_BIT" }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkSurfaceTransformFlagBitsKHRMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkSurfaceTransformFlagBitsKHRMapper[] =
 {
     { VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR, "VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR" },
     { VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR, "VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR" },
@@ -234,7 +234,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkSurfaceTransformFlagBitsKHR
 };
 
 // Kung-Fu: used in Renderer::PrintPhysicalDeviceGroupInfo to print physical device features.
-std::unordered_map<size_t, char const*> g_vkFeatureMap =
+std::unordered_map<size_t, char const *> g_vkFeatureMap =
 {
     { offsetof ( VkPhysicalDeviceFeatures, alphaToOne ), "alphaToOne" },
     { offsetof ( VkPhysicalDeviceFeatures, depthBiasClamp ), "depthBiasClamp" },
@@ -353,7 +353,7 @@ std::unordered_set<uint32_t> g_validationFilter =
     // [2024/02/19] Yeah. I'm pretty aware about that. Thank you.
     0x675DC32EU,
 
-    // Using debug builds of the validation layers *will* adversely affect performance.
+    // Using debug builds of the validation layers will adversely affect performance.
     // [2025/01/30] Yeah. I'm pretty aware about that. Thank you.
     0x6CDE89AEU,
 
@@ -369,7 +369,7 @@ std::unordered_set<uint32_t> g_validationFilter =
     0x86FE6721U
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkDebugUtilsMessageSeverityFlagBitsEXTMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkDebugUtilsMessageSeverityFlagBitsEXTMapper[] =
 {
     { VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT, "Verbose" },
     { VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT, "Info" },
@@ -377,7 +377,7 @@ constexpr std::pair<uint32_t, char const*> const g_vkDebugUtilsMessageSeverityFl
     { VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT, "Error" }
 };
 
-constexpr std::pair<uint32_t, char const*> const g_vkDebugUtilsMessageTypeFlagBitsEXTMapper[] =
+constexpr std::pair<uint32_t, char const *> const g_vkDebugUtilsMessageTypeFlagBitsEXTMapper[] =
 {
     { VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT, "General" },
     { VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT, "Validation" },
@@ -403,7 +403,7 @@ constexpr VkDebugUtilsMessengerCreateInfoEXT g_debugUtilsMessengerCreateInfo
 
 #endif // AV_ENABLE_VVL
 
-std::map<VkColorSpaceKHR, char const*> const g_vkColorSpaceMap =
+std::map<VkColorSpaceKHR, char const *> const g_vkColorSpaceMap =
 {
     { VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT, "VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT" },
     { VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT, "VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT" },
@@ -423,7 +423,7 @@ std::map<VkColorSpaceKHR, char const*> const g_vkColorSpaceMap =
     { VK_COLOR_SPACE_SRGB_NONLINEAR_KHR, "VK_COLOR_SPACE_SRGB_NONLINEAR_KHR" }
 };
 
-std::map<VkCompositeAlphaFlagBitsKHR, char const*> const g_vkCompositeAlphaMap =
+std::map<VkCompositeAlphaFlagBitsKHR, char const *> const g_vkCompositeAlphaMap =
 {
     { VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR, "VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR" },
     { VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR, "VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR" },
@@ -431,7 +431,7 @@ std::map<VkCompositeAlphaFlagBitsKHR, char const*> const g_vkCompositeAlphaMap =
     { VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR, "VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR" }
 };
 
-std::map<VkFormat, char const*> const g_vkFormatMap =
+std::map<VkFormat, char const *> const g_vkFormatMap =
 {
     { VK_FORMAT_A1R5G5B5_UNORM_PACK16, "VK_FORMAT_A1R5G5B5_UNORM_PACK16" },
     { VK_FORMAT_A2B10G10R10_SINT_PACK32, "VK_FORMAT_A2B10G10R10_SINT_PACK32" },
@@ -676,7 +676,7 @@ std::map<VkFormat, char const*> const g_vkFormatMap =
     { VK_FORMAT_X8_D24_UNORM_PACK32, "VK_FORMAT_X8_D24_UNORM_PACK32" }
 };
 
-std::map<VkPhysicalDeviceType, char const*> const g_vkPhysicalDeviceTypeMap =
+std::map<VkPhysicalDeviceType, char const *> const g_vkPhysicalDeviceTypeMap =
 {
     { VK_PHYSICAL_DEVICE_TYPE_CPU, "VK_PHYSICAL_DEVICE_TYPE_CPU" },
     { VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, "VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU" },
@@ -685,7 +685,7 @@ std::map<VkPhysicalDeviceType, char const*> const g_vkPhysicalDeviceTypeMap =
     { VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU, "VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU" }
 };
 
-std::map<VkPresentModeKHR, char const*> const g_vkPresentModeMap =
+std::map<VkPresentModeKHR, char const *> const g_vkPresentModeMap =
 {
     { VK_PRESENT_MODE_FIFO_KHR, "VK_PRESENT_MODE_FIFO_KHR" },
     { VK_PRESENT_MODE_FIFO_RELAXED_KHR, "VK_PRESENT_MODE_FIFO_RELAXED_KHR" },
@@ -695,7 +695,7 @@ std::map<VkPresentModeKHR, char const*> const g_vkPresentModeMap =
     { VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR, "VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR" }
 };
 
-std::map<VkResult, char const*> const g_vkResultMap =
+std::map<VkResult, char const *> const g_vkResultMap =
 {
     { VK_ERROR_DEVICE_LOST, "VK_ERROR_DEVICE_LOST" },
     { VK_ERROR_EXTENSION_NOT_PRESENT, "VK_ERROR_EXTENSION_NOT_PRESENT" },
@@ -718,7 +718,7 @@ std::map<VkResult, char const*> const g_vkResultMap =
     { VK_SUBOPTIMAL_KHR, "VK_SUBOPTIMAL_KHR" }
 };
 
-std::map<VkSurfaceTransformFlagsKHR, char const*> const g_vkSurfaceTransformMap =
+std::map<VkSurfaceTransformFlagsKHR, char const *> const g_vkSurfaceTransformMap =
 {
     { VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR, "VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR" },
 
@@ -1015,7 +1015,7 @@ bool Renderer::OnCreateDevice ( std::string_view const &userGPU, bool initLogs )
         LogInfo ( "Renderer::OnCreateDevice - Vulkan physical devices detected: %u.", physicalDeviceCount );
 
     std::vector<VkPhysicalDevice> physicalDevices ( static_cast<size_t> ( physicalDeviceCount ) );
-    VkPhysicalDevice* deviceList = physicalDevices.data ();
+    VkPhysicalDevice *deviceList = physicalDevices.data ();
 
     result = CheckVkResult ( vkEnumeratePhysicalDevices ( _instance, &physicalDeviceCount, deviceList ),
         "Renderer::OnCreateDevice",
@@ -1051,7 +1051,7 @@ bool Renderer::OnCreateDevice ( std::string_view const &userGPU, bool initLogs )
         LogInfo ( "Renderer::OnCreateDevice - Vulkan physical devices groups detected: %u.", physicalDeviceGroupCount );
 
     _physicalDeviceGroups.resize ( static_cast<size_t> ( physicalDeviceGroupCount ) );
-    VkPhysicalDeviceGroupProperties* groupProps = _physicalDeviceGroups.data ();
+    VkPhysicalDeviceGroupProperties *groupProps = _physicalDeviceGroups.data ();
 
     for ( auto &item : _physicalDeviceGroups )
         item.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES;
@@ -1119,7 +1119,7 @@ bool Renderer::TryAllocateMemory ( VkDeviceMemory &memory,
     VkDeviceSize &offset,
     VkMemoryRequirements const &requirements,
     VkMemoryPropertyFlags memoryProperties,
-    char const* errorMessage
+    char const *errorMessage
 ) noexcept
 {
     if ( _memoryAllocator.TryAllocateMemory ( memory, offset, _device, requirements, memoryProperties ) ) [[likely]]
@@ -1134,11 +1134,11 @@ void Renderer::FreeMemory ( VkDeviceMemory memory, VkDeviceSize offset ) noexcep
     _memoryAllocator.FreeMemory ( _device, memory, offset );
 }
 
-bool Renderer::MapMemory ( void* &ptr,
+bool Renderer::MapMemory ( void *&ptr,
     VkDeviceMemory memory,
     VkDeviceSize offset,
-    char const* from,
-    char const* message
+    char const *from,
+    char const *message
 ) noexcept
 {
     return _memoryAllocator.MapMemory ( ptr, _device, memory, offset, from, message );
@@ -1150,7 +1150,7 @@ void Renderer::UnmapMemory ( VkDeviceMemory memory ) noexcept
 }
 
 bool Renderer::CheckExtensionCommon ( std::set<std::string> const &allExtensions,
-    char const* extension,
+    char const *extension,
     bool initLogs
 ) noexcept
 {
@@ -1171,7 +1171,7 @@ bool Renderer::CheckExtensionCommon ( std::set<std::string> const &allExtensions
     return false;
 }
 
-bool Renderer::CheckVkResult ( VkResult result, char const* from, char const* message ) noexcept
+bool Renderer::CheckVkResult ( VkResult result, char const *from, char const *message ) noexcept
 {
     if ( result == VK_SUCCESS ) [[likely]]
         return true;
@@ -1210,7 +1210,7 @@ VkImageAspectFlags Renderer::ResolveImageViewAspect ( VkFormat format ) noexcept
     return findResult == mapper.cend () ? VK_IMAGE_ASPECT_COLOR_BIT : findResult->second;
 }
 
-char const* Renderer::ResolveVkFormat ( VkFormat format ) noexcept
+char const *Renderer::ResolveVkFormat ( VkFormat format ) noexcept
 {
     auto const findResult = g_vkFormatMap.find ( format );
     return findResult == g_vkFormatMap.cend () ? UNKNOWN_RESULT : findResult->second;
@@ -1220,8 +1220,8 @@ char const* Renderer::ResolveVkFormat ( VkFormat format ) noexcept
 
 VkBool32 VKAPI_PTR Renderer::OnVulkanDebugUtils ( VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
     VkDebugUtilsMessageTypeFlagsEXT messageTypes,
-    VkDebugUtilsMessengerCallbackDataEXT const* pCallbackData,
-    void* /*pUserData*/
+    VkDebugUtilsMessengerCallbackDataEXT const *pCallbackData,
+    void */*pUserData*/
 )
 {
     auto const id = static_cast<uint32_t> ( pCallbackData->messageIdNumber );
@@ -1231,8 +1231,8 @@ VkBool32 VKAPI_PTR Renderer::OnVulkanDebugUtils ( VkDebugUtilsMessageSeverityFla
 
     constexpr auto encodeObjects = [] ( std::string &dst,
         uint32_t count,
-        VkDebugUtilsObjectNameInfoEXT const* objects
-    ) noexcept -> char const* {
+        VkDebugUtilsObjectNameInfoEXT const *objects
+    ) noexcept -> char const * {
         if ( !count )
             return "N/A";
 
@@ -1250,8 +1250,8 @@ VkBool32 VKAPI_PTR Renderer::OnVulkanDebugUtils ( VkDebugUtilsMessageSeverityFla
 
     constexpr auto encodeLabel = [] ( std::string &dst,
         uint32_t count,
-        VkDebugUtilsLabelEXT const* labels
-    ) noexcept -> char const* {
+        VkDebugUtilsLabelEXT const *labels
+    ) noexcept -> char const * {
         if ( !count )
             return "N/A";
 
@@ -1274,8 +1274,8 @@ VkBool32 VKAPI_PTR Renderer::OnVulkanDebugUtils ( VkDebugUtilsMessageSeverityFla
     std::string const severity = StringifyVkFlags ( messageSeverity, g_vkDebugUtilsMessageSeverityFlagBitsEXTMapper );
     std::string const type = StringifyVkFlags ( messageTypes, g_vkDebugUtilsMessageTypeFlagBitsEXTMapper );
 
-    constexpr auto prettyMessage = [] ( char const* message ) noexcept -> char const* {
-        char const* cases[] = { message, "N/A" };
+    constexpr auto prettyMessage = [] ( char const *message ) noexcept -> char const * {
+        char const *cases[] = { message, "N/A" };
         return cases[ static_cast<size_t> ( message == nullptr ) ];
     };
 
@@ -1318,7 +1318,7 @@ bool Renderer::CheckRequiredFormats () noexcept
     if ( _initLogs )
         LogInfo ( "Renderer::CheckRequiredFormats - Checking required formats..." );
 
-    std::vector<char const*> unsupportedFormats {};
+    std::vector<char const *> unsupportedFormats {};
 
     for ( auto const &[format, name] : GetRequiredFormats () )
     {
@@ -1357,7 +1357,7 @@ bool Renderer::CheckRequiredFormats () noexcept
 
     if ( _initLogs )
     {
-        for ( char const* format : unsupportedFormats )
+        for ( char const *format : unsupportedFormats )
         {
             LogError ( "%sFAIL: %s", INDENT_1, format );
         }
@@ -1371,11 +1371,11 @@ bool Renderer::CheckRequiredFormats () noexcept
 bool Renderer::DeployDebugFeatures () noexcept
 {
     vkCreateDebugUtilsMessengerEXT = reinterpret_cast<PFN_vkCreateDebugUtilsMessengerEXT> (
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( _instance, "vkCreateDebugUtilsMessengerEXT" ) )
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( _instance, "vkCreateDebugUtilsMessengerEXT" ) )
     );
 
     vkDestroyDebugUtilsMessengerEXT = reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT> (
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( _instance, "vkDestroyDebugUtilsMessengerEXT" ) )
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( _instance, "vkDestroyDebugUtilsMessengerEXT" ) )
     );
 
     AV_ASSERT ( vkCreateDebugUtilsMessengerEXT )
@@ -1457,7 +1457,7 @@ bool Renderer::DeployDevice ( std::string_view const &userGPU ) noexcept
     }
 
     VkPhysicalDeviceFeatures2 const physicalDeviceFeatures = GetRequiredPhysicalDeviceFeatures ();
-    std::span<char const* const> const extensions = GetDeviceExtensions ();
+    std::span<char const *const> const extensions = GetDeviceExtensions ();
 
     VkDeviceCreateInfo const deviceCreateInfo
     {
@@ -1580,7 +1580,7 @@ bool Renderer::DeployInstance () noexcept
 
 #endif // AV_ENABLE_VVL
 
-    std::span<char const* const> extensions = GetInstanceExtensions ();
+    std::span<char const *const> extensions = GetInstanceExtensions ();
     instanceCreateInfo.enabledExtensionCount = static_cast<uint32_t> ( extensions.size () );
     instanceCreateInfo.ppEnabledExtensionNames = extensions.data ();
 
@@ -1671,7 +1671,7 @@ bool Renderer::DeploySurface ( WindowHandle nativeWindow ) noexcept
     }
 
     _surfaceFormats.resize ( static_cast<size_t> ( formatCount ) );
-    VkSurfaceFormatKHR* formatList = _surfaceFormats.data ();
+    VkSurfaceFormatKHR *formatList = _surfaceFormats.data ();
 
     result = CheckVkResult (
         vkGetPhysicalDeviceSurfaceFormatsKHR ( _physicalDevice, _surface, &formatCount, formatList ),
@@ -1863,7 +1863,7 @@ bool Renderer::CollectPhysicalDeviceExtensionInfo ( VkPhysicalDevice physicalDev
     }
 
     std::vector<VkExtensionProperties> extensions ( static_cast<size_t> ( extensionCount ) );
-    VkExtensionProperties* extensionList = extensions.data ();
+    VkExtensionProperties *extensionList = extensions.data ();
 
     bool const result = CheckVkResult (
         vkEnumerateDeviceExtensionProperties ( physicalDevice,
@@ -1922,8 +1922,8 @@ void Renderer::CollectPhysicalDeviceFeatureInfo ( VkPhysicalDevice physicalDevic
 
     for ( auto const &probe : g_vkFeatureMap )
     {
-        auto const enable = *reinterpret_cast<VkBool32 const*> (
-            reinterpret_cast<uint8_t const*> ( &features._features ) + probe.first
+        auto const enable = *reinterpret_cast<VkBool32 const *> (
+            reinterpret_cast<uint8_t const *> ( &features._features ) + probe.first
         );
 
         if ( enable )
@@ -1983,7 +1983,7 @@ bool Renderer::CollectPhysicalDeviceInfo ( uint32_t deviceIndex, VkPhysicalDevic
     }
 
     std::vector<VkQueueFamilyProperties> queueFamilyProps ( static_cast<size_t> ( queueFamilyCount ) );
-    VkQueueFamilyProperties* queueFamilyPropList = queueFamilyProps.data ();
+    VkQueueFamilyProperties *queueFamilyPropList = queueFamilyProps.data ();
     vkGetPhysicalDeviceQueueFamilyProperties ( physicalDevice, &queueFamilyCount, queueFamilyPropList );
 
     auto &info = _physicalDeviceInfo[ physicalDevice ];
@@ -2080,7 +2080,7 @@ bool Renderer::SelectTargetPresentMode ( VkPresentModeKHR &targetPresentMode, bo
         return false;
 
     std::vector<VkPresentModeKHR> modes ( static_cast<size_t> ( modeCount ) );
-    VkPresentModeKHR* modeList = modes.data ();
+    VkPresentModeKHR *modeList = modes.data ();
     vkGetPhysicalDeviceSurfacePresentModesKHR ( _physicalDevice, _surface, &modeCount, modeList );
     targetPresentMode = VK_PRESENT_MODE_FIFO_KHR;
 
@@ -2115,7 +2115,7 @@ bool Renderer::SelectTargetPresentMode ( VkPresentModeKHR &targetPresentMode, bo
 
 bool Renderer::SelectTargetSurfaceFormat ( VkColorSpaceKHR &targetColorSpace ) noexcept
 {
-    if ( _surfaceFormats.size () == 1U && _surfaceFormats.front ().format == VK_FORMAT_UNDEFINED )
+    if ( _surfaceFormats.size () == 1UZ && _surfaceFormats.front ().format == VK_FORMAT_UNDEFINED )
     {
         LogError ( "Renderer::SelectTargetSurfaceFormat - Can't select format." );
         return false;
@@ -2135,7 +2135,7 @@ bool Renderer::SelectTargetSurfaceFormat ( VkColorSpaceKHR &targetColorSpace ) n
             continue;
 
         _surfaceFormat = format;
-        targetColorSpace = _surfaceFormats[ 0U ].colorSpace;
+        targetColorSpace = _surfaceFormats[ 0UZ ].colorSpace;
         isFound = true;
         break;
     }
@@ -2144,11 +2144,11 @@ bool Renderer::SelectTargetSurfaceFormat ( VkColorSpaceKHR &targetColorSpace ) n
         return false;
 
     auto const check = [ & ] ( VkFormat &dst,
-        VkFormat const* options,
+        VkFormat const *options,
         size_t count,
-        char const* type
+        char const *type
     ) noexcept -> bool {
-        for ( size_t i = 0U; i < count; ++i )
+        for ( size_t i = 0UZ; i < count; ++i )
         {
             VkFormat const format = options[ i ];
 
@@ -2213,7 +2213,7 @@ bool Renderer::SelectTargetSurfaceFormat ( VkColorSpaceKHR &targetColorSpace ) n
     return true;
 }
 
-bool Renderer::CheckFeature ( VkBool32 feature, char const* name, bool initLogs ) noexcept
+bool Renderer::CheckFeature ( VkBool32 feature, char const *name, bool initLogs ) noexcept
 {
     bool const present = feature == VK_TRUE;
 
@@ -2246,7 +2246,7 @@ bool Renderer::PrintCoreExtensions () noexcept
     LogInfo ( "Renderer::PrintCoreExtensions - Instance core extensions detected: %u.", extensionCount );
 
     std::vector<VkExtensionProperties> extensions ( static_cast<size_t> ( extensionCount ) );
-    VkExtensionProperties* extensionList = extensions.data ();
+    VkExtensionProperties *extensionList = extensions.data ();
 
     bool const result = CheckVkResult (
         vkEnumerateInstanceExtensionProperties ( nullptr, &extensionCount, extensionList ),
@@ -2263,17 +2263,17 @@ bool Renderer::PrintCoreExtensions () noexcept
     return true;
 }
 
-void Renderer::PrintFloatProp ( char const* indent, char const* name, float value ) noexcept
+void Renderer::PrintFloatProp ( char const *indent, char const *name, float value ) noexcept
 {
     LogInfo ( "%s%s: %g", indent, name, value );
 }
 
-void Renderer::PrintFloatVec2Prop ( char const* indent, char const* name, float const *value ) noexcept
+void Renderer::PrintFloatVec2Prop ( char const *indent, char const *name, float const *value ) noexcept
 {
     LogInfo ( "%s%s: %g, %g", indent, name, value[ 0U ], value[ 1U ] );
 }
 
-void Renderer::PrintINT32Prop ( char const* indent, char const* name, int32_t value ) noexcept
+void Renderer::PrintINT32Prop ( char const *indent, char const *name, int32_t value ) noexcept
 {
     LogInfo ( "%s%s: %i", indent, name, value );
 }
@@ -2292,7 +2292,7 @@ bool Renderer::PrintInstanceLayerInfo () noexcept
     LogInfo ( ">>> Instance layers detected: %u.", layerCount );
 
     std::vector<VkLayerProperties> layers ( static_cast<size_t> ( layerCount ) );
-    VkLayerProperties* layerList = layers.data ();
+    VkLayerProperties *layerList = layers.data ();
 
     bool const result = CheckVkResult ( vkEnumerateInstanceLayerProperties ( &layerCount, layerList ),
         "Renderer::PrintCoreExtensions",
@@ -2321,22 +2321,22 @@ void Renderer::PrintPhysicalDeviceCommonProps ( VkPhysicalDeviceProperties const
 
     LogInfo ( "%spipelineCacheUUID: {%x%x%x%x-%x%x-%x%x-%x%x-%x%x%x%x%x%x}",
         INDENT_1,
-        props.pipelineCacheUUID[ 0U ],
-        props.pipelineCacheUUID[ 1U ],
-        props.pipelineCacheUUID[ 2U ],
-        props.pipelineCacheUUID[ 3U ],
-        props.pipelineCacheUUID[ 4U ],
-        props.pipelineCacheUUID[ 5U ],
-        props.pipelineCacheUUID[ 6U ],
-        props.pipelineCacheUUID[ 7U ],
-        props.pipelineCacheUUID[ 8U ],
-        props.pipelineCacheUUID[ 9U ],
-        props.pipelineCacheUUID[ 10U ],
-        props.pipelineCacheUUID[ 11U ],
-        props.pipelineCacheUUID[ 12U ],
-        props.pipelineCacheUUID[ 13U ],
-        props.pipelineCacheUUID[ 14U ],
-        props.pipelineCacheUUID[ 15U ]
+        props.pipelineCacheUUID[ 0UZ ],
+        props.pipelineCacheUUID[ 1UZ ],
+        props.pipelineCacheUUID[ 2UZ ],
+        props.pipelineCacheUUID[ 3UZ ],
+        props.pipelineCacheUUID[ 4UZ ],
+        props.pipelineCacheUUID[ 5UZ ],
+        props.pipelineCacheUUID[ 6UZ ],
+        props.pipelineCacheUUID[ 7UZ ],
+        props.pipelineCacheUUID[ 8UZ ],
+        props.pipelineCacheUUID[ 9UZ ],
+        props.pipelineCacheUUID[ 10UZ ],
+        props.pipelineCacheUUID[ 11UZ ],
+        props.pipelineCacheUUID[ 12UZ ],
+        props.pipelineCacheUUID[ 13UZ ],
+        props.pipelineCacheUUID[ 14UZ ],
+        props.pipelineCacheUUID[ 15UZ ]
     );
 }
 
@@ -2365,7 +2365,7 @@ bool Renderer::PrintPhysicalDeviceLayerInfo ( VkPhysicalDevice physicalDevice ) 
         return true;
 
     std::vector<VkLayerProperties> layers ( static_cast<size_t> ( layerCount ) );
-    VkLayerProperties* layerList = layers.data ();
+    VkLayerProperties *layerList = layers.data ();
 
     bool const result = CheckVkResult ( vkEnumerateDeviceLayerProperties ( physicalDevice, &layerCount, layerList ),
         "Renderer::PrintPhysicalDeviceLayerInfo",
@@ -2647,39 +2647,39 @@ void Renderer::PrintPhysicalDeviceQueueFamilyInfo ( uint32_t queueFamilyIndex,
     PrintVkExtent3DProp ( INDENT_2, "minImageTransferGranularity", props.minImageTransferGranularity );
 }
 
-void Renderer::PrintUINT32Prop ( char const* indent, char const* name, uint32_t value ) noexcept
+void Renderer::PrintUINT32Prop ( char const *indent, char const *name, uint32_t value ) noexcept
 {
     LogInfo ( "%s%s: %u", indent, name, value );
 }
 
-void Renderer::PrintUINT32Vec2Prop ( char const* indent, char const* name, uint32_t const *value ) noexcept
+void Renderer::PrintUINT32Vec2Prop ( char const *indent, char const *name, uint32_t const *value ) noexcept
 {
     LogInfo ( "%s%s: %u, %u", indent, name, value[ 0U ], value[ 1U ] );
 }
 
-void Renderer::PrintUINT32Vec3Prop ( char const* indent, char const* name, uint32_t const *value ) noexcept
+void Renderer::PrintUINT32Vec3Prop ( char const *indent, char const *name, uint32_t const *value ) noexcept
 {
     LogInfo ( "%s%s: %u, %u, %u", indent, name, value[ 0U ], value[ 1U ], value[ 2U ] );
 }
 
-void Renderer::PrintUTF8Prop ( char const* indent, char const* name, char const* value ) noexcept
+void Renderer::PrintUTF8Prop ( char const *indent, char const *name, char const *value ) noexcept
 {
     LogInfo ( "%s%s: %s", indent, name, value );
 }
 
-void Renderer::PrintVkBool32Prop ( char const* indent, char const* name, VkBool32 value ) noexcept
+void Renderer::PrintVkBool32Prop ( char const *indent, char const *name, VkBool32 value ) noexcept
 {
     LogInfo ( "%s%s: %s", indent, name, value ? "VK_TRUE" : "VK_FALSE" );
 }
 
-void Renderer::PrintVkExtent2DProp ( char const* indent, char const* name, VkExtent2D const &value ) noexcept
+void Renderer::PrintVkExtent2DProp ( char const *indent, char const *name, VkExtent2D const &value ) noexcept
 {
     LogInfo ( "%s%s:", indent, name );
     LogInfo ( "%s%swidth: %u", indent, INDENT_1, value.width );
     LogInfo ( "%s%sheight: %u", indent, INDENT_1, value.height );
 }
 
-void Renderer::PrintVkExtent3DProp ( char const* indent, char const* name, VkExtent3D const &value ) noexcept
+void Renderer::PrintVkExtent3DProp ( char const *indent, char const *name, VkExtent3D const &value ) noexcept
 {
     LogInfo ( "%s%s:", indent, name );
     LogInfo ( "%s%swidth: %u", indent, INDENT_1, value.width );
@@ -2703,12 +2703,12 @@ void Renderer::PrintPhysicalDeviceSparse ( VkPhysicalDeviceSparseProperties cons
     PrintVkBool32Prop ( INDENT_1, "residencyNonResidentStrict", sparse.residencyNonResidentStrict );
 }
 
-void Renderer::PrintSizeProp ( char const* indent, char const* name, size_t value ) noexcept
+void Renderer::PrintSizeProp ( char const *indent, char const *name, size_t value ) noexcept
 {
     LogInfo ( "%s%s: %zu", indent, name, value );
 }
 
-void Renderer::PrintVkExtensionProp ( uint32_t extensionIndex, char const* category,
+void Renderer::PrintVkExtensionProp ( uint32_t extensionIndex, char const *category,
     VkExtensionProperties const &extension
 ) noexcept
 {
@@ -2718,10 +2718,10 @@ void Renderer::PrintVkExtensionProp ( uint32_t extensionIndex, char const* categ
     PrintUINT32Prop ( INDENT_2, "specVersion", extension.specVersion );
 }
 
-void Renderer::PrintVkFlagsProp ( char const* indent,
-    char const* name,
+void Renderer::PrintVkFlagsProp ( char const *indent,
+    char const *name,
     VkFlags flags,
-    std::span<std::pair<uint32_t, char const*> const> flagSet
+    std::span<std::pair<uint32_t, char const *> const> flagSet
 ) noexcept
 {
     if ( !flags )
@@ -2733,7 +2733,7 @@ void Renderer::PrintVkFlagsProp ( char const* indent,
     LogInfo ( "%s%s:%s", indent, name, StringifyVkFlags ( flags, flagSet ).c_str () );
 }
 
-void Renderer::PrintVkHandler ( char const* indent, char const* name, void* handler ) noexcept
+void Renderer::PrintVkHandler ( char const *indent, char const *name, void *handler ) noexcept
 {
     LogInfo ( "%s%s: %p", indent, name, handler );
 }
@@ -2790,7 +2790,7 @@ void Renderer::PrintVkSurfaceFormatKHRProp ( uint32_t formatIndex, VkSurfaceForm
     PrintUTF8Prop ( INDENT_2, "colorSpace ", ResolveVkColorSpaceKHR ( format.colorSpace ) );
 }
 
-void Renderer::PrintVkVersion ( char const* indent, char const* name, uint32_t version ) noexcept
+void Renderer::PrintVkVersion ( char const *indent, char const *name, uint32_t version ) noexcept
 {
     // Note vulkan_core.h is a little bit dirty from clang-tidy point of view.
     // So suppress this third-party mess via "NOLINT" control comment.
@@ -2801,31 +2801,31 @@ void Renderer::PrintVkVersion ( char const* indent, char const* name, uint32_t v
     LogInfo ( "%s%s: %u.%u.%u", indent, name, major, minor, patch );
 }
 
-char const* Renderer::ResolvePhysicalDeviceType ( VkPhysicalDeviceType type ) noexcept
+char const *Renderer::ResolvePhysicalDeviceType ( VkPhysicalDeviceType type ) noexcept
 {
     auto const findResult = g_vkPhysicalDeviceTypeMap.find ( type );
     return findResult == g_vkPhysicalDeviceTypeMap.cend () ? UNKNOWN_RESULT : findResult->second;
 }
 
-char const* Renderer::ResolveVkColorSpaceKHR ( VkColorSpaceKHR colorSpace ) noexcept
+char const *Renderer::ResolveVkColorSpaceKHR ( VkColorSpaceKHR colorSpace ) noexcept
 {
     auto const findResult = g_vkColorSpaceMap.find ( colorSpace );
     return findResult == g_vkColorSpaceMap.cend () ? UNKNOWN_RESULT : findResult->second;
 }
 
-char const* Renderer::ResolveVkCompositeAlpha ( VkCompositeAlphaFlagBitsKHR compositeAlpha ) noexcept
+char const *Renderer::ResolveVkCompositeAlpha ( VkCompositeAlphaFlagBitsKHR compositeAlpha ) noexcept
 {
     auto const findResult = g_vkCompositeAlphaMap.find ( compositeAlpha );
     return findResult == g_vkCompositeAlphaMap.cend () ? UNKNOWN_RESULT : findResult->second;
 }
 
-char const* Renderer::ResolveVkPresentModeKHR ( VkPresentModeKHR mode ) noexcept
+char const *Renderer::ResolveVkPresentModeKHR ( VkPresentModeKHR mode ) noexcept
 {
     auto const findResult = g_vkPresentModeMap.find ( mode );
     return findResult == g_vkPresentModeMap.cend () ? UNKNOWN_RESULT : findResult->second;
 }
 
-char const* Renderer::ResolveVkResult ( VkResult result ) noexcept
+char const *Renderer::ResolveVkResult ( VkResult result ) noexcept
 {
     auto const findResult = g_vkResultMap.find ( result );
 
@@ -2835,7 +2835,7 @@ char const* Renderer::ResolveVkResult ( VkResult result ) noexcept
     return "UNKNOWN";
 }
 
-char const* Renderer::ResolveVkSurfaceTransform ( VkSurfaceTransformFlagsKHR transform ) noexcept
+char const *Renderer::ResolveVkSurfaceTransform ( VkSurfaceTransformFlagsKHR transform ) noexcept
 {
     auto const findResult = g_vkSurfaceTransformMap.find ( transform );
 
@@ -2846,7 +2846,7 @@ char const* Renderer::ResolveVkSurfaceTransform ( VkSurfaceTransformFlagsKHR tra
 }
 
 std::string Renderer::StringifyVkFlags ( VkFlags flags,
-    std::span<std::pair<uint32_t, char const*> const> flagSet
+    std::span<std::pair<uint32_t, char const *> const> flagSet
 ) noexcept
 {
     std::string result{};

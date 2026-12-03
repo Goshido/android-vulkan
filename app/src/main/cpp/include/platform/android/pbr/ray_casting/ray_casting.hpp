@@ -66,7 +66,7 @@ class RayCasting final : public android_vulkan::Game
 
         [[nodiscard]] static bool CreateTexture ( android_vulkan::Renderer &renderer,
             Texture2DRef &texture,
-            VkCommandBuffer* &commandBuffers,
+            VkCommandBuffer *&commandBuffers,
             uint8_t red,
             uint8_t green,
             uint8_t blue,

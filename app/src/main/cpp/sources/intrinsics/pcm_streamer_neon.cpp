@@ -33,13 +33,13 @@ class NeonConverter final
 
         ~NeonConverter () = delete;
 
-        static void Convert ( PCMStreamer::PCMType* target,
-            int32_t* scratchPad,
+        static void Convert ( PCMStreamer::PCMType *target,
+            int32_t *scratchPad,
             int32x4_t const &nominator,
             int32x4_t const &correction
         ) noexcept;
 
-        static void Convert ( PCMStreamer::PCMType* target,
+        static void Convert ( PCMStreamer::PCMType *target,
             int32x4_t const &before,
             int32x4_t const &diff,
             int32x4_t const &correction,
@@ -78,8 +78,8 @@ class NeonConverter final
         [[nodiscard]] static int32x4_t Divide ( int32x4_t v, int32x4_t const &correction ) noexcept;
 };
 
-void NeonConverter::Convert ( PCMStreamer::PCMType* target,
-    int32_t* scratchPad,
+void NeonConverter::Convert ( PCMStreamer::PCMType *target,
+    int32_t *scratchPad,
     int32x4_t const &nominator,
     int32x4_t const &correction
 ) noexcept
@@ -87,33 +87,33 @@ void NeonConverter::Convert ( PCMStreamer::PCMType* target,
     int32x4_t const s0 = vld1q_s32 ( scratchPad );
     int32x4_t const a0 = vmulq_s32 ( s0, nominator );
 
-    int32x4_t const s1 = vld1q_s32 ( scratchPad + 4U );
+    int32x4_t const s1 = vld1q_s32 ( scratchPad + 4UZ );
     int32x4_t const t0 = NeonConverter::Divide ( a0, correction );
 
-    int32x4_t const s2 = vld1q_s32 ( scratchPad + 8U );
+    int32x4_t const s2 = vld1q_s32 ( scratchPad + 8UZ );
     int32x4_t const a1 = vmulq_s32 ( s1, nominator );
 
-    int32x4_t const s3 = vld1q_s32 ( scratchPad + 12U );
+    int32x4_t const s3 = vld1q_s32 ( scratchPad + 12UZ );
     int32x4_t const t1 = NeonConverter::Divide ( a1, correction );
     int32x4_t const a2 = vmulq_s32 ( s2, nominator );
 
     vst1q_s32 ( scratchPad, t0 );
     int32x4_t const a3 = vmulq_s32 ( s3, nominator );
 
-    vst1q_s32 ( scratchPad + 4U, t1 );
+    vst1q_s32 ( scratchPad + 4UZ, t1 );
     int32x4_t const t2 = NeonConverter::Divide ( a2, correction );
 
     int32x4_t const t3 = NeonConverter::Divide ( a3, correction );
-    vst1q_s32 ( scratchPad + 8U, t2 );
-    vst1q_s32 ( scratchPad + 12U, t3 );
+    vst1q_s32 ( scratchPad + 8UZ, t2 );
+    vst1q_s32 ( scratchPad + 12UZ, t3 );
 
-    for ( size_t idx = 0U; idx < STEREO_SAMPLES_PER_BATCH; ++idx )
+    for ( size_t idx = 0UZ; idx < STEREO_SAMPLES_PER_BATCH; ++idx )
     {
         target[ idx ] = static_cast<PCMStreamer::PCMType>( scratchPad[ idx ] );
     }
 }
 
-void NeonConverter::Convert ( PCMStreamer::PCMType* target,
+void NeonConverter::Convert ( PCMStreamer::PCMType *target,
     int32x4_t const &before,
     int32x4_t const &diff,
     int32x4_t const &correction,
@@ -130,8 +130,8 @@ void NeonConverter::Convert ( PCMStreamer::PCMType* target,
     int32x2_t const n = vadd_s32 ( vget_high_s32 ( before ), Divide ( alpha, correction ) );
 
     vst1_s32 ( data, NeonConverter::Divide ( vmul_s32 ( s, n ), correction ) );
-    target[ 0U ] = static_cast<PCMStreamer::PCMType> ( data[ 0U ] );
-    target[ 1U ] = static_cast<PCMStreamer::PCMType> ( data[ 1U ] );
+    target[ 0UZ ] = static_cast<PCMStreamer::PCMType> ( data[ 0UZ ] );
+    target[ 1UZ ] = static_cast<PCMStreamer::PCMType> ( data[ 1UZ ] );
 }
 
 int32x4_t NeonConverter::MakeBeforeFactor ( int32_t leftBefore, int32_t rightBefore ) noexcept
@@ -198,7 +198,7 @@ int32x4_t NeonConverter::Divide ( int32x4_t v, int32x4_t const &correction ) noe
 //----------------------------------------------------------------------------------------------------------------------
 
 void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
-    PCMType const* pcm,
+    PCMType const *pcm,
     Consume consume,
     Gain leftGain,
     Gain rightGain
@@ -208,7 +208,7 @@ void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
     size_t const restInBufferSamples = bufferSamples - consume._bufferSampleCount;
     _offset = ( _offset + consume._pcmSampleCount ) % _sampleCount;
 
-    if ( restInBufferSamples == 0U )
+    if ( restInBufferSamples == 0UZ )
         return;
 
     size_t const restInPCMSamples = restInBufferSamples >> 1U;
@@ -220,8 +220,8 @@ void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
     int32x4_t const before = NeonConverter::MakeBeforeFactor ( leftGain._before, rightGain._before );
     int32x4_t const diff = NeonConverter::MakeDiffFactor ( leftGain._current, rightGain._current, before );
 
-    PCMType const* source = pcm;
-    PCMType* target = buffer.data () + ( bufferSamples - restInBufferSamples );
+    PCMType const *source = pcm;
+    PCMType *target = buffer.data () + ( bufferSamples - restInBufferSamples );
 
     for ( int32_t i = 0; i < batches; ++i )
     {
@@ -229,10 +229,10 @@ void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
 
         int32_t scratchPad[] =
         {
-            source[ 0U ], source[ 0U ], source[ 1U ], source[ 1U ],
-            source[ 2U ], source[ 2U ], source[ 3U ], source[ 3U ],
-            source[ 4U ], source[ 4U ], source[ 5U ], source[ 5U ],
-            source[ 6U ], source[ 6U ], source[ 7U ], source[ 7U ]
+            source[ 0UZ ], source[ 0UZ ], source[ 1UZ ], source[ 1UZ ],
+            source[ 2UZ ], source[ 2UZ ], source[ 3UZ ], source[ 3UZ ],
+            source[ 4UZ ], source[ 4UZ ], source[ 5UZ ], source[ 5UZ ],
+            source[ 6UZ ], source[ 6UZ ], source[ 7UZ ], source[ 7UZ ]
         };
 
         NeonConverter::Convert ( target, scratchPad, nominator, correction );
@@ -251,7 +251,7 @@ void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
 }
 
 void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
-    PCMType const* pcm,
+    PCMType const *pcm,
     Consume consume,
     Gain leftGain,
     Gain rightGain
@@ -272,8 +272,8 @@ void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
     int32x4_t const before = NeonConverter::MakeBeforeFactor ( leftGain._before, rightGain._before );
     int32x4_t const diff = NeonConverter::MakeDiffFactor ( leftGain._current, rightGain._current, before );
 
-    PCMType const* source = pcm;
-    PCMType* target = buffer.data () + ( bufferSamples - rest );
+    PCMType const *source = pcm;
+    PCMType *target = buffer.data () + ( bufferSamples - rest );
 
     for ( int32_t i = 0; i < batches; ++i )
     {
@@ -281,10 +281,10 @@ void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
 
         int32_t scratchPad[] =
         {
-            source[ 0U ], source[ 1U ], source[ 2U ], source[ 3U ],
-            source[ 4U ], source[ 5U ], source[ 6U ], source[ 7U ],
-            source[ 8U ], source[ 9U ], source[ 10U ], source[ 11U ],
-            source[ 12U ], source[ 13U ], source[ 14U ], source[ 15U ]
+            source[ 0UZ ], source[ 1UZ ], source[ 2UZ ], source[ 3UZ ],
+            source[ 4UZ ], source[ 5UZ ], source[ 6UZ ], source[ 7UZ ],
+            source[ 8UZ ], source[ 9UZ ], source[ 10UZ ], source[ 11UZ ],
+            source[ 12UZ ], source[ 13UZ ], source[ 14UZ ], source[ 15UZ ]
         };
 
         NeonConverter::Convert ( target, scratchPad, nominator, correction );
@@ -304,7 +304,7 @@ void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
             restSamples
         );
 
-        target += 2U;
+        target += 2UZ;
     }
 
     _offset = rest;
@@ -313,7 +313,7 @@ void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
 PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
     Gain &leftGain,
     Gain &rightGain,
-    PCMType const* pcm,
+    PCMType const *pcm,
     bool lastPCMBuffer
 ) const noexcept
 {
@@ -330,8 +330,8 @@ PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
     int32x4_t const before = NeonConverter::MakeBeforeFactor ( leftGain._before, rightGain._before );
     int32x4_t const diff = NeonConverter::MakeDiffFactor ( leftGain._current, rightGain._current, before );
 
-    PCMType const* source = pcm;
-    PCMType* target = buffer.data ();
+    PCMType const *source = pcm;
+    PCMType *target = buffer.data ();
 
     for ( int32_t i = 0; i < batches; ++i )
     {
@@ -339,10 +339,10 @@ PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
 
         int32_t scratchPad[] =
         {
-            source[ 0U ], source[ 0U ], source[ 1U ], source[ 1U ],
-            source[ 2U ], source[ 2U ], source[ 3U ], source[ 3U ],
-            source[ 4U ], source[ 4U ], source[ 5U ], source[ 5U ],
-            source[ 6U ], source[ 6U ], source[ 7U ], source[ 7U ]
+            source[ 0UZ ], source[ 0UZ ], source[ 1UZ ], source[ 1UZ ],
+            source[ 2UZ ], source[ 2UZ ], source[ 3UZ ], source[ 3UZ ],
+            source[ 4UZ ], source[ 4UZ ], source[ 5UZ ], source[ 5UZ ],
+            source[ 6UZ ], source[ 6UZ ], source[ 7UZ ], source[ 7UZ ]
         };
 
         NeonConverter::Convert ( target, scratchPad, nominator, correction );
@@ -370,7 +370,7 @@ PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
 PCMStreamer::Consume PCMStreamer::HandleStereo ( std::span<PCMType> buffer,
     Gain &leftGain,
     Gain &rightGain,
-    PCMType const* pcm,
+    PCMType const *pcm,
     bool lastPCMBuffer
 ) const noexcept
 {
@@ -387,8 +387,8 @@ PCMStreamer::Consume PCMStreamer::HandleStereo ( std::span<PCMType> buffer,
     int32x4_t const before = NeonConverter::MakeBeforeFactor ( leftGain._before, rightGain._before );
     int32x4_t const diff = NeonConverter::MakeDiffFactor ( leftGain._current, rightGain._current, before );
 
-    PCMType const* source = pcm;
-    PCMType* target = buffer.data ();
+    PCMType const *source = pcm;
+    PCMType *target = buffer.data ();
 
     for ( int32_t i = 0; i < batches; ++i )
     {
@@ -396,10 +396,10 @@ PCMStreamer::Consume PCMStreamer::HandleStereo ( std::span<PCMType> buffer,
 
         int32_t scratchPad[] =
         {
-            source[ 0U ], source[ 1U ], source[ 2U ], source[ 3U ],
-            source[ 4U ], source[ 5U ], source[ 6U ], source[ 7U ],
-            source[ 8U ], source[ 9U ], source[ 10U ], source[ 11U ],
-            source[ 12U ], source[ 13U ], source[ 14U ], source[ 15U ]
+            source[ 0UZ ], source[ 1UZ ], source[ 2UZ ], source[ 3UZ ],
+            source[ 4UZ ], source[ 5UZ ], source[ 6UZ ], source[ 7UZ ],
+            source[ 8UZ ], source[ 9UZ ], source[ 10UZ ], source[ 11UZ ],
+            source[ 12UZ ], source[ 13UZ ], source[ 14UZ ], source[ 15UZ ]
         };
 
         NeonConverter::Convert ( target, scratchPad, nominator, correction );

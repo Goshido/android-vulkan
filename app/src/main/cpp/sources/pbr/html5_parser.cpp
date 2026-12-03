@@ -39,7 +39,7 @@ CSSParser &HTML5Parser::GetCSSParser () noexcept
     return _css;
 }
 
-bool HTML5Parser::Parse ( char const* html, Stream stream, char const* assetRoot ) noexcept
+bool HTML5Parser::Parse ( char const *html, Stream stream, char const *assetRoot ) noexcept
 {
     auto skip = Whitespace::Skip ( html, stream );
 
@@ -131,7 +131,7 @@ bool HTML5Parser::Parse ( char const* html, Stream stream, char const* assetRoot
     return false;
 }
 
-ParseResult HTML5Parser::ParseBodyElement ( char const* html, Stream stream, char const* assetRoot ) noexcept
+ParseResult HTML5Parser::ParseBodyElement ( char const *html, Stream stream, char const *assetRoot ) noexcept
 {
     size_t const l = stream._line;
 
@@ -307,7 +307,7 @@ ParseResult HTML5Parser::ParseBodyElement ( char const* html, Stream stream, cha
     }
 }
 
-bool HTML5Parser::ParseHTMLElement ( char const* html, Stream stream, char const* assetRoot ) noexcept
+bool HTML5Parser::ParseHTMLElement ( char const *html, Stream stream, char const *assetRoot ) noexcept
 {
     auto skip = Whitespace::Skip ( html, stream );
 
@@ -433,7 +433,7 @@ bool HTML5Parser::ParseHTMLElement ( char const* html, Stream stream, char const
     return true;
 }
 
-ParseResult HTML5Parser::ParseHeadElement ( char const* html, Stream stream, char const* assetRoot ) noexcept
+ParseResult HTML5Parser::ParseHeadElement ( char const *html, Stream stream, char const *assetRoot ) noexcept
 {
     if ( _bodyElementParsed )
     {
@@ -527,13 +527,18 @@ ParseResult HTML5Parser::ParseHeadElement ( char const* html, Stream stream, cha
     if ( !link )
         return std::nullopt;
 
-    char const* f = link->_cssFile.c_str ();
+    char const *f = link->_cssFile.c_str ();
 
     android_vulkan::File file ( f );
     [[maybe_unused]] bool const alwaysTrue = file.LoadContent ();
     std::vector<uint8_t> &data = file.GetContent ();
 
-    if ( !_css.Parse ( f, Stream ( Stream::Data ( data.data (), data.size () ), 1U ), std::move ( link->_assetRoot ) ) )
+    bool const check = _css.Parse ( f,
+        Stream ( Stream::Data ( data.data (), data.size () ), 1UZ ),
+        std::move ( link->_assetRoot )
+    );
+
+    if ( !check )
         return std::nullopt;
 
     stream = link->_newStream;

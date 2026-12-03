@@ -18,7 +18,7 @@ std::u32string &TextHTML5Element::GetText () noexcept
     return _text;
 }
 
-std::optional<HTML5Element::Result> TextHTML5Element::Parse (  char const* html, Stream stream ) noexcept
+std::optional<HTML5Element::Result> TextHTML5Element::Parse (  char const *html, Stream stream ) noexcept
 {
     std::u32string text {};
 

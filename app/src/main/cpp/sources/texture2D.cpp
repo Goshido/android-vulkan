@@ -268,7 +268,7 @@ bool Texture2D::UploadToStagingBuffer ( Renderer &renderer,
 }
 
 bool Texture2D::UploadToStagingBuffer ( Renderer &renderer,
-    const uint8_t* data,
+    const uint8_t *data,
     size_t size,
     VkExtent2D const &resolution,
     VkFormat format,
@@ -285,7 +285,7 @@ bool Texture2D::UploadToStagingBuffer ( Renderer &renderer,
             resolution,
             format,
             ResolveUsage ( usage, isGenerateMipmaps ),
-            isGenerateMipmaps ? CountMipLevels ( resolution ) : static_cast<uint8_t> ( 1U )
+            static_cast<uint8_t> ( isGenerateMipmaps ? CountMipLevels ( resolution ) : UINT8_C ( 1 ) )
         ) &&
 
         UploadDataUncompressedToStagingBuffer ( renderer, data, size, isGenerateMipmaps, imageInfo );
@@ -505,7 +505,7 @@ bool Texture2D::CreateCommonResources ( Renderer &renderer,
     return true;
 }
 
-bool Texture2D::CreateTransferResources ( Renderer &renderer, uint8_t* &mappedBuffer, VkDeviceSize size ) noexcept
+bool Texture2D::CreateTransferResources ( Renderer &renderer, uint8_t *&mappedBuffer, VkDeviceSize size ) noexcept
 {
     VkBufferCreateInfo const bufferInfo
     {
@@ -567,7 +567,7 @@ bool Texture2D::CreateTransferResources ( Renderer &renderer, uint8_t* &mappedBu
         return false;
     }
 
-    void* destination = nullptr;
+    void *destination = nullptr;
 
     result = renderer.MapMemory ( destination,
         _transferDeviceMemory,
@@ -582,7 +582,7 @@ bool Texture2D::CreateTransferResources ( Renderer &renderer, uint8_t* &mappedBu
         return false;
     }
 
-    mappedBuffer = static_cast<uint8_t*> ( destination );
+    mappedBuffer = static_cast<uint8_t *> ( destination );
     return true;
 }
 
@@ -632,7 +632,7 @@ bool Texture2D::UploadCompressedToStagingBuffer ( Renderer &renderer, std::strin
         return false;
     }
 
-    uint8_t* mappedBuffer = nullptr;
+    uint8_t *mappedBuffer = nullptr;
 
     if ( !CreateTransferResources ( renderer, mappedBuffer, ktx.GetTotalSize () ) ) [[unlikely]]
     {
@@ -655,13 +655,13 @@ bool Texture2D::UploadCompressedToStagingBuffer ( Renderer &renderer, std::strin
 }
 
 bool Texture2D::UploadDataUncompressedToStagingBuffer ( Renderer &renderer,
-    uint8_t const* data,
+    uint8_t const *data,
     size_t size,
     bool isGenerateMipmaps,
     VkImageCreateInfo const &imageInfo
 ) noexcept
 {
-    uint8_t* mappedBuffer = nullptr;
+    uint8_t *mappedBuffer = nullptr;
 
     if ( !CreateTransferResources ( renderer, mappedBuffer, static_cast<VkDeviceSize> ( size ) ) ) [[unlikely]]
         return false;
@@ -1050,10 +1050,10 @@ bool Texture2D::LoadImageUncompressed ( std::vector<uint8_t> &pixelData,
         return false;
 
     std::vector<uint8_t> const &imageContent = file.GetContent ();
-    stbi_uc const* stbInData = imageContent.data ();
+    stbi_uc const *stbInData = imageContent.data ();
     auto const stbInSize = static_cast<const int> ( imageContent.size () );
 
-    auto* imagePixels = stbi_load_from_memory ( stbInData, stbInSize, &width, &height, &channels, 0 );
+    auto *imagePixels = stbi_load_from_memory ( stbInData, stbInSize, &width, &height, &channels, 0 );
 
     if ( channels != 3 )
     {
@@ -1072,12 +1072,12 @@ bool Texture2D::LoadImageUncompressed ( std::vector<uint8_t> &pixelData,
 
     auto const size = static_cast<const size_t> ( RGBA_BYTES_PER_PIXEL * width * height );
     pixelData.resize ( size );
-    uint8_t* dst = pixelData.data ();
+    uint8_t *dst = pixelData.data ();
 
-    constexpr auto expander = [] ( uint32_t* dst,
+    constexpr auto expander = [] ( uint32_t *dst,
         size_t dstRowSkipPixels,
-        uint32_t const* nonDstMemory,
-        uint8_t const* src,
+        uint32_t const *nonDstMemory,
+        uint8_t const *src,
         size_t srcRowSkipPixels,
         size_t rowPixelCount,
         uint32_t oneAlphaMask
@@ -1086,7 +1086,7 @@ bool Texture2D::LoadImageUncompressed ( std::vector<uint8_t> &pixelData,
         {
             for ( size_t i = 0U; i < rowPixelCount; ++i )
             {
-                *dst = *reinterpret_cast<uint32_t const*> ( src );
+                *dst = *reinterpret_cast<uint32_t const *> ( src );
                 *dst |= oneAlphaMask;
 
                 ++dst;
@@ -1098,24 +1098,31 @@ bool Texture2D::LoadImageUncompressed ( std::vector<uint8_t> &pixelData,
         }
     };
 
-    constexpr size_t const SKIP_ROWS = EXPANDER_THREADS - 1U;
+    constexpr size_t const SKIP_ROWS = EXPANDER_THREADS - 1UZ;
 
     auto const rowPixelCount = static_cast<size_t const> ( width );
     auto const srcRowSize = RGB_BYTES_PER_PIXEL * rowPixelCount;
     auto const srcRowSkipPixels = SKIP_ROWS * srcRowSize;
     auto const dstRowSize = RGBA_BYTES_PER_PIXEL * rowPixelCount;
     auto const dstRowSkipPixels = SKIP_ROWS * rowPixelCount;
-    auto const* nonDstMemory = reinterpret_cast<uint32_t const*> ( dst + size );
+    auto const *nonDstMemory = reinterpret_cast<uint32_t const *> ( dst + size );
 
-    constexpr uint8_t const oneAlphaRaw[ RGBA_BYTES_PER_PIXEL ] = { 0x00U, 0x00U, 0x00U, 0xFFU };
-    auto const oneAlphaMask = *reinterpret_cast<uint32_t const*> ( oneAlphaRaw );
+    constexpr uint8_t const oneAlphaRaw[ RGBA_BYTES_PER_PIXEL ] =
+    {
+        UINT8_C ( 0x00 ),
+        UINT8_C ( 0x00 ),
+        UINT8_C ( 0x00 ),
+        UINT8_C ( 0xFF )
+    };
+
+    auto const oneAlphaMask = *reinterpret_cast<uint32_t const *> ( oneAlphaRaw );
 
     std::thread expanders[ EXPANDER_THREADS ];
 
     for ( size_t i = 0U; i < EXPANDER_THREADS; ++i )
     {
         expanders[ i ] = std::thread ( expander,
-            reinterpret_cast<uint32_t*> ( dst + i * dstRowSize ),
+            reinterpret_cast<uint32_t *> ( dst + i * dstRowSize ),
             dstRowSkipPixels,
             nonDstMemory,
             imagePixels + i * srcRowSize,

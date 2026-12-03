@@ -7,11 +7,11 @@ namespace mandelbrot {
 
 namespace {
 
-constexpr char const* FRAGMENT_SHADER = "shaders/mandelbrot_lut_color.ps.spv";
+constexpr char const *FRAGMENT_SHADER = "shaders/mandelbrot_lut_color.ps.spv";
 constexpr uint32_t LUT_SAMPLE_COUNT = 512U;
-constexpr VkDeviceSize LUT_SAMPLE_SIZE = 4U;
+constexpr VkDeviceSize LUT_SAMPLE_SIZE = 4UZ;
 constexpr VkDeviceSize LUT_SIZE = LUT_SAMPLE_COUNT * LUT_SAMPLE_SIZE;
-constexpr size_t INIT_THREADS = 4U;
+constexpr size_t INIT_THREADS = 4UZ;
 
 } // end of anonymous namespace
 
@@ -526,7 +526,7 @@ bool MandelbrotLUTColor::UploadLUTSamples ( android_vulkan::Renderer &renderer )
         return false;
     }
 
-    void* data = nullptr;
+    void *data = nullptr;
 
     result = renderer.MapMemory ( data,
         transferMemory,
@@ -541,7 +541,7 @@ bool MandelbrotLUTColor::UploadLUTSamples ( android_vulkan::Renderer &renderer )
         return false;
     }
 
-    InitLUTSamples ( static_cast<uint8_t*> ( data ) );
+    InitLUTSamples ( static_cast<uint8_t *> ( data ) );
     renderer.UnmapMemory ( transferMemory );
 
     VkCommandBuffer uploadJob = VK_NULL_HANDLE;
@@ -724,7 +724,7 @@ bool MandelbrotLUTColor::UploadLUTSamples ( android_vulkan::Renderer &renderer )
     return result;
 }
 
-void MandelbrotLUTColor::InitLUTSamples ( uint8_t* samples ) noexcept
+void MandelbrotLUTColor::InitLUTSamples ( uint8_t *samples ) noexcept
 {
     constexpr auto samplePerThread = static_cast<size_t> ( LUT_SAMPLE_COUNT / INIT_THREADS );
 
@@ -740,16 +740,16 @@ void MandelbrotLUTColor::InitLUTSamples ( uint8_t* samples ) noexcept
         };
 
         size_t const limit = startIndex + samplePerThread;
-        uint8_t* write = samples + startIndex * LUT_SAMPLE_SIZE;
+        uint8_t *write = samples + startIndex * LUT_SAMPLE_SIZE;
 
         for ( size_t i = startIndex; i < limit; ++i )
         {
             float const pivot = static_cast<float> ( i ) * sampleToAngle;
 
-            write[ 0U ] = evaluator ( pivot );
-            write[ 1U ] = evaluator ( pivot + hueOffsetGreen );
-            write[ 2U ] = evaluator ( pivot + hueOffsetBlue );
-            write[ 3U ] = 0xFFU;
+            write[ 0UZ ] = evaluator ( pivot );
+            write[ 1UZ ] = evaluator ( pivot + hueOffsetGreen );
+            write[ 2UZ ] = evaluator ( pivot + hueOffsetBlue );
+            write[ 3UZ ] = 0xFFU;
 
             write += LUT_SAMPLE_SIZE;
         }
@@ -757,10 +757,10 @@ void MandelbrotLUTColor::InitLUTSamples ( uint8_t* samples ) noexcept
 
     std::array<std::thread, INIT_THREADS> threads;
 
-    for ( size_t i = 0U; i < INIT_THREADS; ++i )
+    for ( size_t i = 0UZ; i < INIT_THREADS; ++i )
         threads[ i ] = std::thread ( job, i * samplePerThread );
 
-    for ( size_t i = 0U; i < INIT_THREADS; ++i )
+    for ( size_t i = 0UZ; i < INIT_THREADS; ++i )
     {
         threads[ i ].join ();
     }

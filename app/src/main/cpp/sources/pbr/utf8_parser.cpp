@@ -11,7 +11,7 @@ constexpr uint8_t LINE_FEED = UINT8_C ( 0x0A );
 
 } // end of anonymous namespace
 
-std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream stream ) noexcept
+std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const *where, Stream stream ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( where, "pbr::UTF8Parser::Parse" ) )
         return std::nullopt;
@@ -24,7 +24,7 @@ std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream 
         {
             ._character = static_cast<char32_t> ( octet ),
 
-            ._newStream = Stream ( stream._data.subspan ( 1U ),
+            ._newStream = Stream ( stream._data.subspan ( 1UZ ),
                 stream._line + static_cast<size_t> ( octet == LINE_FEED )
             )
         };
@@ -60,13 +60,13 @@ std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream 
 
     if ( ( octet & UINT8_C ( 0xE0 ) ) == UINT8_C ( 0xC0 ) )
     {
-        if ( !checkSize ( 2U ) )
+        if ( !checkSize ( 2UZ ) )
             return std::nullopt;
 
         return Result
         {
             ._character = getF ( 0x0000'001FU, 6U ) | getL ( 1U ),
-            ._newStream = Stream ( stream._data.subspan ( 2U ), stream._line )
+            ._newStream = Stream ( stream._data.subspan ( 2UZ ), stream._line )
         };
     }
 
@@ -77,31 +77,31 @@ std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream 
 
     if ( ( octet & UINT8_C ( 0xF0 ) ) == UINT8_C ( 0xE0 ) )
     {
-        if ( !checkSize ( 3U ) )
+        if ( !checkSize ( 3UZ ) )
             return std::nullopt;
 
         return Result
         {
             ._character = getF ( 0x0000'000FU, 12U ) | getM ( 1U, 6U ) | getL ( 2U ),
-            ._newStream = Stream ( stream._data.subspan ( 3U ), stream._line )
+            ._newStream = Stream ( stream._data.subspan ( 3UZ ), stream._line )
         };
     }
 
     if ( ( octet & UINT8_C ( 0xF8 ) ) == UINT8_C ( 0xF0 ) )
     {
-        if ( !checkSize ( 4U ) )
+        if ( !checkSize ( 4UZ ) )
             return std::nullopt;
 
         return Result
         {
             ._character = getF ( 0x0000'0007U, 18U ) | getM ( 1U, 12U ) | getM ( 2U, 6U ) | getL ( 3U ),
-            ._newStream = Stream ( stream._data.subspan ( 4U ), stream._line )
+            ._newStream = Stream ( stream._data.subspan ( 4UZ ), stream._line )
         };
     }
 
     if ( ( octet & UINT8_C ( 0xFC ) ) == UINT8_C ( 0xF8 ) )
     {
-        if ( !checkSize ( 5U ) )
+        if ( !checkSize ( 5UZ ) )
             return std::nullopt;
 
         return Result
@@ -112,13 +112,13 @@ std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream 
                 getM ( 3U, 6U ) |
                 getL ( 4U ),
 
-            ._newStream = Stream ( stream._data.subspan ( 5U ), stream._line )
+            ._newStream = Stream ( stream._data.subspan ( 5UZ ), stream._line )
         };
     }
 
     if ( ( octet & UINT8_C ( 0xFE ) ) == UINT8_C ( 0xFC ) )
     {
-        if ( !checkSize ( 6U ) )
+        if ( !checkSize ( 6UZ ) )
             return std::nullopt;
 
         return Result
@@ -130,7 +130,7 @@ std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream 
                 getM ( 4U, 6U ) |
                 getL ( 5U ),
 
-            ._newStream = Stream ( stream._data.subspan ( 6U ), stream._line )
+            ._newStream = Stream ( stream._data.subspan ( 6UZ ), stream._line )
         };
     }
 
@@ -141,10 +141,10 @@ std::optional<UTF8Parser::Result> UTF8Parser::Parse ( char const* where, Stream 
 std::optional<std::u32string> UTF8Parser::ToU32String ( std::string_view string ) noexcept
 {
     std::u32string result {};
-    result.reserve ( string.size () + 1U );
+    result.reserve ( string.size () + 1UZ );
 
-    auto* str = const_cast<char*> ( string.data () );
-    Stream stream ( Stream::Data ( reinterpret_cast<uint8_t*> ( str ), string.size () ), 1U );
+    auto *str = const_cast<char *> ( string.data () );
+    Stream stream ( Stream::Data ( reinterpret_cast<uint8_t *> ( str ), string.size () ), 1UZ );
 
     while ( !stream._data.empty () )
     {
@@ -163,7 +163,7 @@ std::optional<std::u32string> UTF8Parser::ToU32String ( std::string_view string 
 std::optional<std::string> UTF8Parser::ToUTF8 ( std::u32string_view string ) noexcept
 {
     std::string result {};
-    result.reserve ( string.size () * 6U );
+    result.reserve ( string.size () * 6UZ );
 
     constexpr uint32_t a = 0x0000'0080U;
 

@@ -7,7 +7,7 @@
 
 namespace pbr {
 
-HREFAttributeChecker::HREFAttributeChecker ( char const *html, std::string &target, char const* assetRoot ) noexcept:
+HREFAttributeChecker::HREFAttributeChecker ( char const *html, std::string &target, char const *assetRoot ) noexcept:
     AttributeChecker ( html, eAttribute::HREF ),
     _assetRoot ( assetRoot ),
     _target ( target )

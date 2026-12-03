@@ -31,9 +31,9 @@ bool TextureCube::UploadData ( android_vulkan::Renderer &renderer,
     constexpr auto sideCount = static_cast<size_t> ( GetLayerCount () );
 
     KTXMediaContainer sides[ sideCount ];
-    KTXMediaContainer &sideXPlus = sides[ 0U ];
+    KTXMediaContainer &sideXPlus = sides[ 0UZ ];
 
-    char const* files[ sideCount ] =
+    char const *files[ sideCount ] =
     {
         data._xPlusFile,
         data._xMinusFile,
@@ -43,14 +43,14 @@ bool TextureCube::UploadData ( android_vulkan::Renderer &renderer,
         data._zMinusFile
     };
 
-    if ( !sideXPlus.Init ( files[ 0U ] ) ) [[unlikely]]
+    if ( !sideXPlus.Init ( files[ 0UZ ] ) ) [[unlikely]]
         return false;
 
     VkDeviceSize mappedSize = sideXPlus.GetTotalSize();
 
     uint8_t const mips = sideXPlus.GetMipCount ();
     VkFormat const format = sideXPlus.GetFormat ();
-    VkExtent2D const &resolution = sideXPlus.GetMip ( 0U )._resolution;
+    VkExtent2D const &resolution = sideXPlus.GetMip ( UINT8_C ( 0 ) )._resolution;
 
     for ( size_t i = 1U; i < sideCount; ++i )
     {
@@ -116,7 +116,7 @@ bool TextureCube::UploadData ( android_vulkan::Renderer &renderer,
     if ( !result ) [[unlikely]]
         return false;
 
-    void* destination;
+    void *destination;
 
     result = renderer.MapMemory ( destination,
         _transferMemory,
@@ -128,15 +128,15 @@ bool TextureCube::UploadData ( android_vulkan::Renderer &renderer,
     if ( !result ) [[unlikely]]
         return false;
 
-    VkDeviceSize offset = 0U;
+    VkDeviceSize offset = 0UZ;
 
     for ( auto const &side : sides )
     {
-        for ( uint8_t mipIndex = 0U; mipIndex < mips; ++mipIndex )
+        for ( uint8_t mipIndex = UINT8_C ( 0 ); mipIndex < mips; ++mipIndex )
         {
             MipInfo const &mip = side.GetMip ( mipIndex );
 
-            std::memcpy ( static_cast<uint8_t*> ( destination ) + static_cast<size_t> ( offset ),
+            std::memcpy ( static_cast<uint8_t *> ( destination ) + static_cast<size_t> ( offset ),
                 mip._data,
                 static_cast<size_t> ( mip._size )
             );

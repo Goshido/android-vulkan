@@ -25,22 +25,22 @@ std::string GUID::GenerateAsString ( std::string_view prefix ) noexcept
     std::snprintf ( buf,
         bufferSize,
         format,
-        final._data[ 0U ],
-        final._data[ 1U ],
-        final._data[ 2U ],
-        final._data[ 3U ],
-        final._data[ 4U ],
-        final._data[ 5U ],
-        final._data[ 6U ],
-        final._data[ 7U ],
-        final._data[ 8U ],
-        final._data[ 9U ],
-        final._data[ 10U ],
-        final._data[ 11U ],
-        final._data[ 12U ],
-        final._data[ 13U ],
-        final._data[ 14U ],
-        final._data[ 15U ]
+        final._data[ 0UZ ],
+        final._data[ 1UZ ],
+        final._data[ 2UZ ],
+        final._data[ 3UZ ],
+        final._data[ 4UZ ],
+        final._data[ 5UZ ],
+        final._data[ 6UZ ],
+        final._data[ 7UZ ],
+        final._data[ 8UZ ],
+        final._data[ 9UZ ],
+        final._data[ 10UZ ],
+        final._data[ 11UZ ],
+        final._data[ 12UZ ],
+        final._data[ 13UZ ],
+        final._data[ 14UZ ],
+        final._data[ 15UZ ]
     );
 
     std::string result {};
@@ -48,7 +48,7 @@ std::string GUID::GenerateAsString ( std::string_view prefix ) noexcept
     size_t const actualSize = prefixSize + bufferSize;
     result.resize ( actualSize );
 
-    char* dst = result.data ();
+    char *dst = result.data ();
     std::memcpy ( dst, prefix.data (), prefixSize );
     std::memcpy ( dst + prefixSize, buf, bufferSize );
     result.resize ( actualSize - 1U );
@@ -78,13 +78,13 @@ GUID::UUID GUID::GenerateUUID () noexcept
     std::random_device random {};
 
     UUID result {};
-    auto* dst = reinterpret_cast<std::random_device::result_type*> ( result._data );
+    auto *dst = reinterpret_cast<std::random_device::result_type *> ( result._data );
 
     static_assert ( sizeof ( std::random_device::result_type ) == 4U );
-    dst[ 0U ] = random ();
-    dst[ 1U ] = random ();
-    dst[ 2U ] = random ();
-    dst[ 3U ] = random ();
+    dst[ 0UZ ] = random ();
+    dst[ 1UZ ] = random ();
+    dst[ 2UZ ] = random ();
+    dst[ 3UZ ] = random ();
 
     for ( auto &b : result._data )
     {
@@ -103,36 +103,36 @@ GUID::UUID GUID::Pack ( TimeUUID const &timeUUID ) noexcept
     uint8_t *out = result._data;
 
     tmp = timeUUID._timeLow;
-    out[ 3U ] = static_cast<uint8_t> ( tmp );
+    out[ 3UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp >>= 8U;
-    out[ 2U ] = static_cast<uint8_t> ( tmp );
+    out[ 2UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp >>= 8U;
-    out[ 1U ] = static_cast<uint8_t> ( tmp );
+    out[ 1UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp >>= 8U;
-    out[ 0U ] = static_cast<uint8_t> ( tmp );
+    out[ 0UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp = timeUUID._timeMid;
-    out[ 5U ] = static_cast<uint8_t> ( tmp );
+    out[ 5UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp >>= 8U;
-    out[ 4U ] = static_cast<uint8_t> ( tmp );
+    out[ 4UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp = timeUUID._timeHiAndVersion;
-    out[ 7U ] = static_cast<uint8_t> ( tmp );
+    out[ 7UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp >>= 8U;
-    out[ 6U ] = static_cast<uint8_t> ( tmp );
+    out[ 6UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp = timeUUID._clockSeq;
-    out[ 9U ] = static_cast<uint8_t> ( tmp );
+    out[ 9UZ ] = static_cast<uint8_t> ( tmp );
 
     tmp >>= 8U;
-    out[ 8U ] = static_cast<uint8_t> ( tmp );
+    out[ 8UZ ] = static_cast<uint8_t> ( tmp );
 
-    std::memcpy ( out + 10U, timeUUID._node, sizeof ( timeUUID._node ) );
+    std::memcpy ( out + 10UZ, timeUUID._node, sizeof ( timeUUID._node ) );
     return result;
 }
 
@@ -140,7 +140,7 @@ GUID::TimeUUID GUID::Unpack ( UUID const &uuid ) noexcept
 {
     TimeUUID result {};
 
-    uint8_t const* ptr = uuid._data;
+    uint8_t const *ptr = uuid._data;
     uint32_t tmp;
 
     tmp = *ptr++;

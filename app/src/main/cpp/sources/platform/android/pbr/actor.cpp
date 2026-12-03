@@ -45,7 +45,7 @@ class Actor::StaticInitializer final
 
 Actor::StaticInitializer::StaticInitializer () noexcept
 {
-    auto* destroy = Actor::_destroyHandlers;
+    auto *destroy = Actor::_destroyHandlers;
     destroy[ static_cast<size_t> ( ClassID::Camera ) ] = &Actor::DestroyComponentStub;
     destroy[ static_cast<size_t> ( ClassID::PointLight ) ] = &Actor::DestroyComponentStub;
     destroy[ static_cast<size_t> ( ClassID::Reflection ) ] = &Actor::DestroyComponentStub;
@@ -58,7 +58,7 @@ Actor::StaticInitializer::StaticInitializer () noexcept
     destroy[ static_cast<size_t> ( ClassID::Transform ) ] = &Actor::DestroyComponentStub;
     destroy[ static_cast<size_t> ( ClassID::Unknown ) ] = &Actor::DestroyComponentStub;
 
-    auto* native = Actor::_registerFromNativeHandlers;
+    auto *native = Actor::_registerFromNativeHandlers;
     native[ static_cast<size_t> ( ClassID::Camera ) ] = &Actor::AppendCameraComponentFromNative;
     native[ static_cast<size_t> ( ClassID::PointLight ) ] = &Actor::AppendPointLightComponentFromNative;
     native[ static_cast<size_t> ( ClassID::Reflection ) ] = &Actor::AppendReflectionComponentFromNative;
@@ -73,7 +73,7 @@ Actor::StaticInitializer::StaticInitializer () noexcept
     native[ static_cast<size_t> ( ClassID::Transform ) ] = &Actor::AppendTransformComponentFromNative;
     native[ static_cast<size_t> ( ClassID::Unknown ) ] = &Actor::AppendUnknownComponentFromNative;
 
-    auto* script = Actor::_registerFromScriptHandlers;
+    auto *script = Actor::_registerFromScriptHandlers;
     script[ static_cast<size_t> ( ClassID::Camera ) ] = &Actor::AppendCameraComponentFromScript;
     script[ static_cast<size_t> ( ClassID::PointLight ) ] = &Actor::AppendPointLightComponentFromScript;
     script[ static_cast<size_t> ( ClassID::Reflection ) ] = &Actor::AppendReflectionComponentFromScript;
@@ -114,13 +114,13 @@ Actor::Actor ( std::string &&name ) noexcept:
     // NOTHING
 }
 
-Actor::Actor ( ActorDesc const &desc, uint8_t const* data ) noexcept
+Actor::Actor ( ActorDesc const &desc, uint8_t const *data ) noexcept
 {
     // Sanity checks.
     static_assert ( sizeof ( ActorDesc::_localMatrix ) == sizeof ( desc._localMatrix ) );
     AV_ASSERT ( desc._formatVersion == ACTOR_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
 }
 
 void Actor::AppendComponent ( ComponentRef &component ) noexcept
@@ -232,7 +232,7 @@ bool Actor::Init ( lua_State &vm ) noexcept
         return false;
     }
 
-    auto bind = [ & ] ( char const* function, int &ind ) noexcept -> bool {
+    auto bind = [ & ] ( char const *function, int &ind ) noexcept -> bool {
         if ( lua_getglobal ( &vm, function ) == LUA_TFUNCTION ) [[likely]]
         {
             ind = lua_gettop ( &vm );
@@ -706,15 +706,15 @@ void Actor::RemoveComponent ( Component const &component ) noexcept
     _components.erase ( findResult );
 }
 
-int Actor::OnAppendComponent ( lua_State* state )
+int Actor::OnAppendComponent ( lua_State *state )
 {
-    auto &self = *static_cast<Actor*> ( lua_touserdata ( state, 1 ) );
-    auto &component = *static_cast<Component*> ( lua_touserdata ( state, 2 ) );
+    auto &self = *static_cast<Actor *> ( lua_touserdata ( state, 1 ) );
+    auto &component = *static_cast<Component *> ( lua_touserdata ( state, 2 ) );
     self.AppendComponent ( component.GetReference () );
     return 0;
 }
 
-int Actor::OnCreate ( lua_State* state )
+int Actor::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -723,27 +723,27 @@ int Actor::OnCreate ( lua_State* state )
     }
 
     ActorRef actor = std::make_shared<Actor> ( lua_tostring ( state, 1 ) );
-    Actor* handle = actor.get ();
+    Actor *handle = actor.get ();
     _spawnActors.emplace ( handle, std::move ( actor ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int Actor::OnDestroy ( lua_State* state )
+int Actor::OnDestroy ( lua_State *state )
 {
-    auto const &self = *static_cast<Actor const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Actor const *> ( lua_touserdata ( state, 1 ) );
     self._scene->RemoveActor ( self );
     return 0;
 }
 
-int Actor::OnGarbageCollected ( lua_State* state )
+int Actor::OnGarbageCollected ( lua_State *state )
 {
-    _spawnActors.erase ( static_cast<Actor const*> ( lua_touserdata ( state, 1 ) ) );
+    _spawnActors.erase ( static_cast<Actor const *> ( lua_touserdata ( state, 1 ) ) );
     return 0;
 }
 
-int Actor::OnGetName ( lua_State* state )
+int Actor::OnGetName ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -751,7 +751,7 @@ int Actor::OnGetName ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Actor const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Actor const *> ( lua_touserdata ( state, 1 ) );
     std::string const &n = self._name;
     lua_pushlstring ( state, n.c_str (), n.size () );
     return 1;

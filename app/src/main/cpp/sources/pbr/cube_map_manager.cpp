@@ -9,11 +9,11 @@ size_t CubeMapID::Hasher::operator () ( CubeMapID const &me ) const noexcept
     // Hash function is based on Boost implementation:
     // https://www.boost.org/doc/libs/1_55_0/doc/html/hash/reference.html#boost.hash_combine
 
-    size_t hash = 0U;
+    size_t hash = 0UZ;
 
     auto const hashCombine = [ this, &hash ] ( std::string_view const &string ) noexcept
     {
-        constexpr size_t const magic = 0x9e3779b9U;
+        constexpr size_t magic = 0x9e3779b9UZ;
         hash ^= _hashServer ( string ) + magic + ( hash << 6U ) + ( hash >> 2U );
     };
 
@@ -49,7 +49,7 @@ bool CubeMapID::operator == ( CubeMapID const &other ) const noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-CubeMapManager* CubeMapManager::_instance = nullptr;
+CubeMapManager *CubeMapManager::_instance = nullptr;
 std::mutex CubeMapManager::_mutex {};
 
 TextureCubeRef CubeMapManager::LoadCubeMap ( android_vulkan::Renderer &renderer,
@@ -83,7 +83,7 @@ TextureCubeRef CubeMapManager::LoadCubeMap ( android_vulkan::Renderer &renderer,
     else
         _cubeMaps.insert ( std::make_pair ( id, textureCube ) );
 
-    commandBufferConsumed = 1U;
+    commandBufferConsumed = 1UZ;
     return textureCube;
 }
 
@@ -120,7 +120,7 @@ void CubeMapManager::DestroyInternal ( android_vulkan::Renderer &renderer ) noex
     _stringStorage.clear ();
 }
 
-std::string_view CubeMapManager::GetStringView ( char const* string ) noexcept
+std::string_view CubeMapManager::GetStringView ( char const *string ) noexcept
 {
     auto const findResult = _knownFiles.find ( string );
 

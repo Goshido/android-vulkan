@@ -20,7 +20,7 @@ std::unordered_map<std::u32string_view, VerticalAlignProperty::eValue> const VAL
 
 //----------------------------------------------------------------------------------------------------------------------
 
-VerticalAlignPropertyChecker::VerticalAlignPropertyChecker ( char const* css,
+VerticalAlignPropertyChecker::VerticalAlignPropertyChecker ( char const *css,
     VerticalAlignProperty::eValue &target
 ) noexcept:
     PropertyChecker ( css, Property::eType::VerticalAlign ),
@@ -46,7 +46,7 @@ PropertyChecker::Result VerticalAlignPropertyChecker::Process ( PropertyParser::
 
     std::string supported {};
     constexpr std::string_view separator = " | ";
-    constexpr char const* s = separator.data ();
+    constexpr char const *s = separator.data ();
 
     for ( auto const &value : VALUES )
         supported += *UTF8Parser::ToUTF8 ( value.first ) + s;

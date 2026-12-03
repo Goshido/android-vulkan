@@ -42,7 +42,7 @@ class IDCompressProgram final : public ComputeProgram
         [[nodiscard]] VkPipelineShaderStageCreateInfo InitShaderInfo ( std::vector<uint8_t> &cs,
             VkShaderModuleCreateInfo &moduleInfo,
             SpecializationData specializationData,
-            VkSpecializationInfo* specializationInfo
+            VkSpecializationInfo *specializationInfo
         ) noexcept override;
 };
 

@@ -9,9 +9,9 @@
 
 namespace pbr {
 
-std::optional<LinkHTML5Element::Result> LinkHTML5Element::Parse ( char const* html,
+std::optional<LinkHTML5Element::Result> LinkHTML5Element::Parse ( char const *html,
     Stream stream,
-    const char* assetRoot
+    const char *assetRoot
 ) noexcept
 {
     size_t const l = stream._line;

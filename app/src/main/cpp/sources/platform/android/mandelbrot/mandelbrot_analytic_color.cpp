@@ -7,7 +7,7 @@ namespace mandelbrot {
 
 namespace {
 
-constexpr char const* FRAGMENT_SHADER = "shaders/mandelbrot_analytic_color.ps.spv";
+constexpr char const *FRAGMENT_SHADER = "shaders/mandelbrot_analytic_color.ps.spv";
 
 } // end of anonymous namespace
 

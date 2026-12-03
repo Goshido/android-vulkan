@@ -19,7 +19,7 @@ std::unordered_map<std::u32string_view, PositionProperty::eValue> const VALUES =
 
 //----------------------------------------------------------------------------------------------------------------------
 
-PositionPropertyChecker::PositionPropertyChecker ( char const* css, PositionProperty::eValue &target ) noexcept:
+PositionPropertyChecker::PositionPropertyChecker ( char const *css, PositionProperty::eValue &target ) noexcept:
     PropertyChecker ( css, Property::eType::Position ),
     _target ( target )
 {
@@ -43,7 +43,7 @@ PropertyChecker::Result PositionPropertyChecker::Process ( PropertyParser::Resul
 
     std::string supported {};
     constexpr std::string_view separator = " | ";
-    constexpr char const* s = separator.data ();
+    constexpr char const *s = separator.data ();
 
     for ( auto const &value : VALUES )
         supported += *UTF8Parser::ToUTF8 ( value.first ) + s;

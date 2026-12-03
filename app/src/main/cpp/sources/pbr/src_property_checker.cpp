@@ -8,7 +8,7 @@
 
 namespace pbr {
 
-SRCPropertyChecker::SRCPropertyChecker ( char const* css, std::string &target, std::string const &assetRoot ) noexcept:
+SRCPropertyChecker::SRCPropertyChecker ( char const *css, std::string &target, std::string const &assetRoot ) noexcept:
     PropertyChecker ( css, Property::eType::SRC ),
     _assetRoot ( assetRoot ),
     _target ( target )
@@ -62,7 +62,7 @@ PropertyChecker::Result SRCPropertyChecker::Process ( PropertyParser::Result &re
     char32_t const c = v.front ();
 
     auto const parse = ( ( c == U'\'' ) | ( c == U'"' ) ) ?
-        ParseQuoted ( result._newStream._line, v.substr ( 1U ), c ) :
+        ParseQuoted ( result._newStream._line, v.substr ( 1UZ ), c ) :
         ParseUnquoted ( result._newStream._line, v );
 
     if ( !parse )
@@ -80,7 +80,7 @@ PropertyChecker::Result SRCPropertyChecker::Process ( PropertyParser::Result &re
         return std::nullopt;
     }
 
-    v = Whitespace::Skip ( v.substr ( 1U ) );
+    v = Whitespace::Skip ( v.substr ( 1UZ ) );
 
     if ( !v.empty () )
     {

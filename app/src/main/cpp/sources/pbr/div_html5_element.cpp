@@ -64,9 +64,9 @@ std::u32string &DIVHTML5Element::GetID () noexcept
 }
 
 // NOLINTNEXTLINE - recursive call.
-std::optional<HTML5Element::Result> DIVHTML5Element::Parse ( char const* html,
+std::optional<HTML5Element::Result> DIVHTML5Element::Parse ( char const *html,
     Stream stream,
-    char const* assetRoot,
+    char const *assetRoot,
     std::unordered_set<std::u32string> &idRegistry
 ) noexcept
 {
@@ -241,7 +241,7 @@ std::optional<HTML5Element::Result> DIVHTML5Element::Parse ( char const* html,
     }
 }
 
-bool DIVHTML5Element::ApplyCSS ( char const* html, CSSParser const &css ) noexcept
+bool DIVHTML5Element::ApplyCSS ( char const *html, CSSParser const &css ) noexcept
 {
     if ( !_cssComputedValues.ApplyCSS ( html, css, _classes, _id ) )
         return false;

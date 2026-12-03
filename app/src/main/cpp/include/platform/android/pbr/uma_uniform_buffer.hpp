@@ -15,15 +15,15 @@ class UMAUniformBuffer final
         {
             VkBuffer            _buffer = VK_NULL_HANDLE;
             VkDeviceMemory      _memory = VK_NULL_HANDLE;
-            VkDeviceSize        _offset = 0U;
-            size_t              _stepSize = 0U;
+            VkDeviceSize        _offset = 0UZ;
+            size_t              _stepSize = 0UZ;
         };
 
     private:
         BufferInfo              _bufferInfo {};
-        uint8_t*                _data = nullptr;
-        size_t                  _index = 0U;
-        size_t                  _itemCount = 0U;
+        uint8_t                 *_data = nullptr;
+        size_t                  _index = 0UZ;
+        size_t                  _itemCount = 0UZ;
 
     public:
         explicit UMAUniformBuffer () = default;
@@ -37,7 +37,7 @@ class UMAUniformBuffer final
         ~UMAUniformBuffer () = default;
 
         [[nodiscard]] size_t GetAvailableItemCount () const noexcept;
-        void Push ( void const* item, size_t size ) noexcept;
+        void Push ( void const *item, size_t size ) noexcept;
         [[nodiscard]] BufferInfo const &GetBufferInfo () noexcept;
 
         // The method returns all items to the pool.
@@ -46,7 +46,7 @@ class UMAUniformBuffer final
         [[nodiscard]] bool Init ( android_vulkan::Renderer &renderer,
             eUniformSize size,
             size_t itemSize,
-            char const* name
+            char const *name
         ) noexcept;
 
         void Destroy ( android_vulkan::Renderer &renderer ) noexcept;

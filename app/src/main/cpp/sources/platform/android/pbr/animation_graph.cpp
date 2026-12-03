@@ -24,7 +24,7 @@ bool AnimationGraph::Buffer::Init ( VkDeviceSize size, [[maybe_unused]] size_t f
     size_t const alignment = std::lcm ( _renderer->GetNonCoherentAtomSize (),
         _renderer->GetMinUniformBufferOffsetAlignment () );
 
-    size_t const alpha = static_cast<size_t> ( size ) - 1U;
+    size_t const alpha = static_cast<size_t> ( size ) - 1UZ;
     _range.size = static_cast<VkDeviceSize> ( alpha + alignment - ( alpha % alignment ) );
 
     VkBufferCreateInfo const bufferInfo
@@ -58,7 +58,7 @@ bool AnimationGraph::Buffer::Init ( VkDeviceSize size, [[maybe_unused]] size_t f
 
     VkMemoryRequirements memoryRequirements;
     vkGetBufferMemoryRequirements ( device, _buffer, &memoryRequirements );
-    void* data;
+    void *data;
 
     result = _renderer->TryAllocateMemory ( _range.memory,
         _range.offset,
@@ -81,7 +81,7 @@ bool AnimationGraph::Buffer::Init ( VkDeviceSize size, [[maybe_unused]] size_t f
         );
 
     if ( result ) [[likely]]
-        _poseSkin = static_cast<android_vulkan::BoneJoint*> ( data );
+        _poseSkin = static_cast<android_vulkan::BoneJoint *> ( data );
 
     return result;
 }
@@ -121,10 +121,10 @@ void AnimationGraph::Buffer::Destroy () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-size_t AnimationGraph::_changedGraphCount = 0U;
+size_t AnimationGraph::_changedGraphCount = 0UZ;
 AnimationGraph::Graphs AnimationGraph::_graphs {};
-size_t AnimationGraph::_lastCommandBufferIndex = 0U;
-android_vulkan::Renderer* AnimationGraph::_renderer = nullptr;
+size_t AnimationGraph::_lastCommandBufferIndex = 0UZ;
+android_vulkan::Renderer *AnimationGraph::_renderer = nullptr;
 std::list<AnimationGraph::Reference> AnimationGraph::_toDelete[ FIF_COUNT ] {};
 
 AnimationGraph::AnimationGraph ( bool &success, std::string &&skeletonFile ) noexcept
@@ -135,8 +135,8 @@ AnimationGraph::AnimationGraph ( bool &success, std::string &&skeletonFile ) noe
     if ( !file.LoadContent () ) [[unlikely]]
         return;
 
-    uint8_t const* content = file.GetContent ().data ();
-    auto const &header = *reinterpret_cast<android_vulkan::SkeletonHeader const*> ( content );
+    uint8_t const *content = file.GetContent ().data ();
+    auto const &header = *reinterpret_cast<android_vulkan::SkeletonHeader const *> ( content );
     auto const count = static_cast<size_t> ( header._boneCount );
     _jointSize = static_cast<VkDeviceSize> ( count * sizeof ( android_vulkan::BoneJoint ) );
 
@@ -152,20 +152,20 @@ AnimationGraph::AnimationGraph ( bool &success, std::string &&skeletonFile ) noe
     std::memcpy ( _parents.data (), content + header._parentOffset, count * sizeof ( android_vulkan::BoneParent ) );
 
     _names.reserve ( count );
-    auto const* offset = reinterpret_cast<android_vulkan::UTF8Offset const*> ( content + header._nameInfoOffset );
+    auto const *offset = reinterpret_cast<android_vulkan::UTF8Offset const *> ( content + header._nameInfoOffset );
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
-        _names.emplace_back ( reinterpret_cast<char const*> ( content + *offset ) );
+        _names.emplace_back ( reinterpret_cast<char const *> ( content + *offset ) );
         ++offset;
     }
 
     _poseLocal.resize ( count );
     _poseGlobal.resize ( count );
 
-    size_t init = 0U;
+    size_t init = 0UZ;
 
-    for ( size_t i = 0U; i < FIF_COUNT; ++i )
+    for ( size_t i = 0UZ; i < FIF_COUNT; ++i )
     {
         if ( !_buffers[ i ].Init ( _jointSize, i ) ) [[unlikely]]
             break;
@@ -175,7 +175,7 @@ AnimationGraph::AnimationGraph ( bool &success, std::string &&skeletonFile ) noe
 
     if ( success = init == FIF_COUNT; !success ) [[unlikely]]
     {
-        for ( size_t i = 0U; i < init; ++i )
+        for ( size_t i = 0UZ; i < init; ++i )
             _buffers[ i ].Destroy ();
 
         return;
@@ -245,17 +245,17 @@ void AnimationGraph::Destroy () noexcept
         AV_ASSERT ( false )
     }
 
-    FreeUnusedResources ( 0U );
-    FreeUnusedResources ( 1U );
+    FreeUnusedResources ( 0UZ );
+    FreeUnusedResources ( 1UZ );
 
     _graphs.clear ();
-    _lastCommandBufferIndex = 0U;
+    _lastCommandBufferIndex = 0UZ;
     _renderer = nullptr;
 }
 
 void AnimationGraph::Update ( lua_State &vm, float deltaTime, size_t commandBufferIndex ) noexcept
 {
-    _changedGraphCount = 0U;
+    _changedGraphCount = 0UZ;
 
     for ( auto &item : _graphs )
     {
@@ -297,11 +297,11 @@ void AnimationGraph::UpdateInternal ( lua_State &vm, float deltaTime, size_t com
     _inputNode->Update ( vm, deltaTime );
 
     size_t const boneCount = _poseLocal.size ();
-    std::string const* names = _names.data ();
-    android_vulkan::BoneJoint* poseLocal = _poseLocal.data ();
-    android_vulkan::BoneJoint const* referencePose = _referenceTransforms.data ();
+    std::string const *names = _names.data ();
+    android_vulkan::BoneJoint *poseLocal = _poseLocal.data ();
+    android_vulkan::BoneJoint const *referencePose = _referenceTransforms.data ();
 
-    for ( size_t i = 0U; i < boneCount; ++i )
+    for ( size_t i = 0UZ; i < boneCount; ++i )
     {
         JointProviderNode::Result const joint = _inputNode->GetJoint ( names[ i ] );
         android_vulkan::BoneJoint &local = poseLocal[ i ];
@@ -322,18 +322,18 @@ void AnimationGraph::UpdateInternal ( lua_State &vm, float deltaTime, size_t com
 
     Buffer &buffer = _buffers[ commandBufferIndex ];
 
-    android_vulkan::BoneJoint const* inverseBind = _inverseBindTransforms.data ();
-    android_vulkan::BoneJoint* poseGlobal = _poseGlobal.data ();
-    android_vulkan::BoneJoint* poseSkin = buffer._poseSkin;
+    android_vulkan::BoneJoint const *inverseBind = _inverseBindTransforms.data ();
+    android_vulkan::BoneJoint *poseGlobal = _poseGlobal.data ();
+    android_vulkan::BoneJoint *poseSkin = buffer._poseSkin;
 
-    auto const &rootOrientationInvBind = *reinterpret_cast<GXQuat const*> ( &inverseBind->_orientation );
-    auto const &rootLocationInvBind = *reinterpret_cast<GXVec3 const*> ( &inverseBind->_location );
+    auto const &rootOrientationInvBind = *reinterpret_cast<GXQuat const *> ( &inverseBind->_orientation );
+    auto const &rootLocationInvBind = *reinterpret_cast<GXVec3 const *> ( &inverseBind->_location );
 
-    auto &rootOrientationGlobal = *reinterpret_cast<GXQuat*> ( &poseGlobal->_orientation );
-    auto const &rootLocationGlobal = *reinterpret_cast<GXVec3 const*> ( &poseGlobal->_location );
+    auto &rootOrientationGlobal = *reinterpret_cast<GXQuat *> ( &poseGlobal->_orientation );
+    auto const &rootLocationGlobal = *reinterpret_cast<GXVec3 const *> ( &poseGlobal->_location );
 
-    auto &rootOrientationSkin = *reinterpret_cast<GXQuat*> ( &poseSkin->_orientation );
-    auto &rootLocationSkin = *reinterpret_cast<GXVec3*> ( &poseSkin->_location );
+    auto &rootOrientationSkin = *reinterpret_cast<GXQuat *> ( &poseSkin->_orientation );
+    auto &rootLocationSkin = *reinterpret_cast<GXVec3 *> ( &poseSkin->_location );
 
     // Skin transform of the root bone...
     std::memcpy ( poseGlobal, poseLocal, sizeof ( android_vulkan::BoneJoint ) );
@@ -344,29 +344,29 @@ void AnimationGraph::UpdateInternal ( lua_State &vm, float deltaTime, size_t com
     rootLocationSkin.Sum ( rootLocationGlobal, v3 );
 
     // Root bone was calculated already. Starting from next bone...
-    int32_t const* parentIdx = _parents.data ();
+    int32_t const *parentIdx = _parents.data ();
 
     for ( size_t i = 1U; i < boneCount; ++i )
     {
         android_vulkan::BoneJoint const &parent = poseGlobal[ static_cast<size_t> ( parentIdx[ i ] ) ];
-        auto const &orientationParent = *reinterpret_cast<GXQuat const*> ( &parent._orientation );
-        auto const &locationParent = *reinterpret_cast<GXVec3 const*> ( &parent._location );
+        auto const &orientationParent = *reinterpret_cast<GXQuat const *> ( &parent._orientation );
+        auto const &locationParent = *reinterpret_cast<GXVec3 const *> ( &parent._location );
 
         android_vulkan::BoneJoint const &invBind = inverseBind[ i ];
-        auto const &orientationInvBind = *reinterpret_cast<GXQuat const*> ( &invBind._orientation );
-        auto const &locationInvBind = *reinterpret_cast<GXVec3 const*> ( &invBind._location );
+        auto const &orientationInvBind = *reinterpret_cast<GXQuat const *> ( &invBind._orientation );
+        auto const &locationInvBind = *reinterpret_cast<GXVec3 const *> ( &invBind._location );
 
         android_vulkan::BoneJoint const &local = poseLocal[ i ];
-        auto const &orientationLocal = *reinterpret_cast<GXQuat const*> ( &local._orientation );
-        auto const &locationLocal = *reinterpret_cast<GXVec3 const*> ( &local._location );
+        auto const &orientationLocal = *reinterpret_cast<GXQuat const *> ( &local._orientation );
+        auto const &locationLocal = *reinterpret_cast<GXVec3 const *> ( &local._location );
 
         android_vulkan::BoneJoint &global = poseGlobal[ i ];
-        auto &orientationGlobal = *reinterpret_cast<GXQuat*> ( &global._orientation );
-        auto &locationGlobal = *reinterpret_cast<GXVec3*> ( &global._location );
+        auto &orientationGlobal = *reinterpret_cast<GXQuat *> ( &global._orientation );
+        auto &locationGlobal = *reinterpret_cast<GXVec3 *> ( &global._location );
 
         android_vulkan::BoneJoint &skin = poseSkin[ i ];
-        auto &orientationSkin = *reinterpret_cast<GXQuat*> ( &skin._orientation );
-        auto &locationSkin = *reinterpret_cast<GXVec3*> ( &skin._location );
+        auto &orientationSkin = *reinterpret_cast<GXQuat *> ( &skin._orientation );
+        auto &locationSkin = *reinterpret_cast<GXVec3 *> ( &skin._location );
 
         // Global transform of the bone...
         orientationGlobal.Multiply ( orientationParent, orientationLocal );
@@ -398,14 +398,14 @@ void AnimationGraph::FreeUnusedResources ( size_t commandBufferIndex ) noexcept
     toDelete.clear ();
 }
 
-int AnimationGraph::OnAwake ( lua_State* state )
+int AnimationGraph::OnAwake ( lua_State *state )
 {
-    auto &self = *static_cast<AnimationGraph*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<AnimationGraph *> ( lua_touserdata ( state, 1 ) );
     self._isSleep = false;
     return 0;
 }
 
-int AnimationGraph::OnCreate ( lua_State* state )
+int AnimationGraph::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -413,7 +413,7 @@ int AnimationGraph::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* skeleton = lua_tostring ( state, 1 );
+    char const *skeleton = lua_tostring ( state, 1 );
 
     if ( !skeleton ) [[unlikely]]
     {
@@ -431,16 +431,16 @@ int AnimationGraph::OnCreate ( lua_State* state )
         return 1;
     }
 
-    AnimationGraph* handle = ag.get ();
+    AnimationGraph *handle = ag.get ();
     _graphs.emplace ( handle, std::move ( ag ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int AnimationGraph::OnGarbageCollected ( lua_State* state )
+int AnimationGraph::OnGarbageCollected ( lua_State *state )
 {
-    auto* handle = static_cast<AnimationGraph*> ( lua_touserdata ( state, 1 ) );
+    auto *handle = static_cast<AnimationGraph *> ( lua_touserdata ( state, 1 ) );
     handle->UnregisterSelf ();
 
     auto findResult = _graphs.find ( handle );
@@ -452,15 +452,15 @@ int AnimationGraph::OnGarbageCollected ( lua_State* state )
     return 0;
 }
 
-int AnimationGraph::OnSetInput ( lua_State* state )
+int AnimationGraph::OnSetInput ( lua_State *state )
 {
-    auto* handle = static_cast<AnimationGraph*> ( lua_touserdata ( state, 1 ) );
-    JointProviderNode* &selfInputNode = handle->_inputNode;
+    auto *handle = static_cast<AnimationGraph *> ( lua_touserdata ( state, 1 ) );
+    JointProviderNode *&selfInputNode = handle->_inputNode;
 
     if ( selfInputNode ) [[likely]]
         selfInputNode->UnregisterNode ( handle );
 
-    auto* inputNode = static_cast<JointProviderNode*> ( lua_touserdata ( state, 2 ) );
+    auto *inputNode = static_cast<JointProviderNode *> ( lua_touserdata ( state, 2 ) );
     inputNode->RegisterNode ( handle );
     handle->RegisterNode ( inputNode );
 
@@ -468,9 +468,9 @@ int AnimationGraph::OnSetInput ( lua_State* state )
     return 0;
 }
 
-int AnimationGraph::OnSleep ( lua_State* state )
+int AnimationGraph::OnSleep ( lua_State *state )
 {
-    auto &self = *static_cast<AnimationGraph*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<AnimationGraph *> ( lua_touserdata ( state, 1 ) );
     self._isSleep = true;
     return 0;
 }

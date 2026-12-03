@@ -4,7 +4,7 @@
 
 namespace pbr {
 
-bool HTML5Element::ApplyCSS ( char const* /*html*/, CSSParser const &/*css*/ ) noexcept
+bool HTML5Element::ApplyCSS ( char const */*html*/, CSSParser const &/*css*/ ) noexcept
 {
     // NOTHING
     return true;

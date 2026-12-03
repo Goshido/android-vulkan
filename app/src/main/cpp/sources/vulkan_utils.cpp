@@ -1,5 +1,6 @@
 #include <precompiled_headers.hpp>
 
+
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC ) || defined ( AV_ENABLE_NSIGHT )
 
 #include <av_assert.hpp>
@@ -26,15 +27,15 @@ void InitVulkanDebugUtils ( VkInstance instance ) noexcept
     // It means without VVL presence. Trying to use VkDevice way to get functions will fail.
 
     vkCmdBeginDebugUtilsLabelEXT = reinterpret_cast<PFN_vkCmdBeginDebugUtilsLabelEXT> (
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( instance, "vkCmdBeginDebugUtilsLabelEXT" ) )
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( instance, "vkCmdBeginDebugUtilsLabelEXT" ) )
     );
 
     vkCmdEndDebugUtilsLabelEXT = reinterpret_cast<PFN_vkCmdEndDebugUtilsLabelEXT> (
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( instance, "vkCmdEndDebugUtilsLabelEXT" ) )
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( instance, "vkCmdEndDebugUtilsLabelEXT" ) )
     );
 
     vkSetDebugUtilsObjectNameEXT = reinterpret_cast<PFN_vkSetDebugUtilsObjectNameEXT> (
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( instance, "vkSetDebugUtilsObjectNameEXT" ) )
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( instance, "vkSetDebugUtilsObjectNameEXT" ) )
     );
 
     AV_ASSERT ( vkCmdBeginDebugUtilsLabelEXT )
@@ -42,7 +43,7 @@ void InitVulkanDebugUtils ( VkInstance instance ) noexcept
     AV_ASSERT ( vkSetDebugUtilsObjectNameEXT )
 }
 
-void SetVulkanObjectName ( VkDevice device, uint64_t handle, VkObjectType type, char const* name ) noexcept
+void SetVulkanObjectName ( VkDevice device, uint64_t handle, VkObjectType type, char const *name ) noexcept
 {
     VkDebugUtilsObjectNameInfoEXT const info
     {
@@ -74,14 +75,21 @@ VulkanGroup::~VulkanGroup () noexcept
     vkCmdEndDebugUtilsLabelEXT ( _commandBuffer );
 }
 
-void VulkanGroup::IssueGroup ( char const* name ) noexcept
+void VulkanGroup::IssueGroup ( char const *name ) noexcept
 {
     VkDebugUtilsLabelEXT const info
     {
         .sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_LABEL_EXT,
         .pNext = nullptr,
         .pLabelName = name,
-        .color = { GROUP_COLOR._data[ 0U ], GROUP_COLOR._data[ 1U ], GROUP_COLOR._data[ 2U ], GROUP_COLOR._data[ 3U ] }
+
+        .color =
+        {
+            GROUP_COLOR._data[ 0UZ ],
+            GROUP_COLOR._data[ 1UZ ],
+            GROUP_COLOR._data[ 2UZ ],
+            GROUP_COLOR._data[ 3UZ ]
+        }
     };
 
     vkCmdBeginDebugUtilsLabelEXT ( _commandBuffer, &info );

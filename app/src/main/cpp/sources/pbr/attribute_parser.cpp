@@ -39,7 +39,7 @@ std::unordered_map<eAttribute, std::string_view> const AttributeParser::_names =
     { eAttribute::SRC, "src" }
 };
 
-std::optional<AttributeParser::Result> AttributeParser::Parse ( char const* html, Stream stream ) noexcept
+std::optional<AttributeParser::Result> AttributeParser::Parse ( char const *html, Stream stream ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( html, "pbr::AttributeParser::Parse" ) )
         return std::nullopt;
@@ -213,14 +213,14 @@ std::optional<AttributeParser::Result> AttributeParser::Parse ( char const* html
     };
 }
 
-char const* AttributeParser::ToString ( eAttribute attribute ) noexcept
+char const *AttributeParser::ToString ( eAttribute attribute ) noexcept
 {
     return _names.find ( attribute )->second.data ();
 }
 
-std::optional<std::unordered_set<std::u32string>> AttributeParser::Tokenize ( char const* html,
+std::optional<std::unordered_set<std::u32string>> AttributeParser::Tokenize ( char const *html,
     size_t line,
-    char const* entity,
+    char const *entity,
     std::u32string const &value
 ) noexcept
 {

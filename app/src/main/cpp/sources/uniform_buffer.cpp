@@ -115,7 +115,7 @@ bool UniformBuffer::Init ( android_vulkan::Renderer &renderer, size_t size, size
     return true;
 }
 
-VkBuffer UniformBuffer::Update ( VkCommandBuffer commandBuffer, uint8_t const* data ) noexcept
+VkBuffer UniformBuffer::Update ( VkCommandBuffer commandBuffer, uint8_t const *data ) noexcept
 {
     VkBuffer buffer = _buffers[ _index ];
 
@@ -127,7 +127,7 @@ VkBuffer UniformBuffer::Update ( VkCommandBuffer commandBuffer, uint8_t const* d
         .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
         .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
         .buffer = buffer,
-        .offset = 0U,
+        .offset = 0UZ,
         .size = _size
     };
 
@@ -144,7 +144,7 @@ VkBuffer UniformBuffer::Update ( VkCommandBuffer commandBuffer, uint8_t const* d
     );
 
     vkCmdUpdateBuffer ( commandBuffer, buffer, 0U, _size, data );
-    _index = ( _index + 1U ) % _buffers.size ();
+    _index = ( _index + 1UZ ) % _buffers.size ();
     return buffer;
 }
 

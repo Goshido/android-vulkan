@@ -40,16 +40,16 @@ class OpaqueProgram final : public GBufferProgram
         [[nodiscard]] bool Init ( VkDevice device, VkFormat depthStencilFormat ) noexcept;
 
     private:
-        [[nodiscard]] VkPipelineColorBlendStateCreateInfo const* InitColorBlendInfo (
+        [[nodiscard]] VkPipelineColorBlendStateCreateInfo const *InitColorBlendInfo (
             VkPipelineColorBlendStateCreateInfo &info,
-            VkPipelineColorBlendAttachmentState* attachments
+            VkPipelineColorBlendAttachmentState *attachments
         ) const noexcept override;
 
-        [[nodiscard]] VkPipelineRenderingCreateInfo const* GBufferProgram::InitRenderingInfo ( VkFormat nativeColor,
+        [[nodiscard]] VkPipelineRenderingCreateInfo const *GBufferProgram::InitRenderingInfo ( VkFormat nativeColor,
             VkFormat nativeDepth,
             VkFormat nativeStencil,
             VkFormat nativeDepthStencil,
-            VkFormat* colorAttachments,
+            VkFormat *colorAttachments,
             VkPipelineRenderingCreateInfo &info
         ) const noexcept override;
 };

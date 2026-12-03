@@ -1,4 +1,4 @@
-// version 1.17
+// version 1.18
 
 #include <precompiled_headers.hpp>
 #include <GXCommon/GXMath.hpp>
@@ -347,13 +347,13 @@
     float interpolationFactor
 ) noexcept
 {
-    float cosom = start._data[ 0U ] * finish._data[ 0U ] +
-        start._data[ 1U ] * finish._data[ 1U ] +
-        start._data[ 2U ] * finish._data[ 2U ] +
-        start._data[ 3U ] * finish._data[ 3U ];
+    float cosom = start._data[ 0UZ ] * finish._data[ 0UZ ] +
+        start._data[ 1UZ ] * finish._data[ 1UZ ] +
+        start._data[ 2UZ ] * finish._data[ 2UZ ] +
+        start._data[ 3UZ ] * finish._data[ 3UZ ];
 
-    float const* d = finish._data;
-    GXQuat const casesQuat[] = { finish, GXQuat ( -d[ 0U ], -d[ 1U ], -d[ 2U ], -d[ 3U ] ) };
+    float const *d = finish._data;
+    GXQuat const casesQuat[] = { finish, GXQuat ( -d[ 0UZ ], -d[ 1UZ ], -d[ 2UZ ], -d[ 3UZ ] ) };
     float const casesCosom[] = { cosom, -cosom };
 
     auto const idx = static_cast<size_t> ( cosom < 0.0F );
@@ -371,10 +371,10 @@
         scale1 = sinom * std::sin ( omega * interpolationFactor );
     }
 
-    _data[ 0U ] = start._data[ 0U ] * scale0 + temp._data[ 0U ] * scale1;
-    _data[ 1U ] = start._data[ 1U ] * scale0 + temp._data[ 1U ] * scale1;
-    _data[ 2U ] = start._data[ 2U ] * scale0 + temp._data[ 2U ] * scale1;
-    _data[ 3U ] = start._data[ 3U ] * scale0 + temp._data[ 3U ] * scale1;
+    _data[ 0UZ ] = start._data[ 0UZ ] * scale0 + temp._data[ 0UZ ] * scale1;
+    _data[ 1UZ ] = start._data[ 1UZ ] * scale0 + temp._data[ 1UZ ] * scale1;
+    _data[ 2UZ ] = start._data[ 2UZ ] * scale0 + temp._data[ 2UZ ] * scale1;
+    _data[ 3UZ ] = start._data[ 3UZ ] * scale0 + temp._data[ 3UZ ] * scale1;
 }
 
 [[maybe_unused]] void GXQuat::TransformFast ( GXVec3 &out, GXVec3 const &v ) const noexcept
@@ -702,56 +702,56 @@
     auto const &m = _data;
     auto const &vData = v._data;
 
-    out._data[ 0U ] = vData[ 0U ] * m[ 0U ][ 0U ] +
-        vData[ 1U ] * m[ 1U ][ 0U ] +
-        vData[ 2U ] * m[ 2U ][ 0U ] +
-        m[ 3U ][ 0U ];
+    out._data[ 0UZ ] = vData[ 0UZ ] * m[ 0UZ ][ 0UZ ] +
+        vData[ 1UZ ] * m[ 1UZ ][ 0UZ ] +
+        vData[ 2UZ ] * m[ 2UZ ][ 0UZ ] +
+        m[ 3UZ ][ 0UZ ];
 
-    out._data[ 1U ] = vData[ 0U ] * m[ 0U ][ 1U ] +
-        vData[ 1U ] * m[ 1U ][ 1U ] +
-        vData[ 2U ] * m[ 2U ][ 1U ] +
-        m[ 3U ][ 1U ];
+    out._data[ 1UZ ] = vData[ 0UZ ] * m[ 0UZ ][ 1UZ ] +
+        vData[ 1UZ ] * m[ 1UZ ][ 1UZ ] +
+        vData[ 2UZ ] * m[ 2UZ ][ 1UZ ] +
+        m[ 3UZ ][ 1UZ ];
 
-    out._data[ 2U ] = vData[ 0U ] * m[ 0U ][ 2U ] +
-        vData[ 1U ] * m[ 1U ][ 2U ] +
-        vData[ 2U ] * m[ 2U ][ 2U ] +
-        m[ 3U ][ 2U ];
+    out._data[ 2UZ ] = vData[ 0UZ ] * m[ 0UZ ][ 2UZ ] +
+        vData[ 1UZ ] * m[ 1UZ ][ 2UZ ] +
+        vData[ 2UZ ] * m[ 2UZ ][ 2UZ ] +
+        m[ 3UZ ][ 2UZ ];
 }
 
 //----------------------------------------------------------------------------------------------------------------------
 
 [[maybe_unused]] bool GXAABB::IsOverlapped ( GXAABB const &other ) const noexcept
 {
-    float const* minBounds = _min._data;
-    float const* maxBounds = _max._data;
+    float const *minBounds = _min._data;
+    float const *maxBounds = _max._data;
 
-    float const* otherMinBounds = other._min._data;
-    float const* otherMaxBounds = other._max._data;
+    float const *otherMinBounds = other._min._data;
+    float const *otherMaxBounds = other._max._data;
 
     // Branchless optimization.
-    return ( minBounds[ 0U ] <= otherMaxBounds[ 0U ] ) &
-        ( minBounds[ 1U ] <= otherMaxBounds[ 1U ] ) &
-        ( minBounds[ 2U ] <= otherMaxBounds[ 2U ] ) &
-        ( otherMinBounds[ 0U ] <= maxBounds[ 0U ] ) &
-        ( otherMinBounds[ 1U ] <= maxBounds[ 1U ] ) &
-        ( otherMinBounds[ 2U ] <= maxBounds[ 2U ] );
+    return ( minBounds[ 0UZ ] <= otherMaxBounds[ 0UZ ] ) &
+        ( minBounds[ 1UZ ] <= otherMaxBounds[ 1UZ ] ) &
+        ( minBounds[ 2UZ ] <= otherMaxBounds[ 2UZ ] ) &
+        ( otherMinBounds[ 0UZ ] <= maxBounds[ 0UZ ] ) &
+        ( otherMinBounds[ 1UZ ] <= maxBounds[ 1UZ ] ) &
+        ( otherMinBounds[ 2UZ ] <= maxBounds[ 2UZ ] );
 }
 
 [[maybe_unused]] bool GXAABB::IsOverlapped ( GXVec3 const &point ) const noexcept
 {
-    return IsOverlapped ( point._data[ 0U ], point._data[ 1U ], point._data[ 2U ] );
+    return IsOverlapped ( point._data[ 0UZ ], point._data[ 1UZ ], point._data[ 2UZ ] );
 }
 
 [[maybe_unused]] bool GXAABB::IsOverlapped ( float x, float y, float z ) const noexcept
 {
-    float const* minBounds = _min._data;
-    float const* maxBounds = _max._data;
+    float const *minBounds = _min._data;
+    float const *maxBounds = _max._data;
 
     // Branchless optimization.
-    return ( minBounds[ 0U ] <= x ) &
-        ( minBounds[ 1U ] <= y ) &
-        ( minBounds[ 2U ] <= z ) &
-        ( x <= maxBounds[ 0U ] ) &
-        ( y <= maxBounds[ 1U ] ) &
-        ( z <= maxBounds[ 2U ] );
+    return ( minBounds[ 0UZ ] <= x ) &
+        ( minBounds[ 1UZ ] <= y ) &
+        ( minBounds[ 2UZ ] <= z ) &
+        ( x <= maxBounds[ 0UZ ] ) &
+        ( y <= maxBounds[ 1UZ ] ) &
+        ( z <= maxBounds[ 2UZ ] );
 }

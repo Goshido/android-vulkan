@@ -7,7 +7,7 @@
 
 namespace pbr {
 
-ImageAttributeChecker::ImageAttributeChecker ( char const* html, std::string &target, char const* assetRoot ) noexcept:
+ImageAttributeChecker::ImageAttributeChecker ( char const *html, std::string &target, char const *assetRoot ) noexcept:
     AttributeChecker ( html, eAttribute::SRC ),
     _assetRoot ( assetRoot ),
     _target ( target )

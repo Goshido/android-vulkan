@@ -20,7 +20,7 @@ std::unordered_map<std::u32string_view, TextAlignProperty::eValue> const VALUES 
 
 //----------------------------------------------------------------------------------------------------------------------
 
-TextAlignPropertyChecker::TextAlignPropertyChecker ( char const* css, TextAlignProperty::eValue &target ) noexcept:
+TextAlignPropertyChecker::TextAlignPropertyChecker ( char const *css, TextAlignProperty::eValue &target ) noexcept:
     PropertyChecker ( css, Property::eType::TextAlign ),
     _target ( target )
 {
@@ -44,7 +44,7 @@ PropertyChecker::Result TextAlignPropertyChecker::Process ( PropertyParser::Resu
 
     std::string supported {};
     constexpr std::string_view separator = " | ";
-    constexpr char const* s = separator.data ();
+    constexpr char const *s = separator.data ();
 
     for ( auto const &value : VALUES )
         supported += *UTF8Parser::ToUTF8 ( value.first ) + s;

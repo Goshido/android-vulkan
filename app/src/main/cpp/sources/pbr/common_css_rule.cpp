@@ -22,7 +22,7 @@
 
 namespace pbr {
 
-ParseResult CommonCSSRule::Parse ( char const* css, Stream stream, eType type, CSSRules &cssRules ) noexcept
+ParseResult CommonCSSRule::Parse ( char const *css, Stream stream, eType type, CSSRules &cssRules ) noexcept
 {
     size_t const l = stream._line;
     std::u32string name {};
@@ -43,8 +43,8 @@ ParseResult CommonCSSRule::Parse ( char const* css, Stream stream, eType type, C
         stream = probe->_newStream;
     }
 
-    constexpr auto resolveType = [] ( eType type ) noexcept -> char const* {
-        constexpr char const* cases[] = { "Class", "ID" };
+    constexpr auto resolveType = [] ( eType type ) noexcept -> char const * {
+        constexpr char const *cases[] = { "Class", "ID" };
         return cases[ static_cast<size_t> ( type == eType::ID ) ];
     };
 
@@ -59,7 +59,7 @@ ParseResult CommonCSSRule::Parse ( char const* css, Stream stream, eType type, C
         return std::nullopt;
     }
 
-    if ( cssRules.count ( name ) > 0 )
+    if ( cssRules.count ( name ) > 0UZ )
     {
         auto str = UTF8Parser::ToUTF8 ( name );
         std::string value {};
@@ -108,7 +108,7 @@ ParseResult CommonCSSRule::Parse ( char const* css, Stream stream, eType type, C
     if ( !stream.ExpectNotEmpty ( css, "pbr::CommonCSSRule::Parse" ) )
         return std::nullopt;
 
-    PropertyChecker* checkers[ Property::GetTypeCount () ];
+    PropertyChecker *checkers[ Property::GetTypeCount () ];
 
     LengthValue paddingBottom {};
     LengthValue paddingTop {};

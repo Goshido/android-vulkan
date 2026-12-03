@@ -7,13 +7,13 @@ namespace android_vulkan {
 
 namespace {
 
-constexpr char const* TAG = "android_vulkan::C++";
+constexpr char const *TAG = "android_vulkan::C++";
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void LogDebug ( char const* format, ... )
+void LogDebug ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );
@@ -21,7 +21,7 @@ void LogDebug ( char const* format, ... )
     va_end ( args );
 }
 
-void LogError ( char const* format, ... )
+void LogError ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );
@@ -29,7 +29,7 @@ void LogError ( char const* format, ... )
     va_end ( args );
 }
 
-void LogInfo ( char const* format, ... )
+void LogInfo ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );
@@ -37,7 +37,7 @@ void LogInfo ( char const* format, ... )
     va_end ( args );
 }
 
-void LogWarning ( char const* format, ... )
+void LogWarning ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );

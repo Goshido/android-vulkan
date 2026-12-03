@@ -8,7 +8,7 @@
 
 namespace pbr {
 
-ParseResult DoctypeParser::Parse ( char const* html, Stream stream ) noexcept
+ParseResult DoctypeParser::Parse ( char const *html, Stream stream ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( html, "pbr::DoctypeParser::Parse" ) )
         return std::nullopt;

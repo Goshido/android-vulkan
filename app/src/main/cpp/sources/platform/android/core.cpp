@@ -45,16 +45,16 @@ constexpr auto TIMEOUT = std::chrono::milliseconds ( 10U );
 constexpr bool VSYNC = true;
 constexpr bool VULKAN_INIT_LOGS = true;
 
-Core* g_Core = nullptr;
+Core *g_Core = nullptr;
 std::unique_ptr<android_vulkan::Game> g_Game {};
 
 } // end of anonymous namespace
 
-AAssetManager* g_AssetManager = nullptr;
+AAssetManager *g_AssetManager = nullptr;
 
 //----------------------------------------------------------------------------------------------------------------------
 
-Core::Core ( JNIEnv* env, jobject activity, jobject assetManager, std::string &&cacheDirectory, float dpi ) noexcept:
+Core::Core ( JNIEnv *env, jobject activity, jobject assetManager, std::string &&cacheDirectory, float dpi ) noexcept:
     _cacheDirectory ( std::move ( cacheDirectory ) )
 {
     env->GetJavaVM ( &_vm );
@@ -170,7 +170,7 @@ Core::Core ( JNIEnv* env, jobject activity, jobject assetManager, std::string &&
     _gamepad.BindKey ( nullptr, &Core::OnHomeUp, eGamepadKey::Home, eButtonState::Up );
 }
 
-void Core::OnAboutDestroy ( JNIEnv* env ) noexcept
+void Core::OnAboutDestroy ( JNIEnv *env ) noexcept
 {
     {
         std::lock_guard const lock ( _mutex );
@@ -221,7 +221,7 @@ void Core::OnRightTrigger ( float value ) const noexcept
     _gamepad.OnRightTrigger ( value );
 }
 
-void Core::OnSurfaceCreated ( JNIEnv* env, jobject surface ) noexcept
+void Core::OnSurfaceCreated ( JNIEnv *env, jobject surface ) noexcept
 {
     _nativeWindow = ANativeWindow_fromSurface ( env, surface );
     std::lock_guard const lock ( _mutex );
@@ -326,7 +326,7 @@ bool Core::OnQuitRequest () noexcept
         .group = nullptr
     };
 
-    JNIEnv* env = nullptr;
+    JNIEnv *env = nullptr;
     _vm->AttachCurrentThread ( &env, &args );
     env->CallVoidMethod ( _activity, _finishMethod );
     _vm->DetachCurrentThread ();
@@ -389,27 +389,27 @@ void Core::UpdateFPS ( Timestamp now ) noexcept
     _frameCount = 0U;
 }
 
-void Core::OnHomeUp ( void* /*context*/ ) noexcept
+void Core::OnHomeUp ( void */*context*/ ) noexcept
 {
     Core::Quit ();
 }
 
 extern "C" {
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doCreate ( JNIEnv* env,
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doCreate ( JNIEnv *env,
     jobject obj,
     jobject assetManager,
     jstring cacheDirectory,
     jfloat dpi
 )
 {
-    char const* utf8 = env->GetStringUTFChars ( cacheDirectory, nullptr );
+    char const *utf8 = env->GetStringUTFChars ( cacheDirectory, nullptr );
     g_Core = new Core ( env, obj, assetManager, utf8, dpi );
     env->ReleaseStringUTFChars ( cacheDirectory, utf8 );
     LogInfo ( "Core has been created." );
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doDestroy ( JNIEnv* env, jobject /*obj*/ )
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doDestroy ( JNIEnv *env, jobject /*obj*/ )
 {
     if ( !g_Core ) [[unlikely]]
         return;
@@ -421,7 +421,7 @@ JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doDestroy ( JNIEnv* en
     LogInfo ( "Core has been destroyed." );
 }
 
-JNIEXPORT jboolean Java_com_goshidoInc_androidVulkan_Activity_doKeyDown ( JNIEnv* /*env*/, jobject /*obj*/,
+JNIEXPORT jboolean Java_com_goshidoInc_androidVulkan_Activity_doKeyDown ( JNIEnv */*env*/, jobject /*obj*/,
     jint keyCode )
 {
     if ( !g_Core ) [[unlikely]]
@@ -431,7 +431,7 @@ JNIEXPORT jboolean Java_com_goshidoInc_androidVulkan_Activity_doKeyDown ( JNIEnv
     return cases[ static_cast<size_t> ( g_Core->OnKeyDown ( keyCode ) ) ];
 }
 
-JNIEXPORT jboolean Java_com_goshidoInc_androidVulkan_Activity_doKeyUp ( JNIEnv* /*env*/, jobject /*obj*/, jint keyCode )
+JNIEXPORT jboolean Java_com_goshidoInc_androidVulkan_Activity_doKeyUp ( JNIEnv */*env*/, jobject /*obj*/, jint keyCode )
 {
     if ( !g_Core ) [[unlikely]]
         return JNI_FALSE;
@@ -440,7 +440,7 @@ JNIEXPORT jboolean Java_com_goshidoInc_androidVulkan_Activity_doKeyUp ( JNIEnv* 
     return cases[ static_cast<size_t> ( g_Core->OnKeyUp ( keyCode ) ) ];
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doLeftStick ( JNIEnv* /*env*/,
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doLeftStick ( JNIEnv */*env*/,
     jobject /*obj*/,
     jfloat x,
     jfloat y
@@ -452,7 +452,7 @@ JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doLeftStick ( JNIEnv* 
     g_Core->OnLeftStick ( x, y );
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doRightStick ( JNIEnv* /*env*/,
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doRightStick ( JNIEnv */*env*/,
     jobject /*obj*/,
     jfloat x,
     jfloat y
@@ -464,7 +464,7 @@ JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doRightStick ( JNIEnv*
     g_Core->OnRightStick ( x, y );
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doLeftTrigger ( JNIEnv* /*env*/,
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doLeftTrigger ( JNIEnv */*env*/,
     jobject /*obj*/,
     jfloat value
 )
@@ -475,7 +475,7 @@ JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doLeftTrigger ( JNIEnv
     g_Core->OnLeftTrigger ( value );
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doRightTrigger ( JNIEnv* /*env*/,
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doRightTrigger ( JNIEnv */*env*/,
     jobject /*obj*/,
     jfloat value
 )
@@ -486,7 +486,7 @@ JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doRightTrigger ( JNIEn
     g_Core->OnRightTrigger ( value );
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doSurfaceCreated ( JNIEnv* env,
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doSurfaceCreated ( JNIEnv *env,
     jobject /*obj*/,
     jobject surface
 )
@@ -497,7 +497,7 @@ JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doSurfaceCreated ( JNI
     g_Core->OnSurfaceCreated ( env, surface );
 }
 
-JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doSurfaceDestroyed ( JNIEnv* /*env*/, jobject /*obj*/ )
+JNIEXPORT void Java_com_goshidoInc_androidVulkan_Activity_doSurfaceDestroyed ( JNIEnv */*env*/, jobject /*obj*/ )
 {
     if ( !g_Core ) [[unlikely]]
         return;

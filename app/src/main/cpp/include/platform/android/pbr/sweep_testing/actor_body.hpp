@@ -40,8 +40,8 @@ class ActorBody final
         [[nodiscard]] bool Init ( android_vulkan::Renderer &renderer,
             android_vulkan::Physics &physics,
             size_t &commandBufferConsumed,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences,
             GXVec3 const &location,
             GXVec3 const &size
         ) noexcept;

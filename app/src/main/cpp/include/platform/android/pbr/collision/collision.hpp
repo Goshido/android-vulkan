@@ -69,12 +69,12 @@ class Collision final : public android_vulkan::Game
         void DestroyScene ( android_vulkan::Renderer &renderer ) noexcept;
 
         [[nodiscard]] static bool AppendCuboid ( android_vulkan::Renderer &renderer,
-            VkCommandBuffer const* commandBuffers,
-            VkFence const* fences,
+            VkCommandBuffer const *commandBuffers,
+            VkFence const *fences,
             size_t &commandBufferConsumed,
             std::string &&tag,
             ComponentRef &visual,
-            char const* material,
+            char const *material,
             GXColorUNORM color,
             android_vulkan::RigidBodyRef &physical,
             float x,

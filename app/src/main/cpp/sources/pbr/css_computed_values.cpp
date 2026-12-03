@@ -15,10 +15,10 @@ namespace {
 class ApplyHandlers final
 {
     private:
-        using Handler = bool ( * ) ( char const* html,
+        using Handler = bool ( * ) ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
@@ -37,211 +37,211 @@ class ApplyHandlers final
 
         ~ApplyHandlers () = default;
 
-        [[nodiscard]] static bool Handle ( char const* html,
+        [[nodiscard]] static bool Handle ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
     private:
-        [[nodiscard]] static bool HandleBackgroundColor ( char const* html,
+        [[nodiscard]] static bool HandleBackgroundColor ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleBackgroundSize ( char const* html,
+        [[nodiscard]] static bool HandleBackgroundSize ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleBottom ( char const* html,
+        [[nodiscard]] static bool HandleBottom ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleColor ( char const* html,
+        [[nodiscard]] static bool HandleColor ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleDisplay ( char const* html,
+        [[nodiscard]] static bool HandleDisplay ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleFail ( char const* html,
+        [[nodiscard]] static bool HandleFail ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleFontFamily ( char const* html,
+        [[nodiscard]] static bool HandleFontFamily ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleFontSize ( char const* html,
+        [[nodiscard]] static bool HandleFontSize ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleHeight ( char const* html,
+        [[nodiscard]] static bool HandleHeight ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleLeft ( char const* html,
+        [[nodiscard]] static bool HandleLeft ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleLineHeight ( char const* html,
+        [[nodiscard]] static bool HandleLineHeight ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleMarginBottom ( char const* html,
+        [[nodiscard]] static bool HandleMarginBottom ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleMarginLeft ( char const* html,
+        [[nodiscard]] static bool HandleMarginLeft ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleMarginRight ( char const* html,
+        [[nodiscard]] static bool HandleMarginRight ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleMarginTop ( char const* html,
+        [[nodiscard]] static bool HandleMarginTop ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandlePaddingBottom ( char const* html,
+        [[nodiscard]] static bool HandlePaddingBottom ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandlePaddingLeft ( char const* html,
+        [[nodiscard]] static bool HandlePaddingLeft ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandlePaddingRight ( char const* html,
+        [[nodiscard]] static bool HandlePaddingRight ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandlePaddingTop ( char const* html,
+        [[nodiscard]] static bool HandlePaddingTop ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandlePosition ( char const* html,
+        [[nodiscard]] static bool HandlePosition ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleRight ( char const* html,
+        [[nodiscard]] static bool HandleRight ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleTextAlign ( char const* html,
+        [[nodiscard]] static bool HandleTextAlign ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleTop ( char const* html,
+        [[nodiscard]] static bool HandleTop ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleVerticalAlign ( char const* html,
+        [[nodiscard]] static bool HandleVerticalAlign ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
 
-        [[nodiscard]] static bool HandleWidth ( char const* html,
+        [[nodiscard]] static bool HandleWidth ( char const *html,
             CSSComputedValues &target,
             Property const &property,
-            char const* kind,
+            char const *kind,
             std::u32string const &name,
             CSSParser const &css
         ) noexcept;
@@ -280,10 +280,10 @@ ApplyHandlers::ApplyHandlers () noexcept
     _handlers[ static_cast<size_t> ( Property::eType::Width ) ] = &ApplyHandlers::HandleWidth;
 }
 
-bool ApplyHandlers::Handle ( char const* html,
+bool ApplyHandlers::Handle ( char const *html,
     CSSComputedValues &target,
     Property const &property,
-    char const* kind,
+    char const *kind,
     std::u32string const &name,
     CSSParser const &css
 ) noexcept
@@ -291,10 +291,10 @@ bool ApplyHandlers::Handle ( char const* html,
     return _handlers[ static_cast<size_t> ( property.GetType () ) ] ( html, target, property, kind, name, css );
 }
 
-bool ApplyHandlers::HandleBackgroundColor ( char const* /*html*/,
+bool ApplyHandlers::HandleBackgroundColor ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -304,10 +304,10 @@ bool ApplyHandlers::HandleBackgroundColor ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleBackgroundSize ( char const* /*html*/,
+bool ApplyHandlers::HandleBackgroundSize ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -317,10 +317,10 @@ bool ApplyHandlers::HandleBackgroundSize ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleBottom ( char const* /*html*/,
+bool ApplyHandlers::HandleBottom ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -330,10 +330,10 @@ bool ApplyHandlers::HandleBottom ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleColor ( char const* /*html*/,
+bool ApplyHandlers::HandleColor ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -343,10 +343,10 @@ bool ApplyHandlers::HandleColor ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleDisplay ( char const* /*html*/,
+bool ApplyHandlers::HandleDisplay ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -356,10 +356,10 @@ bool ApplyHandlers::HandleDisplay ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleFail ( char const* html,
+bool ApplyHandlers::HandleFail ( char const *html,
     CSSComputedValues &/*target*/,
     Property const &property,
-    char const* kind,
+    char const *kind,
     std::u32string const &name,
     CSSParser const &css
 ) noexcept
@@ -378,10 +378,10 @@ bool ApplyHandlers::HandleFail ( char const* html,
     return false;
 }
 
-bool ApplyHandlers::HandleFontFamily ( char const* html,
+bool ApplyHandlers::HandleFontFamily ( char const *html,
     CSSComputedValues &target,
     Property const &property,
-    char const* kind,
+    char const *kind,
     std::u32string const &name,
     CSSParser const &css
 ) noexcept
@@ -409,10 +409,10 @@ bool ApplyHandlers::HandleFontFamily ( char const* html,
     return true;
 }
 
-bool ApplyHandlers::HandleFontSize ( char const* /*html*/,
+bool ApplyHandlers::HandleFontSize ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -422,10 +422,10 @@ bool ApplyHandlers::HandleFontSize ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleHeight ( char const* /*html*/,
+bool ApplyHandlers::HandleHeight ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -435,10 +435,10 @@ bool ApplyHandlers::HandleHeight ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleLeft ( char const* /*html*/,
+bool ApplyHandlers::HandleLeft ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -448,10 +448,10 @@ bool ApplyHandlers::HandleLeft ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleLineHeight ( char const* /*html*/,
+bool ApplyHandlers::HandleLineHeight ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -461,10 +461,10 @@ bool ApplyHandlers::HandleLineHeight ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleMarginBottom ( char const* /*html*/,
+bool ApplyHandlers::HandleMarginBottom ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -474,10 +474,10 @@ bool ApplyHandlers::HandleMarginBottom ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleMarginLeft ( char const* /*html*/,
+bool ApplyHandlers::HandleMarginLeft ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -487,10 +487,10 @@ bool ApplyHandlers::HandleMarginLeft ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleMarginRight ( char const* /*html*/,
+bool ApplyHandlers::HandleMarginRight ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -500,10 +500,10 @@ bool ApplyHandlers::HandleMarginRight ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleMarginTop ( char const* /*html*/,
+bool ApplyHandlers::HandleMarginTop ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -513,10 +513,10 @@ bool ApplyHandlers::HandleMarginTop ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandlePaddingBottom ( char const* /*html*/,
+bool ApplyHandlers::HandlePaddingBottom ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -526,10 +526,10 @@ bool ApplyHandlers::HandlePaddingBottom ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandlePaddingLeft ( char const* /*html*/,
+bool ApplyHandlers::HandlePaddingLeft ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -539,10 +539,10 @@ bool ApplyHandlers::HandlePaddingLeft ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandlePaddingRight ( char const* /*html*/,
+bool ApplyHandlers::HandlePaddingRight ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -552,10 +552,10 @@ bool ApplyHandlers::HandlePaddingRight ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandlePaddingTop ( char const* /*html*/,
+bool ApplyHandlers::HandlePaddingTop ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -565,10 +565,10 @@ bool ApplyHandlers::HandlePaddingTop ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandlePosition ( char const* /*html*/,
+bool ApplyHandlers::HandlePosition ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -578,10 +578,10 @@ bool ApplyHandlers::HandlePosition ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleRight ( char const* /*html*/,
+bool ApplyHandlers::HandleRight ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -591,10 +591,10 @@ bool ApplyHandlers::HandleRight ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleTextAlign ( char const* /*html*/,
+bool ApplyHandlers::HandleTextAlign ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -604,10 +604,10 @@ bool ApplyHandlers::HandleTextAlign ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleTop ( char const* /*html*/,
+bool ApplyHandlers::HandleTop ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -617,10 +617,10 @@ bool ApplyHandlers::HandleTop ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleVerticalAlign ( char const* /*html*/,
+bool ApplyHandlers::HandleVerticalAlign ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -630,10 +630,10 @@ bool ApplyHandlers::HandleVerticalAlign ( char const* /*html*/,
     return true;
 }
 
-bool ApplyHandlers::HandleWidth ( char const* /*html*/,
+bool ApplyHandlers::HandleWidth ( char const */*html*/,
     CSSComputedValues &target,
     Property const &property,
-    char const* /*kind*/,
+    char const */*kind*/,
     std::u32string const &/*name*/,
     CSSParser const &/*css*/
 ) noexcept
@@ -649,7 +649,7 @@ ApplyHandlers const g_ApplyHandlers {};
 
 //----------------------------------------------------------------------------------------------------------------------
 
-bool CSSComputedValues::ApplyCSS ( char const* html,
+bool CSSComputedValues::ApplyCSS ( char const *html,
     CSSParser const &css,
     std::unordered_set<std::u32string> const &classes,
     std::u32string const &id

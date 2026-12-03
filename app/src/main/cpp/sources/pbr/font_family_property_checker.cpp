@@ -6,7 +6,7 @@
 
 namespace pbr {
 
-FontFamilyPropertyChecker::FontFamilyPropertyChecker ( char const* css, std::u32string &target ) noexcept:
+FontFamilyPropertyChecker::FontFamilyPropertyChecker ( char const *css, std::u32string &target ) noexcept:
     PropertyChecker ( css, Property::eType::FontFamily ),
     _target ( target )
 {
@@ -24,7 +24,7 @@ PropertyChecker::Result FontFamilyPropertyChecker::Process ( PropertyParser::Res
     char32_t const c = v.front ();
 
     if ( ( c == U'\'' ) | ( c == U'"' ) )
-        return ParseQuoted ( result._newStream._line, v.substr ( 1U ), c );
+        return ParseQuoted ( result._newStream._line, v.substr ( 1UZ ), c );
 
     return ParseUnquoted ( result._newStream._line, v );
 }
@@ -44,9 +44,9 @@ PropertyChecker::Result FontFamilyPropertyChecker::ParseQuoted ( size_t line,
         value = value.substr ( 1U );
     }
 
-    if ( value.size () == 1U )
+    if ( value.size () == 1UZ )
     {
-        _target = start.substr ( 0U, start.size () - 1U );
+        _target = start.substr ( 0UZ, start.size () - 1UZ );
         return true;
     }
 
@@ -63,7 +63,7 @@ PropertyChecker::Result FontFamilyPropertyChecker::ParseUnquoted ( size_t line,
     std::u32string_view value) noexcept
 {
     std::u32string_view const start = value;
-    value = value.substr ( 1U );
+    value = value.substr ( 1UZ );
 
     for ( ; ; )
     {
@@ -77,7 +77,7 @@ PropertyChecker::Result FontFamilyPropertyChecker::ParseUnquoted ( size_t line,
 
         if ( ( c != U'\'' ) & ( c != U'"' ) )
         {
-            value = value.substr ( 1U );
+            value = value.substr ( 1UZ );
             continue;
         }
 

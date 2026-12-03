@@ -5,7 +5,7 @@
 
 namespace pbr {
 
-AttributeChecker::AttributeChecker ( char const* html, eAttribute attribute ) noexcept:
+AttributeChecker::AttributeChecker ( char const *html, eAttribute attribute ) noexcept:
     _attribute ( attribute ),
     _html ( html )
 {

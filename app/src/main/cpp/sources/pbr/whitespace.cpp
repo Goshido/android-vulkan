@@ -26,10 +26,10 @@ std::unordered_set<char32_t> const Whitespace::_whitespaces =
 
 bool Whitespace::IsWhitespace ( char32_t character ) noexcept
 {
-    return _whitespaces.count ( character ) > 0U;
+    return _whitespaces.count ( character ) > 0UZ;
 }
 
-ParseResult Whitespace::Skip ( char const* where, Stream stream ) noexcept
+ParseResult Whitespace::Skip ( char const *where, Stream stream ) noexcept
 {
     for ( ; ; )
     {
@@ -41,7 +41,7 @@ ParseResult Whitespace::Skip ( char const* where, Stream stream ) noexcept
         if ( !probe )
             return std::nullopt;
 
-        if ( _whitespaces.count ( probe->_character ) < 1U )
+        if ( _whitespaces.count ( probe->_character ) < 1UZ )
             return stream;
 
         stream = probe->_newStream;
@@ -55,10 +55,10 @@ std::u32string_view Whitespace::Skip ( std::u32string_view stream ) noexcept
         if ( stream.empty () )
             return stream;
 
-        if ( _whitespaces.count ( stream.front () ) < 1U )
+        if ( _whitespaces.count ( stream.front () ) < 1UZ )
             return stream;
 
-        stream = stream.substr ( 1U );
+        stream = stream.substr ( 1UZ );
     }
 }
 

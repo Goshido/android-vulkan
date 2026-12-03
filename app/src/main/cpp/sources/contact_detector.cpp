@@ -94,7 +94,7 @@ void ContactDetector::Check ( ContactManager &contactManager, RigidBodyRef const
     CollectForwardExtremePoints ( _shapeAPoints, shapeA, tbn );
     size_t const aCount = _shapeAPoints.size ();
 
-    if ( aCount == 1U )
+    if ( aCount == 1UZ )
     {
         ManifoldPoint ( contactManager, a, b, tbn, friction, restitution, _shapeAPoints.front () );
         return;
@@ -118,9 +118,9 @@ void ContactDetector::Check ( ContactManager &contactManager, RigidBodyRef const
     // Restoring original TBN matrix.
     tbn.SetZ ( n );
 
-    if ( aCount == 2U || bCount == 2U )
+    if ( aCount == 2UZ || bCount == 2UZ )
     {
-        if ( aCount == 2U && bCount == 2U )
+        if ( aCount == 2UZ && bCount == 2UZ )
         {
             ManifoldEdgeEdge ( contactManager, a, b, tbn, friction, restitution );
             return;
@@ -189,7 +189,7 @@ void ContactDetector::GenerateRays () noexcept
     GXVec3 const s ( radius, radius, std::cos ( angle ) );
     _rays.reserve ( RAY_COUNT );
 
-    for ( uint16_t i = 0U; i < RAY_COUNT; ++i )
+    for ( uint16_t i = UINT16_C ( 0 ); i < RAY_COUNT; ++i )
     {
         angle = delta * static_cast<float> ( i );
         GXVec3 &ray = _rays.emplace_back ( std::cos ( angle ), std::sin ( angle ), 1.0F );
@@ -211,7 +211,7 @@ void ContactDetector::ManifoldEdgeEdge ( ContactManager &contactManager,
     tbn.GetZ ( firstContact->_normal );
 
     GXVec3 alpha {};
-    alpha.Subtract ( _shapeAPoints[ 1U ], _shapeAPoints[ 0U ] );
+    alpha.Subtract ( _shapeAPoints[ 1UZ ], _shapeAPoints[ 0UZ ] );
     float const lenA = alpha.Length ();
     float const invLenA = 1.0F / lenA;
 
@@ -219,7 +219,7 @@ void ContactDetector::ManifoldEdgeEdge ( ContactManager &contactManager,
     aDir.Multiply ( alpha, invLenA );
 
     GXVec3 beta {};
-    beta.Subtract ( _shapeBPoints[ 1U ], _shapeBPoints[ 0U ] );
+    beta.Subtract ( _shapeBPoints[ 1UZ ], _shapeBPoints[ 0UZ ] );
 
     GXVec3 bDir { beta };
     bDir.Normalize ();
@@ -231,10 +231,10 @@ void ContactDetector::ManifoldEdgeEdge ( ContactManager &contactManager,
         // Project second segment on first segment. Then clip points.
 
         GXVec3 ab0 {};
-        ab0.Subtract ( _shapeBPoints[ 0U ], _shapeAPoints[ 0U ] );
+        ab0.Subtract ( _shapeBPoints[ 0UZ ], _shapeAPoints[ 0UZ ] );
 
         GXVec3 ab1 {};
-        ab1.Subtract ( _shapeBPoints[ 1U ], _shapeAPoints[ 0U ] );
+        ab1.Subtract ( _shapeBPoints[ 1UZ ], _shapeAPoints[ 0UZ ] );
 
         // Note dot product is: ||a|| ||b|| cos ( angle ). Need to remove ||a|| component and clamp result
         // in range [0.0F, lenA]. This will allow us to restore end points of overlap section in term
@@ -242,10 +242,10 @@ void ContactDetector::ManifoldEdgeEdge ( ContactManager &contactManager,
 
         GXVec2 proj ( alpha.DotProduct ( ab0 ), alpha.DotProduct ( ab1 ) );
         proj.Multiply ( proj, invLenA );
-        proj._data[ 0U ] = std::clamp ( proj._data[ 0U ], 0.0F, lenA );
-        proj._data[ 1U ] = std::clamp ( proj._data[ 1U ], 0.0F, lenA );
+        proj._data[ 0U ] = std::clamp ( proj._data[ 0UZ ], 0.0F, lenA );
+        proj._data[ 1U ] = std::clamp ( proj._data[ 1UZ ], 0.0F, lenA );
 
-        firstContact->_pointA.Sum ( _shapeAPoints[ 0U ], proj._data[ 0U ], aDir );
+        firstContact->_pointA.Sum ( _shapeAPoints[ 0UZ ], proj._data[ 0UZ ], aDir );
         firstContact->_pointB.Sum ( firstContact->_pointA, penetration, firstContact->_normal );
         firstContact->_penetration = penetration;
 
@@ -259,7 +259,7 @@ void ContactDetector::ManifoldEdgeEdge ( ContactManager &contactManager,
         Contact &anotherContact = contactManager.AllocateContact ( *manifold );
         anotherContact._friction = friction;
         anotherContact._restitution = restitution;
-        anotherContact._pointA.Sum ( _shapeAPoints[ 0U ], proj._data[ 1U ], aDir );
+        anotherContact._pointA.Sum ( _shapeAPoints[ 0UZ ], proj._data[ 1UZ ], aDir );
         anotherContact._pointB.Sum ( anotherContact._pointA, penetration, firstContact->_normal );
         anotherContact._penetration = penetration;
 
@@ -279,36 +279,36 @@ void ContactDetector::ManifoldEdgeEdge ( ContactManager &contactManager,
     GXVec3 anotherAxis {};
     anotherAxis.CrossProduct ( tmp, aDir );
 
-    auto project = [ & ] ( GXVec2* dst, Vertices const &src, GXVec3 const &xAxis, GXVec3 const &yAxis ) noexcept {
-        GXVec3 const &s0 = src[ 0U ];
-        GXVec3 const &s1 = src[ 1U ];
+    auto project = [ & ] ( GXVec2 *dst, Vertices const &src, GXVec3 const &xAxis, GXVec3 const &yAxis ) noexcept {
+        GXVec3 const &s0 = src[ 0UZ ];
+        GXVec3 const &s1 = src[ 1UZ ];
 
         GXVec2 &d0 = dst[ 0U ];
-        d0._data[ 0U ] = xAxis.DotProduct ( s0 );
-        d0._data[ 1U ] = yAxis.DotProduct ( s0 );
+        d0._data[ 0UZ ] = xAxis.DotProduct ( s0 );
+        d0._data[ 1UZ ] = yAxis.DotProduct ( s0 );
 
         GXVec2 &d1 = dst[ 1U ];
-        d1._data[ 0U ] = xAxis.DotProduct ( s1 );
-        d1._data[ 1U ] = yAxis.DotProduct ( s1 );
+        d1._data[ 0UZ ] = xAxis.DotProduct ( s1 );
+        d1._data[ 1UZ ] = yAxis.DotProduct ( s1 );
     };
 
-    GXVec2 projA[ 2U ] {};
+    GXVec2 projA[ 2UZ ] {};
     project ( projA, _shapeAPoints, aDir, anotherAxis );
 
-    GXVec2 projB[ 2U ] {};
+    GXVec2 projB[ 2UZ ] {};
     project ( projB, _shapeBPoints, aDir, anotherAxis );
 
     GXVec2 ba {};
-    ba.Subtract ( projA[ 0U ], projB[ 0U ] );
+    ba.Subtract ( projA[ 0UZ ], projB[ 0UZ ] );
 
     GXVec2 alphaProj {};
-    alphaProj.Subtract ( projA[ 1U ], projA[ 0U ] );
-    GXVec2 n ( -alphaProj._data[ 1U ], alphaProj._data[ 0U ] );
+    alphaProj.Subtract ( projA[ 1UZ ], projA[ 0UZ ] );
+    GXVec2 n ( -alphaProj._data[ 1UZ ], alphaProj._data[ 0UZ ] );
 
     GXVec2 betaProj {};
-    betaProj.Subtract ( projB[ 1U ], projB[ 0U ] );
+    betaProj.Subtract ( projB[ 1UZ ], projB[ 0UZ ] );
 
-    firstContact->_pointB.Sum ( _shapeBPoints[ 0U ], ba.DotProduct ( n ) / n.DotProduct ( betaProj ), beta );
+    firstContact->_pointB.Sum ( _shapeBPoints[ 0UZ ], ba.DotProduct ( n ) / n.DotProduct ( betaProj ), beta );
     firstContact->_pointA.Sum ( firstContact->_pointB, penetration, firstContact->_normal );
     firstContact->_penetration = penetration;
 
@@ -324,10 +324,10 @@ void ContactDetector::ManifoldEdgeFace ( ContactManager &contactManager,
 {
     FirstContactData firstContactData {};
 
-    Vertices const* e;
-    Vertices const* f;
+    Vertices const *e;
+    Vertices const *f;
 
-    if ( _shapeAPoints.size () == 2U )
+    if ( _shapeAPoints.size () == 2UZ )
     {
         e = &_shapeAPoints;
         f = &_shapeBPoints;
@@ -346,13 +346,13 @@ void ContactDetector::ManifoldEdgeFace ( ContactManager &contactManager,
     Vertices const &face = *f;
 
     GXVec3 edgeDir {};
-    edgeDir.Subtract ( edge[ 1U ], edge[ 0U ] );
+    edgeDir.Subtract ( edge[ 1UZ ], edge[ 0UZ ] );
 
     GXVec3 ab {};
-    ab.Subtract ( face[ 1U ], face[ 0U ] );
+    ab.Subtract ( face[ 1UZ ], face[ 0UZ ] );
 
     GXVec3 ac {};
-    ac.Subtract ( face[ 2U ], face[ 0U ] );
+    ac.Subtract ( face[ 2UZ ], face[ 0UZ ] );
 
     GXVec3 faceNormal {};
     faceNormal.CrossProduct ( ab, ac );
@@ -388,13 +388,13 @@ void ContactDetector::ManifoldEdgeFace ( ContactManager &contactManager,
         firstContactUsed = true;
     }
 
-    if ( vertices.size () < 2U )
+    if ( vertices.size () < 2UZ )
     {
         contactManager.Warm ( *manifold );
         return;
     }
 
-    alpha.Subtract ( face[ 0U ], vertices[ 1U ] );
+    alpha.Subtract ( face[ 0UZ ], vertices[ 1UZ ] );
     penetration = faceNormal.DotProduct ( alpha );
 
     if ( penetration <= 0.0F || alpha.SquaredLength () <= SAME_POINT )
@@ -421,17 +421,17 @@ void ContactDetector::ManifoldFaceFace ( ContactManager &contactManager,
 ) noexcept
 {
     GXVec3 ab {};
-    ab.Subtract ( _shapeAPoints[ 1U ], _shapeAPoints[ 0U ] );
+    ab.Subtract ( _shapeAPoints[ 1UZ ], _shapeAPoints[ 0UZ ] );
 
     GXVec3 ac {};
-    ac.Subtract ( _shapeAPoints[ 2U ], _shapeAPoints[ 0U ] );
+    ac.Subtract ( _shapeAPoints[ 2UZ ], _shapeAPoints[ 0UZ ] );
 
     GXVec3 aNormal {};
     aNormal.CrossProduct ( ab, ac );
     aNormal.Normalize ();
 
-    ab.Subtract ( _shapeBPoints[ 1U ], _shapeBPoints[ 0U ] );
-    ac.Subtract ( _shapeBPoints[ 2U ], _shapeBPoints[ 0U ] );
+    ab.Subtract ( _shapeBPoints[ 1UZ ], _shapeBPoints[ 0UZ ] );
+    ac.Subtract ( _shapeBPoints[ 2UZ ], _shapeBPoints[ 0UZ ] );
 
     GXVec3 bNormal {};
     bNormal.CrossProduct ( ab, ac );

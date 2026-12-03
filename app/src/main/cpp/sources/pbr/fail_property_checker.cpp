@@ -5,7 +5,7 @@
 
 namespace pbr {
 
-FailPropertyChecker::FailPropertyChecker ( char const* css, Property::eType property ) noexcept:
+FailPropertyChecker::FailPropertyChecker ( char const *css, Property::eType property ) noexcept:
     PropertyChecker ( css, property )
 {
     // NOTHING

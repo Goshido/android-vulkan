@@ -192,7 +192,7 @@ class PresentPass final
             VkCommandBuffer commandBuffer,
             VkSemaphore acquire,
             VkFence fence,
-            std::mutex* submitMutex
+            std::mutex *submitMutex
         ) noexcept;
 
     private:

@@ -75,11 +75,11 @@ bool KTXMediaContainer::Init ( std::string_view fileName ) noexcept
         return false;
 
     std::vector<uint8_t> const &content = _file->GetContent ();
-    uint8_t const* rawData = content.data ();
+    uint8_t const *rawData = content.data ();
     size_t const size = content.size ();
 
-    auto const &header = *reinterpret_cast<KTXHeader const*> ( rawData );
-    ReadHander reader = nullptr;
+    auto const &header = *reinterpret_cast<KTXHeader const *> ( rawData );
+    ReadHandler reader = nullptr;
 
     bool const result = CheckSize ( size ) &&
         CheckSignature ( header ) &&
@@ -105,13 +105,13 @@ bool KTXMediaContainer::Init ( std::string_view fileName ) noexcept
     return true;
 }
 
-void KTXMediaContainer::ExtractMips ( uint8_t const* rawData,
+void KTXMediaContainer::ExtractMips ( uint8_t const *rawData,
     size_t size,
     KTXHeader const &header,
-    ReadHander reader
+    ReadHandler reader
 ) noexcept
 {
-    uint8_t const* view = GetMipmapData ( rawData, header, reader );
+    uint8_t const *view = GetMipmapData ( rawData, header, reader );
     auto const mips = static_cast<size_t const> ( reader ( header._numberOfMipmapLevels ) );
 
     AV_ASSERT ( mips <= MAX_MIPS )
@@ -120,11 +120,11 @@ void KTXMediaContainer::ExtractMips ( uint8_t const* rawData,
     resolution.width = reader ( header._pixelWidth );
     resolution.height = reader ( header._pixelHeight );
 
-    _totalSize = 0U;
+    _totalSize = 0UZ;
 
-    for ( size_t i = 0U; i < mips; ++i )
+    for ( size_t i = 0UZ; i < mips; ++i )
     {
-        uint32_t const mipSize = reader ( *reinterpret_cast<uint32_t const*> ( view ) );
+        uint32_t const mipSize = reader ( *reinterpret_cast<uint32_t const *> ( view ) );
         view += sizeof ( mipSize );
 
         MipInfo &mip = _mips[ i ];
@@ -143,7 +143,7 @@ void KTXMediaContainer::ExtractMips ( uint8_t const* rawData,
         offset -= reinterpret_cast<size_t> ( rawData );
 
         size_t rest = size - offset;
-        auto* p = reinterpret_cast<void*> ( offset );
+        auto *p = reinterpret_cast<void *> ( offset );
 
         view = rawData + reinterpret_cast<size_t> ( std::align ( sizeof ( uint32_t ), sizeof ( uint32_t ), p, rest ) );
     }
@@ -151,7 +151,7 @@ void KTXMediaContainer::ExtractMips ( uint8_t const* rawData,
     _mipCount = static_cast<uint8_t> ( mips );
 }
 
-bool KTXMediaContainer::CheckField ( uint32_t field, char const* name, uint32_t expected, ReadHander reader ) noexcept
+bool KTXMediaContainer::CheckField ( uint32_t field, char const *name, uint32_t expected, ReadHandler reader ) noexcept
 {
     uint32_t const native = reader ( field );
 
@@ -193,7 +193,7 @@ bool KTXMediaContainer::CheckSize ( size_t size ) noexcept
 
 bool KTXMediaContainer::ResolveFormat ( uint32_t glInternalFormat,
     VkFormat &format,
-    ReadHander reader
+    ReadHandler reader
 ) noexcept
 {
     uint32_t const f = reader ( glInternalFormat );
@@ -213,7 +213,7 @@ bool KTXMediaContainer::ResolveFormat ( uint32_t glInternalFormat,
     return false;
 }
 
-bool KTXMediaContainer::ResolveReader ( ReadHander &reader, uint32_t endianness ) noexcept
+bool KTXMediaContainer::ResolveReader ( ReadHandler &reader, uint32_t endianness ) noexcept
 {
     switch ( endianness )
     {
@@ -235,9 +235,9 @@ bool KTXMediaContainer::ResolveReader ( ReadHander &reader, uint32_t endianness 
     }
 }
 
-uint8_t const* KTXMediaContainer::GetMipmapData ( uint8_t const* rawData,
+uint8_t const *KTXMediaContainer::GetMipmapData ( uint8_t const *rawData,
     KTXHeader const &header,
-    ReadHander reader
+    ReadHandler reader
 ) noexcept
 {
     constexpr size_t const rewind =

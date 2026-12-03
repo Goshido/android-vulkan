@@ -17,10 +17,10 @@ class UniformPool final
         std::vector<VkDescriptorSet>            _descriptorSets {};
         VkPipelineStageFlags const              _syncFlags;
 
-        size_t                                  _baseIndex = 0U;
-        size_t                                  _readIndex = 0U;
-        size_t                                  _writeIndex = 0U;
-        size_t                                  _written = 0U;
+        size_t                                  _baseIndex = 0UZ;
+        size_t                                  _readIndex = 0UZ;
+        size_t                                  _writeIndex = 0UZ;
+        size_t                                  _written = 0UZ;
 
         UniformBuffer                           _uniformBuffer;
         std::vector<VkWriteDescriptorSet>       _writeSets {};
@@ -41,13 +41,13 @@ class UniformPool final
         [[nodiscard]] VkDescriptorSet Acquire () noexcept;
         void Commit () noexcept;
         void IssueSync ( VkDevice device, VkCommandBuffer commandBuffer ) const noexcept;
-        void Push ( VkCommandBuffer commandBuffer, void const* item, size_t size ) noexcept;
+        void Push ( VkCommandBuffer commandBuffer, void const *item, size_t size ) noexcept;
 
         [[nodiscard]] bool Init ( android_vulkan::Renderer &renderer,
             DescriptorSetLayout const &descriptorSetLayout,
             size_t itemSize,
             uint32_t bind,
-            char const* name
+            char const *name
         ) noexcept;
 
         void Destroy ( android_vulkan::Renderer &renderer ) noexcept;

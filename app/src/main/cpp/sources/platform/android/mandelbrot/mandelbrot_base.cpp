@@ -8,16 +8,16 @@ namespace mandelbrot {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/mandelbrot.vs.spv";
+constexpr char const *VERTEX_SHADER = "shaders/mandelbrot.vs.spv";
 
-constexpr char const* VERTEX_SHADER_ENTRY_POINT = "VS";
-constexpr char const* FRAGMENT_SHADER_ENTRY_POINT = "PS";
+constexpr char const *VERTEX_SHADER_ENTRY_POINT = "VS";
+constexpr char const *FRAGMENT_SHADER_ENTRY_POINT = "PS";
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
-MandelbrotBase::MandelbrotBase ( char const* fragmentShaderSpirV ) noexcept:
+MandelbrotBase::MandelbrotBase ( char const *fragmentShaderSpirV ) noexcept:
     _fragmentShaderSpirV ( fragmentShaderSpirV )
 {
     // NOTHING

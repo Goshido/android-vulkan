@@ -5,7 +5,7 @@
 
 namespace android_vulkan {
 
-extern AAssetManager* g_AssetManager;
+extern AAssetManager *g_AssetManager;
 
 //----------------------------------------------------------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ File::File ( std::string_view filePath ) noexcept:
     // NOTHING
 }
 
-File::File ( char const* filePath ) noexcept:
+File::File ( char const *filePath ) noexcept:
     _filePath ( ResolvePath ( std::string_view ( filePath ) ) )
 {
     // NOTHING
@@ -54,7 +54,7 @@ bool File::IsContentLoaded () const noexcept
 
 bool File::IsExist () const noexcept
 {
-    AAsset* asset = AAssetManager_open ( g_AssetManager, _filePath.c_str (), AASSET_MODE_STREAMING );
+    AAsset *asset = AAssetManager_open ( g_AssetManager, _filePath.c_str (), AASSET_MODE_STREAMING );
 
     if ( !asset )
         return false;
@@ -71,7 +71,7 @@ bool File::LoadContent () noexcept
         return true;
     }
 
-    AAsset* asset = AAssetManager_open ( g_AssetManager, _filePath.c_str (), AASSET_MODE_BUFFER );
+    AAsset *asset = AAssetManager_open ( g_AssetManager, _filePath.c_str (), AASSET_MODE_BUFFER );
 
     if ( !asset )
     {
@@ -113,7 +113,7 @@ std::string File::ResolvePath ( std::string &&path ) noexcept
         return path;
 
     // Removing hacky root directory without reallocation.
-    char* str = p.data ();
+    char *str = p.data ();
     size_t const newSize = p.size () - hackRootSize;
 
     std::memmove ( str, str + hackRootSize, newSize );

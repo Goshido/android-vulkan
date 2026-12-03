@@ -16,7 +16,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace pbr {
 
-std::unordered_map<AnimationBlendNode const*, AnimationBlendNode::Reference> AnimationBlendNode::_abNodes {};
+std::unordered_map<AnimationBlendNode const *, AnimationBlendNode::Reference> AnimationBlendNode::_abNodes {};
 
 void AnimationBlendNode::Init ( lua_State &vm ) noexcept
 {
@@ -103,7 +103,7 @@ void AnimationBlendNode::Update ( lua_State &vm, float deltaTime ) noexcept
     }
 }
 
-int AnimationBlendNode::OnCreate ( lua_State* state )
+int AnimationBlendNode::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -112,16 +112,16 @@ int AnimationBlendNode::OnCreate ( lua_State* state )
     }
 
     auto ab = std::make_unique<AnimationBlendNode> ();
-    AnimationBlendNode* handle = ab.get ();
+    AnimationBlendNode *handle = ab.get ();
     _abNodes.emplace ( handle, std::move ( ab ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int AnimationBlendNode::OnDestroy ( lua_State* state )
+int AnimationBlendNode::OnDestroy ( lua_State *state )
 {
-    auto* handle = static_cast<AnimationBlendNode*> ( lua_touserdata ( state, 1 ) );
+    auto *handle = static_cast<AnimationBlendNode *> ( lua_touserdata ( state, 1 ) );
     handle->UnregisterSelf ();
 
     [[maybe_unused]] auto const result = _abNodes.erase ( handle );
@@ -130,22 +130,22 @@ int AnimationBlendNode::OnDestroy ( lua_State* state )
     return 0;
 }
 
-int AnimationBlendNode::OnSetBlendFactor ( lua_State* state )
+int AnimationBlendNode::OnSetBlendFactor ( lua_State *state )
 {
-    auto &self = *static_cast<AnimationBlendNode*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<AnimationBlendNode *> ( lua_touserdata ( state, 1 ) );
     self._blendFactor = static_cast<float> ( lua_tonumber ( state, 2 ) );
     return 0;
 }
 
-int AnimationBlendNode::OnSetInputA ( lua_State* state )
+int AnimationBlendNode::OnSetInputA ( lua_State *state )
 {
-    auto* handle = static_cast<AnimationBlendNode*> ( lua_touserdata ( state, 1 ) );
-    JointProviderNode* &selfInputA = handle->_inputA;
+    auto *handle = static_cast<AnimationBlendNode *> ( lua_touserdata ( state, 1 ) );
+    JointProviderNode *&selfInputA = handle->_inputA;
 
     if ( selfInputA ) [[likely]]
         selfInputA->UnregisterNode ( handle );
 
-    auto* inputA = static_cast<JointProviderNode*> ( lua_touserdata ( state, 2 ) );
+    auto *inputA = static_cast<JointProviderNode *> ( lua_touserdata ( state, 2 ) );
     inputA->RegisterNode ( handle );
     handle->RegisterNode ( inputA );
     selfInputA = inputA;
@@ -153,15 +153,15 @@ int AnimationBlendNode::OnSetInputA ( lua_State* state )
     return 0;
 }
 
-int AnimationBlendNode::OnSetInputB ( lua_State* state )
+int AnimationBlendNode::OnSetInputB ( lua_State *state )
 {
-    auto* handle = static_cast<AnimationBlendNode*> ( lua_touserdata ( state, 1 ) );
-    JointProviderNode* &selfInputB = handle->_inputB;
+    auto *handle = static_cast<AnimationBlendNode *> ( lua_touserdata ( state, 1 ) );
+    JointProviderNode *&selfInputB = handle->_inputB;
 
     if ( selfInputB ) [[likely]]
         selfInputB->UnregisterNode ( handle );
 
-    auto* inputB = static_cast<JointProviderNode*> ( lua_touserdata ( state, 2 ) );
+    auto *inputB = static_cast<JointProviderNode *> ( lua_touserdata ( state, 2 ) );
     inputB->RegisterNode ( handle );
     handle->RegisterNode ( inputB );
     selfInputB = inputB;

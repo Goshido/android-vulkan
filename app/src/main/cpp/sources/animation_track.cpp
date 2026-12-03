@@ -36,8 +36,8 @@ bool AnimationTrack::Load ( std::string &&file ) noexcept
     if ( !animationFile.LoadContent () )
         return false;
 
-    uint8_t const* content = animationFile.GetContent ().data ();
-    auto const &header = *reinterpret_cast<android_vulkan::AnimationHeader const*> ( content );
+    uint8_t const *content = animationFile.GetContent ().data ();
+    auto const &header = *reinterpret_cast<android_vulkan::AnimationHeader const *> ( content );
 
     _fps = header._fps;
     _frameCount = static_cast<size_t> ( header._frameCount );
@@ -46,7 +46,7 @@ bool AnimationTrack::Load ( std::string &&file ) noexcept
     uint32_t const boneCount = header._boneCount;
     _frameData.reserve ( static_cast<size_t> ( boneCount ) * static_cast<size_t> ( frameCount ) );
 
-    auto const* frame = reinterpret_cast<android_vulkan::BoneJoint const*> ( content + header._animationDataOffset );
+    auto const *frame = reinterpret_cast<android_vulkan::BoneJoint const *> ( content + header._animationDataOffset );
 
     for ( uint32_t frameIdx = 0U; frameIdx < frameCount; ++frameIdx )
     {
@@ -60,12 +60,12 @@ bool AnimationTrack::Load ( std::string &&file ) noexcept
         }
     }
 
-    auto const* name = reinterpret_cast<android_vulkan::UTF8Offset const*> ( content + header._boneNameInfoOffset );
+    auto const *name = reinterpret_cast<android_vulkan::UTF8Offset const *> ( content + header._boneNameInfoOffset );
     _mapper.reserve ( static_cast<size_t> ( boneCount ) );
 
     for ( uint32_t i = 0U; i < boneCount; ++i )
     {
-        _mapper.emplace ( reinterpret_cast<char const*> ( content + *name ), i );
+        _mapper.emplace ( reinterpret_cast<char const *> ( content + *name ), i );
         ++name;
     }
 

@@ -14,7 +14,7 @@ constexpr auto DENOMINATOR = static_cast<int32_t> ( PCMStreamer::INTEGER_DIVISIO
 //----------------------------------------------------------------------------------------------------------------------
 
 void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
-    PCMType const* pcm,
+    PCMType const *pcm,
     Consume consume,
     Gain leftGain,
     Gain rightGain
@@ -27,7 +27,7 @@ void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
     if ( restInBufferSamples == 0U )
         return;
 
-    PCMType* target = buffer.data () + ( bufferSamples - restInBufferSamples );
+    PCMType *target = buffer.data () + ( bufferSamples - restInBufferSamples );
     size_t const restInPCMSamples = restInBufferSamples >> 1U;
 
     int32_t const leftDiff = leftGain._current - leftGain._before;
@@ -51,7 +51,7 @@ void PCMStreamer::HandleLoopedMono ( std::span<PCMType> buffer,
 }
 
 void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
-    PCMType const* pcm,
+    PCMType const *pcm,
     Consume consume,
     Gain leftGain,
     Gain rightGain
@@ -61,21 +61,21 @@ void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
     size_t const rest = bufferSamples - consume._bufferSampleCount;
     _offset = ( _offset + consume._pcmSampleCount ) % _sampleCount;
 
-    if ( rest == 0U )
+    if ( rest == 0UZ )
         return;
 
-    PCMType* target = buffer.data () + ( bufferSamples - rest );
+    PCMType *target = buffer.data () + ( bufferSamples - rest );
 
     int32_t const leftDiff = leftGain._current - leftGain._before;
     int32_t const rightDiff = rightGain._current - rightGain._before;
 
-    for ( size_t i = 0U; i < rest; i += 2U )
+    for ( size_t i = 0UZ; i < rest; i += 2UZ )
     {
         int32_t const alpha = static_cast<int32_t> ( i ) * DENOMINATOR / static_cast<int32_t> ( rest );
         int32_t const l = leftGain._before + leftDiff * alpha / DENOMINATOR;
         int32_t const r = rightGain._before + rightDiff * alpha / DENOMINATOR;
 
-        size_t const rightIdx = i + 1U;
+        size_t const rightIdx = i + 1UZ;
 
         auto const leftSample = static_cast<int32_t> ( pcm[ i ] );
         auto const rightSample = static_cast<int32_t> ( pcm[ rightIdx ] );
@@ -90,7 +90,7 @@ void PCMStreamer::HandleLoopedStereo ( std::span<PCMType> buffer,
 PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
     Gain &leftGain,
     Gain &rightGain,
-    PCMType const* pcm,
+    PCMType const *pcm,
     bool lastPCMBuffer
 ) const noexcept
 {
@@ -108,7 +108,7 @@ PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
         int32_t const r = rightGain._before + rightDiff * alpha / DENOMINATOR;
 
         size_t const leftIdx = i << 1U;
-        size_t const rightIdx = leftIdx + 1U;
+        size_t const rightIdx = leftIdx + 1UZ;
 
         auto const sample = static_cast<int32_t> ( pcm[ i ] );
 
@@ -131,7 +131,7 @@ PCMStreamer::Consume PCMStreamer::HandleMono ( std::span<PCMType> buffer,
 PCMStreamer::Consume PCMStreamer::HandleStereo ( std::span<PCMType> buffer,
     Gain &leftGain,
     Gain &rightGain,
-    PCMType const* pcm,
+    PCMType const *pcm,
     bool lastPCMBuffer
 ) const noexcept
 {
@@ -142,7 +142,7 @@ PCMStreamer::Consume PCMStreamer::HandleStereo ( std::span<PCMType> buffer,
     int32_t const leftDiff = leftGain._current - leftGain._before;
     int32_t const rightDiff = rightGain._current - rightGain._before;
 
-    for ( size_t i = 0U; i < canRead; i += 2U )
+    for ( size_t i = 0UZ; i < canRead; i += 2UZ )
     {
         int32_t const alpha = static_cast<int32_t> ( i ) * DENOMINATOR / static_cast<int32_t> ( bufferSamples );
         int32_t const l = leftGain._before + leftDiff * alpha / DENOMINATOR;

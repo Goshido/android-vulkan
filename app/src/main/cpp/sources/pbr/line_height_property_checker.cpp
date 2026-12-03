@@ -22,7 +22,7 @@ std::unordered_map<std::u32string_view, LengthValue::eType> g_types =
 
 //----------------------------------------------------------------------------------------------------------------------
 
-LineHeightPropertyChecker::LineHeightPropertyChecker ( char const* css, LengthValue &target ) noexcept:
+LineHeightPropertyChecker::LineHeightPropertyChecker ( char const *css, LengthValue &target ) noexcept:
     PropertyChecker ( css, Property::eType::LineHeight ),
     _target ( target )
 {
@@ -67,7 +67,7 @@ PropertyChecker::Result LineHeightPropertyChecker::Process ( PropertyParser::Res
 
     std::string supported {};
     constexpr std::string_view separator = " | ";
-    constexpr char const* s = separator.data ();
+    constexpr char const *s = separator.data ();
 
     for ( auto const &item : g_types )
         supported += *UTF8Parser::ToUTF8 ( item.first ) + s;

@@ -9,7 +9,7 @@
 
 namespace pbr {
 
-std::optional<CSSProps const*> CSSParser::FindClass ( std::u32string const &name ) const noexcept
+std::optional<CSSProps const *> CSSParser::FindClass ( std::u32string const &name ) const noexcept
 {
     auto const findResult = _classes.find ( name );
 
@@ -19,7 +19,7 @@ std::optional<CSSProps const*> CSSParser::FindClass ( std::u32string const &name
     return std::nullopt;
 }
 
-std::optional<std::string const*> CSSParser::FindFontFile ( std::u32string const &fontFamily ) const noexcept
+std::optional<std::string const *> CSSParser::FindFontFile ( std::u32string const &fontFamily ) const noexcept
 {
     auto const findResult = _fonts.find ( fontFamily );
 
@@ -29,7 +29,7 @@ std::optional<std::string const*> CSSParser::FindFontFile ( std::u32string const
     return std::nullopt;
 }
 
-std::optional<CSSProps const*> CSSParser::FindID ( std::u32string const &id ) const noexcept
+std::optional<CSSProps const *> CSSParser::FindID ( std::u32string const &id ) const noexcept
 {
     auto const findResult = _ids.find ( id );
 
@@ -44,7 +44,7 @@ std::string const &CSSParser::GetSource () const noexcept
     return _cssSource;
 }
 
-bool CSSParser::Parse ( char const* css, Stream stream, std::string &&assetRoot ) noexcept
+bool CSSParser::Parse ( char const *css, Stream stream, std::string &&assetRoot ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( css, "pbr::CSSParser::Parse" ) )
         return false;

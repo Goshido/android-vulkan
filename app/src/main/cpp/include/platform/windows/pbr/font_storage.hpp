@@ -12,7 +12,7 @@ struct GlyphInfo final
 {
     android_vulkan::Half2       _topLeft { 0.0F, 0.0F };
     android_vulkan::Half2       _bottomRight { 0.0F, 0.0F };
-    uint16_t                    _pageID = 0U;
+    uint16_t                    _pageID = UINT16_C ( 0 );
 
     int32_t                     _width = 0;
     int32_t                     _height = 0;
@@ -56,7 +56,7 @@ class FontStorage final : public FontStorageBase<GlyphInfo, FontStagingBuffer>
             VkImage                             _image = VK_NULL_HANDLE;
             VkImageView                         _view = VK_NULL_HANDLE;
             VkDeviceMemory                      _memory = VK_NULL_HANDLE;
-            VkDeviceSize                        _memoryOffset = 0U;
+            VkDeviceSize                        _memoryOffset = 0UZ;
             uint16_t                            _heapResource = ResourceHeap::INVALID_UI_IMAGE;
         };
 
@@ -164,7 +164,7 @@ class FontStorage final : public FontStorageBase<GlyphInfo, FontStagingBuffer>
         ) noexcept override;
 
         [[nodiscard]] bool MakeTransparentGlyph ( android_vulkan::Renderer &renderer ) noexcept;
-        void TransferPixels ( VkCommandBuffer commandBuffer, ImageResource const* pages ) noexcept;
+        void TransferPixels ( VkCommandBuffer commandBuffer, ImageResource const *pages ) noexcept;
 };
 
 } // namespace pbr

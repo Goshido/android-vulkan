@@ -12,7 +12,7 @@
 
 namespace rotating_mesh {
 
-constexpr const size_t MATERIAL_COUNT = 3U;
+constexpr const size_t MATERIAL_COUNT = 3UZ;
 
 class Game : public android_vulkan::Game
 {
@@ -43,10 +43,10 @@ class Game : public android_vulkan::Game
         };
 
     protected:
-        constexpr static size_t             FIF_COUNT = 2U;
+        constexpr static size_t             FIF_COUNT = 2UZ;
 
         CommandInfo                         _commandInfo[ FIF_COUNT ];
-        size_t                              _writingCommandInfo = 0U;
+        size_t                              _writingCommandInfo = 0UZ;
 
         VkDescriptorPool                    _descriptorPool = VK_NULL_HANDLE;
         VkDescriptorSetLayout               _fixedDSLayout = VK_NULL_HANDLE;
@@ -67,7 +67,7 @@ class Game : public android_vulkan::Game
         float                               _angle = 0.0F;
         android_vulkan::Texture2D           _depthStencilRenderTarget {};
 
-        char const*                         _fragmentShader;
+        char const                          *_fragmentShader;
         std::vector<FramebufferInfo>        _framebufferInfo {};
 
         VkPipeline                          _pipeline = VK_NULL_HANDLE;
@@ -89,7 +89,7 @@ class Game : public android_vulkan::Game
         Game &operator = ( Game && ) = delete;
 
     protected:
-        explicit Game ( char const* fragmentShader ) noexcept;
+        explicit Game ( char const *fragmentShader ) noexcept;
         ~Game () override = default;
 
         [[nodiscard]] virtual bool CreateMaterialDescriptorSetLayout (
@@ -106,7 +106,7 @@ class Game : public android_vulkan::Game
         void DestroySamplers ( VkDevice device ) noexcept;
 
         [[nodiscard]] bool CreateCommonTextures ( android_vulkan::Renderer &renderer,
-            VkCommandBuffer* commandBuffers
+            VkCommandBuffer *commandBuffers
         ) noexcept;
 
         [[nodiscard]] bool CreateMeshes ( android_vulkan::Renderer &renderer ) noexcept;

@@ -26,19 +26,19 @@ bool VulkanLoader::AcquireBootstrapFunctions () noexcept
 
 // X macro technique:
 // https://en.wikipedia.org/wiki/X_Macro
-#define X(name)                                                                                     \
-    name = reinterpret_cast<PFN_##name> (                                                           \
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( VK_NULL_HANDLE, #name ) )                 \
-    );                                                                                              \
-                                                                                                    \
-    if ( !name ) [[unlikely]]                                                                       \
-    {                                                                                               \
-        LogError ( "VulkanLoader::AcquireBootstrapFunctions - Can't acquire " #name "." );          \
-                                                                                                    \
-        if ( !Unload () ) [[unlikely]]                                                              \
-            LogError ( "VulkanLoader::AcquireBootstrapFunctions - Can't unload." );                 \
-                                                                                                    \
-        return false;                                                                               \
+#define X(name)                                                                                                        \
+    name = reinterpret_cast<PFN_##name> (                                                                              \
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( VK_NULL_HANDLE, #name ) )                                   \
+    );                                                                                                                 \
+                                                                                                                       \
+    if ( !name ) [[unlikely]]                                                                                          \
+    {                                                                                                                  \
+        LogError ( "VulkanLoader::AcquireBootstrapFunctions - Can't acquire " #name "." );                             \
+                                                                                                                       \
+        if ( !Unload () ) [[unlikely]]                                                                                 \
+            LogError ( "VulkanLoader::AcquireBootstrapFunctions - Can't unload." );                                    \
+                                                                                                                       \
+        return false;                                                                                                  \
     }
 
 #include <vulkan_bootstrap.in>
@@ -58,17 +58,17 @@ bool VulkanLoader::AcquireDeviceFunctions ( VkDevice device ) noexcept
 
 // X macro technique:
 // https://en.wikipedia.org/wiki/X_Macro
-#define X(name)                                                                                                     \
-    name = reinterpret_cast<PFN_##name> ( reinterpret_cast<void*> ( vkGetDeviceProcAddr ( device, #name ) ) );      \
-                                                                                                                    \
-    if ( !name ) [[unlikely]]                                                                                       \
-    {                                                                                                               \
-        LogError ( "VulkanLoader::AcquireDeviceFunctions - Can't acquire " #name "." );                             \
-                                                                                                                    \
-        if ( !Unload () ) [[unlikely]]                                                                              \
-            LogError ( "VulkanLoader::AcquireDeviceFunctions - Can't unload." );                                    \
-                                                                                                                    \
-        return false;                                                                                               \
+#define X(name)                                                                                                        \
+    name = reinterpret_cast<PFN_##name> ( reinterpret_cast<void *> ( vkGetDeviceProcAddr ( device, #name ) ) );        \
+                                                                                                                       \
+    if ( !name ) [[unlikely]]                                                                                          \
+    {                                                                                                                  \
+        LogError ( "VulkanLoader::AcquireDeviceFunctions - Can't acquire " #name "." );                                \
+                                                                                                                       \
+        if ( !Unload () ) [[unlikely]]                                                                                 \
+            LogError ( "VulkanLoader::AcquireDeviceFunctions - Can't unload." );                                       \
+                                                                                                                       \
+        return false;                                                                                                  \
     }
 
 #include <vulkan_device.in>
@@ -88,19 +88,19 @@ bool VulkanLoader::AcquireInstanceFunctions ( VkInstance instance ) noexcept
 
 // X macro technique:
 // https://en.wikipedia.org/wiki/X_Macro
-#define X(name)                                                                                 \
-    name = reinterpret_cast<PFN_##name> (                                                       \
-        reinterpret_cast<void*> ( vkGetInstanceProcAddr ( instance, #name ) )                   \
-    );                                                                                          \
-                                                                                                \
-    if ( !name ) [[unlikely]]                                                                   \
-    {                                                                                           \
-        LogError ( "VulkanLoader::AcquireInstanceFunctions - Can't acquire " #name "." );       \
-                                                                                                \
-        if ( !Unload () ) [[unlikely]]                                                          \
-            LogError ( "VulkanLoader::AcquireInstanceFunctions - Can't unload." );              \
-                                                                                                \
-        return false;                                                                           \
+#define X(name)                                                                                                        \
+    name = reinterpret_cast<PFN_##name> (                                                                              \
+        reinterpret_cast<void *> ( vkGetInstanceProcAddr ( instance, #name ) )                                         \
+    );                                                                                                                 \
+                                                                                                                       \
+    if ( !name ) [[unlikely]]                                                                                          \
+    {                                                                                                                  \
+        LogError ( "VulkanLoader::AcquireInstanceFunctions - Can't acquire " #name "." );                              \
+                                                                                                                       \
+        if ( !Unload () ) [[unlikely]]                                                                                 \
+            LogError ( "VulkanLoader::AcquireInstanceFunctions - Can't unload." );                                     \
+                                                                                                                       \
+        return false;                                                                                                  \
     }
 
 #include <vulkan_instance.in>

@@ -5,7 +5,7 @@
 
 namespace pbr {
 
-void NodeLink::RegisterNode ( NodeLink* node ) noexcept
+void NodeLink::RegisterNode ( NodeLink *node ) noexcept
 {
     if ( std::find ( _nodes.cbegin (), _nodes.cend (), node ) == _nodes.cend () )
     {
@@ -16,7 +16,7 @@ void NodeLink::RegisterNode ( NodeLink* node ) noexcept
     android_vulkan::LogWarning ( "pbr::NodeLink::RegisterNode - Node already exists." );
 }
 
-void NodeLink::UnregisterNode ( NodeLink* node ) noexcept
+void NodeLink::UnregisterNode ( NodeLink *node ) noexcept
 {
     if ( auto const findResult = std::find ( _nodes.cbegin (), _nodes.cend (), node ); findResult  != _nodes.cend () )
     {
@@ -29,7 +29,7 @@ void NodeLink::UnregisterNode ( NodeLink* node ) noexcept
 
 void NodeLink::UnregisterSelf () noexcept
 {
-    for ( auto* node : _nodes )
+    for ( auto *node : _nodes )
     {
         node->UnregisterNode ( this );
     }

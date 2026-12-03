@@ -15,9 +15,9 @@ constexpr auto WORKER_TIMEOUT = std::chrono::microseconds ( 1U );
 
 //----------------------------------------------------------------------------------------------------------------------
 
-[[nodiscard]] char const* GetFormatString ( aaudio_format_t fmt, std::span<char> unknownFormat ) noexcept
+[[nodiscard]] char const *GetFormatString ( aaudio_format_t fmt, std::span<char> unknownFormat ) noexcept
 {
-    static std::unordered_map<aaudio_format_t, char const*> const map
+    static std::unordered_map<aaudio_format_t, char const *> const map
     {
         { AAUDIO_FORMAT_INVALID, "AAUDIO_FORMAT_INVALID" },
         { AAUDIO_FORMAT_UNSPECIFIED, "AAUDIO_FORMAT_UNSPECIFIED" },
@@ -157,7 +157,7 @@ bool SoundMixer::Init () noexcept
         return false;
     }
 
-    AAudioStream* probe = nullptr;
+    AAudioStream *probe = nullptr;
     aaudio_result_t result = AAudioStreamBuilder_openStream ( _builder, &probe );
 
     if ( !CheckAAudioResult ( result, "SoundMixer::Init", "Can't open system probe stream" ) ) [[unlikely]]
@@ -205,14 +205,14 @@ bool SoundMixer::Init () noexcept
 
                 std::lock_guard const lock ( _mutex );
 
-                for ( auto* streamer : _decompressors )
+                for ( auto *streamer : _decompressors )
                     streamer->OnDecompress ();
 
                 for ( auto const &action : _actionQueue )
                 {
                     // [2022/12/31] For example play operation could take 6 ms. So moving execution in another thread.
                     std::thread actionThread (
-                        [] ( ActionHandler handler, AAudioStream* stream ) noexcept {
+                        [] ( ActionHandler handler, AAudioStream *stream ) noexcept {
                             handler ( *stream );
                         },
 
@@ -227,7 +227,7 @@ bool SoundMixer::Init () noexcept
 
                 for ( auto i = _stopping.begin (); i != _stopping.end (); )
                 {
-                    StreamInfo* si = *i++;
+                    StreamInfo *si = *i++;
                     aaudio_stream_state_t state;
 
                     aaudio_result_t const result = CheckAAudioResult (
@@ -377,7 +377,7 @@ void SoundMixer::Pause () noexcept
 
         if ( si._emitter->IsPlaying () )
         {
-            AAudioStream* stream = si._stream;
+            AAudioStream *stream = si._stream;
 
             _actionQueue.emplace_back (
                 ActionInfo
@@ -399,7 +399,7 @@ void SoundMixer::Resume () noexcept
     if ( IsOffline () ) [[unlikely]]
         return;
 
-    for ( auto* stream : _streamToResume )
+    for ( auto *stream : _streamToResume )
     {
         _actionQueue.emplace_back (
             ActionInfo
@@ -543,7 +543,7 @@ void SoundMixer::UnregisterDecompressor ( PCMStreamer &streamer ) noexcept
     AV_ASSERT ( false )
 }
 
-bool SoundMixer::CheckAAudioResult ( aaudio_result_t result, char const* from, char const* message ) noexcept
+bool SoundMixer::CheckAAudioResult ( aaudio_result_t result, char const *from, char const *message ) noexcept
 {
     if ( result == AAUDIO_OK ) [[likely]]
         return true;
@@ -558,7 +558,7 @@ bool SoundMixer::CheckAAudioResult ( aaudio_result_t result, char const* from, c
 bool SoundMixer::CreateHardwareStreams () noexcept
 {
     _streamInfo.reserve ( MAX_HARDWARE_STREAM_CAP );
-    size_t counter = 0U;
+    size_t counter = 0UZ;
 
     for ( ; counter < MAX_HARDWARE_STREAM_CAP; ++counter )
     {
@@ -594,11 +594,11 @@ bool SoundMixer::CreateHardwareStreams () noexcept
     return true;
 }
 
-std::optional<AAudioStream*> SoundMixer::CreateStream ( StreamInfo &streamInfo ) noexcept
+std::optional<AAudioStream *> SoundMixer::CreateStream ( StreamInfo &streamInfo ) noexcept
 {
     AAudioStreamBuilder_setDataCallback ( _builder, &SoundMixer::PCMCallback, &streamInfo );
 
-    AAudioStream* stream = nullptr;
+    AAudioStream *stream = nullptr;
     aaudio_result_t const result = AAudioStreamBuilder_openStream ( _builder, &stream );
 
     if ( !CheckAAudioResult ( result, "SoundMixer::CreateStream", "Can't open stream" ) ) [[unlikely]]
@@ -620,7 +620,7 @@ void SoundMixer::RecreateSoundStream ( AAudioStream &stream ) noexcept
             std::lock_guard const lock ( _mutex );
 
             StreamCloser const closer ( stream );
-            StreamInfo* targetStreamInfo = nullptr;
+            StreamInfo *targetStreamInfo = nullptr;
 
             for ( auto &si : _streamInfo )
             {
@@ -654,7 +654,7 @@ void SoundMixer::RecreateSoundStream ( AAudioStream &stream ) noexcept
 
 bool SoundMixer::ResolveBufferSize () noexcept
 {
-    AAudioStream* probe = nullptr;
+    AAudioStream *probe = nullptr;
     aaudio_result_t result = AAudioStreamBuilder_openStream ( _builder, &probe );
 
     if ( !CheckAAudioResult ( result, "SoundMixer::ResolveBufferSize", "Can't open probe stream (branch 1)" ) )
@@ -696,7 +696,7 @@ bool SoundMixer::ResolveBufferSize () noexcept
     return true;
 }
 
-bool SoundMixer::SetStreamBufferSize ( AAudioStream &stream, char const* where ) const noexcept
+bool SoundMixer::SetStreamBufferSize ( AAudioStream &stream, char const *where ) const noexcept
 {
     aaudio_result_t const result = AAudioStream_setBufferSizeInFrames ( &stream, _bufferFrameCount );
 
@@ -704,7 +704,7 @@ bool SoundMixer::SetStreamBufferSize ( AAudioStream &stream, char const* where )
         return true;
 
     // Error happened.
-    char msg[ 128U ];
+    char msg[ 128UZ ];
     std::snprintf ( msg, std::size ( msg ), "Can't change stream buffer size to %" PRIi32, _bufferFrameCount );
     CheckAAudioResult ( result, where, msg );
     AV_ASSERT ( false )
@@ -776,7 +776,7 @@ bool SoundMixer::ValidateStream ( AAudioStream &stream ) const noexcept
     return false;
 }
 
-void SoundMixer::ErrorCallback ( AAudioStream* stream, void* userData, aaudio_result_t err )
+void SoundMixer::ErrorCallback ( AAudioStream *stream, void *userData, aaudio_result_t err )
 {
     CheckAAudioResult ( err, "SoundMixer::ErrorCallback", "Got error from AAudio subsystem" );
 
@@ -784,7 +784,7 @@ void SoundMixer::ErrorCallback ( AAudioStream* stream, void* userData, aaudio_re
         return;
 
     LogInfo ( "SoundMixer::ErrorCallback - Main audio endpoint has been disconnected, Trying to restore sound..." );
-    auto &soundMixer = *static_cast<SoundMixer*> ( userData );
+    auto &soundMixer = *static_cast<SoundMixer *> ( userData );
     soundMixer.RecreateSoundStream ( *stream );
 }
 
@@ -812,13 +812,13 @@ void SoundMixer::ExecuteStop ( AAudioStream &stream ) noexcept
     );
 }
 
-aaudio_data_callback_result_t SoundMixer::PCMCallback ( AAudioStream* /*stream*/,
-    void* userData,
-    void* audioData,
+aaudio_data_callback_result_t SoundMixer::PCMCallback ( AAudioStream */*stream*/,
+    void *userData,
+    void *audioData,
     int32_t numFrames
 )
 {
-    auto &si = *static_cast<StreamInfo*> ( userData );
+    auto &si = *static_cast<StreamInfo *> ( userData );
     constexpr auto sizeFactor = static_cast<size_t> ( GetChannelCount () ) * sizeof ( PCMStreamer::PCMType );
 
     if ( si._mixer->IsOffline () ) [[unlikely]]
@@ -834,10 +834,10 @@ aaudio_data_callback_result_t SoundMixer::PCMCallback ( AAudioStream* /*stream*/
         return AAUDIO_CALLBACK_RESULT_CONTINUE;
     }
 
-    SoundMixer* mixer = si._mixer;
+    SoundMixer *mixer = si._mixer;
 
     si._emitter->FillPCM (
-        std::span ( static_cast<PCMStreamer::PCMType*> ( audioData ),
+        std::span ( static_cast<PCMStreamer::PCMType *> ( audioData ),
             static_cast<size_t> ( numFrames * GetChannelCount () )
         ),
 
@@ -848,13 +848,13 @@ aaudio_data_callback_result_t SoundMixer::PCMCallback ( AAudioStream* /*stream*/
     return AAUDIO_CALLBACK_RESULT_CONTINUE;
 }
 
-void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const* header ) noexcept
+void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const *header ) noexcept
 {
     constexpr size_t size = 128U;
     char unknownSharingMode[ size ];
 
-    auto const getSharingMode = [ &unknownSharingMode ] ( aaudio_sharing_mode_t mode ) noexcept -> char const* {
-        static std::unordered_map<aaudio_sharing_mode_t, char const*> const map
+    auto const getSharingMode = [ &unknownSharingMode ] ( aaudio_sharing_mode_t mode ) noexcept -> char const * {
+        static std::unordered_map<aaudio_sharing_mode_t, char const *> const map
         {
             { AAUDIO_SHARING_MODE_EXCLUSIVE, "AAUDIO_SHARING_MODE_EXCLUSIVE" },
             { AAUDIO_SHARING_MODE_SHARED, "AAUDIO_SHARING_MODE_SHARED" }
@@ -869,8 +869,10 @@ void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const* header ) no
 
     char unknownPerf[ size ];
 
-    auto const getPerformanceMode = [ &unknownPerf ] ( aaudio_performance_mode_t performance ) noexcept -> char const* {
-        static std::unordered_map<aaudio_performance_mode_t, char const*> const map
+    auto const getPerformanceMode = [ &unknownPerf ] (
+        aaudio_performance_mode_t performance
+    ) noexcept -> char const * {
+        static std::unordered_map<aaudio_performance_mode_t, char const *> const map
         {
             { AAUDIO_PERFORMANCE_MODE_NONE, "AAUDIO_PERFORMANCE_MODE_NONE" },
             { AAUDIO_PERFORMANCE_MODE_POWER_SAVING, "AAUDIO_PERFORMANCE_MODE_POWER_SAVING" },
@@ -886,8 +888,8 @@ void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const* header ) no
 
     char unknownDirection[ size ];
 
-    auto const getDirection = [ &unknownDirection ] ( aaudio_direction_t direction ) noexcept -> char const* {
-        static std::unordered_map<aaudio_direction_t, char const*> const map
+    auto const getDirection = [ &unknownDirection ] ( aaudio_direction_t direction ) noexcept -> char const * {
+        static std::unordered_map<aaudio_direction_t, char const *> const map
         {
             { AAUDIO_DIRECTION_OUTPUT, "AAUDIO_DIRECTION_OUTPUT" },
             { AAUDIO_DIRECTION_INPUT, "AAUDIO_DIRECTION_INPUT" }
@@ -902,8 +904,8 @@ void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const* header ) no
 
     char unknownSessionID[ size ];
 
-    auto const getSessionID = [ &unknownSessionID ] ( aaudio_session_id_t sessionID ) noexcept -> char const* {
-        static std::unordered_map<aaudio_session_id_t, char const*> const map
+    auto const getSessionID = [ &unknownSessionID ] ( aaudio_session_id_t sessionID ) noexcept -> char const * {
+        static std::unordered_map<aaudio_session_id_t, char const *> const map
         {
             { AAUDIO_SESSION_ID_NONE, "AAUDIO_SESSION_ID_NONE" },
             { AAUDIO_SESSION_ID_ALLOCATE, "AAUDIO_SESSION_ID_ALLOCATE" }
@@ -918,8 +920,8 @@ void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const* header ) no
 
     char unknownUsage[ size ];
 
-    auto const getUsage = [ &unknownUsage ] ( aaudio_usage_t usage ) noexcept -> char const* {
-        static std::unordered_map<aaudio_usage_t, char const*> const map
+    auto const getUsage = [ &unknownUsage ] ( aaudio_usage_t usage ) noexcept -> char const * {
+        static std::unordered_map<aaudio_usage_t, char const *> const map
         {
             { AAUDIO_USAGE_MEDIA, "AAUDIO_USAGE_MEDIA" },
             { AAUDIO_USAGE_VOICE_COMMUNICATION, "AAUDIO_USAGE_VOICE_COMMUNICATION" },
@@ -948,8 +950,8 @@ void SoundMixer::PrintStreamInfo ( AAudioStream &stream, char const* header ) no
 
     char unknownContentType[ size ];
 
-    auto const getContentType = [ &unknownContentType ] ( aaudio_content_type_t contentType ) noexcept -> char const* {
-        static std::unordered_map<aaudio_content_type_t, char const*> const map
+    auto const getContentType = [ &unknownContentType ] ( aaudio_content_type_t contentType ) noexcept -> char const * {
+        static std::unordered_map<aaudio_content_type_t, char const *> const map
         {
             { AAUDIO_CONTENT_TYPE_SPEECH, "AAUDIO_CONTENT_TYPE_SPEECH" },
             { AAUDIO_CONTENT_TYPE_MUSIC, "AAUDIO_CONTENT_TYPE_MUSIC" },

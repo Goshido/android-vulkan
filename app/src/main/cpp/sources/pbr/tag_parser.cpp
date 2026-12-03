@@ -8,7 +8,7 @@
 
 namespace pbr {
 
-std::optional<TagParser::Result> TagParser::IsEndTag ( char const* html, Stream stream ) noexcept
+std::optional<TagParser::Result> TagParser::IsEndTag ( char const *html, Stream stream ) noexcept
 {
     constexpr uint8_t const prefix[] = { static_cast<uint8_t> ( '<' ), static_cast<uint8_t> ( '/' ) };
 
@@ -72,7 +72,7 @@ std::optional<TagParser::Result> TagParser::IsEndTag ( char const* html, Stream 
     };
 }
 
-std::optional<TagParser::Result> TagParser::Parse ( char const* html, Stream stream ) noexcept
+std::optional<TagParser::Result> TagParser::Parse ( char const *html, Stream stream ) noexcept
 {
     if ( !stream.ExpectNotEmpty ( html, "pbr::TagParser::Parse" ) )
         return std::nullopt;
@@ -97,7 +97,7 @@ std::optional<TagParser::Result> TagParser::Parse ( char const* html, Stream str
     if ( probe->_character == U'!' )
     {
         // !DOCTYPE handing.
-        stream.Init ( stream._data.subspan ( 1U ), stream._line );
+        stream.Init ( stream._data.subspan ( 1UZ ), stream._line );
     }
 
     auto const name = ASCIIString::Parse ( html, stream, ASCIIString::eParseMode::Alphanumeric );

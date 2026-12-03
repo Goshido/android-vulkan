@@ -111,8 +111,8 @@ std::u32string UTF16Parser::ToU32String ( std::u16string_view string ) noexcept
     // Worst case estimation.
     result.reserve ( count );
 
-    char16_t const* p = string.data ();
-    char16_t const* const end = p + count;
+    char16_t const *p = string.data ();
+    char16_t const *const end = p + count;
 
     for ( ; p < end; ++p )
     {

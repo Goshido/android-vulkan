@@ -23,7 +23,7 @@ uint16_t Half::Convert ( float value ) noexcept
     // see https://en.wikipedia.org/wiki/NaN
     // see https://en.wikipedia.org/wiki/IEEE_754-1985#Positive_and_negative_infinity
 
-    uint32_t const from = *reinterpret_cast<uint32_t*> ( &value );
+    uint32_t const from = *reinterpret_cast<uint32_t *> ( &value );
 
     uint32_t const mantissa = from & 0x007FFFFFU;
     uint32_t const sign = from & 0x80000000U;
@@ -103,7 +103,7 @@ uint16_t Half::Convert ( float value ) noexcept
 }
 
 [[maybe_unused]] Half2::Half2 ( GXVec2 const &v ) noexcept:
-    _data { Half::Convert ( v._data[ 0U ] ), Half::Convert ( v._data[ 1U ] ) }
+    _data { Half::Convert ( v._data[ 0UZ ] ), Half::Convert ( v._data[ 1UZ ] ) }
 {
     // NOTHING
 }
@@ -118,9 +118,9 @@ uint16_t Half::Convert ( float value ) noexcept
 
 Half3 &Half3::operator = ( GXVec3 const &other ) noexcept
 {
-    _data[ 0U ] = Half::Convert ( other._data[ 0U ] );
-    _data[ 1U ] = Half::Convert ( other._data[ 0U ] );
-    _data[ 2U ] = Half::Convert ( other._data[ 0U ] );
+    _data[ 0UZ ] = Half::Convert ( other._data[ 0UZ ] );
+    _data[ 1UZ ] = Half::Convert ( other._data[ 0UZ ] );
+    _data[ 2UZ ] = Half::Convert ( other._data[ 0UZ ] );
 
     return *this;
 }
@@ -143,10 +143,10 @@ void Half4::From ( uint8_t component0, uint8_t component1, uint8_t component2, u
 {
     constexpr float unormToFloat = 1.0F / 255.0F;
 
-    _data[ 0U ] = Half::Convert ( static_cast<float> ( component0 ) * unormToFloat );
-    _data[ 1U ] = Half::Convert ( static_cast<float> ( component1 ) * unormToFloat );
-    _data[ 2U ] = Half::Convert ( static_cast<float> ( component2 ) * unormToFloat );
-    _data[ 3U ] = Half::Convert ( static_cast<float> ( component3 ) * unormToFloat );
+    _data[ 0UZ ] = Half::Convert ( static_cast<float> ( component0 ) * unormToFloat );
+    _data[ 1UZ ] = Half::Convert ( static_cast<float> ( component1 ) * unormToFloat );
+    _data[ 2UZ ] = Half::Convert ( static_cast<float> ( component2 ) * unormToFloat );
+    _data[ 3UZ ] = Half::Convert ( static_cast<float> ( component3 ) * unormToFloat );
 }
 
 } // namespace android_vulkan

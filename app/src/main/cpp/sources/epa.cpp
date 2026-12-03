@@ -220,16 +220,16 @@ void EPA::CreatePolytope ( Simplex const &simplex ) noexcept
     _vertices.push_back ( simplex._supportPoints[ 3U ] );
 
     // "bdc"
-    _faces.emplace_back ( 1U, 3U, 2U, _vertices );
+    _faces.emplace_back ( 1UZ, 3UZ, 2UZ, _vertices );
 
     // "adb"
-    _faces.emplace_back ( 0U, 3U, 1U, _vertices );
+    _faces.emplace_back ( 0UZ, 3UZ, 1UZ, _vertices );
 
     // "acd"
-    _faces.emplace_back ( 0U, 2U, 3U, _vertices );
+    _faces.emplace_back ( 0UZ, 2UZ, 3UZ, _vertices );
 
     // "abc"
-    _faces.emplace_back ( 0U, 1U, 2U, _vertices );
+    _faces.emplace_back ( 0UZ, 1UZ, 2UZ, _vertices );
 }
 
 void EPA::SolveEdge ( size_t a, size_t b ) noexcept
@@ -254,17 +254,17 @@ void EPA::SolveEdge ( size_t a, size_t b ) noexcept
 
 EPA::FindResult EPA::FindClosestFace () noexcept
 {
-    GXVec3 const* vertices = _vertices.data ();
+    GXVec3 const *vertices = _vertices.data ();
 
-    Face const* faces = _faces.data ();
+    Face const *faces = _faces.data ();
     size_t const faceCount = _faces.size ();
 
-    Face const &firstFace = faces[ 0U ];
+    Face const &firstFace = faces[ 0UZ ];
 
-    FindResult result = std::make_pair ( 0U, firstFace._normal.DotProduct ( vertices[ firstFace._a ] ) );
+    FindResult result = std::make_pair ( 0UZ, firstFace._normal.DotProduct ( vertices[ firstFace._a ] ) );
     auto &[closestFace, distance] = result;
 
-    for ( size_t i = 1U; i < faceCount; ++i )
+    for ( size_t i = 1UZ; i < faceCount; ++i )
     {
         Face const &face = faces[ i ];
         float const d = face._normal.DotProduct ( vertices[ face._a ] );

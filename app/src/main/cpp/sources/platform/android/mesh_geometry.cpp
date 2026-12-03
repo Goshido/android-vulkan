@@ -168,9 +168,9 @@ MeshBufferInfo const &MeshGeometry::GetMeshBufferInfo () const noexcept
     size_t const positionCount = positions.size ();
 
     bool const result = Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
         VK_INDEX_TYPE_UINT16,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         {},
         static_cast<uint32_t> ( positionCount )
     );
@@ -196,9 +196,9 @@ MeshBufferInfo const &MeshGeometry::GetMeshBufferInfo () const noexcept
     size_t const positionCount = positions.size ();
 
     bool const result = Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
         VK_INDEX_TYPE_UINT32,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         {},
         static_cast<uint32_t> ( positionCount )
     );
@@ -228,9 +228,9 @@ MeshBufferInfo const &MeshGeometry::GetMeshBufferInfo () const noexcept
     AV_ASSERT ( positionCount == vertexCount )
 
     bool const result = Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
         VK_INDEX_TYPE_UINT16,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         { vertices.data (), vertexCount },
         static_cast<uint32_t> ( positionCount )
     );
@@ -260,9 +260,9 @@ MeshBufferInfo const &MeshGeometry::GetMeshBufferInfo () const noexcept
     AV_ASSERT ( positionCount == vertexCount )
 
     bool const result = Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
         VK_INDEX_TYPE_UINT32,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         { vertices.data (), vertexCount },
         static_cast<uint32_t> ( positionCount )
     );
@@ -288,19 +288,19 @@ void MeshGeometry::CommitMeshInfo ( VkIndexType indexType,
         range = static_cast<VkDeviceSize> ( stream._range );
     };
 
-    assign ( _meshBufferInfo._vertexDataOffsets[ 0U ], _meshBufferInfo._vertexDataRanges[ 0U ], stream0 );
+    assign ( _meshBufferInfo._vertexDataOffsets[ 0UZ ], _meshBufferInfo._vertexDataRanges[ 0UZ ], stream0 );
 
     if ( stream1 )
     {
-        assign ( _meshBufferInfo._vertexDataOffsets[ 1U ], _meshBufferInfo._vertexDataRanges[ 1U ], *stream1 );
+        assign ( _meshBufferInfo._vertexDataOffsets[ 1UZ ], _meshBufferInfo._vertexDataRanges[ 1UZ ], *stream1 );
     }
 }
 
 bool MeshGeometry::GPUTransfer ( Renderer &renderer, UploadJobs jobs ) noexcept
 {
-    uint8_t* writePtr = nullptr;
+    uint8_t *writePtr = nullptr;
 
-    bool const result = renderer.MapMemory ( reinterpret_cast<void* &> ( writePtr ),
+    bool const result = renderer.MapMemory ( reinterpret_cast<void *&> ( writePtr ),
         _gpuAllocation._memory,
         _gpuAllocation._offset,
         "MeshGeometry::GPUTransfer",
@@ -325,8 +325,8 @@ bool MeshGeometry::LoadFromMesh2 ( Renderer &renderer, std::string &&fileName ) 
         return false;
 
     std::vector<uint8_t> const &content = file.GetContent ();
-    uint8_t const* rawData = content.data ();
-    auto const &header = *reinterpret_cast<Mesh2Header const*> ( rawData );
+    uint8_t const *rawData = content.data ();
+    auto const &header = *reinterpret_cast<Mesh2Header const *> ( rawData );
 
     auto const selector = static_cast<size_t> ( header._indexCount >= INDEX16_LIMIT );
     constexpr VkIndexType const cases[] = { VK_INDEX_TYPE_UINT16, VK_INDEX_TYPE_UINT32 };
@@ -346,7 +346,7 @@ bool MeshGeometry::LoadFromMesh2 ( Renderer &renderer, std::string &&fileName ) 
         },
 
         {
-            reinterpret_cast<VertexInfo const*> ( rawData + static_cast<size_t> ( header._vertexDataOffset ) ),
+            reinterpret_cast<VertexInfo const *> ( rawData + static_cast<size_t> ( header._vertexDataOffset ) ),
             static_cast<size_t> ( header._vertexCount )
         },
 
@@ -359,8 +359,8 @@ bool MeshGeometry::LoadFromMesh2 ( Renderer &renderer, std::string &&fileName ) 
     Vec3 const &mins = header._bounds._min;
     Vec3 const &maxs = header._bounds._max;
     _bounds.Empty ();
-    _bounds.AddVertex ( mins[ 0U ], mins[ 1U ], mins[ 2U ] );
-    _bounds.AddVertex ( maxs[ 0U ], maxs[ 1U ], maxs[ 2U ] );
+    _bounds.AddVertex ( mins[ 0UZ ], mins[ 1UZ ], mins[ 2UZ ] );
+    _bounds.AddVertex ( maxs[ 0UZ ], maxs[ 1UZ ], maxs[ 2UZ ] );
 
     _vertexCount = static_cast<uint32_t> ( header._indexCount );
     _vertexBufferVertexCount = header._vertexCount;
@@ -388,10 +388,10 @@ bool MeshGeometry::Upload ( Renderer &renderer,
     );
 
     size_t sizeLeft = vertexAlignment + posSize + vertexAlignment + restSize;
-    auto* ptr = reinterpret_cast<void*> ( indSize );
+    auto *ptr = reinterpret_cast<void *> ( indSize );
 
     auto const posOffset = reinterpret_cast<size_t> ( std::align ( vertexAlignment, posSize, ptr, sizeLeft ) );
-    ptr = static_cast<uint8_t*> ( ptr ) + posSize;
+    ptr = static_cast<uint8_t *> ( ptr ) + posSize;
     sizeLeft -= posSize;
 
     auto const restOffset = reinterpret_cast<size_t> ( std::align ( vertexAlignment, restSize, ptr, sizeLeft ) );

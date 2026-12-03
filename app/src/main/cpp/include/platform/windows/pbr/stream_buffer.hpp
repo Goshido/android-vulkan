@@ -14,21 +14,21 @@ class StreamBuffer final
         {
             VkBuffer                _buffer = VK_NULL_HANDLE;
             VkDeviceMemory          _memory = VK_NULL_HANDLE;
-            VkDeviceSize            _offset = 0U;
+            VkDeviceSize            _offset = 0UZ;
         };
 
     private:
         Buffer                      _staging {};
         Buffer                      _gpu {};
-        VkDeviceAddress             _bda = 0U;
-        uint8_t*                    _data = nullptr;
+        VkDeviceAddress             _bda = 0UZ;
+        uint8_t                     *_data = nullptr;
 
-        size_t                      _count = 0U;
-        size_t                      _itemSize = 0U;
-        size_t                      _baseIndex = 0U;
-        size_t                      _readIndex = 0U;
-        size_t                      _writeIndex = 0U;
-        size_t                      _written = 0U;
+        size_t                      _count = 0UZ;
+        size_t                      _itemSize = 0UZ;
+        size_t                      _baseIndex = 0UZ;
+        size_t                      _readIndex = 0UZ;
+        size_t                      _writeIndex = 0UZ;
+        size_t                      _written = 0UZ;
 
         VkBufferMemoryBarrier2      _barrier
         {
@@ -41,8 +41,8 @@ class StreamBuffer final
             .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
             .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
             .buffer = VK_NULL_HANDLE,
-            .offset = 0U,
-            .size = 0U
+            .offset = 0UZ,
+            .size = 0UZ
         };
 
         VkDependencyInfo const      _depInfo
@@ -72,7 +72,7 @@ class StreamBuffer final
         [[nodiscard]] bool Init ( android_vulkan::Renderer &renderer,
             size_t count,
             size_t itemSize,
-            char const* name
+            char const *name
         ) noexcept;
 
         void Destroy ( android_vulkan::Renderer &renderer ) noexcept;
@@ -80,14 +80,14 @@ class StreamBuffer final
         [[nodiscard]] VkDeviceAddress AcquireAndConsume ( size_t count ) noexcept;
         void Commit () noexcept;
         void IssueSync ( VkCommandBuffer commandBuffer ) noexcept;
-        void Push ( void const* item ) noexcept;
+        void Push ( void const *item ) noexcept;
 
     private:
         [[nodiscard]] bool CreateBuffer ( Buffer &buffer,
             android_vulkan::Renderer &renderer,
             VkBufferCreateInfo const &bufferInfo,
             VkMemoryPropertyFlags memoryProperties,
-            char const* name
+            char const *name
         ) noexcept;
 };
 

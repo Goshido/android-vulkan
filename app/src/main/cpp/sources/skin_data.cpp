@@ -65,34 +65,34 @@ bool SkinData::LoadSkin ( std::string &&skinFilename,
     if ( !skinFile.LoadContent () || !skeletonFile.LoadContent () ) [[unlikely]]
         return false;
 
-    uint8_t* skin = skinFile.GetContent ().data ();
-    uint8_t const* skeleton = skeletonFile.GetContent ().data ();
+    uint8_t *skin = skinFile.GetContent ().data ();
+    uint8_t const *skeleton = skeletonFile.GetContent ().data ();
 
-    auto const &skinHeader = *reinterpret_cast<SkinHeader const*> ( skin );
-    auto const &skeletonHeader = *reinterpret_cast<SkeletonHeader const*> ( skeleton );
+    auto const &skinHeader = *reinterpret_cast<SkinHeader const *> ( skin );
+    auto const &skeletonHeader = *reinterpret_cast<SkeletonHeader const *> ( skeleton );
 
     std::unordered_map<std::string_view, int32_t> skeletonBones {};
     auto boneCount = static_cast<int32_t> ( skeletonHeader._boneCount );
     _minPoseRange = static_cast<VkDeviceSize> ( skeletonHeader._boneCount * sizeof ( BoneJoint ) );
 
-    auto const* nameOffset = reinterpret_cast<android_vulkan::UTF8Offset const*> (
+    auto const *nameOffset = reinterpret_cast<android_vulkan::UTF8Offset const *> (
         skeleton + skeletonHeader._nameInfoOffset
     );
 
     for ( int32_t i = 0; i < boneCount; ++i )
     {
-        skeletonBones.emplace ( reinterpret_cast<char const*> ( skeleton + *nameOffset ), i );
+        skeletonBones.emplace ( reinterpret_cast<char const *> ( skeleton + *nameOffset ), i );
         ++nameOffset;
     }
 
     std::unordered_map<uint32_t, uint32_t> boneMapper {};
     boneCount = static_cast<int32_t> ( skinHeader._boneCount );
-    auto const* skinBone = reinterpret_cast<SkinBone const*> ( skin + skinHeader._boneDataOffset );
+    auto const *skinBone = reinterpret_cast<SkinBone const *> ( skin + skinHeader._boneDataOffset );
     auto const end = skeletonBones.cend ();
 
     for ( int32_t i = 0; i < boneCount; ++i )
     {
-        auto const* name = reinterpret_cast<char const*> ( skin + skinBone->_name );
+        auto const *name = reinterpret_cast<char const *> ( skin + skinBone->_name );
         auto const findResult = skeletonBones.find ( name );
 
         if ( findResult != end ) [[likely]]
@@ -112,15 +112,15 @@ bool SkinData::LoadSkin ( std::string &&skinFilename,
     }
 
     uint32_t const skinVertexCount = skinHeader._skinVertexCount;
-    auto* skinVertices = reinterpret_cast<SkinVertex*> ( skin + skinHeader._skinVertexDataOffset );
-    SkinVertex* sv = skinVertices;
+    auto *skinVertices = reinterpret_cast<SkinVertex *> ( skin + skinHeader._skinVertexDataOffset );
+    SkinVertex *sv = skinVertices;
 
     for ( uint32_t i = 0U; i < skinVertexCount; ++i )
     {
-        sv->_influences[ 0U ]._boneIndex = boneMapper.find ( sv->_influences[ 0U ]._boneIndex )->second;
-        sv->_influences[ 1U ]._boneIndex = boneMapper.find ( sv->_influences[ 1U ]._boneIndex )->second;
-        sv->_influences[ 2U ]._boneIndex = boneMapper.find ( sv->_influences[ 2U ]._boneIndex )->second;
-        sv->_influences[ 3U ]._boneIndex = boneMapper.find ( sv->_influences[ 3U ]._boneIndex )->second;
+        sv->_influences[ 0UZ ]._boneIndex = boneMapper.find ( sv->_influences[ 0UZ ]._boneIndex )->second;
+        sv->_influences[ 1UZ ]._boneIndex = boneMapper.find ( sv->_influences[ 1UZ ]._boneIndex )->second;
+        sv->_influences[ 2UZ ]._boneIndex = boneMapper.find ( sv->_influences[ 2UZ ]._boneIndex )->second;
+        sv->_influences[ 3UZ ]._boneIndex = boneMapper.find ( sv->_influences[ 3UZ ]._boneIndex )->second;
         ++sv;
     }
 
@@ -180,7 +180,7 @@ bool SkinData::LoadSkin ( std::string &&skinFilename,
     if ( !result ) [[unlikely]]
         return false;
 
-    void* transferData = nullptr;
+    void *transferData = nullptr;
 
     result = renderer.MapMemory ( transferData,
         _memory,

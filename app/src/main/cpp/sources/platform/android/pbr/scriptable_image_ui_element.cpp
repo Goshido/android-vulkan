@@ -16,7 +16,7 @@ GX_RESTORE_WARNING_STATE
 namespace pbr {
 
 ScriptableImageUIElement::ScriptableImageUIElement ( bool &success,
-    UIElement const* parent,
+    UIElement const *parent,
     lua_State &vm,
     int errorHandlerIdx,
     std::string &&asset,

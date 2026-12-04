@@ -8,16 +8,16 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/android/common_opaque.vs.spv";
+constexpr char const *VERTEX_SHADER = "shaders/android/common_opaque.vs.spv";
 
-constexpr size_t COLOR_RENDER_TARGET_COUNT = 4U;
-constexpr size_t STAGE_COUNT = 2U;
-constexpr size_t VERTEX_ATTRIBUTE_COUNT = 3U;
-constexpr size_t VERTEX_INPUT_BINDING_COUNT = 2U;
+constexpr size_t COLOR_RENDER_TARGET_COUNT = 4UZ;
+constexpr size_t STAGE_COUNT = 2UZ;
+constexpr size_t VERTEX_ATTRIBUTE_COUNT = 3UZ;
+constexpr size_t VERTEX_INPUT_BINDING_COUNT = 2UZ;
 constexpr uint32_t SUBPASS = 0U;
 
 // TBN64 format contains two quaternions
-static_assert ( PBR_OPAQUE_MAX_INSTANCE_COUNT % 2 == 0 );
+static_assert ( PBR_OPAQUE_MAX_INSTANCE_COUNT % 2U == 0U );
 
 } // end of anonymous namespace
 
@@ -30,15 +30,15 @@ GeometryPassProgram::ColorData::ColorData ( GXColorUNORM color0,
     float emissionIntensity
 ) noexcept
 {
-    _emiRcol0rgb = static_cast<uint32_t> ( emission._data[ 0U ] ) | ( std::bit_cast<uint32_t> ( color0 ) << 8U );
-    _emiGcol1rgb = static_cast<uint32_t> ( emission._data[ 1U ] ) | ( std::bit_cast<uint32_t> ( color1 ) << 8U );
-    _emiBcol2rgb = static_cast<uint32_t> ( emission._data[ 2U ] ) | ( std::bit_cast<uint32_t> ( color2 ) << 8U );
+    _emiRcol0rgb = static_cast<uint32_t> ( emission._data[ 0UZ ] ) | ( std::bit_cast<uint32_t> ( color0 ) << 8U );
+    _emiGcol1rgb = static_cast<uint32_t> ( emission._data[ 1UZ ] ) | ( std::bit_cast<uint32_t> ( color1 ) << 8U );
+    _emiBcol2rgb = static_cast<uint32_t> ( emission._data[ 2UZ ] ) | ( std::bit_cast<uint32_t> ( color2 ) << 8U );
 
     // Emission intensity should take range from 0 to 6000. Emission intensity is packed as 24bit fixed point value.
     constexpr double maxIntensity = 6.0e+3;
     constexpr double convertFactor = static_cast<double> ( 0x00FFFFFFU ) / maxIntensity;
     double const beta = convertFactor * std::clamp ( static_cast<double> ( emissionIntensity ), 0.0, maxIntensity );
-    _col0aEmiIntens = static_cast<uint32_t> ( color0._data[ 3U ] ) | ( static_cast<uint32_t> ( beta ) << 8U );
+    _col0aEmiIntens = static_cast<uint32_t> ( color0._data[ 3UZ ] ) | ( static_cast<uint32_t> ( beta ) << 8U );
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ bool GeometryPassProgram::Init ( android_vulkan::Renderer const &renderer,
 
 
 
-    char where[ 512U ];
+    char where[ 512UZ ];
     std::snprintf ( where, std::size ( where ), "%s::Init", _name.data () );
 
     bool const result = android_vulkan::Renderer::CheckVkResult (
@@ -116,7 +116,7 @@ bool GeometryPassProgram::Init ( android_vulkan::Renderer const &renderer,
 }
 
 void GeometryPassProgram::SetDescriptorSet ( VkCommandBuffer commandBuffer,
-    VkDescriptorSet const* sets,
+    VkDescriptorSet const *sets,
     uint32_t startIndex,
     uint32_t count
 ) const noexcept
@@ -140,9 +140,9 @@ GeometryPassProgram::GeometryPassProgram ( std::string_view name, std::string_vi
     // NOTHING
 }
 
-VkPipelineColorBlendStateCreateInfo const* GeometryPassProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *GeometryPassProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     attachments[ OUT_ALBEDO ] =
@@ -228,7 +228,7 @@ VkPipelineColorBlendStateCreateInfo const* GeometryPassProgram::InitColorBlendIn
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* GeometryPassProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *GeometryPassProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -272,14 +272,14 @@ VkPipelineDepthStencilStateCreateInfo const* GeometryPassProgram::InitDepthStenc
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* GeometryPassProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *GeometryPassProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* GeometryPassProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *GeometryPassProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -295,7 +295,7 @@ VkPipelineInputAssemblyStateCreateInfo const* GeometryPassProgram::InitInputAsse
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* GeometryPassProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *GeometryPassProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -315,7 +315,7 @@ VkPipelineMultisampleStateCreateInfo const* GeometryPassProgram::InitMultisample
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* GeometryPassProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *GeometryPassProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -339,11 +339,11 @@ VkPipelineRasterizationStateCreateInfo const* GeometryPassProgram::InitRasteriza
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* GeometryPassProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *GeometryPassProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -424,10 +424,10 @@ VkPipelineLayout GeometryPassProgram::InitLayout ( VkDevice device ) noexcept
     return _pipelineLayout;
 }
 
-VkPipelineShaderStageCreateInfo const*  GeometryPassProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
+VkPipelineShaderStageCreateInfo const * GeometryPassProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
     char where[ 512U ];
@@ -450,7 +450,7 @@ VkPipelineShaderStageCreateInfo const*  GeometryPassProgram::InitShaderInfo ( an
         _fragmentShaderSource.data ()
     )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -461,7 +461,7 @@ VkPipelineShaderStageCreateInfo const*  GeometryPassProgram::InitShaderInfo ( an
         .pSpecializationInfo = nullptr
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -475,10 +475,10 @@ VkPipelineShaderStageCreateInfo const*  GeometryPassProgram::InitShaderInfo ( an
     return sourceInfo;
 }
 
-VkPipelineVertexInputStateCreateInfo const* GeometryPassProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *GeometryPassProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* attributes,
-    VkVertexInputBindingDescription* binds
+    VkVertexInputAttributeDescription *attributes,
+    VkVertexInputBindingDescription *binds
 ) const noexcept
 {
     binds[ IN_BUFFER_POSITION ] =

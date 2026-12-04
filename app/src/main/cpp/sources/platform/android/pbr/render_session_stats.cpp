@@ -49,7 +49,7 @@ R"__(pbr::RenderSessionStats::PrintStats:
     char reflectionGlobalCull[ capacity ];
     char uiCull[ capacity ];
 
-    constexpr auto avgPercent = [] ( char* dst, size_t renderCount, size_t submitCount ) noexcept -> char const* {
+    constexpr auto avgPercent = [] ( char *dst, size_t renderCount, size_t submitCount ) noexcept -> char const * {
         if ( !submitCount )
         {
             constexpr char const notApplicable[] = "   N/A";
@@ -57,7 +57,7 @@ R"__(pbr::RenderSessionStats::PrintStats:
             return dst;
         }
 
-        std::snprintf ( dst, capacity, "%5zu%%", 100U - ( 100U * renderCount / submitCount ) );
+        std::snprintf ( dst, capacity, "%5zu%%", 100UZ - ( 100UZ * renderCount / submitCount ) );
         return dst;
     };
 
@@ -147,19 +147,19 @@ void RenderSessionStats::SubmitUIVertices ( size_t count ) noexcept
 
 void RenderSessionStats::Reset () noexcept
 {
-    _frameCount = 0U;
-    _renderOpaqueMeshes = 0U;
-    _renderStippleMeshes = 0U;
-    _renderPointLights = 0U;
-    _renderReflectionsGlobal = 0U;
-    _renderReflectionsLocal = 0U;
-    _renderVertices = 0U;
-    _submitOpaqueMeshes = 0U;
-    _submitStippleMeshes = 0U;
-    _submitPointLights = 0U;
-    _submitReflectionsLocal = 0U;
-    _submitUIVertices = 0U;
-    _submitVertices = 0U;
+    _frameCount = 0UZ;
+    _renderOpaqueMeshes = 0UZ;
+    _renderStippleMeshes = 0UZ;
+    _renderPointLights = 0UZ;
+    _renderReflectionsGlobal = 0UZ;
+    _renderReflectionsLocal = 0UZ;
+    _renderVertices = 0UZ;
+    _submitOpaqueMeshes = 0UZ;
+    _submitStippleMeshes = 0UZ;
+    _submitPointLights = 0UZ;
+    _submitReflectionsLocal = 0UZ;
+    _submitUIVertices = 0UZ;
+    _submitVertices = 0UZ;
     _timeout = TIMEOUT;
 }
 

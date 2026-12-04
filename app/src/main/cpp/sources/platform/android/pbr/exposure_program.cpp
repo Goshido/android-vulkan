@@ -8,7 +8,7 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* SHADER = "shaders/android/exposure.cs.spv";
+constexpr char const *SHADER = "shaders/android/exposure.cs.spv";
 
 } // end of anonymous namespace
 
@@ -109,7 +109,7 @@ VkPipelineLayout ExposureProgram::InitLayout ( VkDevice device ) noexcept
 
 VkPipelineShaderStageCreateInfo ExposureProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
     SpecializationData specializationData,
-    VkSpecializationInfo* specializationInfo
+    VkSpecializationInfo *specializationInfo
 ) noexcept
 {
     if ( !renderer.CreateShader ( _computeShader, SHADER, "Can't create shader (pbr::ExposureProgram)" ) ) [[unlikely]]

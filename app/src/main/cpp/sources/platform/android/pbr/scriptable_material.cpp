@@ -20,19 +20,19 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t ALLOCATE_COMMAND_BUFFERS = 8U * MaterialManager::MaxCommandBufferPerMaterial ();
-constexpr size_t INITIAL_COMMAND_BUFFERS = 32U * MaterialManager::MaxCommandBufferPerMaterial ();
+constexpr size_t ALLOCATE_COMMAND_BUFFERS = 8UZ * MaterialManager::MaxCommandBufferPerMaterial ();
+constexpr size_t INITIAL_COMMAND_BUFFERS = 32UZ * MaterialManager::MaxCommandBufferPerMaterial ();
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
-size_t ScriptableMaterial::_commandBufferIndex = 0U;
+size_t ScriptableMaterial::_commandBufferIndex = 0UZ;
 std::vector<VkCommandBuffer> ScriptableMaterial::_commandBuffers {};
 VkCommandPool ScriptableMaterial::_commandPool = VK_NULL_HANDLE;
 std::vector<VkFence> ScriptableMaterial::_fences {};
-std::unordered_map<Material const*, MaterialRef> ScriptableMaterial::_materials {};
-android_vulkan::Renderer* ScriptableMaterial::_renderer = nullptr;
+std::unordered_map<Material const *, MaterialRef> ScriptableMaterial::_materials {};
+android_vulkan::Renderer *ScriptableMaterial::_renderer = nullptr;
 
 bool ScriptableMaterial::Init ( lua_State &vm, android_vulkan::Renderer &renderer ) noexcept
 {
@@ -124,7 +124,7 @@ bool ScriptableMaterial::Sync () noexcept
 
     VkDevice device = _renderer->GetDevice ();
     auto const fenceCount = static_cast<uint32_t> ( _commandBufferIndex );
-    VkFence* fences = _fences.data ();
+    VkFence *fences = _fences.data ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
         vkWaitForFences ( device, fenceCount, fences, VK_TRUE, std::numeric_limits<uint64_t>::max () ),
@@ -152,7 +152,7 @@ bool ScriptableMaterial::Sync () noexcept
     if ( !result ) [[unlikely]]
         return false;
 
-    _commandBufferIndex = 0U;
+    _commandBufferIndex = 0UZ;
     return true;
 }
 
@@ -191,7 +191,7 @@ bool ScriptableMaterial::AllocateCommandBuffers ( size_t amount ) noexcept
         .flags = 0U
     };
 
-    VkFence* const fences = _fences.data ();
+    VkFence *const fences = _fences.data ();
 
     for ( size_t i = current; i < size; ++i )
     {
@@ -208,7 +208,7 @@ bool ScriptableMaterial::AllocateCommandBuffers ( size_t amount ) noexcept
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC )
 
-    VkCommandBuffer* const buffers = _commandBuffers.data ();
+    VkCommandBuffer *const buffers = _commandBuffers.data ();
 
     for ( size_t i = current; i < size; ++i )
         AV_SET_VULKAN_OBJECT_NAME ( device, buffers[ i ], VK_OBJECT_TYPE_COMMAND_BUFFER, "Material #%zu", i )
@@ -218,7 +218,7 @@ bool ScriptableMaterial::AllocateCommandBuffers ( size_t amount ) noexcept
     return true;
 }
 
-int ScriptableMaterial::OnCreate ( lua_State* state )
+int ScriptableMaterial::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) )
     {
@@ -226,7 +226,7 @@ int ScriptableMaterial::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* materialFile = lua_tostring ( state, 1 );
+    char const *materialFile = lua_tostring ( state, 1 );
 
     if ( !materialFile ) [[unlikely]]
     {
@@ -260,7 +260,7 @@ int ScriptableMaterial::OnCreate ( lua_State* state )
         return 1;
     }
 
-    Material* handle = material.get ();
+    Material *handle = material.get ();
     _materials.emplace ( handle, std::move ( material ) );
 
     _commandBufferIndex += consumed;
@@ -268,9 +268,9 @@ int ScriptableMaterial::OnCreate ( lua_State* state )
     return 1;
 }
 
-int ScriptableMaterial::OnDestroy ( lua_State* state )
+int ScriptableMaterial::OnDestroy ( lua_State *state )
 {
-    auto const* handle = static_cast<Material const*> ( lua_touserdata ( state, 1 ) );
+    auto const *handle = static_cast<Material const *> ( lua_touserdata ( state, 1 ) );
     [[maybe_unused]] auto const result = _materials.erase ( handle );
     AV_ASSERT ( result > 0U )
     return 0;

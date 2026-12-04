@@ -26,18 +26,18 @@ namespace {
 //----------------------------------------------------------------------------------------------------------------------
 
 int SoundEmitterGlobalComponent::_registerComponentIndex = std::numeric_limits<int>::max ();
-std::unordered_map<Component const*, ComponentRef> SoundEmitterGlobalComponent::_soundEmitters {};
-android_vulkan::SoundMixer* SoundEmitterGlobalComponent::_soundMixer = nullptr;
+std::unordered_map<Component const *, ComponentRef> SoundEmitterGlobalComponent::_soundEmitters {};
+android_vulkan::SoundMixer *SoundEmitterGlobalComponent::_soundMixer = nullptr;
 
 SoundEmitterGlobalComponent::SoundEmitterGlobalComponent ( bool &success,
     SoundEmitterGlobalComponentDesc const &desc,
-    uint8_t const* data
+    uint8_t const *data
 ) noexcept:
     Component ( ClassID::SoundEmitterGlobal )
 {
     // Sanity check.
     AV_ASSERT ( desc._formatVersion == SOUND_EMITTER_GLOBAL_COMPONENT_DESC_FORMAT_VERSION )
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
 
     _soundEmitter.Init ( *_soundMixer, static_cast<android_vulkan::eSoundChannel> ( desc._channel ) );
     _soundEmitter.SetVolume ( desc._volume );
@@ -48,7 +48,7 @@ SoundEmitterGlobalComponent::SoundEmitterGlobalComponent ( bool &success,
         return;
     }
 
-    auto const* asset = reinterpret_cast<char const *> ( desc._soundAsset );
+    auto const *asset = reinterpret_cast<char const  *> ( desc._soundAsset );
 
     if ( _soundEmitter.SetSoundAsset ( asset, static_cast<bool> ( desc._looped ) ) ) [[likely]]
     {
@@ -216,7 +216,7 @@ ComponentRef &SoundEmitterGlobalComponent::GetReference () noexcept
     return findResult->second;
 }
 
-int SoundEmitterGlobalComponent::OnCreate ( lua_State* state )
+int SoundEmitterGlobalComponent::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -224,7 +224,7 @@ int SoundEmitterGlobalComponent::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* name = lua_tostring ( state, 1 );
+    char const *name = lua_tostring ( state, 1 );
 
     if ( !name ) [[unlikely]]
     {
@@ -237,24 +237,24 @@ int SoundEmitterGlobalComponent::OnCreate ( lua_State* state )
         name
     );
 
-    Component* handle = staticMesh.get ();
+    Component *handle = staticMesh.get ();
     _soundEmitters.emplace ( handle, std::move ( staticMesh ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int SoundEmitterGlobalComponent::OnDestroy ( lua_State* state )
+int SoundEmitterGlobalComponent::OnDestroy ( lua_State *state )
 {
-    auto &self = *static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
     self._actor->DestroyComponent ( self );
     return 0;
 }
 
-int SoundEmitterGlobalComponent::OnGarbageCollected ( lua_State* state )
+int SoundEmitterGlobalComponent::OnGarbageCollected ( lua_State *state )
 {
     // NOLINTNEXTLINE - downcast.
-    auto* component = static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto *component = static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
 
     if ( !component->_soundEmitter.Destroy () ) [[unlikely]]
         android_vulkan::LogWarning ( "SoundEmitterGlobalComponent::OnGarbageCollected - Can't destroy emitter." );
@@ -263,7 +263,7 @@ int SoundEmitterGlobalComponent::OnGarbageCollected ( lua_State* state )
     return 0;
 }
 
-int SoundEmitterGlobalComponent::OnGetVolume ( lua_State* state )
+int SoundEmitterGlobalComponent::OnGetVolume ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -271,12 +271,12 @@ int SoundEmitterGlobalComponent::OnGetVolume ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<SoundEmitterGlobalComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<SoundEmitterGlobalComponent const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( self.GetVolume () ) );
     return 1;
 }
 
-int SoundEmitterGlobalComponent::OnIsPlaying ( lua_State* state )
+int SoundEmitterGlobalComponent::OnIsPlaying ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -284,12 +284,12 @@ int SoundEmitterGlobalComponent::OnIsPlaying ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<SoundEmitterGlobalComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<SoundEmitterGlobalComponent const *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.IsPlaying () );
     return 1;
 }
 
-int SoundEmitterGlobalComponent::OnPause ( lua_State* state )
+int SoundEmitterGlobalComponent::OnPause ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -297,12 +297,12 @@ int SoundEmitterGlobalComponent::OnPause ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.Pause () );
     return 1;
 }
 
-int SoundEmitterGlobalComponent::OnPlay ( lua_State* state )
+int SoundEmitterGlobalComponent::OnPlay ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -310,12 +310,12 @@ int SoundEmitterGlobalComponent::OnPlay ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.Play () );
     return 1;
 }
 
-int SoundEmitterGlobalComponent::OnSetSoundAsset ( lua_State* state )
+int SoundEmitterGlobalComponent::OnSetSoundAsset ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -324,7 +324,7 @@ int SoundEmitterGlobalComponent::OnSetSoundAsset ( lua_State* state )
     }
 
     size_t len;
-    char const* soundAsset = lua_tolstring ( state, 2, &len );
+    char const *soundAsset = lua_tolstring ( state, 2, &len );
 
     if ( !soundAsset ) [[unlikely]]
     {
@@ -332,19 +332,19 @@ int SoundEmitterGlobalComponent::OnSetSoundAsset ( lua_State* state )
         return 1;
     }
 
-    auto &self = *static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.SetSoundAsset ( std::string_view ( soundAsset, len ), lua_toboolean ( state, 3 ) ) );
     return 1;
 }
 
-int SoundEmitterGlobalComponent::OnSetVolume ( lua_State* state )
+int SoundEmitterGlobalComponent::OnSetVolume ( lua_State *state )
 {
-    auto &self = *static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetVolume ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int SoundEmitterGlobalComponent::OnStop ( lua_State* state )
+int SoundEmitterGlobalComponent::OnStop ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -352,7 +352,7 @@ int SoundEmitterGlobalComponent::OnStop ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SoundEmitterGlobalComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterGlobalComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.Stop () );
     return 1;
 }

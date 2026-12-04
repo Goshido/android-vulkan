@@ -8,14 +8,14 @@ namespace pbr {
 
 VkDescriptorSet ShadowmapPool::Acquire () noexcept
 {
-    return _descriptorSets[ std::exchange ( _readIndex, ( _readIndex + 1U ) % _descriptorSets.size () ) ];
+    return _descriptorSets[ std::exchange ( _readIndex, ( _readIndex + 1UZ ) % _descriptorSets.size () ) ];
 }
 
 void ShadowmapPool::Commit () noexcept
 {
     _baseIndex = _writeIndex;
     _readIndex = _writeIndex;
-    _written = 0U;
+    _written = 0UZ;
 }
 
 bool ShadowmapPool::HasNewData () const noexcept
@@ -27,11 +27,11 @@ bool ShadowmapPool::IssueSync ( VkDevice device ) const noexcept
 {
     size_t const count = _descriptorSets.size ();
     size_t const idx = _baseIndex + _written;
-    size_t const cases[] = { 0U, idx - count };
+    size_t const cases[] = { 0UZ, idx - count };
     size_t const more = cases[ static_cast<size_t> ( idx > count ) ];
     size_t const available = _written - more;
 
-    VkMappedMemoryRange const* ranges = _ranges.data ();
+    VkMappedMemoryRange const *ranges = _ranges.data ();
     auto const av = static_cast<uint32_t> ( available );
 
     bool const result = android_vulkan::Renderer::CheckVkResult (
@@ -43,7 +43,7 @@ bool ShadowmapPool::IssueSync ( VkDevice device ) const noexcept
     if ( !result ) [[unlikely]]
         return false;
 
-    if ( more < 1U ) [[likely]]
+    if ( more < 1UZ ) [[likely]]
         return true;
 
     return android_vulkan::Renderer::CheckVkResult (
@@ -58,9 +58,9 @@ void ShadowmapPool::Push ( PointLightShadowmapGeneratorProgram::InstanceData con
     size_t const dataSize = items * sizeof ( PointLightShadowmapGeneratorProgram::ObjectData );
     _uniformPool.Push ( &data, dataSize );
 
-    size_t const alpha = dataSize - 1U;
+    size_t const alpha = dataSize - 1UZ;
 
-    _ranges[ std::exchange ( _writeIndex, ( _writeIndex + 1U ) % _descriptorSets.size () ) ].size =
+    _ranges[ std::exchange ( _writeIndex, ( _writeIndex + 1UZ ) % _descriptorSets.size () ) ].size =
         static_cast<VkDeviceSize> ( alpha + _nonCoherentAtomSize - ( alpha % _nonCoherentAtomSize ) );
 
     if ( _writeIndex == 0U ) [[unlikely]]
@@ -111,7 +111,7 @@ bool ShadowmapPool::Init ( android_vulkan::Renderer &renderer ) noexcept
     AV_SET_VULKAN_OBJECT_NAME ( device, _descriptorPool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "Geometry pool" )
 
     _descriptorSets.resize ( count, VK_NULL_HANDLE );
-    VkDescriptorSet* descriptorSets = _descriptorSets.data ();
+    VkDescriptorSet *descriptorSets = _descriptorSets.data ();
     std::vector<VkDescriptorSetLayout> const layouts ( count, _descriptorSetLayout.GetLayout () );
 
     VkDescriptorSetAllocateInfo const allocateInfo
@@ -134,7 +134,7 @@ bool ShadowmapPool::Init ( android_vulkan::Renderer &renderer ) noexcept
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC )
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         AV_SET_VULKAN_OBJECT_NAME ( device,
             descriptorSets[ i ],
@@ -163,7 +163,7 @@ bool ShadowmapPool::Init ( android_vulkan::Renderer &renderer ) noexcept
     };
 
     std::vector<VkWriteDescriptorSet> writeSets ( count, writeSetTemplate );
-    VkWriteDescriptorSet* writeSet = writeSets.data ();
+    VkWriteDescriptorSet *writeSet = writeSets.data ();
 
     UMAUniformBuffer::BufferInfo dataInfo = _uniformPool.GetBufferInfo ();
     auto const size = static_cast<VkDeviceSize> ( dataInfo._stepSize );
@@ -178,7 +178,7 @@ bool ShadowmapPool::Init ( android_vulkan::Renderer &renderer ) noexcept
         }
     );
 
-    VkMappedMemoryRange* range = _ranges.data ();
+    VkMappedMemoryRange *range = _ranges.data ();
 
     std::vector<VkDescriptorBufferInfo> bufferInfoStorage ( count,
         {
@@ -188,10 +188,10 @@ bool ShadowmapPool::Init ( android_vulkan::Renderer &renderer ) noexcept
         }
     );
 
-    VkDescriptorBufferInfo* bufferInfo = bufferInfoStorage.data ();
-    VkDeviceSize bufferOffset = 0U;
+    VkDescriptorBufferInfo *bufferInfo = bufferInfoStorage.data ();
+    VkDeviceSize bufferOffset = 0UZ;
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         ( range++ )->offset = std::exchange ( dataInfo._offset, dataInfo._offset + size );
         bufferInfo->offset = std::exchange ( bufferOffset, bufferOffset + size );
@@ -204,7 +204,7 @@ bool ShadowmapPool::Init ( android_vulkan::Renderer &renderer ) noexcept
     vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( count ), writeSets.data (), 0U, nullptr );
 
     // Now all what is needed to do is to init "VkMappedMemoryRange::size".
-    _baseIndex = 0U;
+    _baseIndex = 0UZ;
     return true;
 }
 

@@ -70,9 +70,9 @@ ComponentRef Component::Create ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept
 {
     AV_ASSERT ( desc._classID < ClassID::COUNT )
@@ -103,9 +103,9 @@ ComponentRef Component::CreateCamera ( android_vulkan::Renderer &/*renderer*/,
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
     commandBufferConsumed = 0U;
@@ -121,9 +121,9 @@ ComponentRef Component::CreateStaticMesh ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept
 {
     dataRead = sizeof ( StaticMeshComponentDesc );
@@ -149,9 +149,9 @@ ComponentRef Component::CreatePointLight ( android_vulkan::Renderer &/*renderer*
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
     commandBufferConsumed = 0U;
@@ -167,9 +167,9 @@ ComponentRef Component::CreateReflection ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const */*fences*/
 ) noexcept
 {
     dataRead = sizeof ( ReflectionComponentDesc );
@@ -184,12 +184,12 @@ ComponentRef Component::CreateRigidBody ( android_vulkan::Renderer &/*renderer*/
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
     dataRead = sizeof ( RigidBodyComponentDesc );
 
     // NOLINTNEXTLINE - downcast.
@@ -202,12 +202,12 @@ ComponentRef Component::CreateScript ( android_vulkan::Renderer &/*renderer*/,
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
     dataRead = sizeof ( ScriptComponentDesc );
 
     // NOLINTNEXTLINE - downcast.
@@ -220,12 +220,12 @@ ComponentRef Component::CreateSoundEmitterGlobal ( android_vulkan::Renderer &/*r
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
     dataRead = sizeof ( SoundEmitterGlobalComponentDesc );
 
     // NOLINTNEXTLINE - downcast.
@@ -240,12 +240,12 @@ ComponentRef Component::CreateSoundEmitterSpatial ( android_vulkan::Renderer &/*
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
     dataRead = sizeof ( SoundEmitterSpatialComponentDesc );
 
     // NOLINTNEXTLINE - downcast.
@@ -260,12 +260,12 @@ ComponentRef Component::CreateTransform ( android_vulkan::Renderer &/*renderer*/
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const *data,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
     dataRead = sizeof ( TransformComponentDesc );
 
     // NOLINTNEXTLINE - downcast.
@@ -278,17 +278,17 @@ ComponentRef Component::CreateUnknown ( android_vulkan::Renderer &/*renderer*/,
     size_t &commandBufferConsumed,
     size_t &dataRead,
     ComponentDesc const &/*desc*/,
-    uint8_t const* /*data*/,
-    VkCommandBuffer const* /*commandBuffers*/,
-    VkFence const* /*fences*/
+    uint8_t const */*data*/,
+    VkCommandBuffer const */*commandBuffers*/,
+    VkFence const */*fences*/
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
     dataRead = sizeof ( ComponentDesc );
     return {};
 }
 
-int Component::OnGetName ( lua_State* state )
+int Component::OnGetName ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) )
     {
@@ -296,7 +296,7 @@ int Component::OnGetName ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Component const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Component const *> ( lua_touserdata ( state, 1 ) );
     std::string const &n = self._name;
     lua_pushlstring ( state, n.c_str (), n.size () );
     return 1;

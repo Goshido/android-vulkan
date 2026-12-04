@@ -35,14 +35,14 @@ TransformComponent::TransformComponent () noexcept:
     _local.Identity ();
 }
 
-TransformComponent::TransformComponent ( TransformComponentDesc const &desc, uint8_t const* data ) noexcept:
+TransformComponent::TransformComponent ( TransformComponentDesc const &desc, uint8_t const *data ) noexcept:
     Component ( ClassID::Transform )
 {
     // Sanity checks.
     static_assert ( sizeof ( desc._localMatrix ) == sizeof ( GXMat4 ) );
     AV_ASSERT ( desc._formatVersion == TRANSFORM_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
     std::memcpy ( _local._data, &desc._localMatrix, sizeof ( _local ) );
 }
 
@@ -102,15 +102,15 @@ ComponentRef &TransformComponent::GetReference () noexcept
     return dummy;
 }
 
-int TransformComponent::OnCreate ( lua_State* /*state*/ )
+int TransformComponent::OnCreate ( lua_State */*state*/ )
 {
     // TODO
     return 0;
 }
 
-int TransformComponent::OnGetTransform ( lua_State* state )
+int TransformComponent::OnGetTransform ( lua_State *state )
 {
-    auto const &self = *static_cast<TransformComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<TransformComponent const *> ( lua_touserdata ( state, 1 ) );
     ScriptableGXMat4::Extract ( state, 2 ) = self._local;
     return 0;
 }

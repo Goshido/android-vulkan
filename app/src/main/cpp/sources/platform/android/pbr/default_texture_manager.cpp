@@ -105,7 +105,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
 #endif // AV_ENABLE_VVL || AV_ENABLE_RENDERDOC || AV_ENABLE_NSIGHT
 
     auto const textureLoader = [ &renderer ] ( Texture2DRef &texture,
-        uint8_t const* data,
+        uint8_t const *data,
         size_t size,
         VkFormat format,
         VkCommandBuffer commandBuffer
@@ -144,7 +144,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
         return false;
     };
 
-    constexpr uint8_t const albedoData[ 4U ] = { 255U, 255U, 255U, 255U };
+    constexpr uint8_t const albedoData[ 4UZ ] = { UINT8_C ( 255 ), UINT8_C ( 255 ), UINT8_C ( 255 ), UINT8_C ( 255 ) };
 
     result = textureLoader ( _albedo,
         albedoData,
@@ -162,7 +162,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
     android_vulkan::Half4 const emissionData ( 0.0F, 0.0F, 0.0F, 0.0F );
 
     result = textureLoader ( _emission,
-        reinterpret_cast<const uint8_t*> ( emissionData._data ),
+        reinterpret_cast<uint8_t const *> ( emissionData._data ),
         sizeof ( emissionData ),
         VK_FORMAT_R16G16B16A16_SFLOAT,
         _commandBuffers[ emissionIdx ]
@@ -174,7 +174,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
     AV_SET_VULKAN_OBJECT_NAME ( device, _emission->GetImage (), VK_OBJECT_TYPE_IMAGE, "Default emission" )
     AV_SET_VULKAN_OBJECT_NAME ( device, _emission->GetImageView (), VK_OBJECT_TYPE_IMAGE_VIEW, "Default emission" )
 
-    constexpr uint8_t const maskData[ 4U ] = { 255U, 0U, 0U, 0U };
+    constexpr uint8_t const maskData[ 4UZ ] = { UINT8_C ( 255 ), UINT8_C ( 0 ), UINT8_C ( 0 ), UINT8_C ( 0 ) };
 
     if ( !textureLoader ( _mask, maskData, sizeof ( maskData ), VK_FORMAT_R8G8B8A8_UNORM, _commandBuffers[ maskIdx ] ) )
     {
@@ -185,7 +185,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
     AV_SET_VULKAN_OBJECT_NAME ( device, _mask->GetImage (), VK_OBJECT_TYPE_IMAGE, "Default mask" )
     AV_SET_VULKAN_OBJECT_NAME ( device, _mask->GetImageView (), VK_OBJECT_TYPE_IMAGE_VIEW, "Default mask" )
 
-    constexpr uint8_t const normalData[ 4U ] = { 128U, 0U, 0U, 128U };
+    constexpr uint8_t const normalData[ 4UZ ] = { UINT8_C ( 128 ), UINT8_C ( 0 ), UINT8_C ( 0 ), UINT8_C ( 128 ) };
 
     result = textureLoader ( _normal,
         normalData,
@@ -200,7 +200,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
     AV_SET_VULKAN_OBJECT_NAME ( device, _normal->GetImage (), VK_OBJECT_TYPE_IMAGE, "Default normal" )
     AV_SET_VULKAN_OBJECT_NAME ( device, _normal->GetImageView (), VK_OBJECT_TYPE_IMAGE_VIEW, "Default normal" )
 
-    constexpr uint8_t const paramData[ 4U ] = { 128U, 128U, 128U, 128U };
+    constexpr uint8_t const paramData[ 4UZ ] = { UINT8_C ( 128 ), UINT8_C ( 128 ), UINT8_C ( 128 ), UINT8_C ( 128 ) };
 
     result = textureLoader ( _params,
         paramData,
@@ -215,7 +215,7 @@ bool DefaultTextureManager::Init ( android_vulkan::Renderer &renderer, VkCommand
     AV_SET_VULKAN_OBJECT_NAME ( device, _params->GetImage (), VK_OBJECT_TYPE_IMAGE, "Default params" )
     AV_SET_VULKAN_OBJECT_NAME ( device, _params->GetImageView (), VK_OBJECT_TYPE_IMAGE_VIEW, "Default params" )
 
-    constexpr uint8_t const transparentData[ 4U ] = { 0U, 0U, 0U, 0U };
+    constexpr uint8_t const transparentData[ 4UZ ] = { UINT8_C ( 0 ), UINT8_C ( 0 ), UINT8_C ( 0 ), UINT8_C ( 0 ) };
 
     return textureLoader ( _transparent,
         transparentData,

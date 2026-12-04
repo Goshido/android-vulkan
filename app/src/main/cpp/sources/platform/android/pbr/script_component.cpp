@@ -26,20 +26,20 @@ namespace {
 //----------------------------------------------------------------------------------------------------------------------
 
 int ScriptComponent::_registerScriptComponentIndex = std::numeric_limits<int>::max ();
-std::unordered_map<Component const*, ComponentRef> ScriptComponent::_scripts {};
+std::unordered_map<Component const *, ComponentRef> ScriptComponent::_scripts {};
 
-ScriptComponent::ScriptComponent ( ScriptComponentDesc const &desc, uint8_t const* data ) noexcept:
+ScriptComponent::ScriptComponent ( ScriptComponentDesc const &desc, uint8_t const *data ) noexcept:
     Component ( ClassID::Script )
 {
     // sanity check.
     AV_ASSERT ( desc._formatVersion == SCRIPT_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
-    _script = reinterpret_cast<char const*> ( data + desc._script );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
+    _script = reinterpret_cast<char const *> ( data + desc._script );
 
     if ( desc._params != android_vulkan::NO_UTF8_OFFSET )
     {
-        _params = reinterpret_cast<char const*> ( data + desc._params );
+        _params = reinterpret_cast<char const *> ( data + desc._params );
     }
 }
 
@@ -148,7 +148,7 @@ ComponentRef &ScriptComponent::GetReference () noexcept
     return findResult->second;
 }
 
-int ScriptComponent::OnCreate ( lua_State* state )
+int ScriptComponent::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -156,7 +156,7 @@ int ScriptComponent::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* name = lua_tostring ( state, 1 );
+    char const *name = lua_tostring ( state, 1 );
 
     if ( !name ) [[unlikely]]
     {
@@ -165,23 +165,23 @@ int ScriptComponent::OnCreate ( lua_State* state )
     }
 
     ComponentRef component = std::make_shared<ScriptComponent> ( name );
-    Component* handle = component.get ();
+    Component *handle = component.get ();
     _scripts.emplace ( handle, std::move ( component ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int ScriptComponent::OnDestroy ( lua_State* state )
+int ScriptComponent::OnDestroy ( lua_State *state )
 {
-    auto &self = *static_cast<ScriptComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<ScriptComponent *> ( lua_touserdata ( state, 1 ) );
     self._actor->DestroyComponent ( self );
     return 0;
 }
 
-int ScriptComponent::OnGarbageCollected ( lua_State* state )
+int ScriptComponent::OnGarbageCollected ( lua_State *state )
 {
-    _scripts.erase ( static_cast<Component*> ( lua_touserdata ( state, 1 ) ) );
+    _scripts.erase ( static_cast<Component *> ( lua_touserdata ( state, 1 ) ) );
     return 0;
 }
 

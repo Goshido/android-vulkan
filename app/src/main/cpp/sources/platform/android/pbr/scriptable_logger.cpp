@@ -47,25 +47,25 @@ void ScriptableLogger::Register ( lua_State &vm ) noexcept
     }
 }
 
-int ScriptableLogger::OnLogDebug ( lua_State* vm )
+int ScriptableLogger::OnLogDebug ( lua_State *vm )
 {
     android_vulkan::LogDebug ( "[Lua]: %s", lua_tostring ( vm, 1 ) );
     return 0;
 }
 
-int ScriptableLogger::OnLogError ( lua_State* vm )
+int ScriptableLogger::OnLogError ( lua_State *vm )
 {
     android_vulkan::LogError ( "[Lua]: %s", lua_tostring ( vm, 1 ) );
     return 0;
 }
 
-int ScriptableLogger::OnLogInfo ( lua_State* vm )
+int ScriptableLogger::OnLogInfo ( lua_State *vm )
 {
     android_vulkan::LogInfo ( "[Lua]: %s", lua_tostring ( vm, 1 ) );
     return 0;
 }
 
-int ScriptableLogger::OnLogWarning ( lua_State* vm )
+int ScriptableLogger::OnLogWarning ( lua_State *vm )
 {
     android_vulkan::LogWarning ( "[Lua]: %s", lua_tostring ( vm, 1 ) );
     return 0;

@@ -32,18 +32,18 @@ constexpr GXColorUNORM DEFAULT_EMISSION ( 255U, 255U, 255U, 255U );
 
 //----------------------------------------------------------------------------------------------------------------------
 
-size_t SkeletalMeshComponent::_lastCommandBufferIndex = 0U;
+size_t SkeletalMeshComponent::_lastCommandBufferIndex = 0UZ;
 SkinProgram SkeletalMeshComponent::_program {};
-android_vulkan::Renderer* SkeletalMeshComponent::_renderer = nullptr;
+android_vulkan::Renderer *SkeletalMeshComponent::_renderer = nullptr;
 SkeletalMeshComponent::SkeletalMeshes SkeletalMeshComponent::_skeletalMeshes {};
 SkinPool SkeletalMeshComponent::_skinPool {};
 std::list<SkeletalMeshComponent::Usage> SkeletalMeshComponent::_toDelete[ FIF_COUNT ] {};
 
 // NOLINTNEXTLINE - no initialization for some fields
 SkeletalMeshComponent::SkeletalMeshComponent ( bool &success,
-    char const* mesh,
-    char const* skin,
-    char const* skeleton,
+    char const *mesh,
+    char const *skin,
+    char const *skeleton,
     std::string &&name
 ) noexcept:
     RenderableComponent ( ClassID::SkeletalMesh, std::move ( name ) ),
@@ -155,7 +155,7 @@ bool SkeletalMeshComponent::ApplySkin ( VkCommandBuffer commandBuffer, size_t co
     for ( auto &item : _skeletalMeshes )
     {
         // NOLINTNEXTLINE - downcast.
-        auto &mesh = *const_cast<SkeletalMeshComponent*> ( static_cast<SkeletalMeshComponent const*> ( item.first ) );
+        auto &mesh = *const_cast<SkeletalMeshComponent *> ( static_cast<SkeletalMeshComponent const *> ( item.first ) );
 
         if ( !mesh._animationGraph )
             continue;
@@ -180,7 +180,7 @@ bool SkeletalMeshComponent::ApplySkin ( VkCommandBuffer commandBuffer, size_t co
     for ( auto &item : _skeletalMeshes )
     {
         // NOLINTNEXTLINE - downcast.
-        auto &mesh = *const_cast<SkeletalMeshComponent*> ( static_cast<SkeletalMeshComponent const*> ( item.first ) );
+        auto &mesh = *const_cast<SkeletalMeshComponent *> ( static_cast<SkeletalMeshComponent const *> ( item.first ) );
 
         if ( !mesh._animationGraph )
             continue;
@@ -275,15 +275,15 @@ void SkeletalMeshComponent::Destroy () noexcept
         AV_ASSERT ( false )
     }
 
-    FreeUnusedResources ( 0U );
-    FreeUnusedResources ( 1U );
+    FreeUnusedResources ( 0UZ );
+    FreeUnusedResources ( 1UZ );
 
     VkDevice device = _renderer->GetDevice ();
 
     _skinPool.Destroy ( device );
     _program.Destroy ( device );
 
-    _lastCommandBufferIndex = 0U;
+    _lastCommandBufferIndex = 0UZ;
     _renderer = nullptr;
 }
 
@@ -384,7 +384,7 @@ void SkeletalMeshComponent::UpdateColorData () noexcept
     }
 }
 
-int SkeletalMeshComponent::OnCreate ( lua_State* state )
+int SkeletalMeshComponent::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) )
     {
@@ -392,7 +392,7 @@ int SkeletalMeshComponent::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* name = lua_tostring ( state, 1 );
+    char const *name = lua_tostring ( state, 1 );
 
     if ( !name ) [[unlikely]]
     {
@@ -400,7 +400,7 @@ int SkeletalMeshComponent::OnCreate ( lua_State* state )
         return 1;
     }
 
-    char const* mesh = lua_tostring ( state, 2 );
+    char const *mesh = lua_tostring ( state, 2 );
 
     if ( !mesh ) [[unlikely]]
     {
@@ -408,7 +408,7 @@ int SkeletalMeshComponent::OnCreate ( lua_State* state )
         return 1;
     }
 
-    char const* skin = lua_tostring ( state, 3 );
+    char const *skin = lua_tostring ( state, 3 );
 
     if ( !skin ) [[unlikely]]
     {
@@ -416,7 +416,7 @@ int SkeletalMeshComponent::OnCreate ( lua_State* state )
         return 1;
     }
 
-    char const* skeleton = lua_tostring ( state, 4 );
+    char const *skeleton = lua_tostring ( state, 4 );
 
     if ( !skeleton ) [[unlikely]]
     {
@@ -439,23 +439,23 @@ int SkeletalMeshComponent::OnCreate ( lua_State* state )
         return 1;
     }
 
-    Component* handle = component.get ();
+    Component *handle = component.get ();
     _skeletalMeshes.emplace ( handle, std::move ( component ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int SkeletalMeshComponent::OnDestroy ( lua_State* state )
+int SkeletalMeshComponent::OnDestroy ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
     self._actor->DestroyComponent ( self );
     return 0;
 }
 
-int SkeletalMeshComponent::OnGarbageCollected ( lua_State* state )
+int SkeletalMeshComponent::OnGarbageCollected ( lua_State *state )
 {
-    auto findResult = _skeletalMeshes.find ( static_cast<Component*> ( lua_touserdata ( state, 1 ) ) );
+    auto findResult = _skeletalMeshes.find ( static_cast<Component *> ( lua_touserdata ( state, 1 ) ) );
 
     // NOLINTNEXTLINE - downcast.
     auto &self = static_cast<SkeletalMeshComponent &> ( *findResult->second );
@@ -465,7 +465,7 @@ int SkeletalMeshComponent::OnGarbageCollected ( lua_State* state )
     return 0;
 }
 
-int SkeletalMeshComponent::OnSetAnimationGraph ( lua_State* state )
+int SkeletalMeshComponent::OnSetAnimationGraph ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -473,40 +473,44 @@ int SkeletalMeshComponent::OnSetAnimationGraph ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
-    lua_pushboolean ( state, self.SetAnimationGraph ( *static_cast<AnimationGraph*> ( lua_touserdata ( state, 2 ) ) ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
+
+    lua_pushboolean ( state,
+        self.SetAnimationGraph ( *static_cast<AnimationGraph *> ( lua_touserdata ( state, 2 ) ) )
+    );
+
     return 1;
 }
 
-int SkeletalMeshComponent::OnSetColor0 ( lua_State* state )
+int SkeletalMeshComponent::OnSetColor0 ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
-    auto const &color = *reinterpret_cast<GXColorRGB const *> ( &ScriptableGXVec4::Extract ( state, 2 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
+    auto const &color = *reinterpret_cast<GXColorRGB const  *> ( &ScriptableGXVec4::Extract ( state, 2 ) );
     self.SetColor0 ( color.ToColorUNORM () );
     return 0;
 }
 
-int SkeletalMeshComponent::OnSetColor1 ( lua_State* state )
+int SkeletalMeshComponent::OnSetColor1 ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
     GXVec3 const &color = ScriptableGXVec3::Extract ( state, 2 );
     self.SetColor1 ( GXColorRGB ( color._data[ 0U ], color._data[ 1U ], color._data[ 2U ], 1.0F ).ToColorUNORM () );
     return 0;
 }
 
-int SkeletalMeshComponent::OnSetColor2 ( lua_State* state )
+int SkeletalMeshComponent::OnSetColor2 ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
     GXVec3 const &color = ScriptableGXVec3::Extract ( state, 2 );
-    self.SetColor2 ( GXColorRGB ( color._data[ 0U ], color._data[ 1U ], color._data[ 2U ], 1.0F ).ToColorUNORM () );
+    self.SetColor2 ( GXColorRGB ( color._data[ 0UZ ], color._data[ 1UZ ], color._data[ 2UZ ], 1.0F ).ToColorUNORM () );
     return 0;
 }
 
-int SkeletalMeshComponent::OnSetEmission ( lua_State* state )
+int SkeletalMeshComponent::OnSetEmission ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
     GXVec3 emission = ScriptableGXVec3::Extract ( state, 2 );
-    float const maxComp = std::max ( { emission._data[ 0U ], emission._data[ 1U ], emission._data[ 2U ] } );
+    float const maxComp = std::max ( { emission._data[ 0UZ ], emission._data[ 1UZ ], emission._data[ 2UZ ] } );
 
     if ( maxComp == 0.0F )
     {
@@ -517,33 +521,33 @@ int SkeletalMeshComponent::OnSetEmission ( lua_State* state )
     emission.Multiply ( emission, 1.0F / maxComp );
 
     self.SetEmission (
-        GXColorRGB ( emission._data[ 0U ], emission._data[ 1U ], emission._data[ 2U ], 1.0F ).ToColorUNORM (),
+        GXColorRGB ( emission._data[ 0UZ ], emission._data[ 1UZ ], emission._data[ 2UZ ], 1.0F ).ToColorUNORM (),
         maxComp
     );
 
     return 0;
 }
 
-int SkeletalMeshComponent::OnGetLocal ( lua_State* state )
+int SkeletalMeshComponent::OnGetLocal ( lua_State *state )
 {
-    auto const &self = *static_cast<SkeletalMeshComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<SkeletalMeshComponent const *> ( lua_touserdata ( state, 1 ) );
     ScriptableGXMat4::Extract ( state, 2 ) = self._localMatrix;
     return 0;
 }
 
-int SkeletalMeshComponent::OnSetLocal ( lua_State* state )
+int SkeletalMeshComponent::OnSetLocal ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetTransform ( ScriptableGXMat4::Extract ( state, 2 ) );
     return 0;
 }
 
-int SkeletalMeshComponent::OnSetMaterial ( lua_State* state )
+int SkeletalMeshComponent::OnSetMaterial ( lua_State *state )
 {
-    auto &self = *static_cast<SkeletalMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SkeletalMeshComponent *> ( lua_touserdata ( state, 1 ) );
 
     self._material = ScriptableMaterial::GetReference (
-        *static_cast<Material const *> ( lua_touserdata ( state, 2 ) )
+        *static_cast<Material const  *> ( lua_touserdata ( state, 2 ) )
     );
 
     return 0;

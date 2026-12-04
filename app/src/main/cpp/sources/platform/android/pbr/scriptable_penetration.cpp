@@ -129,7 +129,7 @@ bool ScriptablePenetration::PublishResult ( lua_State &vm,
     size_t const capacity = _normals.size ();
     size_t const cases[] = { capacity, count };
     size_t const available = cases[ static_cast<size_t> ( count <= capacity ) ];
-    android_vulkan::Penetration const* pens = penetrations.data ();
+    android_vulkan::Penetration const *pens = penetrations.data ();
 
     if ( !RigidBodyComponent::PrepareLuaFindRigidBodyComponent ( vm ) ) [[unlikely]]
     {
@@ -140,7 +140,7 @@ bool ScriptablePenetration::PublishResult ( lua_State &vm,
     int const findRigidBodyIdx = lua_gettop ( &vm );
     int const errorHandlerIdx = ScriptEngine::PushErrorHandlerToStack ( vm );
 
-    for ( size_t i = 0U; i < available; ++i )
+    for ( size_t i = 0UZ; i < available; ++i )
     {
         android_vulkan::Penetration const &p = pens[ i ];
         *( _normals[ i ] ) = p._normal;
@@ -150,7 +150,7 @@ bool ScriptablePenetration::PublishResult ( lua_State &vm,
         if ( lua_rawget ( &vm, penetrationIndex ) != LUA_TTABLE ) [[unlikely]]
         {
             android_vulkan::LogError ( "pbr::ScriptablePenetration::PublishResult - Can't find array item %zu.",
-                i + 1U
+                i + 1UZ
             );
 
             lua_pop ( &vm, 5 );
@@ -176,7 +176,7 @@ bool ScriptablePenetration::PublishResult ( lua_State &vm,
         lua_pop ( &vm, 1 );
     }
 
-    if ( count - available == 0U )
+    if ( count == available )
     {
         lua_pop ( &vm, 3 );
         return true;
@@ -267,7 +267,7 @@ bool ScriptablePenetration::Append ( lua_State &vm,
         return false;
     }
 
-    GXVec3* n = *probe;
+    GXVec3 *n = *probe;
     *n = normal;
     _normals.emplace_back ( n );
 

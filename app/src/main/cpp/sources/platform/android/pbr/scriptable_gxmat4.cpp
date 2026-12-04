@@ -21,18 +21,18 @@ namespace pbr {
 namespace {
 
 // ~10 Mb of data at 64bit system
-constexpr size_t INITIAL_CAPACITY = 131'072U;
+constexpr size_t INITIAL_CAPACITY = 131'072UZ;
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
-ScriptableGXMat4::Item* ScriptableGXMat4::_free = nullptr;
-ScriptableGXMat4::Item* ScriptableGXMat4::_used = nullptr;
+ScriptableGXMat4::Item *ScriptableGXMat4::_free = nullptr;
+ScriptableGXMat4::Item *ScriptableGXMat4::_used = nullptr;
 
 void ScriptableGXMat4::Init ( lua_State &vm ) noexcept
 {
-    for ( size_t i = 0U; i < INITIAL_CAPACITY; ++i )
+    for ( size_t i = 0UZ; i < INITIAL_CAPACITY; ++i )
         Insert ( new Item {}, _free );
 
     constexpr luaL_Reg const extensions[] =
@@ -151,12 +151,12 @@ void ScriptableGXMat4::Init ( lua_State &vm ) noexcept
 
 void ScriptableGXMat4::Destroy () noexcept
 {
-    constexpr auto free = [] ( Item* &head ) noexcept {
-        Item* item = head;
+    constexpr auto free = [] ( Item *&head ) noexcept {
+        Item *item = head;
 
         while ( item )
         {
-            Item* d = item;
+            Item *d = item;
             item = item->_next;
             delete d;
         }
@@ -168,13 +168,13 @@ void ScriptableGXMat4::Destroy () noexcept
     free ( _used );
 }
 
-GXMat4 &ScriptableGXMat4::Extract ( lua_State* state, int idx ) noexcept
+GXMat4 &ScriptableGXMat4::Extract ( lua_State *state, int idx ) noexcept
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, idx ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, idx ) );
     return item._matrix;
 }
 
-void ScriptableGXMat4::Insert ( Item* item, Item* &list ) noexcept
+void ScriptableGXMat4::Insert ( Item *item, Item *&list ) noexcept
 {
     item->_previous = nullptr;
     item->_next = list;
@@ -185,14 +185,14 @@ void ScriptableGXMat4::Insert ( Item* item, Item* &list ) noexcept
     list = item;
 }
 
-int ScriptableGXMat4::OnClone ( lua_State* state )
+int ScriptableGXMat4::OnClone ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix = ScriptableGXMat4::Extract ( state, 2 );
     return 0;
 }
 
-int ScriptableGXMat4::OnCreate ( lua_State* state )
+int ScriptableGXMat4::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -207,7 +207,7 @@ int ScriptableGXMat4::OnCreate ( lua_State* state )
         return 1;
     }
 
-    Item* item = _free;
+    Item *item = _free;
     _free = _free->_next;
 
     if ( _free )
@@ -218,12 +218,12 @@ int ScriptableGXMat4::OnCreate ( lua_State* state )
     return 1;
 }
 
-int ScriptableGXMat4::OnDestroy ( lua_State* state )
+int ScriptableGXMat4::OnDestroy ( lua_State *state )
 {
-    auto* item = static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto *item = static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
-    Item* p = item->_previous;
-    Item* n = item->_next;
+    Item *p = item->_previous;
+    Item *n = item->_next;
 
     if ( p )
         p->_next = n;
@@ -232,77 +232,77 @@ int ScriptableGXMat4::OnDestroy ( lua_State* state )
         n->_previous = p;
 
     // Branchless optimization.
-    Item* cases[ 2U ] = { _used, n };
+    Item *cases[ 2U ] = { _used, n };
     _used = cases[ static_cast<size_t> ( item == _used ) ];
 
     Insert ( item, _free );
     return 0;
 }
 
-int ScriptableGXMat4::OnFromFast ( lua_State* state )
+int ScriptableGXMat4::OnFromFast ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.FromFast ( ScriptableGXQuat::Extract ( state, 2 ), ScriptableGXVec3::Extract ( state, 3 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnGetX ( lua_State* state )
+int ScriptableGXMat4::OnGetX ( lua_State *state )
 {
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     self._matrix.GetX ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnGetY ( lua_State* state )
+int ScriptableGXMat4::OnGetY ( lua_State *state )
 {
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     self._matrix.GetY ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnGetZ ( lua_State* state )
+int ScriptableGXMat4::OnGetZ ( lua_State *state )
 {
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     self._matrix.GetZ ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnGetW ( lua_State* state )
+int ScriptableGXMat4::OnGetW ( lua_State *state )
 {
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     self._matrix.GetW ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnIdentity ( lua_State* state )
+int ScriptableGXMat4::OnIdentity ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     item._matrix.Identity ();
     return 0;
 }
 
-int ScriptableGXMat4::OnInverse ( lua_State* state )
+int ScriptableGXMat4::OnInverse ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &sourceMatrix = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &sourceMatrix = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     self._matrix.Inverse ( sourceMatrix._matrix );
 
     return 0;
 }
 
-int ScriptableGXMat4::OnMultiply ( lua_State* state )
+int ScriptableGXMat4::OnMultiply ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
-    auto const &b = *static_cast<Item const*> ( lua_touserdata ( state, 3 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
+    auto const &b = *static_cast<Item const *> ( lua_touserdata ( state, 3 ) );
     self._matrix.Multiply ( a._matrix, b._matrix );
 
     return 0;
 }
 
-int ScriptableGXMat4::OnMultiplyMatrixVector ( lua_State* state )
+int ScriptableGXMat4::OnMultiplyMatrixVector ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     self._matrix.MultiplyMatrixVector ( ScriptableGXVec4::Extract ( state, 2 ),
         ScriptableGXVec4::Extract ( state, 3 )
@@ -311,23 +311,23 @@ int ScriptableGXMat4::OnMultiplyMatrixVector ( lua_State* state )
     return 0;
 }
 
-int ScriptableGXMat4::OnMultiplyAsNormal ( lua_State* state )
+int ScriptableGXMat4::OnMultiplyAsNormal ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.MultiplyAsNormal ( ScriptableGXVec3::Extract ( state, 2 ), ScriptableGXVec3::Extract ( state, 3 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnMultiplyAsPoint ( lua_State* state )
+int ScriptableGXMat4::OnMultiplyAsPoint ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.MultiplyAsPoint ( ScriptableGXVec3::Extract ( state, 2 ), ScriptableGXVec3::Extract ( state, 3 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnMultiplyVectorMatrix ( lua_State* state )
+int ScriptableGXMat4::OnMultiplyVectorMatrix ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     self._matrix.MultiplyVectorMatrix ( ScriptableGXVec4::Extract ( state, 2 ),
         ScriptableGXVec4::Extract ( state, 3 )
@@ -336,9 +336,9 @@ int ScriptableGXMat4::OnMultiplyVectorMatrix ( lua_State* state )
     return 0;
 }
 
-int ScriptableGXMat4::OnPerspective ( lua_State* state )
+int ScriptableGXMat4::OnPerspective ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     item._matrix.Perspective ( static_cast<float> ( lua_tonumber ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) ),
@@ -348,30 +348,30 @@ int ScriptableGXMat4::OnPerspective ( lua_State* state )
     return 0;
 }
 
-int ScriptableGXMat4::OnRotationX ( lua_State* state )
+int ScriptableGXMat4::OnRotationX ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     item._matrix.RotationX ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnRotationY ( lua_State* state )
+int ScriptableGXMat4::OnRotationY ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     item._matrix.RotationY ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnRotationZ ( lua_State* state )
+int ScriptableGXMat4::OnRotationZ ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     item._matrix.RotationZ ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnScale ( lua_State* state )
+int ScriptableGXMat4::OnScale ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     item._matrix.Scale ( static_cast<float> ( lua_tonumber ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) ),
@@ -381,37 +381,37 @@ int ScriptableGXMat4::OnScale ( lua_State* state )
     return 0;
 }
 
-int ScriptableGXMat4::OnSetX ( lua_State* state )
+int ScriptableGXMat4::OnSetX ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.SetX ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnSetY ( lua_State* state )
+int ScriptableGXMat4::OnSetY ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.SetY ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnSetZ ( lua_State* state )
+int ScriptableGXMat4::OnSetZ ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.SetZ ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnSetW ( lua_State* state )
+int ScriptableGXMat4::OnSetW ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._matrix.SetW ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXMat4::OnToString ( lua_State* state )
+int ScriptableGXMat4::OnToString ( lua_State *state )
 {
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     auto const &m = item._matrix._data;
 
     constexpr char const format[] =
@@ -425,31 +425,31 @@ R"__(%14g %14g %14g %14g
     int const len = std::snprintf ( result,
         std::size ( result ),
         format,
-        m[ 0U ][ 0U ],
-        m[ 0U ][ 1U ],
-        m[ 0U ][ 2U ],
-        m[ 0U ][ 3U ],
-        m[ 1U ][ 0U ],
-        m[ 1U ][ 1U ],
-        m[ 1U ][ 2U ],
-        m[ 1U ][ 3U ],
-        m[ 2U ][ 0U ],
-        m[ 2U ][ 1U ],
-        m[ 2U ][ 2U ],
-        m[ 2U ][ 3U ],
-        m[ 3U ][ 0U ],
-        m[ 3U ][ 1U ],
-        m[ 3U ][ 2U ],
-        m[ 3U ][ 3U ]
+        m[ 0UZ ][ 0UZ ],
+        m[ 0UZ ][ 1UZ ],
+        m[ 0UZ ][ 2UZ ],
+        m[ 0UZ ][ 3UZ ],
+        m[ 1UZ ][ 0UZ ],
+        m[ 1UZ ][ 1UZ ],
+        m[ 1UZ ][ 2UZ ],
+        m[ 1UZ ][ 3UZ ],
+        m[ 2UZ ][ 0UZ ],
+        m[ 2UZ ][ 1UZ ],
+        m[ 2UZ ][ 2UZ ],
+        m[ 2UZ ][ 3UZ ],
+        m[ 3UZ ][ 0UZ ],
+        m[ 3UZ ][ 1UZ ],
+        m[ 3UZ ][ 2UZ ],
+        m[ 3UZ ][ 3UZ ]
     );
 
     lua_pushlstring ( state, result, static_cast<size_t> ( len ) );
     return 1;
 }
 
-int ScriptableGXMat4::OnTranslation ( lua_State* state )
+int ScriptableGXMat4::OnTranslation ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     item._matrix.Translation ( static_cast<float> ( lua_tonumber ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) ),

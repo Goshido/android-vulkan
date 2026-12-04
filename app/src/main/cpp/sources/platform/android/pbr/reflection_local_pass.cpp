@@ -36,11 +36,11 @@ void ReflectionLocalPass::Execute ( VkCommandBuffer commandBuffer, android_vulka
     size_t const count = _calls.size ();
     size_t const dsCount = _descriptorSets.size ();
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         _program.SetLightData ( commandBuffer,
             _volumeDataPool.Acquire (),
-            _descriptorSets[ std::exchange ( _itemReadIndex, ( _itemReadIndex + 1U ) % dsCount ) ]
+            _descriptorSets[ std::exchange ( _itemReadIndex, ( _itemReadIndex + 1UZ ) % dsCount ) ]
         );
 
         vkCmdDrawIndexed ( commandBuffer, unitCube.GetVertexCount (), 1U, 0U, 0, 0U );
@@ -48,13 +48,13 @@ void ReflectionLocalPass::Execute ( VkCommandBuffer commandBuffer, android_vulka
 
     auto &[mainRange, overflowRange] = _ranges;
     VkDeviceSize const cases[] = { overflowRange.offset, mainRange.offset + mainRange.size };
-    mainRange.offset = cases[ static_cast<size_t> ( _uniformPool.GetAvailableItemCount () > 0U ) ];
-    mainRange.size = 0U;
-    overflowRange.size = 0U;
+    mainRange.offset = cases[ static_cast<size_t> ( _uniformPool.GetAvailableItemCount () > 0UZ ) ];
+    mainRange.size = 0UZ;
+    overflowRange.size = 0UZ;
 
     _itemBaseIndex = _itemWriteIndex;
     _itemReadIndex = _itemWriteIndex;
-    _itemWritten = 0U;
+    _itemWritten = 0UZ;
 }
 
 size_t ReflectionLocalPass::GetReflectionLocalCount () const noexcept
@@ -90,7 +90,7 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
         .pNext = nullptr,
         .memory = umaBufferInfo._memory,
         .offset = umaBufferInfo._offset,
-        .size = 0U
+        .size = 0UZ
     };
 
     mainRange = overflowRange;
@@ -132,7 +132,7 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
     AV_SET_VULKAN_OBJECT_NAME ( device, _descriptorPool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "Reflection local" )
 
     _descriptorSets.resize ( setCount );
-    VkDescriptorSet* descriptorSets = _descriptorSets.data ();
+    VkDescriptorSet *descriptorSets = _descriptorSets.data ();
     std::vector<VkDescriptorSetLayout> const layouts ( setCount, ReflectionLocalDescriptorSetLayout ().GetLayout () );
 
     VkDescriptorSetAllocateInfo const allocateInfo
@@ -155,7 +155,7 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC )
 
-    for ( size_t i = 0U; i < setCount; ++i )
+    for ( size_t i = 0UZ; i < setCount; ++i )
     {
         AV_SET_VULKAN_OBJECT_NAME ( device,
             descriptorSets[ i ],
@@ -177,8 +177,8 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
         };
 
     _imageInfo.resize ( setCount, image );
-    VkDescriptorImageInfo* imageInfo = _imageInfo.data ();
-    VkDeviceSize bufferOffset = 0U;
+    VkDescriptorImageInfo *imageInfo = _imageInfo.data ();
+    VkDeviceSize bufferOffset = 0UZ;
 
     std::vector<VkDescriptorBufferInfo> bufferInfo ( setCount,
         {
@@ -188,7 +188,7 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
         }
     );
 
-    VkDescriptorBufferInfo* bi = bufferInfo.data ();
+    VkDescriptorBufferInfo *bi = bufferInfo.data ();
 
     constexpr VkWriteDescriptorSet bufferWriteTemplate
     {
@@ -205,7 +205,7 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
     };
 
     std::vector<VkWriteDescriptorSet> bufferWrites ( setCount, bufferWriteTemplate );
-    VkWriteDescriptorSet* bufferWrite = bufferWrites.data ();
+    VkWriteDescriptorSet *bufferWrite = bufferWrites.data ();
 
     constexpr VkWriteDescriptorSet imageWriteTemplate
     {
@@ -222,11 +222,11 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
     };
 
     _writeSets.resize ( setCount, imageWriteTemplate );
-    VkWriteDescriptorSet* imageWrites = _writeSets.data ();
+    VkWriteDescriptorSet *imageWrites = _writeSets.data ();
 
     auto const stepSize = static_cast<VkDeviceSize> ( umaBufferInfo._stepSize );
 
-    for ( size_t i = 0U; i < setCount; ++i )
+    for ( size_t i = 0UZ; i < setCount; ++i )
     {
         VkDescriptorSet set = descriptorSets[ i ];
 
@@ -245,10 +245,10 @@ bool ReflectionLocalPass::Init ( android_vulkan::Renderer &renderer,
 
     // Now all what is needed to do is to init "_imageInfo::imageView" and to invoke vkUpdateDescriptorSets.
 
-    _itemBaseIndex = 0U;
-    _itemReadIndex = 0U;
-    _itemWriteIndex = 0U;
-    _itemWritten = 0U;
+    _itemBaseIndex = 0UZ;
+    _itemReadIndex = 0UZ;
+    _itemWriteIndex = 0UZ;
+    _itemWritten = 0UZ;
 
     return true;
 }
@@ -300,15 +300,15 @@ bool ReflectionLocalPass::UploadGPUData ( VkDevice device, GXMat4 const &view, G
     local.Identity ();
 
     auto const stepSize = static_cast<VkDeviceSize> ( _uniformPool.GetBufferInfo ()._stepSize );
-    VkMappedMemoryRange* range = _ranges;
+    VkMappedMemoryRange *range = _ranges;
     uint32_t rangeCount = 1U;
     size_t const count = _descriptorSets.size ();
 
     for ( auto const &call : _calls )
     {
-        local._data[ 0U ][ 0U ] = call._size;
-        local._data[ 1U ][ 1U ] = call._size;
-        local._data[ 2U ][ 2U ] = call._size;
+        local._data[ 0UZ ][ 0UZ ] = call._size;
+        local._data[ 1UZ ][ 1UZ ] = call._size;
+        local._data[ 2UZ ][ 2UZ ] = call._size;
         local.SetW ( call._location );
 
         transform.Multiply ( local, viewProjection );
@@ -317,7 +317,7 @@ bool ReflectionLocalPass::UploadGPUData ( VkDevice device, GXMat4 const &view, G
         _imageInfo[ _itemWriteIndex ].imageView = call._prefilter->GetImageView ();
         _itemWriteIndex = ( _itemWriteIndex + 1U ) % count;
 
-        if ( _itemWriteIndex == 0U ) [[unlikely]]
+        if ( _itemWriteIndex == 0UZ ) [[unlikely]]
         {
             ++range;
             rangeCount = 2U;
@@ -342,11 +342,11 @@ bool ReflectionLocalPass::UploadGPUData ( VkDevice device, GXMat4 const &view, G
         return false;
 
     size_t const idx = _itemBaseIndex + _itemWritten;
-    size_t const cases[] = { 0U, idx - count };
+    size_t const cases[] = { 0UZ, idx - count };
     size_t const more = cases[ static_cast<size_t> ( idx > count ) ];
     size_t const available = _itemWritten - more;
 
-    VkWriteDescriptorSet const* writeSets = _writeSets.data ();
+    VkWriteDescriptorSet const *writeSets = _writeSets.data ();
 
     vkUpdateDescriptorSets ( device,
         static_cast<uint32_t> ( available ),
@@ -355,7 +355,7 @@ bool ReflectionLocalPass::UploadGPUData ( VkDevice device, GXMat4 const &view, G
         nullptr
     );
 
-    if ( more > 0U ) [[unlikely]]
+    if ( more > 0UZ ) [[unlikely]]
         vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( more ), writeSets, 0U, nullptr );
 
     return true;

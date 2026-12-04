@@ -8,14 +8,14 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t KILOBYTES_TO_BYTES_SHIFT = 10U;
+constexpr size_t KILOBYTES_TO_BYTES_SHIFT = 10UZ;
 
 // [2024/11/09] CL compiler does not respect [[maybe_unused]].
 // See https://developercommunity.visualstudio.com/t/10711255
 GX_UNUSED_BEGIN
 
 // see https://registry.khronos.org/vulkan/specs/latest/man/html/vkCmdUpdateBuffer.html
-[[maybe_unused]] constexpr size_t UPDATE_BUFFER_MAX_SIZE = 65536U;
+[[maybe_unused]] constexpr size_t UPDATE_BUFFER_MAX_SIZE = 65536UZ;
 
 GX_UNUSED_END
 
@@ -29,7 +29,7 @@ UniformBuffer::UniformBuffer ( eUniformSize size ) noexcept:
     // NOTHING
 }
 
-VkBuffer UniformBuffer::Push ( VkCommandBuffer commandBuffer, void const* data, size_t size ) noexcept
+VkBuffer UniformBuffer::Push ( VkCommandBuffer commandBuffer, void const *data, size_t size ) noexcept
 {
     AV_ASSERT ( size <= _itemSize )
     AV_ASSERT ( _buffers.size () > _index )
@@ -55,9 +55,9 @@ VkBuffer UniformBuffer::GetBuffer ( size_t bufferIndex ) const noexcept
     return _buffers[ bufferIndex ];
 }
 
-bool UniformBuffer::Init ( android_vulkan::Renderer &renderer, size_t itemSize, char const* name ) noexcept
+bool UniformBuffer::Init ( android_vulkan::Renderer &renderer, size_t itemSize, char const *name ) noexcept
 {
-    AV_ASSERT ( itemSize > 0U )
+    AV_ASSERT ( itemSize > 0UZ )
     AV_ASSERT ( itemSize <= renderer.GetMaxUniformBufferRange () )
     AV_ASSERT ( itemSize <= UPDATE_BUFFER_MAX_SIZE )
 
@@ -83,7 +83,7 @@ bool UniformBuffer::Init ( android_vulkan::Renderer &renderer, size_t itemSize, 
     size_t const alignedBlockSize = alignMultiplier * alignment;
     requirements.size = static_cast<VkDeviceSize> ( alignedBlockSize );
 
-    _index = 0U;
+    _index = 0UZ;
     return AllocateBuffers ( renderer, requirements, _size / alignedBlockSize, bufferInfo, name );
 }
 
@@ -108,7 +108,7 @@ bool UniformBuffer::AllocateBuffers ( android_vulkan::Renderer &renderer,
     VkMemoryRequirements &requirements,
     size_t itemCount,
     VkBufferCreateInfo const &bufferInfo,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
     VkDevice device = renderer.GetDevice ();
@@ -129,7 +129,7 @@ bool UniformBuffer::AllocateBuffers ( android_vulkan::Renderer &renderer,
 
     VkDeviceSize offset = _offset;
 
-    for ( size_t i = 0U; i < itemCount; ++i )
+    for ( size_t i = 0UZ; i < itemCount; ++i )
     {
         VkBuffer buffer;
 

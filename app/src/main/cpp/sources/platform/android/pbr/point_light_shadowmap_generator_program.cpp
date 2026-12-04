@@ -8,12 +8,12 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/point_light_shadowmap_generator.vs.spv";
-constexpr char const* FRAGMENT_SHADER = "shaders/null.ps.spv";
+constexpr char const *VERTEX_SHADER = "shaders/point_light_shadowmap_generator.vs.spv";
+constexpr char const *FRAGMENT_SHADER = "shaders/null.ps.spv";
 
 constexpr uint32_t COLOR_RENDER_TARGET_COUNT = 0U;
-constexpr size_t STAGE_COUNT = 2U;
-constexpr size_t VERTEX_ATTRIBUTE_COUNT = 1U;
+constexpr size_t STAGE_COUNT = 2UZ;
+constexpr size_t VERTEX_ATTRIBUTE_COUNT = 1UZ;
 
 } // end of anonymous namespace
 
@@ -103,9 +103,9 @@ void PointLightShadowmapGeneratorProgram::SetDescriptorSet ( VkCommandBuffer com
     );
 }
 
-VkPipelineColorBlendStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     info =
@@ -123,7 +123,7 @@ VkPipelineColorBlendStateCreateInfo const* PointLightShadowmapGeneratorProgram::
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -167,14 +167,14 @@ VkPipelineDepthStencilStateCreateInfo const* PointLightShadowmapGeneratorProgram
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -190,7 +190,7 @@ VkPipelineInputAssemblyStateCreateInfo const* PointLightShadowmapGeneratorProgra
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -210,7 +210,7 @@ VkPipelineMultisampleStateCreateInfo const* PointLightShadowmapGeneratorProgram:
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -234,11 +234,11 @@ VkPipelineRasterizationStateCreateInfo const* PointLightShadowmapGeneratorProgra
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -310,11 +310,11 @@ VkPipelineLayout PointLightShadowmapGeneratorProgram::InitLayout ( VkDevice devi
     return _pipelineLayout;
 }
 
-VkPipelineShaderStageCreateInfo const* PointLightShadowmapGeneratorProgram::InitShaderInfo (
+VkPipelineShaderStageCreateInfo const *PointLightShadowmapGeneratorProgram::InitShaderInfo (
     android_vulkan::Renderer const &renderer,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
     bool result = renderer.CreateShader ( _vertexShader,
@@ -337,7 +337,7 @@ VkPipelineShaderStageCreateInfo const* PointLightShadowmapGeneratorProgram::Init
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _fragmentShader, VK_OBJECT_TYPE_SHADER_MODULE, FRAGMENT_SHADER )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -348,7 +348,7 @@ VkPipelineShaderStageCreateInfo const* PointLightShadowmapGeneratorProgram::Init
         .pSpecializationInfo = nullptr
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -362,20 +362,20 @@ VkPipelineShaderStageCreateInfo const* PointLightShadowmapGeneratorProgram::Init
     return sourceInfo;
 }
 
-VkPipelineVertexInputStateCreateInfo const* PointLightShadowmapGeneratorProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *PointLightShadowmapGeneratorProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* attributes,
-    VkVertexInputBindingDescription* binds
+    VkVertexInputAttributeDescription *attributes,
+    VkVertexInputBindingDescription *binds
 ) const noexcept
 {
-    binds[ 0U ] =
+    binds[ 0UZ ] =
     {
         .binding = 0U,
         .stride = static_cast<uint32_t> ( sizeof ( GXVec3 ) ),
         .inputRate = VK_VERTEX_INPUT_RATE_VERTEX
     };
 
-    attributes[ 0U ] =
+    attributes[ 0UZ ] =
     {
         .location = IN_SLOT_VERTEX,
         .binding = 0U,

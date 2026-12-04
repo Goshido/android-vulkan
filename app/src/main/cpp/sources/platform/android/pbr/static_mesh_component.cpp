@@ -31,8 +31,8 @@ namespace {
 constexpr GXColorUNORM DEFAULT_COLOR ( 255U, 255U, 255U, 255U );
 constexpr GXColorUNORM DEFAULT_EMISSION ( 255U, 255U, 255U, 255U );
 
-constexpr size_t ALLOCATE_COMMAND_BUFFERS = 8U;
-constexpr size_t INITIAL_COMMAND_BUFFERS = 32U;
+constexpr size_t ALLOCATE_COMMAND_BUFFERS = 8UZ;
+constexpr size_t INITIAL_COMMAND_BUFFERS = 32UZ;
 
 constexpr char const DEFAULT_MATERIAL[] = "pbr/assets/System/Default.mtl";
 
@@ -47,17 +47,17 @@ std::vector<VkCommandBuffer> StaticMeshComponent::_commandBuffers {};
 VkCommandPool StaticMeshComponent::_commandPool {};
 std::vector<VkFence> StaticMeshComponent::_fences {};
 int StaticMeshComponent::_registerComponentIndex = std::numeric_limits<int>::max ();
-android_vulkan::Renderer* StaticMeshComponent::_renderer = nullptr;
-std::unordered_map<Component const*, ComponentRef> StaticMeshComponent::_staticMeshes {};
+android_vulkan::Renderer *StaticMeshComponent::_renderer = nullptr;
+std::unordered_map<Component const *, ComponentRef> StaticMeshComponent::_staticMeshes {};
 
 // NOLINTNEXTLINE - no initialization for some fields
 StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
     bool &success,
     size_t &commandBufferConsumed,
     StaticMeshComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept:
     RenderableComponent ( ClassID::StaticMesh ),
 
@@ -89,12 +89,12 @@ StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
     static_assert ( sizeof ( StaticMeshComponent::_localMatrix ) == sizeof ( desc._localMatrix ) );
     AV_ASSERT ( desc._formatVersion == STATIC_MESH_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
     std::memcpy ( _localMatrix._data, &desc._localMatrix, sizeof ( _localMatrix ) );
 
     _material = MaterialManager::GetInstance ().LoadMaterial ( renderer,
         commandBufferConsumed,
-        reinterpret_cast<char const*> ( data + desc._material ),
+        reinterpret_cast<char const *> ( data + desc._material ),
         commandBuffers,
         fences
     );
@@ -102,7 +102,7 @@ StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
     if ( success = static_cast<bool> ( _material ); !success ) [[unlikely]]
         return;
 
-    _mesh = MeshManager::GetInstance ().LoadMesh ( renderer, reinterpret_cast<char const*> ( data + desc._mesh ) );
+    _mesh = MeshManager::GetInstance ().LoadMesh ( renderer, reinterpret_cast<char const *> ( data + desc._mesh ) );
 
     if ( success = static_cast<bool> ( _mesh ); !success ) [[unlikely]]
         return;
@@ -114,10 +114,10 @@ StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
 StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
     bool &success,
     size_t &commandBufferConsumed,
-    char const* mesh,
-    char const* material,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences,
+    char const *mesh,
+    char const *material,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences,
     std::string &&name
 ) noexcept:
     RenderableComponent ( ClassID::StaticMesh, std::move ( name ) ),
@@ -149,7 +149,7 @@ StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
 // NOLINTNEXTLINE - no initialization for some fields
 StaticMeshComponent::StaticMeshComponent ( android_vulkan::Renderer &renderer,
     bool &success,
-    char const* mesh,
+    char const *mesh,
     MaterialRef &material
 ) noexcept:
     RenderableComponent ( ClassID::StaticMesh, android_vulkan::GUID::GenerateAsString ( "StaticMesh" ) ),
@@ -383,7 +383,7 @@ bool StaticMeshComponent::Sync () noexcept
 
     VkDevice device = _renderer->GetDevice ();
     auto const fenceCount = static_cast<uint32_t> ( _commandBufferIndex );
-    VkFence* fences = _fences.data ();
+    VkFence *fences = _fences.data ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
         vkWaitForFences ( device, fenceCount, fences, VK_TRUE, std::numeric_limits<uint64_t>::max () ),
@@ -411,7 +411,7 @@ bool StaticMeshComponent::Sync () noexcept
     if ( !result ) [[unlikely]]
         return false;
 
-    _commandBufferIndex = 0U;
+    _commandBufferIndex = 0UZ;
     return true;
 }
 
@@ -470,7 +470,7 @@ bool StaticMeshComponent::AllocateCommandBuffers ( size_t amount ) noexcept
         .flags = 0U
     };
 
-    VkFence* fences = _fences.data ();
+    VkFence *fences = _fences.data ();
 
     for ( size_t i = current; i < size; ++i )
     {
@@ -487,7 +487,7 @@ bool StaticMeshComponent::AllocateCommandBuffers ( size_t amount ) noexcept
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC )
 
-    VkCommandBuffer* const buffers = _commandBuffers.data ();
+    VkCommandBuffer *const buffers = _commandBuffers.data ();
 
     for ( size_t i = current; i < size; ++i )
         AV_SET_VULKAN_OBJECT_NAME ( device, buffers[ i ], VK_OBJECT_TYPE_COMMAND_BUFFER, "Static mesh #%zu", i )
@@ -497,7 +497,7 @@ bool StaticMeshComponent::AllocateCommandBuffers ( size_t amount ) noexcept
     return true;
 }
 
-int StaticMeshComponent::OnCreate ( lua_State* state )
+int StaticMeshComponent::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -505,7 +505,7 @@ int StaticMeshComponent::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* name = lua_tostring ( state, 1 );
+    char const *name = lua_tostring ( state, 1 );
 
     if ( !name ) [[unlikely]]
     {
@@ -513,7 +513,7 @@ int StaticMeshComponent::OnCreate ( lua_State* state )
         return 1;
     }
 
-    char const* meshFile = lua_tostring ( state, 2 );
+    char const *meshFile = lua_tostring ( state, 2 );
 
     if ( !meshFile ) [[unlikely]]
     {
@@ -551,7 +551,7 @@ int StaticMeshComponent::OnCreate ( lua_State* state )
         return 1;
     }
 
-    Component* handle = staticMesh.get ();
+    Component *handle = staticMesh.get ();
     _staticMeshes.emplace ( handle, std::move ( staticMesh ) );
 
     _commandBufferIndex += consumed;
@@ -559,46 +559,46 @@ int StaticMeshComponent::OnCreate ( lua_State* state )
     return 1;
 }
 
-int StaticMeshComponent::OnDestroy ( lua_State* state )
+int StaticMeshComponent::OnDestroy ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
     self._actor->DestroyComponent ( self );
     return 0;
 }
 
-int StaticMeshComponent::OnGarbageCollected ( lua_State* state )
+int StaticMeshComponent::OnGarbageCollected ( lua_State *state )
 {
-    _staticMeshes.erase ( static_cast<Component*> ( lua_touserdata ( state, 1 ) ) );
+    _staticMeshes.erase ( static_cast<Component *> ( lua_touserdata ( state, 1 ) ) );
     return 0;
 }
 
-int StaticMeshComponent::OnSetColor0 ( lua_State* state )
+int StaticMeshComponent::OnSetColor0 ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
     auto const &color = *reinterpret_cast<GXColorRGB const *> ( &ScriptableGXVec4::Extract ( state, 2 ) );
     self.SetColor0 ( color.ToColorUNORM () );
     return 0;
 }
 
-int StaticMeshComponent::OnSetColor1 ( lua_State* state )
+int StaticMeshComponent::OnSetColor1 ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
     GXVec3 const &color = ScriptableGXVec3::Extract ( state, 2 );
-    self.SetColor1 ( GXColorRGB ( color._data[ 0U ], color._data[ 1U ], color._data[ 2U ], 1.0F ).ToColorUNORM () );
+    self.SetColor1 ( GXColorRGB ( color._data[ 0UZ ], color._data[ 1UZ ], color._data[ 2UZ ], 1.0F ).ToColorUNORM () );
     return 0;
 }
 
-int StaticMeshComponent::OnSetColor2 ( lua_State* state )
+int StaticMeshComponent::OnSetColor2 ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
     GXVec3 const &color = ScriptableGXVec3::Extract ( state, 2 );
-    self.SetColor2 ( GXColorRGB ( color._data[ 0U ], color._data[ 1U ], color._data[ 2U ], 1.0F ).ToColorUNORM () );
+    self.SetColor2 ( GXColorRGB ( color._data[ 0UZ ], color._data[ 1UZ ], color._data[ 2UZ ], 1.0F ).ToColorUNORM () );
     return 0;
 }
 
-int StaticMeshComponent::OnSetEmission ( lua_State* state )
+int StaticMeshComponent::OnSetEmission ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
     GXVec3 emission = ScriptableGXVec3::Extract ( state, 2 );
     float const maxComp = std::max ( { emission._data[ 0U ], emission._data[ 1U ], emission._data[ 2U ] } );
 
@@ -611,33 +611,33 @@ int StaticMeshComponent::OnSetEmission ( lua_State* state )
     emission.Multiply ( emission, 1.0F / maxComp );
 
     self.SetEmission (
-        GXColorRGB ( emission._data[ 0U ], emission._data[ 1U ], emission._data[ 2U ], 1.0F ).ToColorUNORM (),
+        GXColorRGB ( emission._data[ 0UZ ], emission._data[ 1UZ ], emission._data[ 2UZ ], 1.0F ).ToColorUNORM (),
         maxComp
     );
 
     return 0;
 }
 
-int StaticMeshComponent::OnGetLocal ( lua_State* state )
+int StaticMeshComponent::OnGetLocal ( lua_State *state )
 {
-    auto const &self = *static_cast<StaticMeshComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<StaticMeshComponent const *> ( lua_touserdata ( state, 1 ) );
     ScriptableGXMat4::Extract ( state, 2 ) = self._localMatrix;
     return 0;
 }
 
-int StaticMeshComponent::OnSetLocal ( lua_State* state )
+int StaticMeshComponent::OnSetLocal ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetTransform ( ScriptableGXMat4::Extract ( state, 2 ) );
     return 0;
 }
 
-int StaticMeshComponent::OnSetMaterial ( lua_State* state )
+int StaticMeshComponent::OnSetMaterial ( lua_State *state )
 {
-    auto &self = *static_cast<StaticMeshComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<StaticMeshComponent *> ( lua_touserdata ( state, 1 ) );
 
     self._material = ScriptableMaterial::GetReference (
-        *static_cast<Material const *> ( lua_touserdata ( state, 2 ) )
+        *static_cast<Material const  *> ( lua_touserdata ( state, 2 ) )
     );
 
     return 0;

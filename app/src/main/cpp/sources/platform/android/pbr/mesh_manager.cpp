@@ -4,10 +4,10 @@
 
 namespace pbr {
 
-MeshManager* MeshManager::_instance = nullptr;
+MeshManager *MeshManager::_instance = nullptr;
 std::mutex MeshManager::_mutex;
 
-MeshRef MeshManager::LoadMesh ( android_vulkan::Renderer &renderer, char const* fileName ) noexcept
+MeshRef MeshManager::LoadMesh ( android_vulkan::Renderer &renderer, char const *fileName ) noexcept
 {
     MeshRef mesh = std::make_shared<android_vulkan::MeshGeometry> ();
 

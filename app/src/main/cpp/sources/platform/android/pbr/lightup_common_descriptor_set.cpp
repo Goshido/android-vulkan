@@ -43,7 +43,7 @@ bool LightupCommonDescriptorSet::Init ( android_vulkan::Renderer &renderer,
     {
         {
             .type = VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT,
-            .descriptorCount = static_cast<uint32_t> ( 4U * FIF_COUNT )
+            .descriptorCount = static_cast<uint32_t> ( 4UZ * FIF_COUNT )
         },
         {
             .type = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE,
@@ -51,7 +51,7 @@ bool LightupCommonDescriptorSet::Init ( android_vulkan::Renderer &renderer,
         },
         {
             .type = VK_DESCRIPTOR_TYPE_SAMPLER,
-            .descriptorCount = static_cast<uint32_t> ( 3U * FIF_COUNT )
+            .descriptorCount = static_cast<uint32_t> ( 3UZ * FIF_COUNT )
         },
         {
             .type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
@@ -124,7 +124,7 @@ bool LightupCommonDescriptorSet::Init ( android_vulkan::Renderer &renderer,
 
     UMAUniformBuffer::BufferInfo const &bi = _uniforms.GetBufferInfo ();
 
-    _uniformRanges[ 0U ] =
+    _uniformRanges[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
         .pNext = nullptr,
@@ -133,7 +133,7 @@ bool LightupCommonDescriptorSet::Init ( android_vulkan::Renderer &renderer,
         .size = bi._stepSize
     };
 
-    _uniformRanges[ 1U ] =
+    _uniformRanges[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
         .pNext = nullptr,
@@ -310,8 +310,8 @@ bool LightupCommonDescriptorSet::Init ( android_vulkan::Renderer &renderer,
 
     VkDescriptorBufferInfo const *buffer = bufferInfo;
 
-    VkWriteDescriptorSet writes[ 9U * FIF_COUNT ];
-    VkWriteDescriptorSet* write = writes;
+    VkWriteDescriptorSet writes[ 9UZ * FIF_COUNT ];
+    VkWriteDescriptorSet *write = writes;
 
     for ( auto &set : _sets )
     {
@@ -536,7 +536,7 @@ bool LightupCommonDescriptorSet::UploadGPUData ( VkDevice device,
         ._padding0_0 {}
     };
 
-    if ( commandBufferIndex == 0U )
+    if ( commandBufferIndex == 0UZ )
         _uniforms.Reset ();
 
     _uniforms.Push ( &viewData, sizeof ( viewData ) );

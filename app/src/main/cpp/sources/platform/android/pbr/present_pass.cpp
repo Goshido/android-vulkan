@@ -65,7 +65,7 @@ std::optional<VkResult> PresentPass::End ( android_vulkan::Renderer &renderer,
     VkCommandBuffer commandBuffer,
     VkSemaphore acquire,
     VkFence fence,
-    std::mutex* submitMutex
+    std::mutex *submitMutex
 ) noexcept
 {
     vkCmdEndRenderPass ( commandBuffer );
@@ -78,7 +78,7 @@ std::optional<VkResult> PresentPass::End ( android_vulkan::Renderer &renderer,
     if ( !result ) [[unlikely]]
         return std::nullopt;
 
-    VkSemaphore* renderEnd = &_framebufferInfo[ _framebufferIndex ]._renderEnd;
+    VkSemaphore *renderEnd = &_framebufferInfo[ _framebufferIndex ]._renderEnd;
     VkQueue queue = renderer.GetQueue ();
 
     _submitInfo.pWaitSemaphores = &acquire;
@@ -140,7 +140,7 @@ bool PresentPass::CreateFramebuffers ( android_vulkan::Renderer &renderer,
         .flags = 0U
     };
 
-    for ( size_t i = 0U; i < framebufferCount; ++i )
+    for ( size_t i = 0UZ; i < framebufferCount; ++i )
     {
         FramebufferInfo &info = _framebufferInfo[ i ];
 

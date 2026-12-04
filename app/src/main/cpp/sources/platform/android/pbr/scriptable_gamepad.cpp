@@ -27,7 +27,7 @@ ScriptableGamepad::ScriptableGamepad () noexcept
     _actionHandlers[ static_cast<size_t> ( eType::LeftTrigger ) ] = &ScriptableGamepad::TriggerAction;
     _actionHandlers[ static_cast<size_t> ( eType::RightTrigger ) ] = &ScriptableGamepad::TriggerAction;
 
-    KeyContext* keyContext = _keyContexts;
+    KeyContext *keyContext = _keyContexts;
 
     auto setupKey = [ & ] ( android_vulkan::eGamepadKey key ) noexcept {
         keyContext->_instance = this;
@@ -57,7 +57,7 @@ ScriptableGamepad::ScriptableGamepad () noexcept
     setupKey ( android_vulkan::eGamepadKey::X );
     setupKey ( android_vulkan::eGamepadKey::Y );
 
-    auto setupAnalog = [ this ] ( eType type, AnalogContext* context, size_t idx ) noexcept {
+    auto setupAnalog = [ this ] ( eType type, AnalogContext *context, size_t idx ) noexcept {
         AnalogContext &c = context[ idx ];
         c._instance = this;
         c._type = type;
@@ -297,9 +297,9 @@ bool ScriptableGamepad::AllocateTriggerInputEvent ( int &eventIndex, lua_State &
     return true;
 }
 
-void ScriptableGamepad::OnKey ( void* context ) noexcept
+void ScriptableGamepad::OnKey ( void *context ) noexcept
 {
-    auto const &ctx = *static_cast<KeyContext const*> ( context );
+    auto const &ctx = *static_cast<KeyContext const *> ( context );
 
     ScriptableGamepad &gamepad = *ctx._instance;
     std::lock_guard const lock ( gamepad._mutex );
@@ -312,9 +312,9 @@ void ScriptableGamepad::OnKey ( void* context ) noexcept
     );
 }
 
-void ScriptableGamepad::OnStick ( void* context, float x, float y ) noexcept
+void ScriptableGamepad::OnStick ( void *context, float x, float y ) noexcept
 {
-    auto const &ctx = *static_cast<AnalogContext const*> ( context );
+    auto const &ctx = *static_cast<AnalogContext const *> ( context );
 
     ScriptableGamepad &gamepad = *ctx._instance;
     std::lock_guard const lock ( gamepad._mutex );
@@ -332,9 +332,9 @@ void ScriptableGamepad::OnStick ( void* context, float x, float y ) noexcept
     );
 }
 
-void ScriptableGamepad::OnTrigger ( void* context, float value ) noexcept
+void ScriptableGamepad::OnTrigger ( void *context, float value ) noexcept
 {
-    auto const &ctx = *static_cast<AnalogContext const*> ( context );
+    auto const &ctx = *static_cast<AnalogContext const *> ( context );
 
     ScriptableGamepad &gamepad = *ctx._instance;
     std::lock_guard const lock ( gamepad._mutex );

@@ -35,11 +35,11 @@ namespace {
 //----------------------------------------------------------------------------------------------------------------------
 
 int RigidBodyComponent::_registerRigidBodyComponentIndex = std::numeric_limits<int>::max ();
-std::unordered_map<Component const*, ComponentRef> RigidBodyComponent::_rigidBodies {};
+std::unordered_map<Component const *, ComponentRef> RigidBodyComponent::_rigidBodies {};
 
 RigidBodyComponent::RigidBodyComponent ( size_t &dataRead,
     RigidBodyComponentDesc const &desc,
-    uint8_t const* data
+    uint8_t const *data
 ) noexcept:
     Component ( ClassID::RigidBody ),
     _actor ( nullptr ),
@@ -48,14 +48,14 @@ RigidBodyComponent::RigidBodyComponent ( size_t &dataRead,
     // Sanity checks.
     AV_ASSERT ( desc._formatVersion == RIGID_BODY_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
 
     static_assert ( sizeof ( GXMat4 ) == sizeof ( desc._localMatrix ) );
     auto const &m = reinterpret_cast<GXMat4 const &> ( desc._localMatrix );
 
     // NOLINTNEXTLINE - downcast.
     auto &body = static_cast<android_vulkan::RigidBody &> ( *_rigidBody );
-    body.SetLocation ( *reinterpret_cast<GXVec3 const*> ( m._data[ 3U ] ), true );
+    body.SetLocation ( *reinterpret_cast<GXVec3 const *> ( m._data[ 3U ] ), true );
 
     GXQuat r {};
     r.FromFast ( m );
@@ -76,8 +76,8 @@ RigidBodyComponent::RigidBodyComponent ( size_t &dataRead,
         break;
     }
 
-    auto const* base = reinterpret_cast<uint8_t const*> ( &desc );
-    auto const &shapeDesc = *reinterpret_cast<ShapeDesc const*> ( base + sizeof ( RigidBodyComponentDesc ) );
+    auto const *base = reinterpret_cast<uint8_t const *> ( &desc );
+    auto const &shapeDesc = *reinterpret_cast<ShapeDesc const *> ( base + sizeof ( RigidBodyComponentDesc ) );
 
     AV_ASSERT ( shapeDesc._type == eShapeTypeDesc::Box )
 
@@ -87,9 +87,9 @@ RigidBodyComponent::RigidBodyComponent ( size_t &dataRead,
     // Sanity checks.
     AV_ASSERT ( boxDesc._formatVersion == BOX_SHAPE_DESC_FORMAT_VERSION )
 
-    android_vulkan::ShapeRef shape = std::make_shared<android_vulkan::ShapeBox> ( boxDesc._dimensions[ 0U ],
-        boxDesc._dimensions[ 1U ],
-        boxDesc._dimensions[ 2U ]
+    android_vulkan::ShapeRef shape = std::make_shared<android_vulkan::ShapeBox> ( boxDesc._dimensions[ 0UZ ],
+        boxDesc._dimensions[ 1UZ ],
+        boxDesc._dimensions[ 2UZ ]
     );
 
     // NOLINTNEXTLINE - downcast.
@@ -273,9 +273,9 @@ void RigidBodyComponent::Setup ( android_vulkan::ShapeRef &shape, bool forceAwak
     body.SetTransformUpdateHandler ( &RigidBodyComponent::OnTransformUpdate );
 }
 
-int RigidBodyComponent::OnAddForce ( lua_State* state )
+int RigidBodyComponent::OnAddForce ( lua_State *state )
 {
-    auto &self = *static_cast<RigidBodyComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<RigidBodyComponent *> ( lua_touserdata ( state, 1 ) );
 
     self._rigidBody->AddForce ( ScriptableGXVec3::Extract ( state, 2 ),
         ScriptableGXVec3::Extract ( state, 3 ),
@@ -285,7 +285,7 @@ int RigidBodyComponent::OnAddForce ( lua_State* state )
     return 0;
 }
 
-int RigidBodyComponent::OnCreate ( lua_State* state )
+int RigidBodyComponent::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 2 ) ) [[unlikely]]
     {
@@ -293,7 +293,7 @@ int RigidBodyComponent::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* name = lua_tostring ( state, 1 );
+    char const *name = lua_tostring ( state, 1 );
 
     if ( !name ) [[unlikely]]
     {
@@ -313,29 +313,29 @@ int RigidBodyComponent::OnCreate ( lua_State* state )
     return 2;
 }
 
-int RigidBodyComponent::OnDestroy ( lua_State* state )
+int RigidBodyComponent::OnDestroy ( lua_State *state )
 {
-    auto &self = *static_cast<RigidBodyComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<RigidBodyComponent *> ( lua_touserdata ( state, 1 ) );
     self._actor->DestroyComponent ( self );
     return 0;
 }
 
-int RigidBodyComponent::OnGarbageCollected ( lua_State* state )
+int RigidBodyComponent::OnGarbageCollected ( lua_State *state )
 {
-    _rigidBodies.erase ( static_cast<Component*> ( lua_touserdata ( state, 1 ) ) );
+    _rigidBodies.erase ( static_cast<Component *> ( lua_touserdata ( state, 1 ) ) );
     return 0;
 }
 
-int RigidBodyComponent::OnGetLocation ( lua_State* state )
+int RigidBodyComponent::OnGetLocation ( lua_State *state )
 {
-    auto const &self = *static_cast<RigidBodyComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<RigidBodyComponent const *> ( lua_touserdata ( state, 1 ) );
     ScriptableGXVec3::Extract ( state, 2 ) = self._rigidBody->GetLocation ();
     return 0;
 }
 
-int RigidBodyComponent::OnSetShapeBox ( lua_State* state )
+int RigidBodyComponent::OnSetShapeBox ( lua_State *state )
 {
-    auto &self = *static_cast<RigidBodyComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<RigidBodyComponent *> ( lua_touserdata ( state, 1 ) );
 
     android_vulkan::ShapeRef shape = std::make_shared<android_vulkan::ShapeBox> (
         ScriptableGXVec3::Extract ( state, 2 )
@@ -345,9 +345,9 @@ int RigidBodyComponent::OnSetShapeBox ( lua_State* state )
     return 0;
 }
 
-int RigidBodyComponent::OnSetShapeSphere ( lua_State* state )
+int RigidBodyComponent::OnSetShapeSphere ( lua_State *state )
 {
-    auto &self = *static_cast<RigidBodyComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<RigidBodyComponent *> ( lua_touserdata ( state, 1 ) );
 
     android_vulkan::ShapeRef shape = std::make_shared<android_vulkan::ShapeSphere> (
         static_cast<float> ( lua_tonumber ( state, 2 ) )
@@ -357,30 +357,30 @@ int RigidBodyComponent::OnSetShapeSphere ( lua_State* state )
     return 0;
 }
 
-int RigidBodyComponent::OnSetLocation ( lua_State* state )
+int RigidBodyComponent::OnSetLocation ( lua_State *state )
 {
-    auto &self = *static_cast<RigidBodyComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<RigidBodyComponent *> ( lua_touserdata ( state, 1 ) );
     self._rigidBody->SetLocation ( ScriptableGXVec3::Extract ( state, 2 ), true );
     return 0;
 }
 
-int RigidBodyComponent::OnGetTransform ( lua_State* state )
+int RigidBodyComponent::OnGetTransform ( lua_State *state )
 {
-    auto const &self = *static_cast<RigidBodyComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<RigidBodyComponent const *> ( lua_touserdata ( state, 1 ) );
     ScriptableGXMat4::Extract ( state, 2 ) = self._rigidBody->GetTransform ();
     return 0;
 }
 
-int RigidBodyComponent::OnGetVelocityLinear ( lua_State* state )
+int RigidBodyComponent::OnGetVelocityLinear ( lua_State *state )
 {
-    auto const &self = *static_cast<RigidBodyComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<RigidBodyComponent const *> ( lua_touserdata ( state, 1 ) );
     ScriptableGXVec3::Extract ( state, 2 ) = self._rigidBody->GetVelocityLinear ();
     return 0;
 }
 
-int RigidBodyComponent::OnSetVelocityLinear ( lua_State* state )
+int RigidBodyComponent::OnSetVelocityLinear ( lua_State *state )
 {
-    auto &self = *static_cast<RigidBodyComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<RigidBodyComponent *> ( lua_touserdata ( state, 1 ) );
 
     self._rigidBody->SetVelocityLinear ( ScriptableGXVec3::Extract ( state, 2 ),
         static_cast<bool> ( lua_toboolean ( state, 3 ) )
@@ -394,7 +394,7 @@ void RigidBodyComponent::OnTransformUpdate ( android_vulkan::RigidBody::Context 
     GXQuat const &rotation
 ) noexcept
 {
-    auto &component = *static_cast<RigidBodyComponent*> ( context );
+    auto &component = *static_cast<RigidBodyComponent *> ( context );
 
     GXVec3 origin {};
     origin.Multiply ( location, UNITS_IN_METER );

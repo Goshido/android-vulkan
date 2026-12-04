@@ -7,11 +7,11 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/reflection_global.vs.spv";
-constexpr char const* FRAGMENT_SHADER = "shaders/reflection_global.ps.spv";
+constexpr char const *VERTEX_SHADER = "shaders/reflection_global.vs.spv";
+constexpr char const *FRAGMENT_SHADER = "shaders/reflection_global.ps.spv";
 
-constexpr size_t COLOR_RENDER_TARGET_COUNT = 1U;
-constexpr size_t STAGE_COUNT = 2U;
+constexpr size_t COLOR_RENDER_TARGET_COUNT = 1UZ;
+constexpr size_t STAGE_COUNT = 2UZ;
 constexpr uint32_t SUBPASS = 1U;
 
 } // end of anonymous namespace
@@ -94,9 +94,9 @@ void ReflectionGlobalProgram::SetDescriptorSet ( VkCommandBuffer commandBuffer, 
     );
 }
 
-VkPipelineColorBlendStateCreateInfo const* ReflectionGlobalProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *ReflectionGlobalProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     attachments[ OUT_COLOR ] =
@@ -129,7 +129,7 @@ VkPipelineColorBlendStateCreateInfo const* ReflectionGlobalProgram::InitColorBle
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* ReflectionGlobalProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *ReflectionGlobalProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -173,14 +173,14 @@ VkPipelineDepthStencilStateCreateInfo const* ReflectionGlobalProgram::InitDepthS
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* ReflectionGlobalProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *ReflectionGlobalProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* ReflectionGlobalProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *ReflectionGlobalProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -231,7 +231,7 @@ VkPipelineLayout ReflectionGlobalProgram::InitLayout ( VkDevice device ) noexcep
     return _pipelineLayout;
 }
 
-VkPipelineMultisampleStateCreateInfo const* ReflectionGlobalProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *ReflectionGlobalProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -251,7 +251,7 @@ VkPipelineMultisampleStateCreateInfo const* ReflectionGlobalProgram::InitMultisa
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* ReflectionGlobalProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *ReflectionGlobalProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -275,11 +275,11 @@ VkPipelineRasterizationStateCreateInfo const* ReflectionGlobalProgram::InitRaste
     return &info;
 }
 
-VkPipelineShaderStageCreateInfo const* ReflectionGlobalProgram::InitShaderInfo (
+VkPipelineShaderStageCreateInfo const *ReflectionGlobalProgram::InitShaderInfo (
     android_vulkan::Renderer const &renderer,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
     bool result = renderer.CreateShader ( _vertexShader,
@@ -302,7 +302,7 @@ VkPipelineShaderStageCreateInfo const* ReflectionGlobalProgram::InitShaderInfo (
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _fragmentShader, VK_OBJECT_TYPE_SHADER_MODULE, FRAGMENT_SHADER )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -313,7 +313,7 @@ VkPipelineShaderStageCreateInfo const* ReflectionGlobalProgram::InitShaderInfo (
         .pSpecializationInfo = nullptr
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -327,11 +327,11 @@ VkPipelineShaderStageCreateInfo const* ReflectionGlobalProgram::InitShaderInfo (
     return sourceInfo;
 }
 
-VkPipelineViewportStateCreateInfo const* ReflectionGlobalProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *ReflectionGlobalProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -369,10 +369,10 @@ VkPipelineViewportStateCreateInfo const* ReflectionGlobalProgram::InitViewportIn
     return &info;
 }
 
-VkPipelineVertexInputStateCreateInfo const* ReflectionGlobalProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *ReflectionGlobalProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* attributes,
-    VkVertexInputBindingDescription* binds
+    VkVertexInputAttributeDescription *attributes,
+    VkVertexInputBindingDescription *binds
 ) const noexcept
 {
     info =

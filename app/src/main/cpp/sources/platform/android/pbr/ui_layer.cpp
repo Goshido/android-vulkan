@@ -25,13 +25,13 @@ GX_RESTORE_WARNING_STATE
 
 namespace pbr {
 
-std::unordered_set<UILayer*> UILayer::_uiLayers {};
+std::unordered_set<UILayer *> UILayer::_uiLayers {};
 
 UILayer::UILayer ( bool &success, lua_State &vm ) noexcept
 {
     constexpr int uiLayerIdx = 1;
     constexpr int uiAssetIdx = 2;
-    char const* uiAsset = lua_tostring ( &vm, uiAssetIdx );
+    char const *uiAsset = lua_tostring ( &vm, uiAssetIdx );
 
     if ( !uiAsset ) [[unlikely]]
     {
@@ -48,7 +48,7 @@ UILayer::UILayer ( bool &success, lua_State &vm ) noexcept
     HTML5Parser html {};
 
     success = html.Parse ( uiAsset,
-        Stream ( Stream::Data ( content.data (), content.size () ), 1U ),
+        Stream ( Stream::Data ( content.data (), content.size () ), 1UZ ),
         std::filesystem::path ( uiAsset ).parent_path ().string ().c_str ()
     );
 
@@ -242,7 +242,7 @@ bool UILayer::AppendChild ( lua_State &vm,
         // NOLINTNEXTLINE - downcast.
         auto &text = static_cast<TextHTML5Element &> ( htmlChild );
 
-        auto* t = new ScriptableTextUIElement ( success,
+        auto *t = new ScriptableTextUIElement ( success,
             &parent.GetElement (),
             vm,
             errorHandlerIdx,
@@ -264,7 +264,7 @@ bool UILayer::AppendChild ( lua_State &vm,
         // NOLINTNEXTLINE - downcast.
         auto &img = static_cast<IMGHTML5Element &> ( htmlChild );
 
-        auto* i = new ScriptableImageUIElement ( success,
+        auto *i = new ScriptableImageUIElement ( success,
             &parent.GetElement (),
             vm,
             errorHandlerIdx,
@@ -299,7 +299,7 @@ bool UILayer::AppendChild ( lua_State &vm,
     // NOLINTNEXTLINE - downcast.
     auto &div = static_cast<DIVHTML5Element &> ( htmlChild );
 
-    auto* d = new ScriptableDIVUIElement ( success,
+    auto *d = new ScriptableDIVUIElement ( success,
         &parent.GetElement (),
         vm,
         errorHandlerIdx,
@@ -367,10 +367,10 @@ bool UILayer::RegisterNamedElement ( lua_State &vm,
     return false;
 }
 
-int UILayer::OnCreate ( lua_State* state )
+int UILayer::OnCreate ( lua_State *state )
 {
     bool success;
-    auto* layer = new UILayer ( success, *state );
+    auto *layer = new UILayer ( success, *state );
 
     if ( success ) [[likely]]
     {
@@ -385,15 +385,15 @@ int UILayer::OnCreate ( lua_State* state )
     return 1;
 }
 
-int UILayer::OnGarbageCollected ( lua_State* state )
+int UILayer::OnGarbageCollected ( lua_State *state )
 {
-    _uiLayers.erase ( static_cast<UILayer*> ( lua_touserdata ( state, 1 ) ) );
+    _uiLayers.erase ( static_cast<UILayer *> ( lua_touserdata ( state, 1 ) ) );
     return 0;
 }
 
-int UILayer::OnHide ( lua_State* state )
+int UILayer::OnHide ( lua_State *state )
 {
-    auto &layer = *static_cast<UILayer*> ( lua_touserdata ( state, 1 ) );
+    auto &layer = *static_cast<UILayer *> ( lua_touserdata ( state, 1 ) );
 
     if ( layer._body ) [[likely]]
     {
@@ -406,7 +406,7 @@ int UILayer::OnHide ( lua_State* state )
     return 0;
 }
 
-int UILayer::OnIsVisible ( lua_State* state )
+int UILayer::OnIsVisible ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -414,14 +414,14 @@ int UILayer::OnIsVisible ( lua_State* state )
         return 0;
     }
 
-    auto const &layer = *static_cast<UILayer const*> ( lua_touserdata ( state, 1 ) );
+    auto const &layer = *static_cast<UILayer const *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, layer._body != nullptr && layer._body->GetElement ().IsVisible () );
     return 1;
 }
 
-int UILayer::OnShow ( lua_State* state )
+int UILayer::OnShow ( lua_State *state )
 {
-    auto &layer = *static_cast<UILayer*> ( lua_touserdata ( state, 1 ) );
+    auto &layer = *static_cast<UILayer *> ( lua_touserdata ( state, 1 ) );
 
     if ( layer._body ) [[likely]]
     {

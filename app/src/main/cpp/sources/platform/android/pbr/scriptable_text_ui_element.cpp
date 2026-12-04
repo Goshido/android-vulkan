@@ -16,7 +16,7 @@ GX_RESTORE_WARNING_STATE
 namespace pbr {
 
 ScriptableTextUIElement::ScriptableTextUIElement ( bool &success,
-    UIElement const* parent,
+    UIElement const *parent,
     lua_State &vm,
     int errorHandlerIdx,
     std::u32string &&text
@@ -82,22 +82,22 @@ void ScriptableTextUIElement::Init ( lua_State &vm ) noexcept
     }
 }
 
-int ScriptableTextUIElement::OnSetColorHSV ( lua_State* state )
+int ScriptableTextUIElement::OnSetColorHSV ( lua_State *state )
 {
     auto const h = static_cast<float> ( lua_tonumber ( state, 2 ) );
     auto const s = static_cast<float> ( lua_tonumber ( state, 3 ) );
     auto const v = static_cast<float> ( lua_tonumber ( state, 4 ) );
     auto const a = static_cast<float> ( lua_tonumber ( state, 5 ) );
 
-    auto &self = *static_cast<ScriptableTextUIElement*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<ScriptableTextUIElement *> ( lua_touserdata ( state, 1 ) );
     self._text.SetColor ( GXColorRGB ( GXColorHSV ( h, s, v, a ) ).ToColorUNORM () );
     return 0;
 }
 
-int ScriptableTextUIElement::OnSetColorRGB ( lua_State* state )
+int ScriptableTextUIElement::OnSetColorRGB ( lua_State *state )
 {
     constexpr auto converter = static_cast<float> ( std::numeric_limits<uint8_t>::max () );
-    auto &self = *static_cast<ScriptableTextUIElement*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<ScriptableTextUIElement *> ( lua_touserdata ( state, 1 ) );
 
     self._text.SetColor (
         GXColorUNORM (
@@ -111,9 +111,9 @@ int ScriptableTextUIElement::OnSetColorRGB ( lua_State* state )
     return 0;
 }
 
-int ScriptableTextUIElement::OnSetText ( lua_State* state )
+int ScriptableTextUIElement::OnSetText ( lua_State *state )
 {
-    auto &self = *static_cast<ScriptableTextUIElement*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<ScriptableTextUIElement *> ( lua_touserdata ( state, 1 ) );
     self._text.SetText ( lua_tostring ( state, 2 ) );
     return 0;
 }

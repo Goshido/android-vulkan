@@ -18,18 +18,18 @@ namespace pbr {
 namespace {
 
 // 1 Mb of data at 64bit system
-constexpr size_t INITIAL_CAPACITY = 32'768U;
+constexpr size_t INITIAL_CAPACITY = 32'768UZ;
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
-ScriptableGXVec4::Item* ScriptableGXVec4::_free = nullptr;
-ScriptableGXVec4::Item* ScriptableGXVec4::_used = nullptr;
+ScriptableGXVec4::Item *ScriptableGXVec4::_free = nullptr;
+ScriptableGXVec4::Item *ScriptableGXVec4::_used = nullptr;
 
 void ScriptableGXVec4::Init ( lua_State &vm ) noexcept
 {
-    for ( size_t i = 0U; i < INITIAL_CAPACITY; ++i )
+    for ( size_t i = 0UZ; i < INITIAL_CAPACITY; ++i )
         Insert ( new Item {}, _free );
 
     constexpr luaL_Reg const extensions[] =
@@ -63,12 +63,12 @@ void ScriptableGXVec4::Init ( lua_State &vm ) noexcept
 
 void ScriptableGXVec4::Destroy () noexcept
 {
-    constexpr auto free = [] ( Item* &head ) noexcept {
-        Item* item = head;
+    constexpr auto free = [] ( Item *&head ) noexcept {
+        Item *item = head;
 
         while ( item )
         {
-            Item* d = item;
+            Item *d = item;
             item = item->_next;
             delete d;
         }
@@ -80,13 +80,13 @@ void ScriptableGXVec4::Destroy () noexcept
     free ( _used );
 }
 
-GXVec4 &ScriptableGXVec4::Extract ( lua_State* state, int idx ) noexcept
+GXVec4 &ScriptableGXVec4::Extract ( lua_State *state, int idx ) noexcept
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, idx ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, idx ) );
     return item._vec4;
 }
 
-void ScriptableGXVec4::Insert ( Item* item, Item* &list ) noexcept
+void ScriptableGXVec4::Insert ( Item *item, Item *&list ) noexcept
 {
     item->_previous = nullptr;
     item->_next = list;
@@ -97,7 +97,7 @@ void ScriptableGXVec4::Insert ( Item* item, Item* &list ) noexcept
     list = item;
 }
 
-int ScriptableGXVec4::OnCreate ( lua_State* state )
+int ScriptableGXVec4::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -112,7 +112,7 @@ int ScriptableGXVec4::OnCreate ( lua_State* state )
         return 1;
     }
 
-    Item* item = _free;
+    Item *item = _free;
     _free = _free->_next;
 
     if ( _free )
@@ -123,12 +123,12 @@ int ScriptableGXVec4::OnCreate ( lua_State* state )
     return 1;
 }
 
-int ScriptableGXVec4::OnDestroy ( lua_State* state )
+int ScriptableGXVec4::OnDestroy ( lua_State *state )
 {
-    auto* item = static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto *item = static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
-    Item* p = item->_previous;
-    Item* n = item->_next;
+    Item *p = item->_previous;
+    Item *n = item->_next;
 
     if ( p )
         p->_next = n;
@@ -137,16 +137,16 @@ int ScriptableGXVec4::OnDestroy ( lua_State* state )
         n->_previous = p;
 
     // Branchless optimization.
-    Item* cases[ 2U ] = { _used, n };
+    Item *cases[ 2UZ ] = { _used, n };
     _used = cases[ static_cast<size_t> ( item == _used ) ];
 
     Insert ( item, _free );
     return 0;
 }
 
-int ScriptableGXVec4::OnInit ( lua_State* state )
+int ScriptableGXVec4::OnInit ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     item._vec4.Init ( static_cast<float> ( lua_tonumber ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) ),
@@ -157,20 +157,20 @@ int ScriptableGXVec4::OnInit ( lua_State* state )
     return 0;
 }
 
-int ScriptableGXVec4::OnToString ( lua_State* state )
+int ScriptableGXVec4::OnToString ( lua_State *state )
 {
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     GXVec4 const &v = item._vec4;
 
-    char result[ 128U ];
+    char result[ 128UZ ];
 
     int const len = std::snprintf ( result,
         std::size ( result ),
         "%14g %14g %14g %14g",
-        v._data[ 0U ],
-        v._data[ 1U ],
-        v._data[ 2U ],
-        v._data[ 3U ]
+        v._data[ 0UZ ],
+        v._data[ 1UZ ],
+        v._data[ 2UZ ],
+        v._data[ 3UZ ]
     );
 
     lua_pushlstring ( state, result, static_cast<size_t> ( len ) );

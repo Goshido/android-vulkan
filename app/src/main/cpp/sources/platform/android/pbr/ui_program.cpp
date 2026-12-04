@@ -9,14 +9,14 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/android/ui.vs.spv";
-constexpr char const* CUSTOM_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/ui_custom_brightness.ps.spv";
-constexpr char const* DEFAULT_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/ui_default_brightness.ps.spv";
+constexpr char const *VERTEX_SHADER = "shaders/android/ui.vs.spv";
+constexpr char const *CUSTOM_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/ui_custom_brightness.ps.spv";
+constexpr char const *DEFAULT_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/ui_default_brightness.ps.spv";
 
 constexpr uint32_t COLOR_RENDER_TARGET_COUNT = 1U;
-constexpr size_t STAGE_COUNT = 2U;
-constexpr size_t VERTEX_ATTRIBUTE_COUNT = 4U;
-constexpr size_t VERTEX_INPUT_BINDING_COUNT = 2U;
+constexpr size_t STAGE_COUNT = 2UZ;
+constexpr size_t VERTEX_ATTRIBUTE_COUNT = 4UZ;
+constexpr size_t VERTEX_INPUT_BINDING_COUNT = 2UZ;
 
 } // end of anonymous namespace
 
@@ -98,7 +98,7 @@ bool UIProgram::Init ( android_vulkan::Renderer const &renderer,
 }
 
 void UIProgram::SetDescriptorSet ( VkCommandBuffer commandBuffer,
-    VkDescriptorSet const* sets,
+    VkDescriptorSet const *sets,
     uint32_t startIndex,
     uint32_t count
 ) const noexcept
@@ -114,9 +114,9 @@ void UIProgram::SetDescriptorSet ( VkCommandBuffer commandBuffer,
     );
 }
 
-VkPipelineColorBlendStateCreateInfo const* UIProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *UIProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     *attachments =
@@ -151,7 +151,7 @@ VkPipelineColorBlendStateCreateInfo const* UIProgram::InitColorBlendInfo (
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* UIProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *UIProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -195,14 +195,14 @@ VkPipelineDepthStencilStateCreateInfo const* UIProgram::InitDepthStencilInfo (
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* UIProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *UIProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* UIProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *UIProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -218,7 +218,7 @@ VkPipelineInputAssemblyStateCreateInfo const* UIProgram::InitInputAssemblyInfo (
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* UIProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *UIProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -238,7 +238,7 @@ VkPipelineMultisampleStateCreateInfo const* UIProgram::InitMultisampleInfo (
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* UIProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *UIProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -262,11 +262,11 @@ VkPipelineRasterizationStateCreateInfo const* UIProgram::InitRasterizationInfo (
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* UIProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *UIProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -343,10 +343,10 @@ VkPipelineLayout UIProgram::InitLayout ( VkDevice device ) noexcept
     return _pipelineLayout;
 }
 
-VkPipelineShaderStageCreateInfo const* UIProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
+VkPipelineShaderStageCreateInfo const *UIProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
     SpecializationData specializationData,
-    VkSpecializationInfo* specializationInfo,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo *specializationInfo,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
     if ( !renderer.CreateShader ( _vertexShader, VERTEX_SHADER, "Can't create vertex shader (pbr::UIProgram)" ) )
@@ -357,16 +357,16 @@ VkPipelineShaderStageCreateInfo const* UIProgram::InitShaderInfo ( android_vulka
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _vertexShader, VK_OBJECT_TYPE_SHADER_MODULE, VERTEX_SHADER )
 
-    constexpr char const* const cases[] = { CUSTOM_BRIGHTNESS_FRAGMENT_SHADER, DEFAULT_BRIGHTNESS_FRAGMENT_SHADER };
-    auto const &info = *static_cast<BrightnessInfo const*> ( specializationData );
-    char const* const fs = cases[ static_cast<size_t> ( info._isDefaultBrightness ) ];
+    constexpr char const *const cases[] = { CUSTOM_BRIGHTNESS_FRAGMENT_SHADER, DEFAULT_BRIGHTNESS_FRAGMENT_SHADER };
+    auto const &info = *static_cast<BrightnessInfo const *> ( specializationData );
+    char const *const fs = cases[ static_cast<size_t> ( info._isDefaultBrightness ) ];
 
     if ( !renderer.CreateShader ( _fragmentShader, fs, "Can't create fragment shader (pbr::UIProgram)" ) ) [[unlikely]]
         return nullptr;
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _fragmentShader, VK_OBJECT_TYPE_SHADER_MODULE, "%s", fs )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -406,10 +406,10 @@ VkPipelineShaderStageCreateInfo const* UIProgram::InitShaderInfo ( android_vulka
     return sourceInfo;
 }
 
-VkPipelineVertexInputStateCreateInfo const* UIProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *UIProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* attributes,
-    VkVertexInputBindingDescription* binds
+    VkVertexInputAttributeDescription *attributes,
+    VkVertexInputBindingDescription *binds
 ) const noexcept
 {
     binds[ IN_BUFFER_POSITION ] =

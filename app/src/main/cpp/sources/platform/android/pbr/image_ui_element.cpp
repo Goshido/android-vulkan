@@ -63,7 +63,7 @@ bool ImageUIElement::SubmitCache::Run ( UpdateInfo &info, std::vector<float> con
 //----------------------------------------------------------------------------------------------------------------------
 
 ImageUIElement::ImageUIElement ( bool &success,
-    UIElement const* parent,
+    UIElement const *parent,
     std::string &&asset,
     CSSComputedValues &&css
 ) noexcept:
@@ -82,7 +82,7 @@ ImageUIElement::ImageUIElement ( bool &success,
 }
 
 ImageUIElement::ImageUIElement ( bool &success,
-    UIElement const* parent,
+    UIElement const *parent,
     std::string &&asset,
     CSSComputedValues &&css,
     std::string &&name
@@ -116,7 +116,7 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
 
     // Method contains a lot of branchless optimizations.
     std::vector<float> &lineHeights = *info._lineHeights;
-    _parentLine = lineHeights.size () - 1U;
+    _parentLine = lineHeights.size () - 1UZ;
     _applyLayoutCache._penIn = info._pen;
 
     _parentSize = info._canvasSize;
@@ -145,8 +145,8 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
     size_t const oldVertices = info._vertices;
 
     auto const newLine = [ & ] () noexcept {
-        pen._data[ 0U ] = _canvasTopLeftOffset._data[ 0U ];
-        pen._data[ 1U ] += _canvasTopLeftOffset._data[ 1U ] + lineHeights.back ();
+        pen._data[ 0UZ ] = _canvasTopLeftOffset._data[ 0UZ ];
+        pen._data[ 1UZ ] += _canvasTopLeftOffset._data[ 1UZ ] + lineHeights.back ();
         ++_parentLine;
     };
 
@@ -156,14 +156,14 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
     {
         case PositionProperty::eValue::Absolute:
             pen = _canvasTopLeftOffset;
-            _parentLine = 0U;
+            _parentLine = 0UZ;
         break;
 
         case PositionProperty::eValue::Relative:
             [[fallthrough]];
         case PositionProperty::eValue::Static:
         {
-            if ( penOut._data[ 0U ] == 0.0F )
+            if ( penOut._data[ 0UZ ] == 0.0F )
             {
                 pen.Sum ( penOut, _canvasTopLeftOffset );
                 break;
@@ -196,7 +196,7 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
     if ( _css._position == PositionProperty::eValue::Absolute )
     {
         info._hasChanges = true;
-        _applyLayoutCache._lineHeights.back () = _blockSize._data[ 1U ];
+        _applyLayoutCache._lineHeights.back () = _blockSize._data[ 1UZ ];
         _applyLayoutCache._penOut = penOut;
         return;
     }
@@ -210,14 +210,14 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
         // Block starts from new line and consumes whole parent block line.
         float const currentLineHeight = lineHeights.back ();
 
-        float const cases[] = { _blockSize._data[ 1U ], currentLineHeight };
+        float const cases[] = { _blockSize._data[ 1UZ ], currentLineHeight };
         float const h = cases[ static_cast<size_t> ( currentLineHeight != 0.0F ) ];
 
         lineHeights.back () = h;
         _applyLayoutCache._lineHeights.back () = h;
 
-        penOut._data[ 0U ] = 0.0F;
-        penOut._data[ 1U ] += h;
+        penOut._data[ 0UZ ] = 0.0F;
+        penOut._data[ 1UZ ] += h;
 
         _applyLayoutCache._penOut = penOut;
         info._hasChanges = true;
@@ -233,11 +233,11 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
 
     if ( firstBlock | blockCanFit )
     {
-        float const h = std::max ( lineHeights.back (), _blockSize._data[ 1U ] );
+        float const h = std::max ( lineHeights.back (), _blockSize._data[ 1UZ ] );
         lineHeights.back () = h;
         _applyLayoutCache._lineHeights.back () = h;
 
-        penOut._data[ 0U ] += _blockSize._data[ 0U ];
+        penOut._data[ 0UZ ] += _blockSize._data[ 0UZ ];
         _applyLayoutCache._penOut = penOut;
 
         info._hasChanges = true;
@@ -245,8 +245,8 @@ void ImageUIElement::ApplyLayout ( ApplyInfo &info ) noexcept
     }
 
     // Block goes to the new line of parent block.
-    penOut._data[ 0U ] = 0.0F;
-    penOut._data[ 1U ] += lineHeights.back ();
+    penOut._data[ 0UZ ] = 0.0F;
+    penOut._data[ 1UZ ] += lineHeights.back ();
     lineHeights.push_back ( 0.0F );
     info._vertices = oldVertices;
     _applyLayoutCache._secondIteration = true;
@@ -291,24 +291,28 @@ bool ImageUIElement::UpdateCache ( UpdateInfo &info ) noexcept
 
     if ( info._line != _parentLine )
     {
-        pen._data[ 0U ] = info._parentTopLeft._data[ 0U ];
-        pen._data[ 1U ] += info._parentLineHeights[ info._line ];
+        pen._data[ 0UZ ] = info._parentTopLeft._data[ 0UZ ];
+        pen._data[ 1UZ ] += info._parentLineHeights[ info._line ];
     }
 
     AlignHandler const verticalAlign = ResolveVerticalAlignment ( *this );
-    pen._data[ 1U ] = verticalAlign ( pen._data[ 1U ], info._parentLineHeights[ _parentLine ], _blockSize._data[ 1U ] );
+
+    pen._data[ 1UZ ] = verticalAlign ( pen._data[ 1UZ ],
+        info._parentLineHeights[ _parentLine ],
+        _blockSize._data[ 1UZ ]
+    );
 
     GXVec2 topLeft {};
     topLeft.Sum ( pen, _canvasTopLeftOffset );
 
-    float const &penX = info._pen._data[ 0U ];
-    float const &borderOffsetX = _canvasTopLeftOffset._data[ 0U ];
-    float const &parentLeft = _parentSize._data[ 0U ];
-    float const &blockWidth = _blockSize._data[ 0U ];
+    float const &penX = info._pen._data[ 0UZ ];
+    float const &borderOffsetX = _canvasTopLeftOffset._data[ 0UZ ];
+    float const &parentLeft = _parentSize._data[ 0UZ ];
+    float const &blockWidth = _blockSize._data[ 0UZ ];
 
     // NOLINTNEXTLINE - downcast.
     AlignHandler const handler = ResolveTextAlignment ( *_parent );
-    topLeft._data[ 0U ] = handler ( penX, parentLeft, blockWidth ) + borderOffsetX;
+    topLeft._data[ 0UZ ] = handler ( penX, parentLeft, blockWidth ) + borderOffsetX;
 
     GXVec2 bottomRight {};
     bottomRight.Sum ( topLeft, _borderSize );
@@ -316,7 +320,7 @@ bool ImageUIElement::UpdateCache ( UpdateInfo &info ) noexcept
     constexpr GXColorUNORM white ( 0xFFU, 0xFFU, 0xFFU, 0xFFU );
     UIPass::AppendImage ( _submitCache._positions, _submitCache._vertices, white, topLeft, bottomRight );
 
-    pen._data[ 0U ] += blockWidth;
+    pen._data[ 0UZ ] += blockWidth;
     _submitCache._penOut = pen;
 
     info._pen = pen;
@@ -326,15 +330,15 @@ bool ImageUIElement::UpdateCache ( UpdateInfo &info ) noexcept
 GXVec2 ImageUIElement::ResolveSize ( GXVec2 const &parentCanvasSize ) noexcept
 {
     if ( !_isAutoWidth & _isAutoHeight )
-        return ResolveSizeByWidth ( parentCanvasSize._data[ 0U ] );
+        return ResolveSizeByWidth ( parentCanvasSize._data[ 0UZ ] );
 
     if ( _isAutoWidth & !_isAutoHeight )
-        return ResolveSizeByHeight ( parentCanvasSize._data[ 1U ] );
+        return ResolveSizeByHeight ( parentCanvasSize._data[ 1UZ ] );
 
     return
     {
-        ResolvePixelLength ( _css._width, parentCanvasSize._data[ 0U ], false ),
-        ResolvePixelLength ( _css._height, parentCanvasSize._data[ 1U ], true )
+        ResolvePixelLength ( _css._width, parentCanvasSize._data[ 0UZ ], false ),
+        ResolvePixelLength ( _css._height, parentCanvasSize._data[ 1UZ ], true )
     };
 }
 
@@ -343,8 +347,8 @@ GXVec2 ImageUIElement::ResolveSizeByWidth ( float parentWidth ) noexcept
     VkExtent2D const &r = _submitCache._texture->GetResolution ();
 
     GXVec2 result {};
-    result._data[ 0U ] = ResolvePixelLength ( _css._width, parentWidth, false );
-    result._data[ 1U ] = result._data[ 0U ] * static_cast<float> ( r.height ) / static_cast<float> ( r.width );
+    result._data[ 0UZ ] = ResolvePixelLength ( _css._width, parentWidth, false );
+    result._data[ 1UZ ] = result._data[ 0UZ ] * static_cast<float> ( r.height ) / static_cast<float> ( r.width );
 
     return result;
 }
@@ -354,8 +358,8 @@ GXVec2 ImageUIElement::ResolveSizeByHeight ( float parentHeight ) noexcept
     VkExtent2D const &r = _submitCache._texture->GetResolution ();
 
     GXVec2 result {};
-    result._data[ 1U ] = ResolvePixelLength ( _css._height, parentHeight, true );
-    result._data[ 0U ] = result._data[ 1U ] * static_cast<float> ( r.width ) / static_cast<float> ( r.height );
+    result._data[ 1UZ ] = ResolvePixelLength ( _css._height, parentHeight, true );
+    result._data[ 0UZ ] = result._data[ 1UZ ] * static_cast<float> ( r.width ) / static_cast<float> ( r.height );
 
     return result;
 }

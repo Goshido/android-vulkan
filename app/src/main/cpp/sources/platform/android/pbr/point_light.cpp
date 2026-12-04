@@ -9,9 +9,9 @@ namespace {
 
 constexpr float DEFAULT_INTENSITY = 1.0F;
 
-constexpr uint8_t DEFAULT_HUE_RED = 255U;
-constexpr uint8_t DEFAULT_HUE_GREEN = 255U;
-constexpr uint8_t DEFAULT_HUE_BLUE = 255U;
+constexpr uint8_t DEFAULT_HUE_RED = UINT8_C ( 255 );
+constexpr uint8_t DEFAULT_HUE_GREEN = UINT8_C ( 255 );
+constexpr uint8_t DEFAULT_HUE_BLUE = UINT8_C ( 255 );
 
 constexpr float DEFAULT_LOCATION_X = 0.0F;
 constexpr float DEFAULT_LOCATION_Y = 0.0F;
@@ -86,9 +86,9 @@ GXAABB const &PointLight::GetBounds () const noexcept
 
 void PointLight::SetBoundDimensions ( float width, float height, float depth ) noexcept
 {
-    _dimensions._data[ 0U ] = width;
-    _dimensions._data[ 1U ] = height;
-    _dimensions._data[ 2U ] = depth;
+    _dimensions._data[ 0UZ ] = width;
+    _dimensions._data[ 1UZ ] = height;
+    _dimensions._data[ 2UZ ] = depth;
     _dimensions.Multiply ( _dimensions, 0.5F );
     _isNeedUpdate = true;
 }
@@ -106,7 +106,7 @@ GXVec3 const &PointLight::GetHue () const noexcept
 
 void PointLight::SetHue ( GXColorRGB const &hue ) noexcept
 {
-    _hue = *reinterpret_cast<GXVec3 const*> ( hue._data );
+    _hue = *reinterpret_cast<GXVec3 const *> ( hue._data );
 }
 
 float PointLight::GetIntensity () const noexcept

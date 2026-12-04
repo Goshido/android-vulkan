@@ -6,9 +6,7 @@
 namespace pbr {
 
 ScriptableDIVUIElement::ScriptableDIVUIElement ( bool &success,
-
-    UIElement const* parent,
-
+    UIElement const *parent,
     lua_State &vm,
     int errorHandlerIdx,
     CSSComputedValues &&css

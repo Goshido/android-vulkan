@@ -18,13 +18,13 @@ class PointLightLightup final
         std::vector<VkDescriptorSet>            _descriptorSets {};
         std::vector<VkDescriptorImageInfo>      _imageInfo {};
 
-        size_t                                  _itemBaseIndex = 0U;
-        size_t                                  _itemReadIndex = 0U;
-        size_t                                  _itemWriteIndex = 0U;
-        size_t                                  _itemWritten = 0U;
+        size_t                                  _itemBaseIndex = 0UZ;
+        size_t                                  _itemReadIndex = 0UZ;
+        size_t                                  _itemWriteIndex = 0UZ;
+        size_t                                  _itemWritten = 0UZ;
 
         PointLightLightupProgram                _program {};
-        VkMappedMemoryRange                     _ranges[ 2U ]{};
+        VkMappedMemoryRange                     _ranges[ 2UZ ]{};
         UMAUniformBuffer                        _uniformPool {};
         std::vector<VkWriteDescriptorSet>       _writeSets {};
 

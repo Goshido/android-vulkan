@@ -8,9 +8,9 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t BUFFERS_PER_DESCRIPTOR_SET = 3U;
-constexpr size_t POSITION_INDEX = 0U;
-constexpr size_t NORMAL_INDEX = 1U;
+constexpr size_t BUFFERS_PER_DESCRIPTOR_SET = 3UZ;
+constexpr size_t POSITION_INDEX = 0UZ;
+constexpr size_t NORMAL_INDEX = 1UZ;
 
 } // end of anonymous namespace
 
@@ -18,14 +18,14 @@ constexpr size_t NORMAL_INDEX = 1U;
 
 VkDescriptorSet GeometryPool::Acquire () noexcept
 {
-    return _descriptorSets[ std::exchange ( _readIndex, ( _readIndex + 1U ) % _descriptorSets.size () ) ];
+    return _descriptorSets[ std::exchange ( _readIndex, ( _readIndex + 1UZ ) % _descriptorSets.size () ) ];
 }
 
 void GeometryPool::Commit () noexcept
 {
     _baseIndex = _writeIndex;
     _readIndex = _writeIndex;
-    _written = 0U;
+    _written = 0UZ;
 }
 
 bool GeometryPool::HasNewData () const noexcept
@@ -40,13 +40,13 @@ bool GeometryPool::IssueSync ( VkDevice device ) const noexcept
 
     size_t const count = _descriptorSets.size ();
     size_t const idx = _baseIndex + _written;
-    size_t const cases[] = { 0U, idx - count };
+    size_t const cases[] = { 0UZ, idx - count };
     size_t const more = cases[ static_cast<size_t> ( idx > count ) ];
     size_t const available = _written - more;
 
-    VkMappedMemoryRange const* vertexRanges = _vertexRanges.data ();
+    VkMappedMemoryRange const *vertexRanges = _vertexRanges.data ();
     auto const av = static_cast<uint32_t> ( available );
-    VkMappedMemoryRange const* fragmentRanges = _fragmentRanges.data ();
+    VkMappedMemoryRange const *fragmentRanges = _fragmentRanges.data ();
 
     bool const result = android_vulkan::Renderer::CheckVkResult (
             vkFlushMappedMemoryRanges ( device, av << 1U, vertexRanges + ( _baseIndex << 1U ) ),
@@ -88,7 +88,7 @@ void GeometryPool::Push ( GeometryPassProgram::InstancePositionData const &posit
     size_t const positionDataSize = items * sizeof ( GXMat4 );
     _positionPool.Push ( &positionData, positionDataSize );
 
-    size_t const normalDataSize = ( ( items + 1U ) >> 1U ) * sizeof ( GeometryPassProgram::TBN64 );
+    size_t const normalDataSize = ( ( items + 1UZ ) >> 1U ) * sizeof ( GeometryPassProgram::TBN64 );
     _normalPool.Push ( &normalData, normalDataSize );
 
     size_t const colorDataSize = items * sizeof ( GeometryPassProgram::ColorData );
@@ -96,19 +96,19 @@ void GeometryPool::Push ( GeometryPassProgram::InstancePositionData const &posit
 
     constexpr auto hwSize = [] ( size_t size, size_t nonCoherentAtomSize ) noexcept -> VkDeviceSize
     {
-        size_t const alpha = size - 1U;
+        size_t const alpha = size - 1UZ;
         return static_cast<VkDeviceSize> ( alpha + nonCoherentAtomSize - ( alpha % nonCoherentAtomSize ) );
     };
 
-    size_t const idx = std::exchange ( _writeIndex, ( _writeIndex + 1U ) % _descriptorSets.size () );
+    size_t const idx = std::exchange ( _writeIndex, ( _writeIndex + 1UZ ) % _descriptorSets.size () );
 
-    VkMappedMemoryRange* vertexRanges = _vertexRanges.data () + ( idx << 1U );
+    VkMappedMemoryRange *vertexRanges = _vertexRanges.data () + ( idx << 1U );
     vertexRanges[ POSITION_INDEX ].size = hwSize ( positionDataSize, _nonCoherentAtomSize );
     vertexRanges[ NORMAL_INDEX ].size = hwSize ( normalDataSize, _nonCoherentAtomSize );
 
     _fragmentRanges[ idx ].size = hwSize ( colorDataSize, _nonCoherentAtomSize );
 
-    if ( _writeIndex == 0U ) [[unlikely]]
+    if ( _writeIndex == 0UZ ) [[unlikely]]
     {
         _positionPool.Reset ();
         _normalPool.Reset ();
@@ -181,7 +181,7 @@ bool GeometryPool::Init ( android_vulkan::Renderer &renderer ) noexcept
     AV_SET_VULKAN_OBJECT_NAME ( device, _descriptorPool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "Geometry pool" )
 
     _descriptorSets.resize ( logicalCount, VK_NULL_HANDLE );
-    VkDescriptorSet* descriptorSets = _descriptorSets.data ();
+    VkDescriptorSet *descriptorSets = _descriptorSets.data ();
     std::vector<VkDescriptorSetLayout> const layouts ( logicalCount, _descriptorSetLayout.GetLayout () );
 
     VkDescriptorSetAllocateInfo const allocateInfo
@@ -214,8 +214,8 @@ bool GeometryPool::Init ( android_vulkan::Renderer &renderer ) noexcept
     constexpr VkDescriptorBufferInfo bufferTemplate
     {
         .buffer = VK_NULL_HANDLE,
-        .offset = 0U,
-        .range = 0U
+        .offset = 0UZ,
+        .range = 0UZ
     };
 
     std::vector<VkDescriptorBufferInfo> bufferInfoStorage ( bufferCount, bufferTemplate );
@@ -241,32 +241,32 @@ bool GeometryPool::Init ( android_vulkan::Renderer &renderer ) noexcept
         .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
         .pNext = nullptr,
         .memory = VK_NULL_HANDLE,
-        .offset = 0U,
-        .size = 0U
+        .offset = 0UZ,
+        .size = 0UZ
     };
 
     _vertexRanges.resize ( logicalCount << 1U, rangeTemplate );
     _fragmentRanges.resize ( logicalCount, rangeTemplate );
 
-    VkMappedMemoryRange* vertexRange = _vertexRanges.data ();
-    VkMappedMemoryRange* fragmentRange = _fragmentRanges.data ();
+    VkMappedMemoryRange *vertexRange = _vertexRanges.data ();
+    VkMappedMemoryRange *fragmentRange = _fragmentRanges.data ();
 
-    VkDescriptorBufferInfo* bufferInfo = bufferInfoStorage.data ();
-    VkWriteDescriptorSet* writeSet = writeSets.data ();
+    VkDescriptorBufferInfo *bufferInfo = bufferInfoStorage.data ();
+    VkWriteDescriptorSet *writeSet = writeSets.data ();
 
     UMAUniformBuffer::BufferInfo positionInfo = _positionPool.GetBufferInfo ();
     auto const pSize = static_cast<VkDeviceSize> ( positionInfo._stepSize );
-    VkDeviceSize positionBufferOffset = 0U;
+    VkDeviceSize positionBufferOffset = 0UZ;
 
     UMAUniformBuffer::BufferInfo normalInfo = _normalPool.GetBufferInfo ();
     auto const nSize = static_cast<VkDeviceSize> ( normalInfo._stepSize );
-    VkDeviceSize normalBufferOffset = 0U;
+    VkDeviceSize normalBufferOffset = 0UZ;
 
     UMAUniformBuffer::BufferInfo colorInfo = _colorPool.GetBufferInfo ();
     auto const cSize = static_cast<VkDeviceSize> ( colorInfo._stepSize );
-    VkDeviceSize colorBufferOffset = 0U;
+    VkDeviceSize colorBufferOffset = 0UZ;
 
-    for ( size_t i = 0U; i < logicalCount; ++i )
+    for ( size_t i = 0UZ; i < logicalCount; ++i )
     {
         VkDescriptorSet descriptorSet = descriptorSets[ i ];
 
@@ -319,7 +319,7 @@ bool GeometryPool::Init ( android_vulkan::Renderer &renderer ) noexcept
     vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( bufferCount ), writeSets.data (), 0U, nullptr );
 
     // Now all what is needed to do is to init "VkMappedMemoryRange::size".
-    _baseIndex = 0U;
+    _baseIndex = 0UZ;
     return true;
 }
 

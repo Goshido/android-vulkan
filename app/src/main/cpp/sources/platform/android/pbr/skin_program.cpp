@@ -7,7 +7,7 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* SHADER = "shaders/skin.cs.spv";
+constexpr char const *SHADER = "shaders/skin.cs.spv";
 
 } // end of anonymous namespace
 
@@ -77,7 +77,7 @@ VkPipelineLayout SkinProgram::InitLayout ( VkDevice device ) noexcept
     constexpr VkPushConstantRange pushConstantRange
     {
         .stageFlags = VK_SHADER_STAGE_COMPUTE_BIT,
-        .offset = 0U,
+        .offset = 0UZ,
         .size = static_cast<uint32_t> ( sizeof ( SkinProgram::PushConstants ) )
     };
 
@@ -107,7 +107,7 @@ VkPipelineLayout SkinProgram::InitLayout ( VkDevice device ) noexcept
 
 VkPipelineShaderStageCreateInfo SkinProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/
+    VkSpecializationInfo */*specializationInfo*/
 ) noexcept
 {
     bool const result = renderer.CreateShader ( _computeShader, SHADER, "Can't create shader (pbr::SkinProgram)" );

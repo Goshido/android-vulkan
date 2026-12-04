@@ -21,18 +21,18 @@ void UniformPool::Commit () noexcept
 {
     _baseIndex = _writeIndex;
     _readIndex = _writeIndex;
-    _written = 0U;
+    _written = 0UZ;
 }
 
 void UniformPool::IssueSync ( VkDevice device, VkCommandBuffer commandBuffer ) const noexcept
 {
     size_t const count = _descriptorSets.size ();
     size_t const idx = _baseIndex + _written;
-    size_t const cases[] = { 0U, idx - count };
+    size_t const cases[] = { 0UZ, idx - count };
     size_t const more = cases[ static_cast<size_t> ( idx > count ) ];
     size_t const available = _written - more;
 
-    VkBufferMemoryBarrier const* barriers = _barriers.data ();
+    VkBufferMemoryBarrier const *barriers = _barriers.data ();
 
     vkCmdPipelineBarrier ( commandBuffer,
         VK_PIPELINE_STAGE_TRANSFER_BIT,
@@ -46,10 +46,10 @@ void UniformPool::IssueSync ( VkDevice device, VkCommandBuffer commandBuffer ) c
         nullptr
     );
 
-    VkWriteDescriptorSet const* writeSets = _writeSets.data ();
+    VkWriteDescriptorSet const *writeSets = _writeSets.data ();
     vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( available ), writeSets + _baseIndex, 0U, nullptr );
 
-    if ( more < 1U ) [[likely]]
+    if ( more < 1UZ ) [[likely]]
         return;
 
     vkCmdPipelineBarrier ( commandBuffer,
@@ -67,14 +67,14 @@ void UniformPool::IssueSync ( VkDevice device, VkCommandBuffer commandBuffer ) c
     vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( more ), writeSets, 0U, nullptr );
 }
 
-void UniformPool::Push ( VkCommandBuffer commandBuffer, void const* item, size_t size ) noexcept
+void UniformPool::Push ( VkCommandBuffer commandBuffer, void const *item, size_t size ) noexcept
 {
     _uniformBuffer.Push ( commandBuffer, item, size );
 
-    _barriers[ std::exchange ( _writeIndex, ( _writeIndex + 1U ) % _descriptorSets.size () ) ].size =
+    _barriers[ std::exchange ( _writeIndex, ( _writeIndex + 1UZ ) % _descriptorSets.size () ) ].size =
         static_cast<VkDeviceSize> ( size );
 
-    if ( _writeIndex == 0U ) [[unlikely]]
+    if ( _writeIndex == 0UZ ) [[unlikely]]
         _uniformBuffer.Reset ();
 
     ++_written;
@@ -84,7 +84,7 @@ bool UniformPool::Init ( android_vulkan::Renderer &renderer,
     DescriptorSetLayout const &descriptorSetLayout,
     size_t itemSize,
     uint32_t bind,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
     if ( !_uniformBuffer.Init ( renderer, itemSize, name ) ) [[unlikely]]
@@ -121,7 +121,7 @@ bool UniformPool::Init ( android_vulkan::Renderer &renderer,
     AV_SET_VULKAN_OBJECT_NAME ( device, _descriptorPool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "%s", name )
 
     _descriptorSets.resize ( setCount, VK_NULL_HANDLE );
-    VkDescriptorSet* descriptorSets = _descriptorSets.data ();
+    VkDescriptorSet *descriptorSets = _descriptorSets.data ();
     std::vector<VkDescriptorSetLayout> const layouts ( setCount, descriptorSetLayout.GetLayout () );
 
     VkDescriptorSetAllocateInfo const allocateInfo
@@ -162,7 +162,7 @@ bool UniformPool::Init ( android_vulkan::Renderer &renderer,
     constexpr VkDescriptorBufferInfo bufferTemplate
     {
         .buffer = VK_NULL_HANDLE,
-        .offset = 0U,
+        .offset = 0UZ,
         .range = VK_WHOLE_SIZE
     };
 
@@ -192,13 +192,13 @@ bool UniformPool::Init ( android_vulkan::Renderer &renderer,
         .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
         .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
         .buffer = VK_NULL_HANDLE,
-        .offset = 0U,
-        .size = 0U
+        .offset = 0UZ,
+        .size = 0UZ
     };
 
     _barriers.resize ( setCount, bufferBarrierTemplate );
 
-    for ( size_t i = 0U; i < setCount; ++i )
+    for ( size_t i = 0UZ; i < setCount; ++i )
     {
         VkBuffer buffer = _uniformBuffer.GetBuffer ( i );
 
@@ -212,7 +212,7 @@ bool UniformPool::Init ( android_vulkan::Renderer &renderer,
     }
 
     // Now all what is needed to do is to upload data into buffer. Then to invoke vkUpdateDescriptorSets.
-    _baseIndex = 0U;
+    _baseIndex = 0UZ;
     return true;
 }
 

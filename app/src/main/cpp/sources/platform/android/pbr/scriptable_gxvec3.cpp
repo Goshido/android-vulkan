@@ -18,18 +18,18 @@ namespace pbr {
 namespace {
 
 // ~2 Mb of data at 64bit system
-constexpr size_t INITIAL_CAPACITY = 74'898U;
+constexpr size_t INITIAL_CAPACITY = 74'898UZ;
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
-ScriptableGXVec3::Item* ScriptableGXVec3::_free = nullptr;
-ScriptableGXVec3::Item* ScriptableGXVec3::_used = nullptr;
+ScriptableGXVec3::Item *ScriptableGXVec3::_free = nullptr;
+ScriptableGXVec3::Item *ScriptableGXVec3::_used = nullptr;
 
 void ScriptableGXVec3::Init ( lua_State &vm ) noexcept
 {
-    for ( size_t i = 0U; i < INITIAL_CAPACITY; ++i )
+    for ( size_t i = 0UZ; i < INITIAL_CAPACITY; ++i )
         Insert ( new Item {}, _free );
 
     constexpr luaL_Reg const extensions[] =
@@ -140,12 +140,12 @@ void ScriptableGXVec3::Init ( lua_State &vm ) noexcept
 
 void ScriptableGXVec3::Destroy () noexcept
 {
-    constexpr auto free = [] ( Item* &head ) noexcept {
-        Item* item = head;
+    constexpr auto free = [] ( Item *&head ) noexcept {
+        Item *item = head;
 
         while ( item )
         {
-            Item* d = item;
+            Item *d = item;
             item = item->_next;
             delete d;
         }
@@ -157,13 +157,13 @@ void ScriptableGXVec3::Destroy () noexcept
     free ( _used );
 }
 
-GXVec3 &ScriptableGXVec3::Extract ( lua_State* state, int idx ) noexcept
+GXVec3 &ScriptableGXVec3::Extract ( lua_State *state, int idx ) noexcept
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, idx ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, idx ) );
     return item._vec3;
 }
 
-std::optional<GXVec3*> ScriptableGXVec3::ExtractFromLua ( lua_State &vm, int idx ) noexcept
+std::optional<GXVec3 *> ScriptableGXVec3::ExtractFromLua ( lua_State &vm, int idx ) noexcept
 {
     if ( !lua_checkstack ( &vm, 2 ) ) [[unlikely]]
     {
@@ -183,7 +183,7 @@ std::optional<GXVec3*> ScriptableGXVec3::ExtractFromLua ( lua_State &vm, int idx
         return std::nullopt;
     }
 
-    auto &item = *static_cast<ScriptableGXVec3::Item*> ( lua_touserdata ( &vm, -1 ) );
+    auto &item = *static_cast<ScriptableGXVec3::Item *> ( lua_touserdata ( &vm, -1 ) );
     lua_pop ( &vm, 2 );
     return &item._vec3;
 }
@@ -226,7 +226,7 @@ bool ScriptableGXVec3::PrepareLuaConstructor ( lua_State &vm ) noexcept
     return true;
 }
 
-void ScriptableGXVec3::Insert ( Item* item, Item* &list ) noexcept
+void ScriptableGXVec3::Insert ( Item *item, Item *&list ) noexcept
 {
     item->_previous = nullptr;
     item->_next = list;
@@ -237,14 +237,14 @@ void ScriptableGXVec3::Insert ( Item* item, Item* &list ) noexcept
     list = item;
 }
 
-int ScriptableGXVec3::OnClone ( lua_State* state )
+int ScriptableGXVec3::OnClone ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     self._vec3 = ScriptableGXVec3::Extract ( state, 2 );
     return 0;
 }
 
-int ScriptableGXVec3::OnCreate ( lua_State* state )
+int ScriptableGXVec3::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -259,7 +259,7 @@ int ScriptableGXVec3::OnCreate ( lua_State* state )
         return 1;
     }
 
-    Item* item = _free;
+    Item *item = _free;
     _free = _free->_next;
 
     if ( _free )
@@ -270,22 +270,22 @@ int ScriptableGXVec3::OnCreate ( lua_State* state )
     return 1;
 }
 
-int ScriptableGXVec3::OnCrossProduct ( lua_State* state )
+int ScriptableGXVec3::OnCrossProduct ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
-    auto const &b = *static_cast<Item const*> ( lua_touserdata ( state, 3 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
+    auto const &b = *static_cast<Item const *> ( lua_touserdata ( state, 3 ) );
 
     self._vec3.CrossProduct ( a._vec3, b._vec3 );
     return 0;
 }
 
-int ScriptableGXVec3::OnDestroy ( lua_State* state )
+int ScriptableGXVec3::OnDestroy ( lua_State *state )
 {
-    auto* item = static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto *item = static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
-    Item* p = item->_previous;
-    Item* n = item->_next;
+    Item *p = item->_previous;
+    Item *n = item->_next;
 
     if ( p )
         p->_next = n;
@@ -294,14 +294,14 @@ int ScriptableGXVec3::OnDestroy ( lua_State* state )
         n->_previous = p;
 
     // Branchless optimization.
-    Item* cases[ 2U ] = { _used, n };
+    Item *cases[ 2UZ ] = { _used, n };
     _used = cases[ static_cast<size_t> ( item == _used ) ];
 
     Insert ( item, _free );
     return 0;
 }
 
-int ScriptableGXVec3::OnDistance ( lua_State* state )
+int ScriptableGXVec3::OnDistance ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -309,14 +309,14 @@ int ScriptableGXVec3::OnDistance ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( self._vec3.Distance ( other._vec3 ) ) );
 
     return 1;
 }
 
-int ScriptableGXVec3::OnDotProduct ( lua_State* state )
+int ScriptableGXVec3::OnDotProduct ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -324,14 +324,14 @@ int ScriptableGXVec3::OnDotProduct ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( self._vec3.DotProduct ( other._vec3 ) ) );
 
     return 1;
 }
 
-int ScriptableGXVec3::OnGetX ( lua_State* state )
+int ScriptableGXVec3::OnGetX ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -339,12 +339,12 @@ int ScriptableGXVec3::OnGetX ( lua_State* state )
         return 0;
     }
 
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( item._vec3._data[ 0U ] ) );
     return 1;
 }
 
-int ScriptableGXVec3::OnGetY ( lua_State* state )
+int ScriptableGXVec3::OnGetY ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -352,12 +352,12 @@ int ScriptableGXVec3::OnGetY ( lua_State* state )
         return 0;
     }
 
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( item._vec3._data[ 1U ] ) );
     return 1;
 }
 
-int ScriptableGXVec3::OnGetZ ( lua_State* state )
+int ScriptableGXVec3::OnGetZ ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -365,14 +365,14 @@ int ScriptableGXVec3::OnGetZ ( lua_State* state )
         return 0;
     }
 
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( item._vec3._data[ 2U ] ) );
     return 1;
 }
 
-int ScriptableGXVec3::OnInit ( lua_State* state )
+int ScriptableGXVec3::OnInit ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
 
     item._vec3.Init ( static_cast<float> ( lua_tonumber ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) ),
@@ -382,7 +382,7 @@ int ScriptableGXVec3::OnInit ( lua_State* state )
     return 0;
 }
 
-int ScriptableGXVec3::OnLength ( lua_State* state )
+int ScriptableGXVec3::OnLength ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -390,66 +390,66 @@ int ScriptableGXVec3::OnLength ( lua_State* state )
         return 0;
     }
 
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( item._vec3.Length () ) );
     return 1;
 }
 
-int ScriptableGXVec3::OnMultiplyScalar ( lua_State* state )
+int ScriptableGXVec3::OnMultiplyScalar ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
 
     self._vec3.Multiply ( a._vec3, static_cast<float> ( lua_tonumber ( state, 3 ) ) );
     return 0;
 }
 
-int ScriptableGXVec3::OnMultiplyVector ( lua_State* state )
+int ScriptableGXVec3::OnMultiplyVector ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
-    auto const &b = *static_cast<Item const*> ( lua_touserdata ( state, 3 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
+    auto const &b = *static_cast<Item const *> ( lua_touserdata ( state, 3 ) );
 
     self._vec3.Multiply ( a._vec3, b._vec3 );
     return 0;
 }
 
-int ScriptableGXVec3::OnNormalize ( lua_State* state )
+int ScriptableGXVec3::OnNormalize ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     item._vec3.Normalize ();
     return 0;
 }
 
-int ScriptableGXVec3::OnReverse ( lua_State* state )
+int ScriptableGXVec3::OnReverse ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
     item._vec3.Reverse ();
     return 0;
 }
 
-int ScriptableGXVec3::OnSetX ( lua_State* state )
+int ScriptableGXVec3::OnSetX ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    item._vec3._data[ 0U ] = static_cast<float> ( lua_tonumber ( state, 2 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    item._vec3._data[ 0UZ ] = static_cast<float> ( lua_tonumber ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXVec3::OnSetY ( lua_State* state )
+int ScriptableGXVec3::OnSetY ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    item._vec3._data[ 1U ] = static_cast<float> ( lua_tonumber ( state, 2 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    item._vec3._data[ 1UZ ] = static_cast<float> ( lua_tonumber ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXVec3::OnSetZ ( lua_State* state )
+int ScriptableGXVec3::OnSetZ ( lua_State *state )
 {
-    auto &item = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    item._vec3._data[ 2U ] = static_cast<float> ( lua_tonumber ( state, 2 ) );
+    auto &item = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    item._vec3._data[ 2UZ ] = static_cast<float> ( lua_tonumber ( state, 2 ) );
     return 0;
 }
 
-int ScriptableGXVec3::OnSquaredDistance ( lua_State* state )
+int ScriptableGXVec3::OnSquaredDistance ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -457,13 +457,13 @@ int ScriptableGXVec3::OnSquaredDistance ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
-    auto const &other = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
+    auto const &self = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
+    auto const &other = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( self._vec3.SquaredDistance ( other._vec3 ) ) );
     return 1;
 }
 
-int ScriptableGXVec3::OnSquaredLength ( lua_State* state )
+int ScriptableGXVec3::OnSquaredLength ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) )
     {
@@ -471,54 +471,54 @@ int ScriptableGXVec3::OnSquaredLength ( lua_State* state )
         return 0;
     }
 
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( item._vec3.SquaredLength () ) );
     return 1;
 }
 
-int ScriptableGXVec3::OnSubtract ( lua_State* state )
+int ScriptableGXVec3::OnSubtract ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
-    auto const &b = *static_cast<Item const*> ( lua_touserdata ( state, 3 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
+    auto const &b = *static_cast<Item const *> ( lua_touserdata ( state, 3 ) );
 
     self._vec3.Subtract ( a._vec3, b._vec3 );
     return 0;
 }
 
-int ScriptableGXVec3::OnSum ( lua_State* state )
+int ScriptableGXVec3::OnSum ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
-    auto const &b = *static_cast<Item const*> ( lua_touserdata ( state, 3 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
+    auto const &b = *static_cast<Item const *> ( lua_touserdata ( state, 3 ) );
 
     self._vec3.Sum ( a._vec3, b._vec3 );
     return 0;
 }
 
-int ScriptableGXVec3::OnSumScaled ( lua_State* state )
+int ScriptableGXVec3::OnSumScaled ( lua_State *state )
 {
-    auto &self = *static_cast<Item*> ( lua_touserdata ( state, 1 ) );
-    auto const &a = *static_cast<Item const*> ( lua_touserdata ( state, 2 ) );
-    auto const &b = *static_cast<Item const*> ( lua_touserdata ( state, 4 ) );
+    auto &self = *static_cast<Item *> ( lua_touserdata ( state, 1 ) );
+    auto const &a = *static_cast<Item const *> ( lua_touserdata ( state, 2 ) );
+    auto const &b = *static_cast<Item const *> ( lua_touserdata ( state, 4 ) );
 
     self._vec3.Sum ( a._vec3, static_cast<float> ( lua_tonumber ( state, 3 ) ), b._vec3 );
     return 0;
 }
 
-int ScriptableGXVec3::OnToString ( lua_State* state )
+int ScriptableGXVec3::OnToString ( lua_State *state )
 {
-    auto const &item = *static_cast<Item const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<Item const *> ( lua_touserdata ( state, 1 ) );
     GXVec3 const &v = item._vec3;
 
-    char result[ 128U ];
+    char result[ 128UZ ];
 
     int const len = std::snprintf ( result,
         std::size ( result ),
         "%14g %14g %14g",
-        v._data[ 0U ],
-        v._data[ 1U ],
-        v._data[ 2U ]
+        v._data[ 0UZ ],
+        v._data[ 1UZ ],
+        v._data[ 2UZ ]
     );
 
     lua_pushlstring ( state, result, static_cast<size_t> ( len ) );

@@ -115,14 +115,14 @@ void Camera::Update ( float deltaTime ) noexcept
         return scale * ( value + threshold );
     };
 
-    angular._data[ 0U ] = deadZoneHandler ( angular._data[ 0U ] );
-    angular._data[ 1U ] = deadZoneHandler ( angular._data[ 1U ] );
-    move._data[ 0U ] = deadZoneHandler ( move._data[ 0U ] );
-    move._data[ 1U ] = deadZoneHandler ( move._data[ 1U ] );
+    angular._data[ 0UZ ] = deadZoneHandler ( angular._data[ 0UZ ] );
+    angular._data[ 1UZ ] = deadZoneHandler ( angular._data[ 1UZ ] );
+    move._data[ 0UZ ] = deadZoneHandler ( move._data[ 0UZ ] );
+    move._data[ 1UZ ] = deadZoneHandler ( move._data[ 1UZ ] );
 
     float const deltaAngular = ANGULAR_SPEED * deltaTime;
 
-    _yaw += deltaAngular * angular._data[ 0U ];
+    _yaw += deltaAngular * angular._data[ 0UZ ];
 
     while ( _yaw < -GX_MATH_PI )
         _yaw += GX_MATH_DOUBLE_PI;
@@ -130,7 +130,7 @@ void Camera::Update ( float deltaTime ) noexcept
     while ( _yaw > GX_MATH_PI )
         _yaw -= GX_MATH_DOUBLE_PI;
 
-    _pitch = GXClampf ( _pitch + deltaAngular * angular._data[ 1U ], -GX_MATH_HALF_PI, GX_MATH_HALF_PI );
+    _pitch = GXClampf ( _pitch + deltaAngular * angular._data[ 1UZ ], -GX_MATH_HALF_PI, GX_MATH_HALF_PI );
 
     GXMat4 rot {};
     rot.RotationXY ( _pitch, _yaw );
@@ -157,53 +157,53 @@ void Camera::Update ( float deltaTime ) noexcept
     GXVec3 location {};
     _local.GetW ( location );
 
-    location.Sum ( location, deltaLinear * move._data[ 0U ], forward );
-    location.Sum ( location, deltaLinear * move._data[ 1U ], right );
-    location.Sum ( location, deltaLinear * move._data[ 2U ], up );
+    location.Sum ( location, deltaLinear * move._data[ 0UZ ], forward );
+    location.Sum ( location, deltaLinear * move._data[ 1UZ ], right );
+    location.Sum ( location, deltaLinear * move._data[ 2UZ ], up );
     _local.SetW ( location );
 }
 
-void Camera::OnADown ( void* context ) noexcept
+void Camera::OnADown ( void *context ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._moveSpeed._data[ 2U ] -= 1.0F;
 }
 
-void Camera::OnAUp ( void* context ) noexcept
+void Camera::OnAUp ( void *context ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._moveSpeed._data[ 2U ] += 1.0F;
 }
 
-void Camera::OnXDown ( void* context ) noexcept
+void Camera::OnXDown ( void *context ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._moveSpeed._data[ 2U ] += 1.0F;
 }
 
-void Camera::OnXUp ( void* context ) noexcept
+void Camera::OnXUp ( void *context ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._moveSpeed._data[ 2U ] -= 1.0F;
 }
 
-void Camera::OnLeftStick ( void* context, float horizontal, float vertical ) noexcept
+void Camera::OnLeftStick ( void *context, float horizontal, float vertical ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._moveSpeed._data[ 0U ] = vertical;
     camera._moveSpeed._data[ 1U ] = horizontal;
 }
 
-void Camera::OnRightStick ( void* context, float horizontal, float vertical ) noexcept
+void Camera::OnRightStick ( void *context, float horizontal, float vertical ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._angularSpeed._data[ 0U ] = horizontal;
     camera._angularSpeed._data[ 1U ] = -vertical;
 }
 
-void Camera::OnRightTrigger ( void* context, float push ) noexcept
+void Camera::OnRightTrigger ( void *context, float push ) noexcept
 {
-    auto &camera = *static_cast<Camera*> ( context );
+    auto &camera = *static_cast<Camera *> ( context );
     camera._moveBoost = push;
 }
 

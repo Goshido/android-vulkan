@@ -37,7 +37,7 @@ void PointLightPass::ExecuteLightupPhase ( VkCommandBuffer commandBuffer,
     uint32_t const volumeVertices = unitCube.GetVertexCount ();
     size_t const limit = _interacts.size ();
 
-    for ( size_t i = 0U; i < limit; ++i )
+    for ( size_t i = 0UZ; i < limit; ++i )
         _lightup.Lightup ( commandBuffer, _volumeDataPool.Acquire (), volumeVertices );
 
     _lightup.Commit ();
@@ -104,7 +104,7 @@ PointLightPass::PointLightInfo PointLightPass::GetPointLightInfo ( size_t lightI
     AV_ASSERT ( lightIndex < _interacts.size () )
 
     // NOLINTNEXTLINE - downcast.
-    auto* pointLight = static_cast<PointLight*> ( _interacts[ lightIndex ].first.get () );
+    auto *pointLight = static_cast<PointLight *> ( _interacts[ lightIndex ].first.get () );
 
     return std::make_pair ( pointLight, _shadowmaps[ lightIndex ].first.get () );
 }
@@ -417,7 +417,7 @@ bool PointLightPass::UpdateShadowmapGPUData ( VkDevice device,
     auto append = [ & ] ( PointLight::Matrices const &matrices, size_t instance, GXMat4 const &local ) {
         PointLightShadowmapGeneratorProgram::ObjectData &objectData = instanceData._instanceData[ instance ];
 
-        for ( size_t i = 0U; i < PBR_POINT_LIGHT_SHADOW_CASTER_PROJECTION_COUNT; ++i )
+        for ( size_t i = 0UZ; i < PBR_POINT_LIGHT_SHADOW_CASTER_PROJECTION_COUNT; ++i )
         {
             objectData._transform[ i ].Multiply ( local, matrices[ i ] );
         }
@@ -493,7 +493,7 @@ bool PointLightPass::UpdateShadowmapGPUData ( VkDevice device,
                     static_cast<size_t> ( PBR_POINT_LIGHT_MAX_SHADOW_CASTER_INSTANCE_COUNT )
                 );
 
-                for ( size_t i = 0U; i < batches; ++i )
+                for ( size_t i = 0UZ; i < batches; ++i )
                 {
                     append ( matrices, i, locals[ instance ] );
                     ++instance;
@@ -518,7 +518,7 @@ void PointLightPass::UpdateLightGPUData ( GXMat4 const &viewProjection ) noexcep
     GXMat4 local {};
     GXVec3 alpha {};
 
-    for ( size_t i = 0U; i < lightCount; ++i )
+    for ( size_t i = 0UZ; i < lightCount; ++i )
     {
         auto const &[light, casters] = _interacts[ i ];
 

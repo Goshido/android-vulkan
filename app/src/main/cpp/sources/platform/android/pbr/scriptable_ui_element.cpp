@@ -62,9 +62,9 @@ void ScriptableUIElement::Destroy () noexcept
     _uiElements.clear ();
 }
 
-int ScriptableUIElement::OnGarbageCollected ( lua_State* state )
+int ScriptableUIElement::OnGarbageCollected ( lua_State *state )
 {
-    auto const* element = static_cast<ScriptableUIElement const*> ( lua_touserdata ( state, 1 ) );
+    auto const *element = static_cast<ScriptableUIElement const *> ( lua_touserdata ( state, 1 ) );
 
     if ( auto const findResult = _uiElements.find ( element ); findResult != _uiElements.cend () )
     {
@@ -77,14 +77,14 @@ int ScriptableUIElement::OnGarbageCollected ( lua_State* state )
     return 0;
 }
 
-int ScriptableUIElement::OnHide ( lua_State* state )
+int ScriptableUIElement::OnHide ( lua_State *state )
 {
-    auto &item = *static_cast<ScriptableUIElement*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<ScriptableUIElement *> ( lua_touserdata ( state, 1 ) );
     item.GetElement ().Hide ();
     return 0;
 }
 
-int ScriptableUIElement::OnIsVisible ( lua_State* state )
+int ScriptableUIElement::OnIsVisible ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) )
     {
@@ -92,14 +92,14 @@ int ScriptableUIElement::OnIsVisible ( lua_State* state )
         return 0;
     }
 
-    auto const &item = *static_cast<ScriptableUIElement const*> ( lua_touserdata ( state, 1 ) );
+    auto const &item = *static_cast<ScriptableUIElement const *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, item.GetElement ().IsVisible () );
     return 1;
 }
 
-int ScriptableUIElement::OnShow ( lua_State* state )
+int ScriptableUIElement::OnShow ( lua_State *state )
 {
-    auto &item = *static_cast<ScriptableUIElement*> ( lua_touserdata ( state, 1 ) );
+    auto &item = *static_cast<ScriptableUIElement *> ( lua_touserdata ( state, 1 ) );
     item.GetElement ().Show ();
     return 0;
 }

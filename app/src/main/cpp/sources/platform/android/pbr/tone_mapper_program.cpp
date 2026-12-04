@@ -7,19 +7,19 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/android/full_screen_triangle.vs.spv";
-constexpr char const* CUSTOM_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/tone_mapper_custom_brightness.ps.spv";
-constexpr char const* DEFAULT_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/tone_mapper_default_brightness.ps.spv";
+constexpr char const *VERTEX_SHADER = "shaders/android/full_screen_triangle.vs.spv";
+constexpr char const *CUSTOM_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/tone_mapper_custom_brightness.ps.spv";
+constexpr char const *DEFAULT_BRIGHTNESS_FRAGMENT_SHADER = "shaders/android/tone_mapper_default_brightness.ps.spv";
 
 constexpr uint32_t COLOR_RENDER_TARGET_COUNT = 1U;
-constexpr size_t STAGE_COUNT = 2U;
+constexpr size_t STAGE_COUNT = 2UZ;
 
 } // end of anonymous namespace
 
 //----------------------------------------------------------------------------------------------------------------------
 
 ToneMapperProgram::ToneMapperProgram () noexcept:
-    GraphicsProgram ( 0U )
+    GraphicsProgram ( 0UZ )
 {
     // NOTHING
 }
@@ -92,7 +92,7 @@ bool ToneMapperProgram::Init ( android_vulkan::Renderer const &renderer,
     return true;
 }
 
-void ToneMapperProgram::SetDescriptorSets ( VkCommandBuffer commandBuffer, VkDescriptorSet const* sets ) const noexcept
+void ToneMapperProgram::SetDescriptorSets ( VkCommandBuffer commandBuffer, VkDescriptorSet const *sets ) const noexcept
 {
     vkCmdBindDescriptorSets ( commandBuffer,
         VK_PIPELINE_BIND_POINT_GRAPHICS,
@@ -105,9 +105,9 @@ void ToneMapperProgram::SetDescriptorSets ( VkCommandBuffer commandBuffer, VkDes
     );
 }
 
-VkPipelineColorBlendStateCreateInfo const* ToneMapperProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *ToneMapperProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     *attachments =
@@ -142,7 +142,7 @@ VkPipelineColorBlendStateCreateInfo const* ToneMapperProgram::InitColorBlendInfo
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* ToneMapperProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *ToneMapperProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -186,14 +186,14 @@ VkPipelineDepthStencilStateCreateInfo const* ToneMapperProgram::InitDepthStencil
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* ToneMapperProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *ToneMapperProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* ToneMapperProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *ToneMapperProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -209,7 +209,7 @@ VkPipelineInputAssemblyStateCreateInfo const* ToneMapperProgram::InitInputAssemb
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* ToneMapperProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *ToneMapperProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -229,7 +229,7 @@ VkPipelineMultisampleStateCreateInfo const* ToneMapperProgram::InitMultisampleIn
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* ToneMapperProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *ToneMapperProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -253,10 +253,10 @@ VkPipelineRasterizationStateCreateInfo const* ToneMapperProgram::InitRasterizati
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* ToneMapperProgram::InitViewportInfo ( VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+VkPipelineViewportStateCreateInfo const *ToneMapperProgram::InitViewportInfo ( VkPipelineViewportStateCreateInfo &info,
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -329,10 +329,10 @@ VkPipelineLayout ToneMapperProgram::InitLayout ( VkDevice device ) noexcept
     return _pipelineLayout;
 }
 
-VkPipelineShaderStageCreateInfo const* ToneMapperProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
+VkPipelineShaderStageCreateInfo const *ToneMapperProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
     SpecializationData specializationData,
-    VkSpecializationInfo* specializationInfo,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo *specializationInfo,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
     bool result = renderer.CreateShader ( _vertexShader,
@@ -345,9 +345,9 @@ VkPipelineShaderStageCreateInfo const* ToneMapperProgram::InitShaderInfo ( andro
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _vertexShader, VK_OBJECT_TYPE_SHADER_MODULE, VERTEX_SHADER )
 
-    constexpr char const* const cases[] = { CUSTOM_BRIGHTNESS_FRAGMENT_SHADER, DEFAULT_BRIGHTNESS_FRAGMENT_SHADER };
-    auto const &info = *static_cast<BrightnessInfo const*> ( specializationData );
-    char const* const fs = cases[ static_cast<size_t> ( info._isDefaultBrightness ) ];
+    constexpr char const *const cases[] = { CUSTOM_BRIGHTNESS_FRAGMENT_SHADER, DEFAULT_BRIGHTNESS_FRAGMENT_SHADER };
+    auto const &info = *static_cast<BrightnessInfo const *> ( specializationData );
+    char const *const fs = cases[ static_cast<size_t> ( info._isDefaultBrightness ) ];
 
     result = renderer.CreateShader ( _fragmentShader,
         fs,
@@ -359,7 +359,7 @@ VkPipelineShaderStageCreateInfo const* ToneMapperProgram::InitShaderInfo ( andro
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _fragmentShader, VK_OBJECT_TYPE_SHADER_MODULE, "%s", fs )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -385,7 +385,7 @@ VkPipelineShaderStageCreateInfo const* ToneMapperProgram::InitShaderInfo ( andro
         .pData = specializationData
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -399,10 +399,10 @@ VkPipelineShaderStageCreateInfo const* ToneMapperProgram::InitShaderInfo ( andro
     return sourceInfo;
 }
 
-VkPipelineVertexInputStateCreateInfo const* ToneMapperProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *ToneMapperProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* /*attributes*/,
-    VkVertexInputBindingDescription* /*binds*/
+    VkVertexInputAttributeDescription */*attributes*/,
+    VkVertexInputBindingDescription */*binds*/
 ) const noexcept
 {
     info =

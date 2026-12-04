@@ -45,7 +45,7 @@ bool ScriptableRaycastResult::Init ( lua_State &vm ) noexcept
 
     int const vec3ConstructorIdx = lua_gettop ( &vm );
 
-    auto const connect = [ & ] ( GXVec3* &target, std::string_view const &field ) noexcept -> bool {
+    auto const connect = [ & ] ( GXVec3 *&target, std::string_view const &field ) noexcept -> bool {
         lua_pushlstring ( &vm, field.data (), field.size () );
         lua_pushvalue ( &vm, vec3ConstructorIdx );
 

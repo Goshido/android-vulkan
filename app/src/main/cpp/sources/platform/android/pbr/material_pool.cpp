@@ -10,8 +10,8 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t MAX_MATERIALS_PER_FRAME = 16384U;
-constexpr size_t BIND_PER_SET = 5U;
+constexpr size_t MAX_MATERIALS_PER_FRAME = 16384UZ;
+constexpr size_t BIND_PER_SET = 5UZ;
 constexpr size_t MATERIALS = FIF_COUNT * MAX_MATERIALS_PER_FRAME;
 
 } // end of anonymous namespace
@@ -21,7 +21,7 @@ constexpr size_t MATERIALS = FIF_COUNT * MAX_MATERIALS_PER_FRAME;
 VkDescriptorSet MaterialPool::Acquire () noexcept
 {
     VkDescriptorSet set = _descriptorSets[ _itemReadIndex ];
-    _itemReadIndex = ( _itemReadIndex + 1U ) % MATERIALS;
+    _itemReadIndex = ( _itemReadIndex + 1UZ ) % MATERIALS;
     return set;
 }
 
@@ -29,7 +29,7 @@ void MaterialPool::Commit () noexcept
 {
     _itemBaseIndex = _itemWriteIndex;
     _itemReadIndex = _itemWriteIndex;
-    _itemWritten = 0U;
+    _itemWritten = 0UZ;
 }
 
 bool MaterialPool::Init ( VkDevice device, DefaultTextureManager const &defaultTextureManager ) noexcept
@@ -72,7 +72,7 @@ bool MaterialPool::Init ( VkDevice device, DefaultTextureManager const &defaultT
     AV_SET_VULKAN_OBJECT_NAME ( device, _descriptorPool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "Material pool" )
 
     _descriptorSets.resize ( MATERIALS );
-    VkDescriptorSet* descriptorSets = _descriptorSets.data ();
+    VkDescriptorSet *descriptorSets = _descriptorSets.data ();
 
     std::vector<VkDescriptorSetLayout> const layouts ( MATERIALS,
         GeometryPassTextureDescriptorSetLayout ().GetLayout ()
@@ -113,7 +113,7 @@ bool MaterialPool::Init ( VkDevice device, DefaultTextureManager const &defaultT
     };
 
     _imageInfo.resize ( totalImages, image );
-    VkDescriptorImageInfo* imageInfo = _imageInfo.data ();
+    VkDescriptorImageInfo *imageInfo = _imageInfo.data ();
 
     constexpr VkWriteDescriptorSet writeSet
     {
@@ -130,7 +130,7 @@ bool MaterialPool::Init ( VkDevice device, DefaultTextureManager const &defaultT
     };
 
     _writeSets.resize ( totalImages, writeSet );
-    VkWriteDescriptorSet* writeSets = _writeSets.data ();
+    VkWriteDescriptorSet *writeSets = _writeSets.data ();
     size_t idx = 0U;
 
     for ( size_t i = 0U; i < MATERIALS; ++i )
@@ -166,10 +166,10 @@ bool MaterialPool::Init ( VkDevice device, DefaultTextureManager const &defaultT
     // Now all what is needed to do is to init "_imageInfo::imageView".
     // Then to invoke vkUpdateDescriptorSets.
 
-    _itemBaseIndex = 0U;
-    _itemReadIndex = 0U;
-    _itemWriteIndex = 0U;
-    _itemWritten = 0U;
+    _itemBaseIndex = 0UZ;
+    _itemReadIndex = 0UZ;
+    _itemWriteIndex = 0UZ;
+    _itemWritten = 0UZ;
 
     return true;
 }
@@ -195,11 +195,11 @@ void MaterialPool::Destroy ( VkDevice device ) noexcept
 void MaterialPool::IssueSync ( VkDevice device ) const noexcept
 {
     size_t const idx = _itemBaseIndex + _itemWritten;
-    size_t const cases[] = { 0U, idx - MATERIALS };
+    size_t const cases[] = { 0UZ, idx - MATERIALS };
     size_t const more = cases[ static_cast<size_t> ( idx > MATERIALS ) ];
     size_t const available = _itemWritten - more;
 
-    VkWriteDescriptorSet const* writeSets = _writeSets.data ();
+    VkWriteDescriptorSet const *writeSets = _writeSets.data ();
 
     vkUpdateDescriptorSets ( device,
         static_cast<uint32_t> ( BIND_PER_SET * available ),
@@ -208,7 +208,7 @@ void MaterialPool::IssueSync ( VkDevice device ) const noexcept
         nullptr
     );
 
-    if ( more > 0U ) [[unlikely]]
+    if ( more > 0UZ ) [[unlikely]]
     {
         vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( BIND_PER_SET * more ), writeSets, 0U, nullptr );
     }
@@ -216,7 +216,7 @@ void MaterialPool::IssueSync ( VkDevice device ) const noexcept
 
 void MaterialPool::Push ( GeometryPassMaterial &material ) noexcept
 {
-    VkDescriptorImageInfo* images = _imageInfo.data ();
+    VkDescriptorImageInfo *images = _imageInfo.data ();
 
     Texture2DRef const &diffuse = material.GetAlbedo ();
     Texture2DRef const &emission = material.GetEmission ();

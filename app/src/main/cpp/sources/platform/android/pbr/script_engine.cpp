@@ -49,7 +49,7 @@ constexpr char const SCRIPT[] = "pbr/engine/scene.lua";
 
 //----------------------------------------------------------------------------------------------------------------------
 
-ScriptEngine* ScriptEngine::_instance = nullptr;
+ScriptEngine *ScriptEngine::_instance = nullptr;
 
 lua_State &ScriptEngine::GetVirtualMachine () noexcept
 {
@@ -129,11 +129,11 @@ bool ScriptEngine::InitInterfaceFunctions ( android_vulkan::Renderer &renderer,
     android_vulkan::SoundMixer &soundMixer
 ) noexcept
 {
-    lua_State* vm = _vm.get ();
+    lua_State *vm = _vm.get ();
 
     if ( int code = lua_pcall ( vm, 0, 0, 0 ); code != LUA_OK )
     {
-        constexpr char const* cases[] =
+        constexpr char const *cases[] =
         {
             "LUA_OK",
             "LUA_YIELD",
@@ -198,7 +198,7 @@ void ScriptEngine::InitLibraries () const noexcept
         }
     };
 
-    lua_State* vm = _vm.get ();
+    lua_State *vm = _vm.get ();
 
     for ( auto const &lib : libs )
         luaL_requiref ( vm, lib.name, lib.func, 1 );
@@ -210,7 +210,7 @@ void ScriptEngine::InitLibraries () const noexcept
 
 void ScriptEngine::InitLogFacility () const noexcept
 {
-    lua_State* vm = _vm.get ();
+    lua_State *vm = _vm.get ();
     lua_atpanic ( vm, &ScriptEngine::OnPanic );
     lua_setwarnf ( vm, &ScriptEngine::OnWarning, vm );
 }
@@ -220,7 +220,7 @@ bool ScriptEngine::InitCustomLoader () const noexcept
     // The idea is taken from here
     // https://gamedev.net/forums/topic/661707-solved-lua-34require34-other-files-when-loaded-from-memory/5185707/
 
-    lua_State* vm = _vm.get ();
+    lua_State *vm = _vm.get ();
 
     if ( int const type = lua_getglobal ( vm, "package" ); type != LUA_TTABLE )
     {
@@ -254,23 +254,23 @@ bool ScriptEngine::InitCustomLoader () const noexcept
 
 void ScriptEngine::BanFunctions () const noexcept
 {
-    lua_State* vm = _vm.get ();
+    lua_State *vm = _vm.get ();
 
-    constexpr char const* baseLibrary[] =
+    constexpr char const *baseLibrary[] =
     {
         "dofile",
         "print",
         "xpcall"
     };
 
-    for ( auto const* f : baseLibrary )
+    for ( auto const *f : baseLibrary )
     {
         lua_pushnil ( vm );
         lua_setglobal ( vm, f );
     }
 }
 
-void ScriptEngine::Free ( lua_State* state ) noexcept
+void ScriptEngine::Free ( lua_State *state ) noexcept
 {
     lua_close ( state );
 
@@ -295,7 +295,7 @@ void ScriptEngine::Free ( lua_State* state ) noexcept
     UILayer::Destroy ();
 }
 
-bool ScriptEngine::LoadScript ( lua_State* vm,
+bool ScriptEngine::LoadScript ( lua_State *vm,
     std::string_view const &physicalPath,
     std::string_view const &logicalPath
 ) noexcept
@@ -308,7 +308,7 @@ bool ScriptEngine::LoadScript ( lua_State* vm,
     std::vector<uint8_t> const &data = file.GetContent ();
 
     int const result = luaL_loadbufferx ( vm,
-        reinterpret_cast<char const*> ( data.data () ),
+        reinterpret_cast<char const *> ( data.data () ),
         data.size (),
         logicalPath.data (),
         nullptr
@@ -327,7 +327,7 @@ R"__(pbr::ScriptEngine::LoadScript - Can't upload script chunk.
     return false;
 }
 
-void* ScriptEngine::OnAlloc ( void* /*ud*/, void* ptr, size_t /*osize*/, size_t nsize )
+void *ScriptEngine::OnAlloc ( void */*ud*/, void *ptr, size_t /*osize*/, size_t nsize )
 {
     if ( !nsize )
     {
@@ -338,7 +338,7 @@ void* ScriptEngine::OnAlloc ( void* /*ud*/, void* ptr, size_t /*osize*/, size_t 
     return std::realloc ( ptr, nsize );
 }
 
-int ScriptEngine::OnErrorHandler ( lua_State* state )
+int ScriptEngine::OnErrorHandler ( lua_State *state )
 {
     // The error string from Lua VM is the first parameter in the stack.
 
@@ -350,9 +350,9 @@ int ScriptEngine::OnErrorHandler ( lua_State* state )
     return 0;
 }
 
-int ScriptEngine::OnPanic ( lua_State* state )
+int ScriptEngine::OnPanic ( lua_State *state )
 {
-    char const* message = lua_tostring ( state, -1 );
+    char const *message = lua_tostring ( state, -1 );
 
     if ( !message )
         message = "Error object is not a string";
@@ -369,7 +369,7 @@ R"__(pbr::ScriptEngine::OnPanic - Lua VM:
     return 0;
 }
 
-int ScriptEngine::OnRequire ( lua_State* state )
+int ScriptEngine::OnRequire ( lua_State *state )
 {
     if ( int const argc = lua_gettop ( state ); argc != 1 )
     {
@@ -401,7 +401,7 @@ int ScriptEngine::OnRequire ( lua_State* state )
 
     constexpr char separator = '>';
 
-    constexpr auto loader = [] ( lua_State* state ) -> int {
+    constexpr auto loader = [] ( lua_State *state ) -> int {
         if ( int const argc = lua_gettop ( state ); argc != 2 )
         {
             android_vulkan::LogError (
@@ -416,7 +416,7 @@ int ScriptEngine::OnRequire ( lua_State* state )
         std::string enc ( lua_tostring ( state, 2 ) );
         auto const sep = enc.find ( separator );
         enc[ sep ] = '\0';
-        auto const factor = sep + 1U;
+        auto const factor = sep + 1UZ;
         std::string_view const logicalPath = std::string_view ( enc.data () + factor, enc.size () - factor );
 
         if ( LoadScript ( state, std::string_view ( enc.data (), factor ), logicalPath ) )
@@ -438,7 +438,7 @@ int ScriptEngine::OnRequire ( lua_State* state )
     return 2;
 }
 
-void ScriptEngine::OnWarning ( void* /*ud*/, char const* message, int /*tocont*/ )
+void ScriptEngine::OnWarning ( void */*ud*/, char const *message, int /*tocont*/ )
 {
     // Note the implementation does not follow Lua conventions about control messages in logs for simplicity sake.
     // See https://www.lua.org/manual/5.4/manual.html#pdf-warn

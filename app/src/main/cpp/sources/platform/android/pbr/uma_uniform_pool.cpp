@@ -9,7 +9,7 @@ namespace pbr {
 VkDescriptorSet UMAUniformPool::Acquire () noexcept
 {
     VkDescriptorSet set = _sets[ _readIndex ];
-    _readIndex = ( _readIndex + 1U ) % _sets.size ();
+    _readIndex = ( _readIndex + 1UZ ) % _sets.size ();
     return set;
 }
 
@@ -17,7 +17,7 @@ bool UMAUniformPool::IssueSync ( VkDevice device ) noexcept
 {
     bool const result = !_written ||
         android_vulkan::Renderer::CheckVkResult (
-            vkFlushMappedMemoryRanges ( device, static_cast<uint32_t> ( _rangeIndex + 1U ), _ranges ),
+            vkFlushMappedMemoryRanges ( device, static_cast<uint32_t> ( _rangeIndex + 1UZ ), _ranges ),
             "UMAUniformPool::IssueSync",
             "Can't flush memory ranges"
         );
@@ -27,25 +27,25 @@ bool UMAUniformPool::IssueSync ( VkDevice device ) noexcept
 
     auto &[mainRange, overflowRange] = _ranges;
     VkDeviceSize const cases[] = { overflowRange.offset, mainRange.offset + mainRange.size };
-    mainRange.offset = cases[ static_cast<size_t> ( _writeIndex > 0U ) ];
-    mainRange.size = 0U;
-    overflowRange.size = 0U;
-    _rangeIndex = 0U;
+    mainRange.offset = cases[ static_cast<size_t> ( _writeIndex > 0UZ ) ];
+    mainRange.size = 0UZ;
+    overflowRange.size = 0UZ;
+    _rangeIndex = 0UZ;
     _written = false;
     return true;
 }
 
-void UMAUniformPool::Push ( void const* item ) noexcept
+void UMAUniformPool::Push ( void const *item ) noexcept
 {
     _written = true;
     size_t const itemCount = _sets.size ();
 
-    std::memcpy ( _data + _stepSize * ( std::exchange ( _writeIndex, ( _writeIndex + 1U ) % itemCount ) % itemCount ),
+    std::memcpy ( _data + _stepSize * ( std::exchange ( _writeIndex, ( _writeIndex + 1UZ ) % itemCount ) % itemCount ),
         item,
         _itemSize
     );
 
-    _rangeIndex += static_cast<size_t> ( _writeIndex == 0U );
+    _rangeIndex += static_cast<size_t> ( _writeIndex == 0UZ );
     _ranges[ _rangeIndex ].size += static_cast<VkDeviceSize> ( _stepSize );
 }
 
@@ -54,7 +54,7 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
     eUniformSize size,
     size_t itemSize,
     uint32_t bind,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
     AV_ASSERT ( itemSize > 0U )
@@ -62,7 +62,7 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
 
     _itemSize = itemSize;
 
-    constexpr size_t kilobytesToBytesShift = 10U;
+    constexpr size_t kilobytesToBytesShift = 10UZ;
     _size = static_cast<size_t> ( size ) << kilobytesToBytesShift;
 
     VkBufferCreateInfo const bufferCreateInfo
@@ -104,13 +104,13 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
         .sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,
         .pNext = nullptr,
         .memory = VK_NULL_HANDLE,
-        .offset = 0U,
-        .size = 0U
+        .offset = 0UZ,
+        .size = 0UZ
     };
 
     VkDeviceMemory &memory = overflowRange.memory;
     VkDeviceSize &offset = overflowRange.offset;
-    void* ptr;
+    void *ptr;
 
     result = renderer.TryAllocateMemory ( memory,
             offset,
@@ -130,22 +130,22 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
         return false;
 
     mainRange = overflowRange;
-    _data = static_cast<uint8_t*> ( ptr );
+    _data = static_cast<uint8_t *> ( ptr );
     size_t nonCoherentAtomSize = renderer.GetNonCoherentAtomSize ();
     size_t const minUniformBufferOffsetAlignment = renderer.GetMinUniformBufferOffsetAlignment ();
     size_t alignment;
 
-    if ( nonCoherentAtomSize != 0U && minUniformBufferOffsetAlignment != 0U ) [[likely]]
+    if ( nonCoherentAtomSize != 0UZ && minUniformBufferOffsetAlignment != 0UZ ) [[likely]]
     {
         alignment = std::lcm ( nonCoherentAtomSize, minUniformBufferOffsetAlignment );
     }
     else
     {
         size_t const cases[] = { std::max ( nonCoherentAtomSize, minUniformBufferOffsetAlignment ), itemSize };
-        alignment = cases[ static_cast<size_t> ( cases[ 0U ] == 0U ) ];
+        alignment = cases[ static_cast<size_t> ( cases[ 0UZ ] == 0UZ ) ];
     }
 
-    size_t const alpha = itemSize - 1U;
+    size_t const alpha = itemSize - 1UZ;
     _stepSize = alpha + alignment - ( alpha % alignment );
     size_t const items = _size / _stepSize;
 
@@ -177,7 +177,7 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
     AV_SET_VULKAN_OBJECT_NAME ( device, _pool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "%s", name )
 
     _sets.resize ( items );
-    VkDescriptorSet* sets = _sets.data ();
+    VkDescriptorSet *sets = _sets.data ();
     std::vector<VkDescriptorSetLayout> const layouts ( items, descriptorSetLayout.GetLayout () );
 
     VkDescriptorSetAllocateInfo const allocateInfo
@@ -216,12 +216,12 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
     std::vector<VkDescriptorBufferInfo> bufferInfo ( items,
         {
             .buffer = _buffer,
-            .offset = 0U,
+            .offset = 0UZ,
             .range = static_cast<VkDeviceSize> ( _stepSize )
         }
     );
 
-    VkDescriptorBufferInfo* bi = bufferInfo.data ();
+    VkDescriptorBufferInfo *bi = bufferInfo.data ();
 
     std::vector<VkWriteDescriptorSet> writeSets ( items,
         {
@@ -238,10 +238,10 @@ bool UMAUniformPool::Init ( android_vulkan::Renderer &renderer,
         }
     );
 
-    VkWriteDescriptorSet* writes = writeSets.data ();
+    VkWriteDescriptorSet *writes = writeSets.data ();
     auto const inc = static_cast<VkDeviceSize> ( _stepSize );
 
-    for ( VkDeviceSize i = 0U; i < bufferCreateInfo.size; i += inc )
+    for ( VkDeviceSize i = 0UZ; i < bufferCreateInfo.size; i += inc )
     {
         bi->offset = i;
 
@@ -285,7 +285,7 @@ void UMAUniformPool::Destroy ( android_vulkan::Renderer &renderer ) noexcept
 
     renderer.FreeMemory ( overflowRange.memory, overflowRange.offset );
     overflowRange.memory = VK_NULL_HANDLE;
-    overflowRange.offset = 0U;
+    overflowRange.offset = 0UZ;
     mainRange = overflowRange;
 }
 

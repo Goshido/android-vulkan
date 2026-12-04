@@ -158,7 +158,7 @@ bool ToneMapperPass::SetTarget ( android_vulkan::Renderer const &renderer,
     VkDescriptorBufferInfo const exposureInfo
     {
         .buffer = exposure,
-        .offset = 0U,
+        .offset = 0UZ,
         .range = static_cast<VkDeviceSize> ( sizeof ( float ) )
     };
 
@@ -219,9 +219,9 @@ void ToneMapperPass::UploadGPUData ( android_vulkan::Renderer const &renderer, V
 
     ToneMapperProgram::Transform const transform
     {
-        ._transformRow0 = *reinterpret_cast<GXVec2 const*> ( orientation._data[ 0U ] ),
+        ._transformRow0 = *reinterpret_cast<GXVec2 const *> ( orientation._data[ 0UZ ] ),
         ._padding0 {},
-        ._transformRow1 = *reinterpret_cast<GXVec2 const*> ( orientation._data[ 1U ] )
+        ._transformRow1 = *reinterpret_cast<GXVec2 const *> ( orientation._data[ 1UZ ] )
     };
 
     _transformUniformPool.Push ( commandBuffer, &transform, sizeof ( transform ) );

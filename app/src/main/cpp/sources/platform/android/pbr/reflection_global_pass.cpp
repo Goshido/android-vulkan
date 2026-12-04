@@ -7,8 +7,8 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t FRAMES = 5U;
-constexpr size_t REFLECTION_PER_FRAME = 16384U;
+constexpr size_t FRAMES = 5UZ;
+constexpr size_t REFLECTION_PER_FRAME = 16384UZ;
 constexpr size_t REFLECTIONS = FRAMES * REFLECTION_PER_FRAME;
 
 } // end of anonymous namespace
@@ -30,11 +30,11 @@ void ReflectionGlobalPass::Execute ( VkDevice device, VkCommandBuffer commandBuf
     UpdateGPUData ( device, count );
 
     _program.Bind ( commandBuffer );
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         _program.SetDescriptorSet ( commandBuffer, _descriptorSets[ _itemReadIndex ] );
         vkCmdDraw ( commandBuffer, 3U, 1U, 0U, 0U );
-        _itemReadIndex = ( _itemReadIndex + 1U ) % REFLECTIONS;
+        _itemReadIndex = ( _itemReadIndex + 1UZ ) % REFLECTIONS;
     }
 
     _itemBaseIndex = _itemWriteIndex;
@@ -110,7 +110,7 @@ bool ReflectionGlobalPass::AllocateDescriptorSets ( VkDevice device ) noexcept
     AV_SET_VULKAN_OBJECT_NAME ( device, _descriptorPool, VK_OBJECT_TYPE_DESCRIPTOR_POOL, "Reflection global" )
 
     _descriptorSets.resize ( REFLECTIONS );
-    VkDescriptorSet* descriptorSets = _descriptorSets.data ();
+    VkDescriptorSet *descriptorSets = _descriptorSets.data ();
 
     std::vector<VkDescriptorSetLayout> const layouts ( REFLECTIONS,
         ReflectionGlobalDescriptorSetLayout ().GetLayout ()
@@ -175,7 +175,7 @@ bool ReflectionGlobalPass::AllocateDescriptorSets ( VkDevice device ) noexcept
 
     _writeSets.resize ( REFLECTIONS, writeSet );
 
-    for ( size_t i = 0U; i < REFLECTIONS; ++i )
+    for ( size_t i = 0UZ; i < REFLECTIONS; ++i )
     {
         VkWriteDescriptorSet &write = _writeSets[ i ];
         write.dstSet = descriptorSets[ i ];
@@ -185,27 +185,27 @@ bool ReflectionGlobalPass::AllocateDescriptorSets ( VkDevice device ) noexcept
     // Now all what is needed to do is to init "_imageInfo::imageView".
     // Then to invoke vkUpdateDescriptorSets.
 
-    _itemBaseIndex = 0U;
-    _itemReadIndex = 0U;
-    _itemWriteIndex = 0U;
+    _itemBaseIndex = 0UZ;
+    _itemReadIndex = 0UZ;
+    _itemWriteIndex = 0UZ;
 
     return true;
 }
 
 void ReflectionGlobalPass::UpdateGPUData ( VkDevice device, size_t count ) noexcept
 {
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         _imageInfo[ _itemWriteIndex ].imageView = _prefilters[ i ]->GetImageView ();
-        _itemWriteIndex = ( _itemWriteIndex + 1U ) % REFLECTIONS;
+        _itemWriteIndex = ( _itemWriteIndex + 1UZ ) % REFLECTIONS;
     }
 
     size_t const idx = _itemBaseIndex + count;
-    size_t const cases[] = { 0U, idx - REFLECTIONS };
+    size_t const cases[] = { 0UZ, idx - REFLECTIONS };
     size_t const more = cases[ static_cast<size_t> ( idx > REFLECTIONS ) ];
     size_t const available = count - more;
 
-    VkWriteDescriptorSet const* writeSets = _writeSets.data ();
+    VkWriteDescriptorSet const *writeSets = _writeSets.data ();
     vkUpdateDescriptorSets ( device, static_cast<uint32_t> ( available ), writeSets + _itemBaseIndex, 0U, nullptr );
 
     if ( more > 0U ) [[unlikely]]

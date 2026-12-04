@@ -8,10 +8,10 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/dummy.vs.spv";
+constexpr char const *VERTEX_SHADER = "shaders/dummy.vs.spv";
 
-constexpr size_t MAX_COLOR_RENDER_TARGET_COUNT = 4U;
-constexpr size_t STAGE_COUNT = 2U;
+constexpr size_t MAX_COLOR_RENDER_TARGET_COUNT = 4UZ;
+constexpr size_t STAGE_COUNT = 2UZ;
 
 } // end of anonymous namespace
 
@@ -58,7 +58,7 @@ bool DummyProgram::Init ( android_vulkan::Renderer const &renderer,
         .basePipelineIndex = -1
     };
 
-    char where[ 512U ];
+    char where[ 512UZ ];
     std::snprintf ( where, std::size ( where ), "%s::Init", _name.data () );
 
     bool const result = android_vulkan::Renderer::CheckVkResult (
@@ -80,7 +80,7 @@ DummyProgram::DummyProgram ( std::string_view name,
     std::string_view &&fragmentShader,
     uint32_t subpass
 ) noexcept:
-    GraphicsProgram ( 0U ),
+    GraphicsProgram ( 0UZ ),
     _fragmentShaderSource ( fragmentShader ),
     _subpass ( subpass ),
     _name ( name )
@@ -101,7 +101,7 @@ VkPipelineLayout DummyProgram::InitLayoutInternal ( VkDevice device, VkDescripto
         .pPushConstantRanges = nullptr
     };
 
-    char where[ 512U ];
+    char where[ 512UZ ];
     std::snprintf ( where, std::size ( where ), "%s::InitLayout", _name.data () );
 
     bool const result = android_vulkan::Renderer::CheckVkResult (
@@ -117,14 +117,14 @@ VkPipelineLayout DummyProgram::InitLayoutInternal ( VkDevice device, VkDescripto
     return _pipelineLayout;
 }
 
-VkPipelineDynamicStateCreateInfo const* DummyProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *DummyProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* DummyProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *DummyProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -140,7 +140,7 @@ VkPipelineInputAssemblyStateCreateInfo const* DummyProgram::InitInputAssemblyInf
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* DummyProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *DummyProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -160,11 +160,11 @@ VkPipelineMultisampleStateCreateInfo const* DummyProgram::InitMultisampleInfo (
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* DummyProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *DummyProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -202,13 +202,13 @@ VkPipelineViewportStateCreateInfo const* DummyProgram::InitViewportInfo (
     return &info;
 }
 
-VkPipelineShaderStageCreateInfo const* DummyProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
+VkPipelineShaderStageCreateInfo const *DummyProgram::InitShaderInfo ( android_vulkan::Renderer const &renderer,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
-    char where[ 512U ];
+    char where[ 512UZ ];
     std::snprintf ( where, std::size ( where ), "Can't create vertex shader (pbr::%s)", _name.data () );
 
     if ( !renderer.CreateShader ( _vertexShader, VERTEX_SHADER, where ) ) [[unlikely]]
@@ -228,7 +228,7 @@ VkPipelineShaderStageCreateInfo const* DummyProgram::InitShaderInfo ( android_vu
         _fragmentShaderSource.data ()
     )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -239,7 +239,7 @@ VkPipelineShaderStageCreateInfo const* DummyProgram::InitShaderInfo ( android_vu
         .pSpecializationInfo = nullptr
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -253,10 +253,10 @@ VkPipelineShaderStageCreateInfo const* DummyProgram::InitShaderInfo ( android_vu
     return sourceInfo;
 }
 
-VkPipelineVertexInputStateCreateInfo const* DummyProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *DummyProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* /*attributes*/,
-    VkVertexInputBindingDescription* /*binds*/
+    VkVertexInputAttributeDescription */*attributes*/,
+    VkVertexInputBindingDescription */*binds*/
 ) const noexcept
 {
     info =

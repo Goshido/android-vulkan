@@ -15,13 +15,13 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* const SCENES[] =
+constexpr char const *const SCENES[] =
 {
     "pbr/assets/N7_ADM_Reception.scene",
     "pbr/assets/N7_ENG_Injection.scene"
 };
 
-constexpr size_t ACTIVE_SCENE = 0U;
+constexpr size_t ACTIVE_SCENE = 0UZ;
 static_assert ( std::size ( SCENES ) > ACTIVE_SCENE );
 
 [[maybe_unused]] constexpr uint32_t SCENE_DESC_FORMAT_VERSION = 3U;
@@ -148,14 +148,14 @@ bool PBRGame::UploadGPUContent ( android_vulkan::Renderer &renderer ) noexcept
         return false;
 
     std::vector<uint8_t> const &content = file.GetContent ();
-    uint8_t const* data = content.data ();
-    auto const* sceneDesc = reinterpret_cast<SceneDesc const*> ( data );
+    uint8_t const *data = content.data ();
+    auto const *sceneDesc = reinterpret_cast<SceneDesc const *> ( data );
 
     // Sanity checks.
     static_assert ( sizeof ( GXVec3 ) == sizeof ( sceneDesc->_viewerLocation ) );
     AV_ASSERT ( sceneDesc->_formatVersion == SCENE_DESC_FORMAT_VERSION )
 
-    _camera.SetLocation ( *reinterpret_cast<GXVec3 const*> ( &sceneDesc->_viewerLocation ) );
+    _camera.SetLocation ( *reinterpret_cast<GXVec3 const *> ( &sceneDesc->_viewerLocation ) );
     _camera.SetRotation ( sceneDesc->_viewerPitch, sceneDesc->_viewerYaw );
     _camera.Update ( 0.0F );
 
@@ -186,7 +186,7 @@ bool PBRGame::UploadGPUContent ( android_vulkan::Renderer &renderer ) noexcept
     if ( !result ) [[unlikely]]
         return false;
 
-    VkCommandBuffer const* commandBuffers = _commandBuffers.data ();
+    VkCommandBuffer const *commandBuffers = _commandBuffers.data ();
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC )
 
@@ -203,16 +203,16 @@ bool PBRGame::UploadGPUContent ( android_vulkan::Renderer &renderer ) noexcept
 #endif // AV_ENABLE_VVL || AV_ENABLE_RENDERDOC
 
 
-    uint8_t const* readPointer = data + sizeof ( SceneDesc );
+    uint8_t const *readPointer = data + sizeof ( SceneDesc );
 
-    size_t consumed = 0U;
-    size_t read = 0U;
+    size_t consumed = 0UZ;
+    size_t read = 0UZ;
     uint64_t const actors = sceneDesc->_actorCount;
     std::vector<VkFence> const fences ( comBuffs, VK_NULL_HANDLE );
 
     for ( uint64_t actorIdx = 0U; actorIdx < actors; ++actorIdx )
     {
-        auto const* actorDesc = reinterpret_cast<ActorDesc const*> ( readPointer );
+        auto const *actorDesc = reinterpret_cast<ActorDesc const *> ( readPointer );
         readPointer += sizeof ( ActorDesc );
 
         uint32_t const components = actorDesc->_components;
@@ -221,7 +221,7 @@ bool PBRGame::UploadGPUContent ( android_vulkan::Renderer &renderer ) noexcept
             ComponentRef component = Component::Create ( renderer,
                 consumed,
                 read,
-                *reinterpret_cast<ComponentDesc const*> ( readPointer ),
+                *reinterpret_cast<ComponentDesc const *> ( readPointer ),
                 data,
                 commandBuffers,
                 fences.data ()

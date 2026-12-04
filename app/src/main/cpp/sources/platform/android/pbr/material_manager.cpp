@@ -39,7 +39,7 @@ MaterialManager::StaticInitializer::StaticInitializer () noexcept
 //----------------------------------------------------------------------------------------------------------------------
 
 MaterialManager::Handler MaterialManager::_handlers[ static_cast<size_t> ( eMaterialTypeDesc::COUNT ) ] = {};
-MaterialManager* MaterialManager::_instance = nullptr;
+MaterialManager *MaterialManager::_instance = nullptr;
 std::mutex MaterialManager::_mutex;
 
 void MaterialManager::FreeTransferResources ( android_vulkan::Renderer &renderer ) noexcept
@@ -49,7 +49,7 @@ void MaterialManager::FreeTransferResources ( android_vulkan::Renderer &renderer
     if ( _toFreeTransferResource.empty () )
         return;
 
-    for ( auto* texture : _toFreeTransferResource )
+    for ( auto *texture : _toFreeTransferResource )
         texture->FreeTransferResources ( renderer );
 
     _toFreeTransferResource.clear ();
@@ -57,12 +57,12 @@ void MaterialManager::FreeTransferResources ( android_vulkan::Renderer &renderer
 
 MaterialRef MaterialManager::LoadMaterial ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
-    char const* fileName,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    char const *fileName,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept
 {
-    commandBufferConsumed = 0U;
+    commandBufferConsumed = 0UZ;
 
     if ( !fileName ) [[unlikely]]
         return std::make_shared<OpaqueMaterial> ();
@@ -74,8 +74,8 @@ MaterialRef MaterialManager::LoadMaterial ( android_vulkan::Renderer &renderer,
         return std::make_shared<OpaqueMaterial> ();
 
     std::vector<uint8_t> const &content = file.GetContent ();
-    uint8_t const* data = content.data ();
-    auto const &header = *reinterpret_cast<MaterialHeader const*> ( data );
+    uint8_t const *data = content.data ();
+    auto const &header = *reinterpret_cast<MaterialHeader const *> ( data );
 
     AV_ASSERT ( header._type < eMaterialTypeDesc::COUNT )
     Handler const handler = _handlers[ static_cast<size_t> ( header._type ) ];
@@ -110,9 +110,9 @@ void MaterialManager::Destroy ( android_vulkan::Renderer &renderer ) noexcept
 MaterialRef MaterialManager::CreateOpaqueMaterial ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
     MaterialHeader const &header,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept
 {
     // NOLINTNEXTLINE - downcast.
@@ -215,9 +215,9 @@ MaterialRef MaterialManager::CreateOpaqueMaterial ( android_vulkan::Renderer &re
 MaterialRef MaterialManager::CreateStippleMaterial ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
     MaterialHeader const &header,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept
 {
     // NOLINTNEXTLINE - downcast.
@@ -327,14 +327,14 @@ void MaterialManager::DestroyInternal ( android_vulkan::Renderer &renderer ) noe
 
 Texture2DRef MaterialManager::LoadTexture ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
-    uint8_t const* data,
+    uint8_t const *data,
     uint64_t nameOffset,
     android_vulkan::eColorSpace space,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences
 ) noexcept
 {
-    auto const* name = reinterpret_cast<char const*> ( data + nameOffset );
+    auto const *name = reinterpret_cast<char const *> ( data + nameOffset );
     auto findResult = _textureStorage.find ( name );
 
     if ( findResult != _textureStorage.cend () )

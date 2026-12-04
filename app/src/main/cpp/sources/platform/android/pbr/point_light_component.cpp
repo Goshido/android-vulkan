@@ -14,28 +14,28 @@ namespace {
 
 //----------------------------------------------------------------------------------------------------------------------
 
-PointLightComponent::PointLightComponent ( PointLightComponentDesc const &desc, uint8_t const* data ) noexcept:
+PointLightComponent::PointLightComponent ( PointLightComponentDesc const &desc, uint8_t const *data ) noexcept:
     RenderableComponent ( ClassID::PointLight )
 {
     // Sanity checks.
     static_assert ( sizeof ( desc._location ) == sizeof ( GXVec3 ) );
     AV_ASSERT ( desc._formatVersion == POINT_LIGHT_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
 
     android_vulkan::ColorUnorm const &hue = desc._hue;
 
     GXColorRGB const unorm ( hue._red, hue._green, hue._blue, 1.0F );
     GXAABB bounds;
     android_vulkan::Vec3 const &low = desc._bounds._min;
-    bounds.AddVertex ( low[ 0U ], low[ 1U ], low[ 2U ] );
+    bounds.AddVertex ( low[ 0UZ ], low[ 1UZ ], low[ 2UZ ] );
 
     android_vulkan::Vec3 const &up = desc._bounds._max;
-    bounds.AddVertex ( up[ 0U ], up[ 1U ], up[ 2U ] );
+    bounds.AddVertex ( up[ 0UZ ], up[ 1UZ ], up[ 2UZ ] );
 
     _pointLight = std::static_pointer_cast<Light> (
         std::make_shared<PointLight> (
-            *reinterpret_cast<GXVec3 const*> ( unorm._data ),
+            *reinterpret_cast<GXVec3 const *> ( unorm._data ),
 
             // TODO remove this multiplier in the future.
             desc._intensity * 28.0F,
@@ -102,7 +102,7 @@ ComponentRef &PointLightComponent::GetReference () noexcept
 
 void PointLightComponent::OnTransform ( GXMat4 const &transformWorld ) noexcept
 {
-    SetLocation ( *reinterpret_cast<GXVec3 const*> ( transformWorld._data[ 3U ] ) );
+    SetLocation ( *reinterpret_cast<GXVec3 const *> ( transformWorld._data[ 3UZ ] ) );
 }
 
 } // namespace pbr

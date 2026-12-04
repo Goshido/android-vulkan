@@ -30,9 +30,9 @@ void DummyGeometryProgram::Destroy ( VkDevice device ) noexcept
     _layout.Destroy ( device );
 }
 
-VkPipelineColorBlendStateCreateInfo const* DummyGeometryProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *DummyGeometryProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     attachments[ OUT_ALBEDO ] =
@@ -118,7 +118,7 @@ VkPipelineColorBlendStateCreateInfo const* DummyGeometryProgram::InitColorBlendI
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* DummyGeometryProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *DummyGeometryProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -170,7 +170,7 @@ VkPipelineLayout DummyGeometryProgram::InitLayout ( VkDevice device ) noexcept
     return InitLayoutInternal ( device, _layout.GetLayout () );
 }
 
-VkPipelineRasterizationStateCreateInfo const* DummyGeometryProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *DummyGeometryProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {

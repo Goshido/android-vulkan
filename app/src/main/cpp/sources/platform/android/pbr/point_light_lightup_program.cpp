@@ -9,12 +9,12 @@ namespace pbr {
 namespace {
 
 constexpr uint32_t COLOR_RENDER_TARGET_COUNT = 1U;
-constexpr size_t STAGE_COUNT = 2U;
-constexpr size_t VERTEX_ATTRIBUTE_COUNT = 1U;
+constexpr size_t STAGE_COUNT = 2UZ;
+constexpr size_t VERTEX_ATTRIBUTE_COUNT = 1UZ;
 constexpr uint32_t SUBPASS = 1U;
 
-constexpr char const* FRAGMENT_SHADER = "shaders/point_light.ps.spv";
-constexpr char const* VERTEX_SHADER = "shaders/light_volume.vs.spv";
+constexpr char const *FRAGMENT_SHADER = "shaders/point_light.ps.spv";
+constexpr char const *VERTEX_SHADER = "shaders/light_volume.vs.spv";
 
 } // end of anonymous namespace
 
@@ -112,9 +112,9 @@ void PointLightLightupProgram::SetLightData ( VkCommandBuffer commandBuffer,
     );
 }
 
-VkPipelineColorBlendStateCreateInfo const* PointLightLightupProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *PointLightLightupProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     attachments[ OUT_COLOR ] =
@@ -147,7 +147,7 @@ VkPipelineColorBlendStateCreateInfo const* PointLightLightupProgram::InitColorBl
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* PointLightLightupProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *PointLightLightupProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -191,14 +191,14 @@ VkPipelineDepthStencilStateCreateInfo const* PointLightLightupProgram::InitDepth
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* PointLightLightupProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* /*info*/
+VkPipelineDynamicStateCreateInfo const *PointLightLightupProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo */*info*/
 ) const noexcept
 {
     return nullptr;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* PointLightLightupProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *PointLightLightupProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -253,7 +253,7 @@ VkPipelineLayout PointLightLightupProgram::InitLayout ( VkDevice device ) noexce
     return _pipelineLayout;
 }
 
-VkPipelineMultisampleStateCreateInfo const* PointLightLightupProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *PointLightLightupProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -273,7 +273,7 @@ VkPipelineMultisampleStateCreateInfo const* PointLightLightupProgram::InitMultis
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* PointLightLightupProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *PointLightLightupProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -297,11 +297,11 @@ VkPipelineRasterizationStateCreateInfo const* PointLightLightupProgram::InitRast
     return &info;
 }
 
-VkPipelineShaderStageCreateInfo const* PointLightLightupProgram::InitShaderInfo (
+VkPipelineShaderStageCreateInfo const *PointLightLightupProgram::InitShaderInfo (
     android_vulkan::Renderer const &renderer,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) noexcept
 {
     bool result = renderer.CreateShader ( _vertexShader,
@@ -324,7 +324,7 @@ VkPipelineShaderStageCreateInfo const* PointLightLightupProgram::InitShaderInfo 
 
     AV_SET_VULKAN_OBJECT_NAME ( renderer.GetDevice (), _fragmentShader, VK_OBJECT_TYPE_SHADER_MODULE, FRAGMENT_SHADER )
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -335,7 +335,7 @@ VkPipelineShaderStageCreateInfo const* PointLightLightupProgram::InitShaderInfo 
         .pSpecializationInfo = nullptr
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = nullptr,
@@ -349,11 +349,11 @@ VkPipelineShaderStageCreateInfo const* PointLightLightupProgram::InitShaderInfo 
     return sourceInfo;
 }
 
-VkPipelineViewportStateCreateInfo const* PointLightLightupProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *PointLightLightupProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* scissorInfo,
-    VkViewport* viewportInfo,
-    VkExtent2D const* viewport
+    VkRect2D *scissorInfo,
+    VkViewport *viewportInfo,
+    VkExtent2D const *viewport
 ) const noexcept
 {
     *viewportInfo =
@@ -391,20 +391,20 @@ VkPipelineViewportStateCreateInfo const* PointLightLightupProgram::InitViewportI
     return &info;
 }
 
-VkPipelineVertexInputStateCreateInfo const* PointLightLightupProgram::InitVertexInputInfo (
+VkPipelineVertexInputStateCreateInfo const *PointLightLightupProgram::InitVertexInputInfo (
     VkPipelineVertexInputStateCreateInfo &info,
-    VkVertexInputAttributeDescription* attributes,
-    VkVertexInputBindingDescription* binds
+    VkVertexInputAttributeDescription *attributes,
+    VkVertexInputBindingDescription *binds
 ) const noexcept
 {
-    binds[ 0U ] =
+    binds[ 0UZ ] =
     {
         .binding = 0U,
         .stride = static_cast<uint32_t> ( sizeof ( GXVec3 ) ),
         .inputRate = VK_VERTEX_INPUT_RATE_VERTEX
     };
 
-    attributes[ 0U ] =
+    attributes[ 0UZ ] =
     {
         .location = IN_SLOT_VERTEX,
         .binding = 0U,

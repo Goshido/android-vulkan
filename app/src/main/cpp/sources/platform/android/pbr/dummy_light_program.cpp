@@ -30,9 +30,9 @@ void DummyLightProgram::Destroy ( VkDevice device ) noexcept
     _layout.Destroy ( device );
 }
 
-VkPipelineColorBlendStateCreateInfo const* DummyLightProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *DummyLightProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     attachments[ OUT_COLOR ] =
@@ -65,7 +65,7 @@ VkPipelineColorBlendStateCreateInfo const* DummyLightProgram::InitColorBlendInfo
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* DummyLightProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *DummyLightProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -117,7 +117,7 @@ VkPipelineLayout DummyLightProgram::InitLayout ( VkDevice device ) noexcept
     return InitLayoutInternal ( device, _layout.GetLayout () );
 }
 
-VkPipelineRasterizationStateCreateInfo const* DummyLightProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *DummyLightProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {

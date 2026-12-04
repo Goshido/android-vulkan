@@ -11,7 +11,7 @@ size_t UMAUniformBuffer::GetAvailableItemCount () const noexcept
     return _itemCount - _index;
 }
 
-void UMAUniformBuffer::Push ( void const* item, size_t size ) noexcept
+void UMAUniformBuffer::Push ( void const *item, size_t size ) noexcept
 {
     std::memcpy ( _data + ( _index++ ) * _bufferInfo._stepSize, item, size );
 }
@@ -23,19 +23,19 @@ UMAUniformBuffer::BufferInfo const &UMAUniformBuffer::GetBufferInfo () noexcept
 
 void UMAUniformBuffer::Reset () noexcept
 {
-    _index = 0U;
+    _index = 0UZ;
 }
 
 bool UMAUniformBuffer::Init ( android_vulkan::Renderer &renderer,
     eUniformSize size,
     size_t itemSize,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
-    AV_ASSERT ( itemSize > 0U )
+    AV_ASSERT ( itemSize > 0UZ )
     AV_ASSERT ( itemSize <= renderer.GetMaxUniformBufferRange () )
 
-    constexpr size_t kilobytesToBytesShift = 10U;
+    constexpr size_t kilobytesToBytesShift = 10UZ;
     size_t const bufferSize = static_cast<size_t> ( size ) << kilobytesToBytesShift;
 
     VkBufferCreateInfo const bufferCreateInfo
@@ -70,7 +70,7 @@ bool UMAUniformBuffer::Init ( android_vulkan::Renderer &renderer,
         AV_VK_FLAG ( VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT ) |
         AV_VK_FLAG ( VK_MEMORY_PROPERTY_HOST_CACHED_BIT );
 
-    void* ptr;
+    void *ptr;
 
     result = renderer.TryAllocateMemory ( _bufferInfo._memory,
             _bufferInfo._offset,
@@ -95,19 +95,19 @@ bool UMAUniformBuffer::Init ( android_vulkan::Renderer &renderer,
     if ( !result ) [[unlikely]]
         return false;
 
-    _data = static_cast<uint8_t*> ( ptr );
+    _data = static_cast<uint8_t *> ( ptr );
     size_t const nonCoherentAtomSize = renderer.GetNonCoherentAtomSize ();
     size_t const minUniformBufferOffsetAlignment = renderer.GetMinUniformBufferOffsetAlignment ();
     size_t alignment;
 
-    if ( nonCoherentAtomSize != 0U && minUniformBufferOffsetAlignment != 0U ) [[likely]]
+    if ( nonCoherentAtomSize != 0UZ && minUniformBufferOffsetAlignment != 0UZ ) [[likely]]
     {
         alignment = std::lcm ( nonCoherentAtomSize, minUniformBufferOffsetAlignment );
     }
     else
     {
         size_t const cases[] = { std::max ( nonCoherentAtomSize, minUniformBufferOffsetAlignment ), itemSize };
-        alignment = cases[ static_cast<size_t> ( cases[ 0U ] == 0U ) ];
+        alignment = cases[ static_cast<size_t> ( cases[ 0UZ ] == 0UZ ) ];
     }
 
     size_t const alpha = itemSize - 1U;
@@ -136,7 +136,7 @@ void UMAUniformBuffer::Destroy ( android_vulkan::Renderer &renderer ) noexcept
 
     renderer.FreeMemory ( _bufferInfo._memory, _bufferInfo._offset );
     _bufferInfo._memory = VK_NULL_HANDLE;
-    _bufferInfo._offset = 0U;
+    _bufferInfo._offset = 0UZ;
 }
 
 } // namespace pbr

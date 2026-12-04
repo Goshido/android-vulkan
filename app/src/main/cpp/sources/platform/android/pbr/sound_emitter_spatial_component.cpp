@@ -27,12 +27,12 @@ namespace {
 //----------------------------------------------------------------------------------------------------------------------
 
 int SoundEmitterSpatialComponent::_registerComponentIndex = std::numeric_limits<int>::max ();
-std::unordered_map<Component const*, ComponentRef> SoundEmitterSpatialComponent::_soundEmitters {};
-android_vulkan::SoundMixer* SoundEmitterSpatialComponent::_soundMixer = nullptr;
+std::unordered_map<Component const *, ComponentRef> SoundEmitterSpatialComponent::_soundEmitters {};
+android_vulkan::SoundMixer *SoundEmitterSpatialComponent::_soundMixer = nullptr;
 
 SoundEmitterSpatialComponent::SoundEmitterSpatialComponent ( bool &success,
     SoundEmitterSpatialComponentDesc const &desc,
-    uint8_t const* data
+    uint8_t const *data
 ) noexcept:
     Component ( ClassID::SoundEmitterSpatial )
 {
@@ -40,11 +40,11 @@ SoundEmitterSpatialComponent::SoundEmitterSpatialComponent ( bool &success,
     static_assert ( sizeof ( desc._location ) == sizeof ( GXVec3 ) );
     AV_ASSERT ( desc._formatVersion == SOUND_EMITTER_SPATIAL_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
 
     _soundEmitter.Init ( *_soundMixer, static_cast<android_vulkan::eSoundChannel> ( desc._channel ) );
     _soundEmitter.SetDistance ( desc._distance );
-    _soundEmitter.SetLocation ( *reinterpret_cast<GXVec3 const*> ( &desc._location ) );
+    _soundEmitter.SetLocation ( *reinterpret_cast<GXVec3 const *> ( &desc._location ) );
     _soundEmitter.SetVolume ( desc._volume );
 
     if ( desc._soundAsset == android_vulkan::NO_UTF8_OFFSET )
@@ -53,7 +53,7 @@ SoundEmitterSpatialComponent::SoundEmitterSpatialComponent ( bool &success,
         return;
     }
 
-    auto const* asset = reinterpret_cast<char const *> ( desc._soundAsset );
+    auto const *asset = reinterpret_cast<char const *> ( desc._soundAsset );
 
     if ( _soundEmitter.SetSoundAsset ( asset, static_cast<bool> ( desc._looped ) ) ) [[likely]]
     {
@@ -239,7 +239,7 @@ ComponentRef &SoundEmitterSpatialComponent::GetReference () noexcept
     return findResult->second;
 }
 
-int SoundEmitterSpatialComponent::OnCreate ( lua_State* state )
+int SoundEmitterSpatialComponent::OnCreate ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -247,7 +247,7 @@ int SoundEmitterSpatialComponent::OnCreate ( lua_State* state )
         return 0;
     }
 
-    char const* name = lua_tostring ( state, 1 );
+    char const *name = lua_tostring ( state, 1 );
 
     if ( !name )
     {
@@ -260,24 +260,24 @@ int SoundEmitterSpatialComponent::OnCreate ( lua_State* state )
         name
     );
 
-    Component* handle = staticMesh.get ();
+    Component *handle = staticMesh.get ();
     _soundEmitters.emplace ( handle, std::move ( staticMesh ) );
 
     lua_pushlightuserdata ( state, handle );
     return 1;
 }
 
-int SoundEmitterSpatialComponent::OnDestroy ( lua_State* state )
+int SoundEmitterSpatialComponent::OnDestroy ( lua_State *state )
 {
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     self._actor->DestroyComponent ( self );
     return 0;
 }
 
-int SoundEmitterSpatialComponent::OnGarbageCollected ( lua_State* state )
+int SoundEmitterSpatialComponent::OnGarbageCollected ( lua_State *state )
 {
     // NOLINTNEXTLINE - downcast.
-    auto* component = static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto *component = static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
 
     if ( !component->_soundEmitter.Destroy () ) [[unlikely]]
         android_vulkan::LogWarning ( "SoundEmitterSpatialComponent::OnGarbageCollected - Can't destroy emitter." );
@@ -286,7 +286,7 @@ int SoundEmitterSpatialComponent::OnGarbageCollected ( lua_State* state )
     return 0;
 }
 
-int SoundEmitterSpatialComponent::OnGetVolume ( lua_State* state )
+int SoundEmitterSpatialComponent::OnGetVolume ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -294,12 +294,12 @@ int SoundEmitterSpatialComponent::OnGetVolume ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<SoundEmitterSpatialComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<SoundEmitterSpatialComponent const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, static_cast<lua_Number> ( self.GetVolume () ) );
     return 1;
 }
 
-int SoundEmitterSpatialComponent::OnIsPlaying ( lua_State* state )
+int SoundEmitterSpatialComponent::OnIsPlaying ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -307,12 +307,12 @@ int SoundEmitterSpatialComponent::OnIsPlaying ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<SoundEmitterSpatialComponent const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<SoundEmitterSpatialComponent const *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.IsPlaying () );
     return 1;
 }
 
-int SoundEmitterSpatialComponent::OnPause ( lua_State* state )
+int SoundEmitterSpatialComponent::OnPause ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -320,12 +320,12 @@ int SoundEmitterSpatialComponent::OnPause ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.Pause () );
     return 1;
 }
 
-int SoundEmitterSpatialComponent::OnPlay ( lua_State* state )
+int SoundEmitterSpatialComponent::OnPlay ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -333,26 +333,26 @@ int SoundEmitterSpatialComponent::OnPlay ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.Play () );
     return 1;
 }
 
-int SoundEmitterSpatialComponent::OnSetDistance ( lua_State* state )
+int SoundEmitterSpatialComponent::OnSetDistance ( lua_State *state )
 {
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetDistance ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int SoundEmitterSpatialComponent::OnSetLocation ( lua_State* state )
+int SoundEmitterSpatialComponent::OnSetLocation ( lua_State *state )
 {
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetLocation ( ScriptableGXVec3::Extract ( state, 2 ) );
     return 0;
 }
 
-int SoundEmitterSpatialComponent::OnSetSoundAsset ( lua_State* state )
+int SoundEmitterSpatialComponent::OnSetSoundAsset ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -361,7 +361,7 @@ int SoundEmitterSpatialComponent::OnSetSoundAsset ( lua_State* state )
     }
 
     size_t len;
-    char const* soundAsset = lua_tolstring ( state, 2, &len );
+    char const *soundAsset = lua_tolstring ( state, 2, &len );
 
     if ( !soundAsset ) [[unlikely]]
     {
@@ -369,19 +369,19 @@ int SoundEmitterSpatialComponent::OnSetSoundAsset ( lua_State* state )
         return 1;
     }
 
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.SetSoundAsset ( std::string_view ( soundAsset, len ), lua_toboolean ( state, 3 ) ) );
     return 1;
 }
 
-int SoundEmitterSpatialComponent::OnSetVolume ( lua_State* state )
+int SoundEmitterSpatialComponent::OnSetVolume ( lua_State *state )
 {
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     self.SetVolume ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int SoundEmitterSpatialComponent::OnStop ( lua_State* state )
+int SoundEmitterSpatialComponent::OnStop ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -389,7 +389,7 @@ int SoundEmitterSpatialComponent::OnStop ( lua_State* state )
         return 0;
     }
 
-    auto &self = *static_cast<SoundEmitterSpatialComponent*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<SoundEmitterSpatialComponent *> ( lua_touserdata ( state, 1 ) );
     lua_pushboolean ( state, self.Stop () );
     return 1;
 }

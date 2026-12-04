@@ -60,7 +60,7 @@ void OpaqueSubpass::UpdateGPUData ( GeometryPool &geometryPool,
     GeometryPassProgram::InstancePositionData positionData {};
     GeometryPassProgram::InstanceNormalData normalData {};
     GeometryPassProgram::InstanceColorData colorData {};
-    constexpr size_t normalIndexMask = ~( std::numeric_limits<size_t>::max () - 1U );
+    constexpr size_t normalIndexMask = ~( std::numeric_limits<size_t>::max () - 1UZ );
 
     for ( auto const &call : _sceneData )
     {
@@ -78,38 +78,38 @@ void OpaqueSubpass::UpdateGPUData ( GeometryPool &geometryPool,
 
             uniqueGeometryData._isVisible = true;
             GXMat4 const &local = geometryData._local;
-            positionData._localViewProj[ 0U ].Multiply ( local, viewProjection );
+            positionData._localViewProj[ 0UZ ].Multiply ( local, viewProjection );
 
             GXMat4 localView {};
             localView.Multiply ( local, view );
 
-            auto &x = *reinterpret_cast<GXVec3*> ( &localView );
-            auto &y = *reinterpret_cast<GXVec3*> ( localView._data[ 1U ] );
+            auto &x = *reinterpret_cast<GXVec3 *> ( &localView );
+            auto &y = *reinterpret_cast<GXVec3 *> ( localView._data[ 1UZ ] );
             x.Normalize ();
 
-            auto &z = *reinterpret_cast<GXVec3*> ( localView._data[ 2U ] );
+            auto &z = *reinterpret_cast<GXVec3 *> ( localView._data[ 2UZ ] );
             y.Normalize ();
             z.Normalize ();
 
             GXQuat q {};
             q.FromFast ( localView );
-            normalData._localView[ 0U ]._q0 = q.ToQuat64 ();
+            normalData._localView[ 0UZ ]._q0 = q.ToQuat64 ();
 
-            colorData._colorData[ 0U ] = geometryData._colorData;
+            colorData._colorData[ 0UZ ] = geometryData._colorData;
             geometryPool.Push ( positionData, normalData, colorData, 1U );
         }
 
         for ( auto const &item : geometryCall.GetBatchList () )
         {
             MeshGroup const &group = item.second;
-            size_t instanceIndex = 0U;
+            size_t instanceIndex = 0UZ;
 
             for ( auto const &opaqueData : group._geometryData )
             {
                 if ( instanceIndex >= PBR_OPAQUE_MAX_INSTANCE_COUNT )
                 {
                     geometryPool.Push ( positionData, normalData, colorData, PBR_OPAQUE_MAX_INSTANCE_COUNT );
-                    instanceIndex = 0U;
+                    instanceIndex = 0UZ;
                 }
 
                 auto &batchGeometryData = const_cast<GeometryData &> ( opaqueData );
@@ -126,11 +126,11 @@ void OpaqueSubpass::UpdateGPUData ( GeometryPool &geometryPool,
 
                 GXMat4 localView {};
                 localView.Multiply ( local, view );
-                auto &x = *reinterpret_cast<GXVec3*> ( &localView );
-                auto &y = *reinterpret_cast<GXVec3*> ( localView._data[ 1U ] );
+                auto &x = *reinterpret_cast<GXVec3 *> ( &localView );
+                auto &y = *reinterpret_cast<GXVec3 *> ( localView._data[ 1UZ ] );
                 x.Normalize ();
 
-                auto &z = *reinterpret_cast<GXVec3*> ( localView._data[ 2U ] );
+                auto &z = *reinterpret_cast<GXVec3 *> ( localView._data[ 2UZ ] );
                 y.Normalize ();
                 z.Normalize ();
 

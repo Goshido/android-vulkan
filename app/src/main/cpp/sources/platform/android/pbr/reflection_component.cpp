@@ -20,23 +20,23 @@ namespace {
 ReflectionComponent::ReflectionComponent ( android_vulkan::Renderer &renderer,
     size_t &commandBufferConsumed,
     ReflectionComponentDesc const &desc,
-    uint8_t const* data,
-    VkCommandBuffer const* commandBuffers
+    uint8_t const *data,
+    VkCommandBuffer const *commandBuffers
 ) noexcept:
     RenderableComponent ( ClassID::Reflection )
 {
     AV_ASSERT ( desc._formatVersion == REFLECTION_COMPONENT_DESC_FORMAT_VERSION )
 
-    _name = reinterpret_cast<char const*> ( data + desc._name );
+    _name = reinterpret_cast<char const *> ( data + desc._name );
 
     android_vulkan::TextureCubeData const cubeData
     {
-        ._xPlusFile = reinterpret_cast<char const*> ( data + desc._sideXPlus ),
-        ._xMinusFile = reinterpret_cast<char const*> ( data + desc._sideXMinus ),
-        ._yPlusFile = reinterpret_cast<char const*> ( data + desc._sideYPlus ),
-        ._yMinusFile = reinterpret_cast<char const*> ( data + desc._sideYMinus ),
-        ._zPlusFile = reinterpret_cast<char const*> ( data + desc._sideZPlus ),
-        ._zMinusFile = reinterpret_cast<char const*> ( data + desc._sideZMinus )
+        ._xPlusFile = reinterpret_cast<char const *> ( data + desc._sideXPlus ),
+        ._xMinusFile = reinterpret_cast<char const *> ( data + desc._sideXMinus ),
+        ._yPlusFile = reinterpret_cast<char const *> ( data + desc._sideYPlus ),
+        ._yMinusFile = reinterpret_cast<char const *> ( data + desc._sideYMinus ),
+        ._zPlusFile = reinterpret_cast<char const *> ( data + desc._sideZPlus ),
+        ._zMinusFile = reinterpret_cast<char const *> ( data + desc._sideZMinus )
     };
 
     TextureCubeRef prefilter = CubeMapManager::GetInstance ().LoadCubeMap ( renderer,
@@ -93,7 +93,7 @@ void ReflectionComponent::OnTransform ( GXMat4 const &transformWorld ) noexcept
     // NOLINTNEXTLINE - downcast.
     auto &probe = static_cast<ReflectionProbeLocal &> ( *_probe );
 
-    probe.SetLocation ( *reinterpret_cast<GXVec3 const*> ( transformWorld._data[ 3U ] ) );
+    probe.SetLocation ( *reinterpret_cast<GXVec3 const *> ( transformWorld._data[ 3UZ ] ) );
 }
 
 } // namespace pbr

@@ -44,7 +44,7 @@ constexpr float DEFAULT_FOV = 60.0F;
 constexpr GXVec3 DEFAULT_LOCATION ( 0.0F, 0.0F, 0.0F );
 constexpr float DEFAULT_Z_NEAR = 1.0e-1F;
 
-constexpr size_t INITIAL_PENETRATION_SIZE = 32U;
+constexpr size_t INITIAL_PENETRATION_SIZE = 32UZ;
 
 [[maybe_unused]] constexpr uint32_t SCENE_DESC_FORMAT_VERSION = 3U;
 
@@ -126,8 +126,8 @@ bool Scene::OnInitDevice ( android_vulkan::Renderer &renderer,
     _defaultCamera.SetProjection ( GXDegToRad ( DEFAULT_FOV ), DEFAULT_ASPECT_RATIO, DEFAULT_Z_NEAR );
     _penetrations.reserve ( INITIAL_PENETRATION_SIZE );
 
-    _shapeBoxes[ 0U ] = std::make_shared<android_vulkan::ShapeBox> ( 1.0F, 1.0F, 1.0F );
-    _shapeBoxes[ 1U ] = std::make_shared<android_vulkan::ShapeBox> ( 1.0F, 1.0F, 1.0F );
+    _shapeBoxes[ 0UZ ] = std::make_shared<android_vulkan::ShapeBox> ( 1.0F, 1.0F, 1.0F );
+    _shapeBoxes[ 1UZ ] = std::make_shared<android_vulkan::ShapeBox> ( 1.0F, 1.0F, 1.0F );
 
     GXMat4 defaultTransform {};
     defaultTransform.Translation ( DEFAULT_LOCATION );
@@ -310,8 +310,8 @@ void Scene::OnDestroyDevice () noexcept
     _sweepTestResult.clear ();
     _sweepTestResult.shrink_to_fit ();
 
-    _shapeBoxes[ 0U ] = nullptr;
-    _shapeBoxes[ 1U ] = nullptr;
+    _shapeBoxes[ 0UZ ] = nullptr;
+    _shapeBoxes[ 1UZ ] = nullptr;
 
     _defaultMaterial = nullptr;
 
@@ -436,7 +436,7 @@ void Scene::OnUpdateAnimations ( float deltaTime, size_t commandBufferIndex ) no
     AnimationGraph::Update ( *_vm, deltaTime, commandBufferIndex );
 }
 
-bool Scene::LoadScene ( android_vulkan::Renderer &renderer, char const* scene, VkCommandPool commandPool ) noexcept
+bool Scene::LoadScene ( android_vulkan::Renderer &renderer, char const *scene, VkCommandPool commandPool ) noexcept
 {
     android_vulkan::File file ( scene );
 
@@ -444,8 +444,8 @@ bool Scene::LoadScene ( android_vulkan::Renderer &renderer, char const* scene, V
         return false;
 
     std::vector<uint8_t> const &content = file.GetContent ();
-    uint8_t const* data = content.data ();
-    auto const &desc = *reinterpret_cast<pbr::SceneDesc const*> ( data );
+    uint8_t const *data = content.data ();
+    auto const &desc = *reinterpret_cast<pbr::SceneDesc const *> ( data );
 
     // Sanity checks.
     static_assert ( sizeof ( GXVec3 ) == sizeof ( desc._viewerLocation ) );
@@ -476,7 +476,7 @@ bool Scene::LoadScene ( android_vulkan::Renderer &renderer, char const* scene, V
     if ( !result ) [[unlikely]]
         return false;
 
-    VkCommandBuffer const* cb = commandBuffers.data ();
+    VkCommandBuffer const *cb = commandBuffers.data ();
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC )
 
@@ -486,16 +486,16 @@ bool Scene::LoadScene ( android_vulkan::Renderer &renderer, char const* scene, V
 #endif // AV_ENABLE_VVL || AV_ENABLE_RENDERDOC
 
     std::vector<VkFence> const fences ( comBuffs, VK_NULL_HANDLE );
-    uint8_t const* readPointer = data + sizeof ( pbr::SceneDesc );
+    uint8_t const *readPointer = data + sizeof ( pbr::SceneDesc );
 
-    size_t consumed = 0U;
-    size_t read = 0U;
+    size_t consumed = 0UZ;
+    size_t read = 0UZ;
 
     auto const actors = static_cast<size_t> ( desc._actorCount );
 
-    for ( size_t actorIdx = 0U; actorIdx < actors; ++actorIdx )
+    for ( size_t actorIdx = 0UZ; actorIdx < actors; ++actorIdx )
     {
-        auto const &actorDesc = *reinterpret_cast<ActorDesc const*> ( readPointer );
+        auto const &actorDesc = *reinterpret_cast<ActorDesc const *> ( readPointer );
         readPointer += sizeof ( ActorDesc );
         auto const components = static_cast<size_t> ( actorDesc._components );
 
@@ -506,7 +506,7 @@ bool Scene::LoadScene ( android_vulkan::Renderer &renderer, char const* scene, V
             ComponentRef component = Component::Create ( renderer,
                 consumed,
                 read,
-                *reinterpret_cast<ComponentDesc const*> ( readPointer ),
+                *reinterpret_cast<ComponentDesc const *> ( readPointer ),
                 data,
                 cb,
                 fences.data ()
@@ -591,8 +591,8 @@ int Scene::DoOverlapTestBoxBox ( lua_State &vm,
         return 0;
     }
 
-    android_vulkan::Shape &shapeA = *_shapeBoxes[ 0U ];
-    android_vulkan::Shape &shapeB = *_shapeBoxes[ 1U ];
+    android_vulkan::Shape &shapeA = *_shapeBoxes[ 0UZ ];
+    android_vulkan::Shape &shapeB = *_shapeBoxes[ 1UZ ];
 
     constexpr auto setup = [] ( android_vulkan::Shape &shape, GXMat4 const &local, GXVec3 const &size ) noexcept {
         // NOLINTNEXTLINE - downcast.
@@ -619,7 +619,7 @@ int Scene::DoOverlapTestBoxBox ( lua_State &vm,
 
 int Scene::DoPenetrationBox ( lua_State &vm, GXMat4 const &local, GXVec3 const &size, uint32_t groups ) noexcept
 {
-    android_vulkan::ShapeRef &shape = _shapeBoxes[ 0U ];
+    android_vulkan::ShapeRef &shape = _shapeBoxes[ 0UZ ];
 
     // NOLINTNEXTLINE - downcast.
     auto &boxShape = static_cast<android_vulkan::ShapeBox &> ( *shape );
@@ -645,7 +645,7 @@ int Scene::DoRaycast ( lua_State &vm, GXVec3 const &from, GXVec3 const &to, uint
 
 int Scene::DoSweepTestBox ( lua_State &vm, GXMat4 const &local, GXVec3 const &size, uint32_t groups ) noexcept
 {
-    android_vulkan::ShapeRef &shape = _shapeBoxes[ 0U ];
+    android_vulkan::ShapeRef &shape = _shapeBoxes[ 0UZ ];
 
     // NOLINTNEXTLINE - downcast.
     auto &boxShape = static_cast<android_vulkan::ShapeBox &> ( *shape );
@@ -678,7 +678,7 @@ void Scene::SubmitUI ( android_vulkan::Renderer &renderer, RenderSession &render
     FontStorage &fontStorage = uiPass.GetFontStorage ();
 
     bool needRefill = false;
-    size_t neededUIVertices = 0U;
+    size_t neededUIVertices = 0UZ;
 
     for ( auto &uiLayer : _uiLayerList )
     {
@@ -687,7 +687,7 @@ void Scene::SubmitUI ( android_vulkan::Renderer &renderer, RenderSession &render
         neededUIVertices += status._neededUIVertices;
     }
 
-    if ( neededUIVertices == 0U )
+    if ( neededUIVertices == 0UZ )
     {
         uiPass.RequestEmptyUI ();
         return;
@@ -726,25 +726,25 @@ void Scene::FreeTransferResources ( android_vulkan::Renderer &renderer ) noexcep
     MaterialManager::GetInstance ().FreeTransferResources ( renderer );
 }
 
-int Scene::OnAppendActor ( lua_State* state )
+int Scene::OnAppendActor ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
-    self._actors.push_back ( Actor::GetReference ( *static_cast<Actor const*> ( lua_touserdata ( state, 2 ) ) ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
+    self._actors.push_back ( Actor::GetReference ( *static_cast<Actor const *> ( lua_touserdata ( state, 2 ) ) ) );
     self._actors.back ()->RegisterComponentsFromScript ( self, self._renderableList, *self._physics );
     return 0;
 }
 
-int Scene::OnAppendUILayer ( lua_State* state )
+int Scene::OnAppendUILayer ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
-    self._uiLayerList.emplace_back ( *static_cast<UILayer*> ( lua_touserdata ( state, 2 ) ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
+    self._uiLayerList.emplace_back ( *static_cast<UILayer *> ( lua_touserdata ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnDetachUILayer ( lua_State* state )
+int Scene::OnDetachUILayer ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
-    auto &uiLayer = *static_cast<UILayer*> ( lua_touserdata ( state, 2 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
+    auto &uiLayer = *static_cast<UILayer *> ( lua_touserdata ( state, 2 ) );
 
     UILayerList &list = self._uiLayerList;
     auto const end = list.cend ();
@@ -768,9 +768,9 @@ int Scene::OnDetachUILayer ( lua_State* state )
     return 0;
 }
 
-int Scene::OnGetPenetrationBox ( lua_State* state )
+int Scene::OnGetPenetrationBox ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
 
     return self.DoPenetrationBox ( *state,
         ScriptableGXMat4::Extract ( state, 2 ),
@@ -779,7 +779,7 @@ int Scene::OnGetPenetrationBox ( lua_State* state )
     );
 }
 
-int Scene::OnGetPhysicsToRendererScaleFactor ( lua_State* state )
+int Scene::OnGetPhysicsToRendererScaleFactor ( lua_State *state )
 {
     if ( lua_checkstack ( state, 1 ) ) [[likely]]
     {
@@ -792,7 +792,7 @@ int Scene::OnGetPhysicsToRendererScaleFactor ( lua_State* state )
     return 0;
 }
 
-int Scene::OnGetRendererToPhysicsScaleFactor ( lua_State* state )
+int Scene::OnGetRendererToPhysicsScaleFactor ( lua_State *state )
 {
     if ( lua_checkstack ( state, 1 ) ) [[likely]]
     {
@@ -805,7 +805,7 @@ int Scene::OnGetRendererToPhysicsScaleFactor ( lua_State* state )
     return 0;
 }
 
-int Scene::OnGetRenderTargetAspectRatio ( lua_State* state )
+int Scene::OnGetRenderTargetAspectRatio ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -813,12 +813,12 @@ int Scene::OnGetRenderTargetAspectRatio ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Scene const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Scene const *> ( lua_touserdata ( state, 1 ) );
     lua_pushnumber ( state, self._aspectRatio );
     return 1;
 }
 
-int Scene::OnGetRenderTargetWidth ( lua_State* state )
+int Scene::OnGetRenderTargetWidth ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -826,12 +826,12 @@ int Scene::OnGetRenderTargetWidth ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Scene const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Scene const *> ( lua_touserdata ( state, 1 ) );
     lua_pushinteger ( state, self._width );
     return 1;
 }
 
-int Scene::OnGetRenderTargetHeight ( lua_State* state )
+int Scene::OnGetRenderTargetHeight ( lua_State *state )
 {
     if ( !lua_checkstack ( state, 1 ) ) [[unlikely]]
     {
@@ -839,14 +839,14 @@ int Scene::OnGetRenderTargetHeight ( lua_State* state )
         return 0;
     }
 
-    auto const &self = *static_cast<Scene const*> ( lua_touserdata ( state, 1 ) );
+    auto const &self = *static_cast<Scene const *> ( lua_touserdata ( state, 1 ) );
     lua_pushinteger ( state, self._height );
     return 1;
 }
 
-int Scene::OnOverlapTestBoxBox ( lua_State* state )
+int Scene::OnOverlapTestBoxBox ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
 
     return self.DoOverlapTestBoxBox ( *state,
         ScriptableGXMat4::Extract ( state, 2 ),
@@ -856,15 +856,15 @@ int Scene::OnOverlapTestBoxBox ( lua_State* state )
     );
 }
 
-int Scene::OnQuit ( lua_State* /*state*/ )
+int Scene::OnQuit ( lua_State */*state*/ )
 {
     android_vulkan::Core::Quit ();
     return 0;
 }
 
-int Scene::OnRaycast ( lua_State* state )
+int Scene::OnRaycast ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
 
     return self.DoRaycast ( *state,
         ScriptableGXVec3::Extract ( state, 2 ),
@@ -873,51 +873,51 @@ int Scene::OnRaycast ( lua_State* state )
     );
 }
 
-int Scene::OnSetActiveCamera ( lua_State* state )
+int Scene::OnSetActiveCamera ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
-    self._camera = static_cast<CameraComponent*> ( lua_touserdata ( state, 2 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
+    self._camera = static_cast<CameraComponent *> ( lua_touserdata ( state, 2 ) );
     return 0;
 }
 
-int Scene::OnSetBrightness ( lua_State* state )
+int Scene::OnSetBrightness ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     self._renderSession->SetBrightness ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnSetExposureCompensation ( lua_State* state )
+int Scene::OnSetExposureCompensation ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     self._renderSession->SetExposureCompensation ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnSetExposureMaximumBrightness ( lua_State* state )
+int Scene::OnSetExposureMaximumBrightness ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     self._renderSession->SetExposureMaximumBrightness ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnSetExposureMinimumBrightness ( lua_State* state )
+int Scene::OnSetExposureMinimumBrightness ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     self._renderSession->SetExposureMinimumBrightness ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnSetEyeAdaptationSpeed ( lua_State* state )
+int Scene::OnSetEyeAdaptationSpeed ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     self._renderSession->SetEyeAdaptationSpeed ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnSetSoundChannelVolume ( lua_State* state )
+int Scene::OnSetSoundChannelVolume ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
 
     self._soundMixer.SetChannelVolume ( static_cast<android_vulkan::eSoundChannel> ( lua_tointeger ( state, 2 ) ),
         static_cast<float> ( lua_tonumber ( state, 3 ) )
@@ -926,11 +926,11 @@ int Scene::OnSetSoundChannelVolume ( lua_State* state )
     return 0;
 }
 
-int Scene::OnSetSoundListenerTransform ( lua_State* state )
+int Scene::OnSetSoundListenerTransform ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     GXMat4 const &transform = ScriptableGXMat4::Extract ( state, 2 );
-    self._soundMixer.SetListenerLocation ( *reinterpret_cast<GXVec3 const*> ( transform._data[ 3U ] ) );
+    self._soundMixer.SetListenerLocation ( *reinterpret_cast<GXVec3 const *> ( transform._data[ 3U ] ) );
 
     GXQuat orientation {};
     orientation.From ( transform );
@@ -939,16 +939,16 @@ int Scene::OnSetSoundListenerTransform ( lua_State* state )
     return 0;
 }
 
-int Scene::OnSetSoundMasterVolume ( lua_State* state )
+int Scene::OnSetSoundMasterVolume ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
     self._soundMixer.SetMasterVolume ( static_cast<float> ( lua_tonumber ( state, 2 ) ) );
     return 0;
 }
 
-int Scene::OnSweepTestBox ( lua_State* state )
+int Scene::OnSweepTestBox ( lua_State *state )
 {
-    auto &self = *static_cast<Scene*> ( lua_touserdata ( state, 1 ) );
+    auto &self = *static_cast<Scene *> ( lua_touserdata ( state, 1 ) );
 
     return self.DoSweepTestBox ( *state,
         ScriptableGXMat4::Extract ( state, 2 ),

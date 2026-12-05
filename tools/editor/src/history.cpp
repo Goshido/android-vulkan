@@ -36,7 +36,7 @@ void History::Transaction::Undo () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-History* History::_instance = nullptr;
+History *History::_instance = nullptr;
 
 History::History () noexcept
 {
@@ -65,7 +65,7 @@ void History::End () noexcept
     AV_ASSERT ( _active )
     bool const eraseAll = _undo == _transactions.cend ();
 
-    while ( !_transactions.empty () & ( eraseAll || _undo != _transactions.cend () - 1U ) )
+    while ( !_transactions.empty () & ( eraseAll || _undo != _transactions.cend () - 1UZ ) )
         _transactions.pop_back ();
 
     Transaction &transaction = *_active;
@@ -73,7 +73,7 @@ void History::End () noexcept
 
     _transactions.push_back ( std::move ( transaction ) );
     _redo = _transactions.end ();
-    _undo = _redo - 1U;
+    _undo = _redo - 1UZ;
 
     _active = std::nullopt;
 }

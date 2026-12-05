@@ -13,7 +13,7 @@ class GizmoNode;
 
 struct GizmoInfo final
 {
-    GizmoNode*      _node = nullptr;
+    GizmoNode       *_node = nullptr;
     SDFVertex       _vertex {};
     SDFPixel        _pixel {};
     SDFShape        _shape {};

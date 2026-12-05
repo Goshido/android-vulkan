@@ -25,7 +25,7 @@ class UIComponentHeader final : public Widget
         bool                    &_collapse;
         bool                    &_edit;
 
-        StringProperty*         _property = nullptr;
+        StringProperty          *_property = nullptr;
         Property::Connection    _connection = 42U;
 
     public:

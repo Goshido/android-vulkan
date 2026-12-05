@@ -117,7 +117,7 @@ void Widget::ChangeCursor ( eCursor cursor ) noexcept
 {
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::ChangeCursor,
-            [ value = std::bit_cast<void*> ( cursor ) ] () noexcept {
+            [ value = std::bit_cast<void *> ( cursor ) ] () noexcept {
                 return value;
             }
         )

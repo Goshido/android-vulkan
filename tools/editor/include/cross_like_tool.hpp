@@ -28,8 +28,8 @@ class CrossLikeTool : public Tool
 
         struct Closest final
         {
-            SDF*                        _control = nullptr;
-            SDF*                        _cap = nullptr;
+            SDF                         *_control = nullptr;
+            SDF                         *_cap = nullptr;
             float                       _distance = std::numeric_limits<float>::max ();
         };
 
@@ -54,8 +54,8 @@ class CrossLikeTool : public Tool
         constexpr static eSDFPalette    WORK_TRANSPARENT_COLOR = eSDFPalette::YellowGlass;
         constexpr static eSDFPalette    WORK_INACTIVE_COLOR = eSDFPalette::Grey;
 
-        SDF*                            _control = nullptr;
-        SDF*                            _cap = nullptr;
+        SDF                             *_control = nullptr;
+        SDF                             *_cap = nullptr;
 
         GXQuat                          _rotation = GXQuat::IDENTITY;
         float                           _initialDistanceFactor = 0.0F;

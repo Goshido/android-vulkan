@@ -16,7 +16,7 @@ namespace avp {
 
 namespace {
 
-constexpr size_t INDEX16_LIMIT = 1U << 16U;
+constexpr size_t INDEX16_LIMIT = 1UZ << 16U;
 constexpr int MIKKT_SUCCESS = 1;
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -24,16 +24,16 @@ constexpr int MIKKT_SUCCESS = 1;
 class RawData final
 {
     public:
-        android_vulkan::Mesh2Index32*                       _indices = nullptr;
-        GXVec3*                                             _positions = nullptr;
-        GXVec3*                                             _normals = nullptr;
-        GXVec2*                                             _uvs = nullptr;
-        android_vulkan::Mesh2Vertex*                        _vertices = nullptr;
-        size_t const                                        _faceCount = 0U;
+        android_vulkan::Mesh2Index32                        *_indices = nullptr;
+        GXVec3                                              *_positions = nullptr;
+        GXVec3                                              *_normals = nullptr;
+        GXVec2                                              *_uvs = nullptr;
+        android_vulkan::Mesh2Vertex                         *_vertices = nullptr;
+        size_t const                                        _faceCount = 0UZ;
 
     private:
         std::unique_ptr<android_vulkan::Mesh2Index32[]>     _indexData {};
-        size_t                                              _indexInsert = 0U;
+        size_t                                              _indexInsert = 0UZ;
 
         std::unique_ptr<float[]>                            _floatData {};
         std::unique_ptr<android_vulkan::Mesh2Vertex[]>      _vertexData {};
@@ -58,13 +58,13 @@ class RawData final
 RawData::RawData ( size_t faceCount, size_t indexCount ) noexcept:
     _faceCount ( faceCount ),
     _indexData ( new android_vulkan::Mesh2Index32[ indexCount ] ),
-    _floatData ( new float[ indexCount * ( 3U + 3U + 2U )]),
+    _floatData ( new float[ indexCount * ( 3UZ + 3UZ + 2UZ )]),
     _vertexData ( new android_vulkan::Mesh2Vertex[ indexCount ] )
 {
     _indices = _indexData.get ();
-    _positions = reinterpret_cast<GXVec3*> ( _floatData.get () );
+    _positions = reinterpret_cast<GXVec3 *> ( _floatData.get () );
     _normals = _positions + indexCount;
-    _uvs = reinterpret_cast<GXVec2*> ( _normals + indexCount );
+    _uvs = reinterpret_cast<GXVec2 *> ( _normals + indexCount );
     _vertices = _vertexData.get ();
 }
 
@@ -75,21 +75,21 @@ void RawData::PushIndex ( android_vulkan::Mesh2Index32 index ) noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-[[nodiscard]] int MikktGetNumFaces ( SMikkTSpaceContext const* pContext )
+[[nodiscard]] int MikktGetNumFaces ( SMikkTSpaceContext const *pContext )
 {
-    return static_cast<int> ( static_cast<RawData*> ( pContext->m_pUserData )->_faceCount );
+    return static_cast<int> ( static_cast<RawData *> ( pContext->m_pUserData )->_faceCount );
 }
 
-[[nodiscard]] int MikktGetNumVerticesOfFace ( SMikkTSpaceContext const* /*pContext*/, int /*iFace*/ )
+[[nodiscard]] int MikktGetNumVerticesOfFace ( SMikkTSpaceContext const */*pContext*/, int /*iFace*/ )
 {
     return Exporter::FACE_CORNERS;
 }
 
-void MikktGetPosition ( SMikkTSpaceContext const* pContext, float fvPosOut[], int iFace, int iVert )
+void MikktGetPosition ( SMikkTSpaceContext const *pContext, float fvPosOut[], int iFace, int iVert )
 {
-    auto const &rawData = *static_cast<RawData const*> ( pContext->m_pUserData );
+    auto const &rawData = *static_cast<RawData const *> ( pContext->m_pUserData );
 
-    android_vulkan::Mesh2Index32 const* faceIndices =
+    android_vulkan::Mesh2Index32 const *faceIndices =
         rawData._indices + static_cast<size_t> ( iFace * Exporter::FACE_CORNERS );
 
     std::memcpy ( fvPosOut,
@@ -98,11 +98,11 @@ void MikktGetPosition ( SMikkTSpaceContext const* pContext, float fvPosOut[], in
     );
 }
 
-void MikktGetNormal ( SMikkTSpaceContext const* pContext, float fvNormOut[], int iFace, int iVert )
+void MikktGetNormal ( SMikkTSpaceContext const *pContext, float fvNormOut[], int iFace, int iVert )
 {
-    auto const &rawData = *static_cast<RawData const*> ( pContext->m_pUserData );
+    auto const &rawData = *static_cast<RawData const *> ( pContext->m_pUserData );
 
-    android_vulkan::Mesh2Index32 const* faceIndices =
+    android_vulkan::Mesh2Index32 const *faceIndices =
         rawData._indices + static_cast<size_t> ( iFace * Exporter::FACE_CORNERS );
 
     std::memcpy ( fvNormOut,
@@ -111,11 +111,11 @@ void MikktGetNormal ( SMikkTSpaceContext const* pContext, float fvNormOut[], int
     );
 }
 
-void MikktGetTexCoord ( SMikkTSpaceContext const* pContext, float fvTexcOut[], int iFace, int iVert )
+void MikktGetTexCoord ( SMikkTSpaceContext const *pContext, float fvTexcOut[], int iFace, int iVert )
 {
-    auto const &rawData = *static_cast<RawData const*> ( pContext->m_pUserData );
+    auto const &rawData = *static_cast<RawData const *> ( pContext->m_pUserData );
 
-    android_vulkan::Mesh2Index32 const* faceIndices =
+    android_vulkan::Mesh2Index32 const *faceIndices =
         rawData._indices + static_cast<size_t> ( iFace * Exporter::FACE_CORNERS );
 
     std::memcpy ( fvTexcOut,
@@ -124,23 +124,23 @@ void MikktGetTexCoord ( SMikkTSpaceContext const* pContext, float fvTexcOut[], i
     );
 }
 
-void MikktSetTSpaceBasic ( SMikkTSpaceContext const* pContext,
+void MikktSetTSpaceBasic ( SMikkTSpaceContext const *pContext,
     float const fvTangent[],
     float fSign,
     int iFace,
     int iVert
 )
 {
-    auto &rawData = *static_cast<RawData*> ( pContext->m_pUserData );
+    auto &rawData = *static_cast<RawData *> ( pContext->m_pUserData );
 
     GXMat3 m {};
-    auto &tangent = *reinterpret_cast<GXVec3*> ( m._data[ 0U ] );
-    auto &bitangent = *reinterpret_cast<GXVec3*> ( m._data[ 1U ] );
-    auto &normal = *reinterpret_cast<GXVec3*> ( m._data[ 2U ] );
+    auto &tangent = *reinterpret_cast<GXVec3 *> ( m._data[ 0UZ ] );
+    auto &bitangent = *reinterpret_cast<GXVec3 *> ( m._data[ 1UZ ] );
+    auto &normal = *reinterpret_cast<GXVec3 *> ( m._data[ 2UZ ] );
 
     std::memcpy ( &tangent, fvTangent, sizeof ( GXVec3 ) );
 
-    android_vulkan::Mesh2Index32 const* faceIndices =
+    android_vulkan::Mesh2Index32 const *faceIndices =
         rawData._indices + static_cast<size_t> ( iFace * Exporter::FACE_CORNERS );
 
     auto const index = static_cast<size_t> ( faceIndices[ static_cast<size_t> ( iVert ) ] );
@@ -191,28 +191,28 @@ void MeshExporter::Run ( HWND parent, MSTR const &path, bool exportInCurrentPose
     android_vulkan::Mesh2Index32 idx = 0U;
 
     RawData rawData ( static_cast<size_t> ( faceCount ), indexCount );
-    GXVec3* pos = rawData._positions;
-    GXVec3* n = rawData._normals;
-    GXVec2* uvs = rawData._uvs;
-    android_vulkan::Mesh2Vertex* v = rawData._vertices;
+    GXVec3 *pos = rawData._positions;
+    GXVec3 *n = rawData._normals;
+    GXVec2 *uvs = rawData._uvs;
+    android_vulkan::Mesh2Vertex *v = rawData._vertices;
 
     constexpr auto uvToVec2 = [] ( Point3 p3, GXVec2 &uv, android_vulkan::HVec2 &h2 ) noexcept {
         // [2023/09/16] For some reason 3ds Max 2023 SDK completely ignores 'V' direction in UserCoord.
         // Patching V coordinate by ourself...
         float const invV = 1.0F - p3.y;
 
-        uv._data[ 0U ] = p3.x;
-        uv._data[ 1U ] = invV;
+        uv._data[ 0UZ ] = p3.x;
+        uv._data[ 1UZ ] = invV;
 
         android_vulkan::Half2 const hUV ( p3.x, invV );
-        h2[ 0U ] = hUV._data[ 0U ];
-        h2[ 1U ] = hUV._data[ 1U ];
+        h2[ 0UZ ] = hUV._data[ 0UZ ];
+        h2[ 1UZ ] = hUV._data[ 1UZ ];
     };
 
     constexpr auto p3ToGXVec3 = [] ( Point3 p3, GXVec3 &v3 ) noexcept {
-        v3._data[ 0U ] = p3.x;
-        v3._data[ 1U ] = p3.y;
-        v3._data[ 2U ] = p3.z;
+        v3._data[ 0UZ ] = p3.x;
+        v3._data[ 1UZ ] = p3.y;
+        v3._data[ 2UZ ] = p3.z;
     };
 
     GXAABB bounds {};
@@ -277,20 +277,20 @@ void MeshExporter::Run ( HWND parent, MSTR const &path, bool exportInCurrentPose
     auto f = OpenFile ( parent, path );
 
     std::ofstream &file = *f;
-    float const* bMin = bounds._min._data;
-    float const* bMax = bounds._max._data;
+    float const *bMin = bounds._min._data;
+    float const *bMax = bounds._max._data;
 
     size_t indexSize = indexCount * sizeof ( android_vulkan::Mesh2Index32 );
-    void* indexData = rawData._indices;
+    void *indexData = rawData._indices;
     std::unique_ptr<android_vulkan::Mesh2Index16[]> index16Storage {};
 
     if ( indexCount < INDEX16_LIMIT )
     {
         index16Storage.reset ( new android_vulkan::Mesh2Index16[ indexCount ] );
-        android_vulkan::Mesh2Index16* dst = index16Storage.get ();
-        android_vulkan::Mesh2Index32 const* src = rawData._indices;
+        android_vulkan::Mesh2Index16 *dst = index16Storage.get ();
+        android_vulkan::Mesh2Index32 const *src = rawData._indices;
 
-        for ( size_t i = 0U; i < indexCount; ++i )
+        for ( size_t i = 0UZ; i < indexCount; ++i )
             dst[ i ] = static_cast<android_vulkan::Mesh2Index16> ( src[ i ] );
 
         indexSize = indexCount * sizeof ( android_vulkan::Mesh2Index16 );
@@ -306,8 +306,8 @@ void MeshExporter::Run ( HWND parent, MSTR const &path, bool exportInCurrentPose
     {
         ._bounds =
         {
-            ._min = { bMin[ 0U ], bMin[ 1U ], bMin[ 2U ] },
-            ._max = { bMax[ 0U ], bMax[ 1U ], bMax[ 2U ] }
+            ._min = { bMin[ 0UZ ], bMin[ 1UZ ], bMin[ 2UZ ] },
+            ._max = { bMax[ 0UZ ], bMax[ 1UZ ], bMax[ 2UZ ] }
         },
 
         ._indexCount = static_cast<uint32_t> ( indexCount ),
@@ -317,11 +317,11 @@ void MeshExporter::Run ( HWND parent, MSTR const &path, bool exportInCurrentPose
         ._vertexDataOffset = static_cast<uint64_t> ( vertexOffset )
     };
 
-    file.write ( reinterpret_cast<char const*> ( &header ), static_cast<std::streamsize> ( sizeof ( header ) ) );
-    file.write ( static_cast<char const*> ( indexData ), static_cast<std::streamsize> ( indexSize ) );
-    file.write ( reinterpret_cast<char const*> ( pos ), static_cast<std::streamsize> ( positionSize ) );
+    file.write ( reinterpret_cast<char const *> ( &header ), static_cast<std::streamsize> ( sizeof ( header ) ) );
+    file.write ( static_cast<char const *> ( indexData ), static_cast<std::streamsize> ( indexSize ) );
+    file.write ( reinterpret_cast<char const *> ( pos ), static_cast<std::streamsize> ( positionSize ) );
 
-    file.write ( reinterpret_cast<char const*> ( v ),
+    file.write ( reinterpret_cast<char const *> ( v ),
         static_cast<std::streamsize> ( idx * sizeof ( android_vulkan::Mesh2Vertex ) )
     );
 
@@ -330,7 +330,7 @@ void MeshExporter::Run ( HWND parent, MSTR const &path, bool exportInCurrentPose
 
 IGameMesh &MeshExporter::GetMesh ( IGameObject &object, bool exportInCurrentPose ) noexcept
 {
-    IGameSkin* skin = object.GetIGameSkin ();
+    IGameSkin *skin = object.GetIGameSkin ();
 
     if ( exportInCurrentPose | !skin )
     {

@@ -35,7 +35,7 @@ void AnimationExporter::Run ( HWND parent, MSTR const &path, int startFrame, int
     if ( !autoRelease1.Init ( parent, scene, node ) )
         return;
 
-    IGameSkin* skin = autoRelease1.GetGameObject ().GetIGameSkin ();
+    IGameSkin *skin = autoRelease1.GetGameObject ().GetIGameSkin ();
 
     if ( !CheckResult ( skin != nullptr, parent, "Please add skin modifier.", MB_ICONINFORMATION ) )
         return;
@@ -62,17 +62,17 @@ void AnimationExporter::Run ( HWND parent, MSTR const &path, int startFrame, int
 
     size_t const dataSize = animationDataSize + nameInfoSize;
     std::vector<uint8_t> data ( dataSize );
-    uint8_t* d = data.data ();
-    auto* nameInfoOffset = reinterpret_cast<android_vulkan::UTF8Offset*> ( d + animationDataSize );
+    uint8_t *d = data.data ();
+    auto *nameInfoOffset = reinterpret_cast<android_vulkan::UTF8Offset *> ( d + animationDataSize );
     android_vulkan::UTF8Offset currentNameOffset = header._boneNameInfoOffset + nameInfoSize;
 
     BoneCollector boneCollector ( parent );
-    std::unordered_set<IGameNode*> knownBones {};
+    std::unordered_set<IGameNode *> knownBones {};
     knownBones.reserve ( static_cast<size_t> ( boneCount ) );
 
     for ( int boneIdx = 0; boneIdx < boneCount; ++boneIdx )
     {
-        IGameNode* bone = skin->GetIGameBone ( boneIdx, false );
+        IGameNode *bone = skin->GetIGameBone ( boneIdx, false );
 
         if ( !boneCollector.AddBone ( *bone ) )
             return;
@@ -84,7 +84,7 @@ void AnimationExporter::Run ( HWND parent, MSTR const &path, int startFrame, int
         currentNameOffset += boneCollector.GetLastNameSize ();
     }
 
-    auto* joint = reinterpret_cast<android_vulkan::BoneJoint*> ( d );
+    auto *joint = reinterpret_cast<android_vulkan::BoneJoint *> ( d );
     int const ticksPerFrame = GetTicksPerFrame ();
 
     for ( int frameIdx = startFrame; frameIdx <= lastFrame; ++frameIdx )
@@ -93,7 +93,7 @@ void AnimationExporter::Run ( HWND parent, MSTR const &path, int startFrame, int
 
         for ( int boneIdx = 0; boneIdx < boneCount; ++boneIdx )
         {
-            IGameNode* bone = skin->GetIGameBone ( boneIdx, false );
+            IGameNode *bone = skin->GetIGameBone ( boneIdx, false );
             GMatrix const worldTransformNative = bone->GetWorldTM ( time );
             auto probe = ExtractTransform ( parent, worldTransformNative );
 
@@ -101,7 +101,7 @@ void AnimationExporter::Run ( HWND parent, MSTR const &path, int startFrame, int
                 return;
 
             GXMat4 const &worldTransform = *probe.value ();
-            IGameNode* parentBone = bone->GetNodeParent ();
+            IGameNode *parentBone = bone->GetNodeParent ();
 
             if ( !knownBones.contains ( parentBone ) )
             {
@@ -143,11 +143,11 @@ void AnimationExporter::Run ( HWND parent, MSTR const &path, int startFrame, int
         return;
 
     std::ofstream &file = *f;
-    file.write ( reinterpret_cast<char const*> ( &header ), sizeof ( header ) );
-    file.write ( reinterpret_cast<char const*> ( d ), static_cast<std::streamsize> ( dataSize ) );
+    file.write ( reinterpret_cast<char const *> ( &header ), sizeof ( header ) );
+    file.write ( reinterpret_cast<char const *> ( d ), static_cast<std::streamsize> ( dataSize ) );
 
     for ( auto const &name : boneCollector._names )
-        file.write ( name.c_str (), static_cast<std::streamsize> ( name.size () + 1U ) );
+        file.write ( name.c_str (), static_cast<std::streamsize> ( name.size () + 1UZ ) );
 
     MessageBoxA ( parent, "Done.", "android-vulkan", MB_ICONINFORMATION );
 }

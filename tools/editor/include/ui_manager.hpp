@@ -19,13 +19,13 @@ namespace editor {
 class UIManager final
 {
     private:
-        size_t                                  _eventID = 0U;
+        size_t                                  _eventID = 0UZ;
 
-        Widget*                                 _hoverWidget = nullptr;
-        Widget*                                 _mouseCapture = nullptr;
+        Widget                                  *_hoverWidget = nullptr;
+        Widget                                  *_mouseCapture = nullptr;
         std::shared_mutex                       _mutex {};
         std::thread                             _thread {};
-        Widget*                                 _typingCapture = nullptr;
+        Widget                                  *_typingCapture = nullptr;
         std::deque<std::unique_ptr<Widget>>     _widgets {};
         Hotkey                                  _triggerLayoutDumping {};
 

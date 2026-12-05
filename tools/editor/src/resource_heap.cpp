@@ -4,7 +4,7 @@
 
 namespace editor {
 
-ResourceHeap* ResourceHeap::_instance = nullptr;
+ResourceHeap *ResourceHeap::_instance = nullptr;
 
 ResourceHeap::ResourceHeap () noexcept
 {

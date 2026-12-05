@@ -7,10 +7,10 @@
 
 namespace editor {
 
-void OSUtils::PrintLastError ( char const* prefix ) noexcept
+void OSUtils::PrintLastError ( char const *prefix ) noexcept
 {
     AV_TRACE ( "Printing last OS error" )
-    char* message;
+    char *message;
     DWORD const lastError = GetLastError();
 
     FormatMessageA ( FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
@@ -29,7 +29,7 @@ void OSUtils::PrintLastError ( char const* prefix ) noexcept
 std::filesystem::path OSUtils::ResolvePath ( std::string_view file ) noexcept
 {
     AV_TRACE ( "Resolving path" )
-    char const* f = file.data ();
+    char const *f = file.data ();
     DWORD const len = ExpandEnvironmentStringsA ( f, nullptr, 0U );
     std::string path {};
     path.resize ( static_cast<size_t> ( len ) );

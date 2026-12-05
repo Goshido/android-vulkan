@@ -35,9 +35,9 @@ constexpr float DEFAULT_BRIGHTNESS_BALLANCE = 0.0F;
 class CreateActorAction final : public Action
 {
     private:
-        std::unordered_map<Actor const*, ActorRef>*     _actors = nullptr;
+        std::unordered_map<Actor const *, ActorRef>     *_actors = nullptr;
         ActorRef                                        _actor {};
-        Actor const*                                    _key = _actor.get ();
+        Actor const                                     *_key = _actor.get ();
 
     public:
         CreateActorAction () = delete;
@@ -48,7 +48,7 @@ class CreateActorAction final : public Action
         CreateActorAction ( CreateActorAction && ) = default;
         CreateActorAction &operator = ( CreateActorAction && ) = default;
 
-        explicit CreateActorAction ( ActorRef &&actor, std::unordered_map<Actor const*, ActorRef> &actors ) noexcept;
+        explicit CreateActorAction ( ActorRef &&actor, std::unordered_map<Actor const *, ActorRef> &actors ) noexcept;
 
         ~CreateActorAction () override = default;
 
@@ -57,7 +57,7 @@ class CreateActorAction final : public Action
         void Undo () noexcept override;
 };
 
-CreateActorAction::CreateActorAction ( ActorRef &&actor, std::unordered_map<Actor const*, ActorRef> &actors ) noexcept:
+CreateActorAction::CreateActorAction ( ActorRef &&actor, std::unordered_map<Actor const *, ActorRef> &actors ) noexcept:
     _actors ( &actors ),
     _actor ( std::move ( actor ) )
 {
@@ -93,9 +93,9 @@ AV_DX_ALIGNMENT_END
 class AppendComponentAction final : public Action
 {
     private:
-        Actor*                  _actor = nullptr;
+        Actor                   *_actor = nullptr;
         Actor::ComponentInfo    _componentInfo;
-        Component*              _key = _componentInfo._component.get ();
+        Component               *_key = _componentInfo._component.get ();
 
     public:
         AppendComponentAction () = delete;
@@ -136,7 +136,7 @@ void AppendComponentAction::Undo () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-Workspace* Workspace::_instance = nullptr;
+Workspace *Workspace::_instance = nullptr;
 
 Workspace::Workspace () noexcept
 {
@@ -186,7 +186,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _gizmoComposeProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _gizmoComposeProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -197,7 +197,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _gizmoPrepassProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _gizmoPrepassProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -208,7 +208,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _opaqueProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _opaqueProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -219,7 +219,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _opaqueWithIDProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _opaqueWithIDProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -230,7 +230,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _outlineBlurXProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _outlineBlurXProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -241,7 +241,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _outlineBorderProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _outlineBorderProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -252,7 +252,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _outlineMaskProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _outlineMaskProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -263,7 +263,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _frameStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _frameStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -274,7 +274,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _transformStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _transformStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -285,7 +285,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _shadingStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _shadingStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -296,7 +296,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _idStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _idStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -307,7 +307,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _outlineStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _outlineStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -318,7 +318,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _sdfVertexStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _sdfVertexStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -329,7 +329,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _sdfPixelStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _sdfPixelStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -340,7 +340,7 @@ void Workspace::Destroy ( SaveState::Container &save ) noexcept
     {
         MessageQueue::Instance ().EnqueueBack (
             Message ( eMessageType::DestroyStreamBuffer,
-                [ stream = std::move ( _sdfShapeStream ) ] () mutable noexcept -> void* {
+                [ stream = std::move ( _sdfShapeStream ) ] () mutable noexcept -> void * {
                     return &stream;
                 }
             )
@@ -435,7 +435,7 @@ void Workspace::UploadGPUData ( VkCommandBuffer commandBuffer, float deltaTime )
     bool const noStipple = _stippleVisible.empty ();
     bool const noOutline = _outlineVisible.empty ();
     bool const noOpaqueAndStipple = noOpaque & noStipple;
-    bool const noGizmo = _gizmoVisible < 1U;
+    bool const noGizmo = _gizmoVisible < 1UZ;
 
     if ( noOpaqueAndStipple & noOutline & noGizmo ) [[unlikely]]
         return;
@@ -761,15 +761,15 @@ void Workspace::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
     MessageQueue &messageQueue = MessageQueue::Instance ();
 
     messageQueue.EnqueueBack ( Message ( eMessageType::NewTexture2D,
-            [] () noexcept -> void* {
-                return std::bit_cast<void*> ( 4UZ );
+            [] () noexcept -> void * {
+                return std::bit_cast<void *> ( 4UZ );
             }
         )
     );
 
     messageQueue.EnqueueBack ( Message ( eMessageType::NewGPUBuffer,
-            [] () noexcept -> void* {
-                return std::bit_cast<void*> ( 2UZ );
+            [] () noexcept -> void * {
+                return std::bit_cast<void *> ( 2UZ );
             }
         )
     );
@@ -792,10 +792,10 @@ void Workspace::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
     GXVec2 neg ( alpha );
     neg.Reverse ();
 
-    _outlineBorderPushConstants._halfPixelMove = GXVec4 ( neg._data[ 0U ],
-        neg._data[ 1U ],
-        alpha._data[ 0U ],
-        alpha._data[ 1U ]
+    _outlineBorderPushConstants._halfPixelMove = GXVec4 ( neg._data[ 0UZ ],
+        neg._data[ 1UZ ],
+        alpha._data[ 0UZ ],
+        alpha._data[ 1UZ ]
     );
 
     _outlineBlurXPushConstants._halfPixelMove = neg;
@@ -806,8 +806,8 @@ void Workspace::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
     AV_SET_VULKAN_OBJECT_NAME ( device, mask, VK_OBJECT_TYPE_IMAGE, "ID mask" )
     AV_SET_VULKAN_OBJECT_NAME ( device, maskView, VK_OBJECT_TYPE_IMAGE_VIEW, "ID mask" )
     _idMaskAttachment.imageView = maskView;
-    _outlineBarrier0[ 0U ].image = mask;
-    _outlineBarrier1[ 0U ].image = mask;
+    _outlineBarrier0[ 0UZ ].image = mask;
+    _outlineBarrier1[ 0UZ ].image = mask;
 
     auto idx = resourceHeap.RegisterNonUISampledImage ( device, maskView );
 
@@ -824,8 +824,8 @@ void Workspace::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
     VkImageView borderView = border.GetImageView ();
     AV_SET_VULKAN_OBJECT_NAME ( device, borderImage, VK_OBJECT_TYPE_IMAGE, "Border" )
     AV_SET_VULKAN_OBJECT_NAME ( device, borderView, VK_OBJECT_TYPE_IMAGE_VIEW, "Border" )
-    _outlineBarrier1[ 1U ].image = borderImage;
-    _outlineBarrier2[ 0U ].image = borderImage;
+    _outlineBarrier1[ 1UZ ].image = borderImage;
+    _outlineBarrier2[ 0UZ ].image = borderImage;
 
     idx = resourceHeap.RegisterStorageImage ( device, borderView );
 
@@ -882,10 +882,10 @@ void Workspace::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
     AV_SET_VULKAN_OBJECT_NAME ( device, depth, VK_OBJECT_TYPE_IMAGE, "Swapchain depth" )
     AV_SET_VULKAN_OBJECT_NAME ( device, depthView, VK_OBJECT_TYPE_IMAGE_VIEW, "Swapchain depth" )
     _idDepthAttachment.imageView = depthView;
-    _outlineBarrier0[ 1U ].image = depth;
+    _outlineBarrier0[ 1UZ ].image = depth;
     _gizmoDepthAttachment.imageView = depthView;
-    _gizmoBarriers0[ 1U ].image = depth;
-    _gizmoBarriers1[ 1U ].image = depth;
+    _gizmoBarriers0[ 1UZ ].image = depth;
+    _gizmoBarriers1[ 1UZ ].image = depth;
 
     idx = resourceHeap.RegisterNonUISampledImage ( device, depthView );
 
@@ -966,7 +966,7 @@ OutlineMeshNode Workspace::RegisterOutline ( MeshGeometryRef &mesh ) noexcept
     AV_TRACE ( "Workspace register stipple mesh" )
 
     // This will also act as search key for unregister operation.
-    auto* node = new OutlineMeshInfo;
+    auto *node = new OutlineMeshInfo;
 
     auto w = MeshGeometryRef::weak_type ( mesh );
 
@@ -984,7 +984,7 @@ GizmoNode Workspace::RegisterGizmo ( eSDFShape shape, GizmoNode::UpdateHandler &
     AV_TRACE ( "Workspace register gizmo" )
 
     // This will also act as search key for unregister operation.
-    auto* info = new GizmoInfo;
+    auto *info = new GizmoInfo;
     info->_shape._type = static_cast<uint32_t> ( shape );
 
     {
@@ -1053,13 +1053,13 @@ void Workspace::UnregisterOutline ( OutlineMeshNode &node ) noexcept
 {
     AV_TRACE ( "Workspace unregister outline" )
     node._workspace = nullptr;
-    OutlineMeshInfo* meshInfo = std::exchange ( node._meshInfo, nullptr );
+    OutlineMeshInfo *meshInfo = std::exchange ( node._meshInfo, nullptr );
 
     std::lock_guard const lock ( _mutex );
     auto const findResult = _outlineQueue.find ( _outlineMap.extract ( meshInfo ).mapped ().lock () );
     OutlineMeshes &meshes = findResult->second;
 
-    if ( meshes.size () == 1U )
+    if ( meshes.size () == 1UZ )
     {
         AV_ASSERT ( meshes.front () == meshInfo )
         _outlineQueue.erase ( findResult );
@@ -1083,7 +1083,7 @@ void Workspace::Unregister ( GizmoNode &node ) noexcept
 {
     AV_TRACE ( "Workspace unregister gizmo" )
     node._workspace = nullptr;
-    GizmoInfo* gizmoInfo = std::exchange ( node._gizmoInfo, nullptr );
+    GizmoInfo *gizmoInfo = std::exchange ( node._gizmoInfo, nullptr );
     std::lock_guard const lock ( _mutex );
     _gizmoQueue.erase ( std::find ( _gizmoQueue.cbegin (), _gizmoQueue.cend (), gizmoInfo ) );
     delete gizmoInfo;
@@ -1150,7 +1150,7 @@ void Workspace::FreeSwapchainResources () noexcept
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyTexture2D,
 
-                [ texture = std::move ( _swapchainDepth ) ] () mutable noexcept -> void* {
+                [ texture = std::move ( _swapchainDepth ) ] () mutable noexcept -> void * {
                     return &texture;
                 }
             )
@@ -1162,7 +1162,7 @@ void Workspace::FreeSwapchainResources () noexcept
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyTexture2D,
 
-                [ texture = std::move ( _idMask ) ] () mutable noexcept -> void* {
+                [ texture = std::move ( _idMask ) ] () mutable noexcept -> void * {
                     return &texture;
                 }
             )
@@ -1174,7 +1174,7 @@ void Workspace::FreeSwapchainResources () noexcept
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyTexture2D,
 
-                [ texture = std::move ( _border ) ] () mutable noexcept -> void* {
+                [ texture = std::move ( _border ) ] () mutable noexcept -> void * {
                     return &texture;
                 }
             )
@@ -1186,7 +1186,7 @@ void Workspace::FreeSwapchainResources () noexcept
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyTexture2D,
 
-                [ texture = std::move ( _blurX ) ] () mutable noexcept -> void* {
+                [ texture = std::move ( _blurX ) ] () mutable noexcept -> void * {
                     return &texture;
                 }
             )
@@ -1198,7 +1198,7 @@ void Workspace::FreeSwapchainResources () noexcept
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyGPUBuffer,
 
-                [ buffer = std::move ( _tileCounters ) ] () mutable noexcept -> void* {
+                [ buffer = std::move ( _tileCounters ) ] () mutable noexcept -> void * {
                     return &buffer;
                 }
             )
@@ -1211,7 +1211,7 @@ void Workspace::FreeSwapchainResources () noexcept
     messageQueue.EnqueueBack (
         Message ( eMessageType::DestroyGPUBuffer,
 
-            [ buffer = std::move ( _tileSamples ) ] () mutable noexcept -> void* {
+            [ buffer = std::move ( _tileSamples ) ] () mutable noexcept -> void * {
                 return &buffer;
             }
         )
@@ -1461,7 +1461,7 @@ void Workspace::ComputeTransformGizmo ( GXMat4 const &viewProjection, GXMat4 con
 
     _gizmoPrepassPushConstants._toCVV = viewProjection;
 
-    auto const &cameraLocation = *reinterpret_cast<GXVec3 const*> ( cameraLocal._data[ 3U ] );
+    auto const &cameraLocation = *reinterpret_cast<GXVec3 const *> ( cameraLocal._data[ 3UZ ] );
     _gizmoPrepassPushConstants._cameraLocationWorld = cameraLocation;
 
     GXVec3 &viWorld = _gizmoPrepassPushConstants._viWorld;
@@ -1469,7 +1469,7 @@ void Workspace::ComputeTransformGizmo ( GXMat4 const &viewProjection, GXMat4 con
 
     GXMat3 const cameraBasis ( cameraLocal );
 
-    for ( GizmoInfo* gizmo : _gizmoQueue )
+    for ( GizmoInfo *gizmo : _gizmoQueue )
     {
         gizmo->_node->Commit ( cameraLocation, cameraBasis, viWorld );
         vertexStream.Push ( &gizmo->_vertex );
@@ -1610,9 +1610,9 @@ bool Workspace::IsReady () noexcept
         ( static_cast<bool> ( _blurX ) && _blurX->_resource.IsInit () ) &
         _tileCounters.IsInit () &&
         _tileSamples.IsInit () &&
-        ( _opaqueVisible.capacity () > 0U ) &
-        ( _stippleVisible.capacity () > 0U ) &
-        ( _outlineVisible.capacity () > 0U ) &
+        ( _opaqueVisible.capacity () > 0UZ ) &
+        ( _stippleVisible.capacity () > 0UZ ) &
+        ( _outlineVisible.capacity () > 0UZ ) &
         _selection.IsReady ();
 
     return _ready;
@@ -1624,7 +1624,7 @@ void Workspace::InitGraphicsResources () noexcept
 
     messageQueue.EnqueueBack (
         Message ( eMessageType::InvokeIO,
-            [ this, &messageQueue ] () noexcept -> void* {
+            [ this, &messageQueue ] () noexcept -> void * {
                 AV_TRACE ( "Making Vulkan resources" )
 
                 _opaqueVisible.reserve ( VISIBLE_INITIAL_SIZE );
@@ -1646,7 +1646,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto gizmoComposeProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _gizmoComposeProgram = std::unique_ptr<pbr::GizmoComposeProgram> (
-                        static_cast<pbr::GizmoComposeProgram*> ( program.release () )
+                        static_cast<pbr::GizmoComposeProgram *> ( program.release () )
                     );
                 };
 
@@ -1656,7 +1656,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( gizmoComposeProgram.release () ),
                                 std::move ( gizmoComposeProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1670,7 +1670,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto gizmoPrepassProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _gizmoPrepassProgram = std::unique_ptr<pbr::GizmoPrepassProgram> (
-                        static_cast<pbr::GizmoPrepassProgram*> ( program.release () )
+                        static_cast<pbr::GizmoPrepassProgram *> ( program.release () )
                     );
                 };
 
@@ -1680,7 +1680,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( gizmoPrepassProgram.release () ),
                                 std::move ( gizmoPrepassProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1694,7 +1694,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto opaqueProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _opaqueProgram = std::unique_ptr<pbr::OpaqueProgram> (
-                        static_cast<pbr::OpaqueProgram*> ( program.release () )
+                        static_cast<pbr::OpaqueProgram *> ( program.release () )
                     );
                 };
 
@@ -1704,7 +1704,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( opaqueProgram.release () ),
                                 std::move ( opaqueProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1718,7 +1718,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto opaqueWithIDProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _opaqueWithIDProgram = std::unique_ptr<pbr::OpaqueWithIDProgram> (
-                        static_cast<pbr::OpaqueWithIDProgram*> ( program.release () )
+                        static_cast<pbr::OpaqueWithIDProgram *> ( program.release () )
                     );
                 };
 
@@ -1728,7 +1728,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( opaqueWithIDProgram.release () ),
                                 std::move ( opaqueWithIDProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1742,7 +1742,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto outlineBlurXProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _outlineBlurXProgram = std::unique_ptr<pbr::OutlineBlurXProgram> (
-                        static_cast<pbr::OutlineBlurXProgram*> ( program.release () )
+                        static_cast<pbr::OutlineBlurXProgram *> ( program.release () )
                     );
                 };
 
@@ -1752,7 +1752,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( outlineBlurProgram.release () ),
                                 std::move ( outlineBlurXProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1766,7 +1766,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto outlineBorderProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _outlineBorderProgram = std::unique_ptr<pbr::OutlineBorderProgram> (
-                        static_cast<pbr::OutlineBorderProgram*> ( program.release () )
+                        static_cast<pbr::OutlineBorderProgram *> ( program.release () )
                     );
                 };
 
@@ -1776,7 +1776,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( outlineBorderProgram.release () ),
                                 std::move ( outlineBorderProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1790,7 +1790,7 @@ void Workspace::InitGraphicsResources () noexcept
                 auto outlineMaskProgramReady = [ this ] ( ProgramRef program ) noexcept {
                     // NOLINTNEXTLINE - downcast
                     _outlineMaskProgram = std::unique_ptr<pbr::OutlineMaskProgram> (
-                        static_cast<pbr::OutlineMaskProgram*> ( program.release () )
+                        static_cast<pbr::OutlineMaskProgram *> ( program.release () )
                     );
                 };
 
@@ -1800,7 +1800,7 @@ void Workspace::InitGraphicsResources () noexcept
                             info = ProgramInfo ( std::unique_ptr<pbr::Program> ( outlineMaskProgram.release () ),
                                 std::move ( outlineMaskProgramReady )
                             )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1819,7 +1819,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( frame ), std::move ( frameReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1841,7 +1841,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( transform ), std::move ( transformReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1863,7 +1863,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( shading ), std::move ( shadingReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1885,7 +1885,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( id ), std::move ( idReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1907,7 +1907,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( outline ), std::move ( outlineReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1929,7 +1929,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( sdfVertex ), std::move ( sdfVertexReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1951,7 +1951,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( sdfPixel ), std::move ( sdfPixelReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -1973,7 +1973,7 @@ void Workspace::InitGraphicsResources () noexcept
                     Message ( eMessageType::NewStreamBuffer,
                         [
                             info = StreamBufferInfo ( std::move ( sdfShape ), std::move ( sdfShapeReady ) )
-                        ] () mutable noexcept -> void* {
+                        ] () mutable noexcept -> void * {
                             return &info;
                         }
                     )
@@ -2144,11 +2144,11 @@ void Workspace::UnregisterMesh ( GBufferMeshQueue &meshQueue,
 {
     std::lock_guard const lock ( _mutex );
     node._workspace = nullptr;
-    GBufferMeshInfo* meshInfo = std::exchange ( node._meshInfo, nullptr );
+    GBufferMeshInfo *meshInfo = std::exchange ( node._meshInfo, nullptr );
     auto const findResult = meshQueue.find ( meshMap.extract ( meshInfo ).mapped ().lock () );
     GBufferMeshes &meshes = findResult->second;
 
-    if ( meshes.size () == 1U )
+    if ( meshes.size () == 1UZ )
     {
         AV_ASSERT ( meshes.front () == meshInfo )
         meshQueue.erase ( findResult );

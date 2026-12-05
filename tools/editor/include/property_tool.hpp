@@ -15,9 +15,9 @@ class PropertyTool final
     private:
         Hotkey                  _toggle {};
         Rect                    _rect {};
-        UIPropertyDialog*       _ui = nullptr;
+        UIPropertyDialog        *_ui = nullptr;
 
-        static PropertyTool*    _instance;
+        static PropertyTool     *_instance;
 
     public:
         explicit PropertyTool () noexcept;

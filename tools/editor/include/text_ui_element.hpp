@@ -11,7 +11,7 @@ namespace editor {
 class TextUIElement final : public UIElement
 {
     private:
-        pbr::TextUIElement*    _text = nullptr;
+        pbr::TextUIElement      *_text = nullptr;
 
     public:
         TextUIElement () = delete;

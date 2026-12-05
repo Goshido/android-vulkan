@@ -25,9 +25,9 @@ constexpr bool DEFAULT_SHOW = true;
 
 struct Item final
 {
-    Actor*                  _actor = nullptr;
+    Actor                   *_actor = nullptr;
     Actor::ComponentInfo    _componentInfo {};
-    Component const*        _key = nullptr;
+    Component const         *_key = nullptr;
 };
 
 using Items = std::vector<Item>;
@@ -89,7 +89,7 @@ void DeleteComponentAction::Undo () noexcept
 class DuplicateComponentAction final : public Action
 {
     private:
-        std::vector<Component*>     _donors {};
+        std::vector<Component *>    _donors {};
         Items                       _duplicates {};
 
     public:
@@ -101,7 +101,7 @@ class DuplicateComponentAction final : public Action
         DuplicateComponentAction ( DuplicateComponentAction && ) = default;
         DuplicateComponentAction &operator = ( DuplicateComponentAction && ) = default;
 
-        explicit DuplicateComponentAction ( std::vector<Component*> &&donors, Items &&duplicates ) noexcept;
+        explicit DuplicateComponentAction ( std::vector<Component *> &&donors, Items &&duplicates ) noexcept;
 
         ~DuplicateComponentAction () override = default;
 
@@ -110,7 +110,7 @@ class DuplicateComponentAction final : public Action
         void Undo () noexcept override;
 };
 
-DuplicateComponentAction::DuplicateComponentAction ( std::vector<Component*> &&donors, Items &&duplicates ) noexcept:
+DuplicateComponentAction::DuplicateComponentAction ( std::vector<Component *> &&donors, Items &&duplicates ) noexcept:
     _donors ( std::move ( donors ) ),
     _duplicates ( std::move ( duplicates ) )
 {
@@ -121,7 +121,7 @@ void DuplicateComponentAction::Redo () noexcept
 {
     AV_TRACE ( "Redo duplicate components" )
 
-    for ( Component* donor : _donors )
+    for ( Component *donor : _donors )
         donor->StopEditing ();
 
     for ( Item &duplicate : _duplicates )
@@ -137,7 +137,7 @@ void DuplicateComponentAction::Undo () noexcept
     for ( Item &duplicate : _duplicates )
         duplicate._componentInfo = duplicate._actor->Detach ( *duplicate._key );
 
-    for ( Component* donor : _donors )
+    for ( Component *donor : _donors )
         donor->StartEditing ();
 
     Workspace::Instance ().OnContentCommitted ();
@@ -147,7 +147,7 @@ void DuplicateComponentAction::Undo () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-PropertyTool* PropertyTool::_instance = nullptr;
+PropertyTool *PropertyTool::_instance = nullptr;
 
 PropertyTool::PropertyTool () noexcept
 {
@@ -239,7 +239,7 @@ void PropertyTool::Rebuild ( Selection::Actors const &actors ) noexcept
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeUI,
-            [ this, actors ] () noexcept -> void* {
+            [ this, actors ] () noexcept -> void * {
                 AV_TRACE ( "Rebuild properties" )
                 _ui->GetRect ( _rect );
 
@@ -267,11 +267,11 @@ bool PropertyTool::DeleteComponents () noexcept
 
     Items items {};
 
-    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
     {
         for ( ComponentRef const &component : actor->GetComponents () )
         {
-            if ( Component* const c = component.get (); c->IsEditing () )
+            if ( Component *const c = component.get (); c->IsEditing () )
             {
                 items.push_back (
                     {
@@ -301,22 +301,22 @@ bool PropertyTool::DuplicateComponents () noexcept
     if ( !_ui )
         return false;
 
-    std::vector<Component*> donors {};
+    std::vector<Component *> donors {};
     Items duplicates {};
 
-    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
     {
         Actor::Components &components = actor->GetComponents ();
         size_t count = components.size ();
 
         for ( ComponentRef &component : components )
         {
-            if ( Component* c = component.get (); c->IsEditing () )
+            if ( Component *c = component.get (); c->IsEditing () )
             {
                 donors.push_back ( c );
 
                 ComponentRef duplicate = c->Duplicate ();
-                Component const* d = duplicate.get ();
+                Component const *d = duplicate.get ();
 
                 duplicates.push_back (
                     {

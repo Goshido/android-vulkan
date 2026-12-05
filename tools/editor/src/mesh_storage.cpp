@@ -9,7 +9,7 @@
 
 namespace editor {
 
-MeshStorage* MeshStorage::_instance = nullptr;
+MeshStorage *MeshStorage::_instance = nullptr;
 
 MeshStorage::MeshStorage () noexcept
 {
@@ -29,7 +29,7 @@ void MeshStorage::Load ( std::string_view asset, MeshLoadResult &&result ) noexc
         &messageQueue,
         asset = std::string ( asset ),
         result = std::move ( result )
-    ] () mutable noexcept -> void* {
+    ] () mutable noexcept -> void * {
         AV_TRACE ( "Loading %s", asset.c_str () )
 
         std::string path = android_vulkan::File::ResolvePath ( std::move ( asset ) );
@@ -63,7 +63,7 @@ void MeshStorage::Load ( std::string_view asset, MeshLoadResult &&result ) noexc
             auto finishUpload = [ this,
                 path = std::move ( path ),
                 mesh = std::move ( mesh )
-            ] () mutable noexcept -> void* {
+            ] () mutable noexcept -> void * {
                 AV_TRACE ( "Upload done %s", path.c_str () )
                 auto findResult = _tasks.find ( path );
 
@@ -101,7 +101,7 @@ void MeshStorage::Load ( std::string_view asset, MeshLoadResult &&result ) noexc
             Message ( eMessageType::UploadMesh,
                 [
                     info = MeshUploadInfo ( std::move ( mesh ), std::move ( *loadResult ), std::move ( uploadResult ) )
-                ] () mutable noexcept -> void* {
+                ] () mutable noexcept -> void * {
                     return &info;
                 }
             )
@@ -121,7 +121,7 @@ void MeshStorage::Unload ( MeshGeometryRef &&mesh ) noexcept
 {
     MessageQueue &messageQueue = MessageQueue::Instance ();
 
-    auto unload = [ this, &messageQueue, mesh = std::move ( mesh ) ] noexcept -> void* {
+    auto unload = [ this, &messageQueue, mesh = std::move ( mesh ) ] noexcept -> void * {
         AV_TRACE ( "Unload %s", mesh->GetName ().c_str () )
         auto findResult = _storage.find ( mesh->GetName () );
 
@@ -130,7 +130,7 @@ void MeshStorage::Unload ( MeshGeometryRef &&mesh ) noexcept
 
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyMesh,
-                [ mesh = std::move ( mesh ) ] () mutable noexcept -> void* {
+                [ mesh = std::move ( mesh ) ] () mutable noexcept -> void * {
                     return &mesh;
                 }
             )

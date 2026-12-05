@@ -16,7 +16,7 @@ GBufferProgram::GBufferProgram ( std::string_view vs,
     // NOTHING
 }
 
-VkPipelineDepthStencilStateCreateInfo const* GBufferProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *GBufferProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -60,8 +60,8 @@ VkPipelineDepthStencilStateCreateInfo const* GBufferProgram::InitDepthStencilInf
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* GBufferProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* info
+VkPipelineDynamicStateCreateInfo const *GBufferProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo *info
 ) const noexcept
 {
     constexpr static VkDynamicState const states[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
@@ -78,7 +78,7 @@ VkPipelineDynamicStateCreateInfo const* GBufferProgram::InitDynamicStateInfo (
     return info;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* GBufferProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *GBufferProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -94,7 +94,7 @@ VkPipelineInputAssemblyStateCreateInfo const* GBufferProgram::InitInputAssemblyI
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* GBufferProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *GBufferProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -114,7 +114,7 @@ VkPipelineMultisampleStateCreateInfo const* GBufferProgram::InitMultisampleInfo 
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* GBufferProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *GBufferProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -138,10 +138,10 @@ VkPipelineRasterizationStateCreateInfo const* GBufferProgram::InitRasterizationI
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* GBufferProgram::InitViewportInfo ( VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* /*scissorInfo*/,
-    VkViewport* /*viewportInfo*/,
-    VkExtent2D const* /*viewport*/
+VkPipelineViewportStateCreateInfo const *GBufferProgram::InitViewportInfo ( VkPipelineViewportStateCreateInfo &info,
+    VkRect2D */*scissorInfo*/,
+    VkViewport */*viewportInfo*/,
+    VkExtent2D const */*viewport*/
 ) const noexcept
 {
     info =
@@ -158,12 +158,12 @@ VkPipelineViewportStateCreateInfo const* GBufferProgram::InitViewportInfo ( VkPi
     return &info;
 }
 
-VkPipelineShaderStageCreateInfo const* GBufferProgram::InitShaderInfo ( std::vector<uint8_t> &vs,
+VkPipelineShaderStageCreateInfo const *GBufferProgram::InitShaderInfo ( std::vector<uint8_t> &vs,
     std::vector<uint8_t> &fs,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkShaderModuleCreateInfo* moduleInfo,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkShaderModuleCreateInfo *moduleInfo,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) const noexcept
 {
     android_vulkan::File vsFile ( _vsSource );
@@ -175,16 +175,16 @@ VkPipelineShaderStageCreateInfo const* GBufferProgram::InitShaderInfo ( std::vec
     vs = std::move ( vsFile.GetContent () );
     fs = std::move ( fsFile.GetContent () );
 
-    moduleInfo[ 0U ] =
+    moduleInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = vs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( vs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( vs.data () )
     };
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = moduleInfo,
@@ -195,19 +195,19 @@ VkPipelineShaderStageCreateInfo const* GBufferProgram::InitShaderInfo ( std::vec
         .pSpecializationInfo = nullptr
     };
 
-    moduleInfo[ 1U ] =
+    moduleInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = fs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( fs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( fs.data () )
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
-        .pNext = moduleInfo + 1U,
+        .pNext = moduleInfo + 1UZ,
         .flags = 0U,
         .stage = VK_SHADER_STAGE_FRAGMENT_BIT,
         .module = VK_NULL_HANDLE,

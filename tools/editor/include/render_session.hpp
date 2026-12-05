@@ -26,8 +26,8 @@ class RenderSession final
             VkSemaphore                         _acquire = VK_NULL_HANDLE;
             VkCommandBuffer                     _buffer = VK_NULL_HANDLE;
             VkFence                             _fence = VK_NULL_HANDLE;
-            bool                                _inUse = false;
             VkCommandPool                       _pool = VK_NULL_HANDLE;
+            bool                                _inUse = false;
         };
 
         struct MeshStorage final
@@ -70,7 +70,7 @@ class RenderSession final
         };
 
         using Timestamp = std::chrono::time_point<std::chrono::steady_clock>;
-        using EnqueueHandle = void ( MessageQueue::* ) ( Message &&message ) noexcept;
+        using EnqueueHandle = void ( MessageQueue:: * ) ( Message &&message ) noexcept;
 
     private:
         CommandInfo                             _commandInfo[ pbr::FIF_COUNT ];
@@ -110,7 +110,7 @@ class RenderSession final
 
         pbr::ToneMapperPass                     _toneMapper {};
 
-        size_t                                  _uiElements = 0U;
+        size_t                                  _uiElements = 0UZ;
 
         pbr::UIPass                             _uiPass { ResourceHeap::Instance () };
         FontStorage                             _fontStorage { _uiPass.GetFontStorage () };
@@ -126,7 +126,7 @@ class RenderSession final
 
         bool                                    _broken = false;
 
-        VkRenderingAttachmentInfo               _colorAttachments[ 5U ] =
+        VkRenderingAttachmentInfo               _colorAttachments[ 5UZ ] =
         {
             // Albedo
             {
@@ -281,7 +281,7 @@ class RenderSession final
             .pStencilAttachment = nullptr
         };
 
-        VkImageMemoryBarrier2                   _barrierStart[ 6U ] =
+        VkImageMemoryBarrier2                   _barrierStart[ 6UZ ] =
         {
             // Albedo
             {
@@ -434,7 +434,7 @@ class RenderSession final
             }
         };
 
-        VkImageMemoryBarrier2                   _barrierFinish[ 6U ] =
+        VkImageMemoryBarrier2                   _barrierFinish[ 6UZ ] =
         {
             // Albedo
             {

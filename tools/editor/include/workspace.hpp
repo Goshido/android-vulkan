@@ -31,32 +31,32 @@ namespace editor {
 class Workspace final
 {
     private:
-        constexpr static size_t WORKERS = 4U;
+        constexpr static size_t WORKERS = 4UZ;
 
-        using GBufferMeshes = std::deque<GBufferMeshInfo*>;
+        using GBufferMeshes = std::deque<GBufferMeshInfo *>;
         using GBufferMeshQueue = std::unordered_map<MeshGeometryRef, GBufferMeshes>;
-        using GBufferMeshMap = std::unordered_map<GBufferMeshInfo const*, MeshGeometryRef::weak_type>;
+        using GBufferMeshMap = std::unordered_map<GBufferMeshInfo const *, MeshGeometryRef::weak_type>;
 
-        using OutlineMeshes = std::deque<OutlineMeshInfo*>;
+        using OutlineMeshes = std::deque<OutlineMeshInfo *>;
         using OutlineMeshQueue = std::unordered_map<MeshGeometryRef, OutlineMeshes>;
-        using OutlineMeshMap = std::unordered_map<OutlineMeshInfo const*, MeshGeometryRef::weak_type>;
+        using OutlineMeshMap = std::unordered_map<OutlineMeshInfo const *, MeshGeometryRef::weak_type>;
 
-        using GizmoQueue = std::deque<GizmoInfo*>;
+        using GizmoQueue = std::deque<GizmoInfo *>;
 
-        using PointLightQueue = std::unordered_set<PointLightInfo*>;
-        using ReflectionProbeLocalQueue = std::unordered_set<ReflectionProbeLocalInfo*>;
-        using ReflectionProbeGlobalQueue = std::unordered_set<ReflectionProbeGlobalInfo*>;
+        using PointLightQueue = std::unordered_set<PointLightInfo *>;
+        using ReflectionProbeLocalQueue = std::unordered_set<ReflectionProbeLocalInfo *>;
+        using ReflectionProbeGlobalQueue = std::unordered_set<ReflectionProbeGlobalInfo *>;
 
         struct MeshInstance final
         {
-            android_vulkan::MeshGeometry*               _mesh = nullptr;
+            android_vulkan::MeshGeometry                *_mesh = nullptr;
             uint32_t                                    _count = 0U;
         };
 
     private:
         History                                         _history {};
         Selection                                       _selection {};
-        std::unordered_map<Actor const*, ActorRef>      _actors {};
+        std::unordered_map<Actor const *, ActorRef>     _actors {};
 
         GBufferMeshQueue                                _opaqueQueue {};
         GBufferMeshMap                                  _opaqueMap {};
@@ -71,7 +71,7 @@ class Workspace final
         std::vector<MeshInstance>                       _outlineVisible {};
 
         GizmoQueue                                      _gizmoQueue {};
-        size_t                                          _gizmoVisible = 0U;
+        size_t                                          _gizmoVisible = 0UZ;
 
         PointLightQueue                                 _pointLightQueue {};
         ReflectionProbeLocalQueue                       _reflectionProbeLocalQueue {};
@@ -122,7 +122,7 @@ class Workspace final
 
         PropertyTool                                    _propertyTool {};
         TransformTool                                   _transformTool {};
-        ViewportWidget*                                 _viewport = nullptr;
+        ViewportWidget                                  *_viewport = nullptr;
         std::mutex                                      _mutex {};
 
         Hotkey                                          _delete {};
@@ -391,7 +391,7 @@ class Workspace final
             }
         };
 
-        VkBufferMemoryBarrier2                          _tileBarriers[ 2U ]
+        VkBufferMemoryBarrier2                          _tileBarriers[ 2UZ ]
         {
             // Tile counters
             {
@@ -438,7 +438,7 @@ class Workspace final
             .size = VK_WHOLE_SIZE
         };
 
-        VkImageMemoryBarrier2                           _gizmoBarriers0[ 2U ] =
+        VkImageMemoryBarrier2                           _gizmoBarriers0[ 2UZ ] =
         {
             // Swapchain color
             {
@@ -504,7 +504,7 @@ class Workspace final
             }
         };
 
-        VkImageMemoryBarrier2                           _gizmoBarriers1[ 2U ] =
+        VkImageMemoryBarrier2                           _gizmoBarriers1[ 2UZ ] =
         {
             // Swapchain color
             {
@@ -668,7 +668,7 @@ class Workspace final
             .pStencilAttachment = nullptr
         };
 
-        static Workspace*                               _instance;
+        static Workspace                                *_instance;
 
     public:
         explicit Workspace () noexcept;

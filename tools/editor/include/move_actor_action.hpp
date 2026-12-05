@@ -13,7 +13,7 @@ class MoveActorAction final : public Action
     public:
         struct Item final
         {
-            Actor*      _actor = nullptr;
+            Actor       *_actor = nullptr;
             GXVec3      _before {};
             GXVec3      _after {};
         };

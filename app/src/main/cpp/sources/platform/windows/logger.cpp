@@ -4,7 +4,7 @@
 
 namespace android_vulkan {
 
-void LogDebug ( char const* format, ... )
+void LogDebug ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );
@@ -13,7 +13,7 @@ void LogDebug ( char const* format, ... )
     std::printf ( "\n" );
 }
 
-void LogError ( char const* format, ... )
+void LogError ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );
@@ -22,7 +22,7 @@ void LogError ( char const* format, ... )
     std::printf ( "\n" );
 }
 
-void LogInfo ( char const* format, ... )
+void LogInfo ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );
@@ -31,7 +31,7 @@ void LogInfo ( char const* format, ... )
     std::printf ( "\n" );
 }
 
-void LogWarning ( char const* format, ... )
+void LogWarning ( char const *format, ... )
 {
     va_list args;
     va_start ( args, format );

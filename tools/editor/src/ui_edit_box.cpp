@@ -321,7 +321,7 @@ void UIEditBox::Focus () noexcept
 {
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeUI,
-            [ this ] () noexcept -> void* {
+            [ this ] () noexcept -> void * {
                 AV_TRACE ( "Edit box: focus" )
                 SwitchToEditState ();
                 return nullptr;
@@ -334,7 +334,7 @@ void UIEditBox::SelectAll () noexcept
 {
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeUI,
-            [ this ] () noexcept -> void* {
+            [ this ] () noexcept -> void * {
                 DoSelectAll ();
                 return nullptr;
             }
@@ -351,7 +351,7 @@ void UIEditBox::SetText ( std::string &&text ) noexcept
 {
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeUI,
-            [ this, text = std::move ( text ) ] () noexcept -> void* {
+            [ this, text = std::move ( text ) ] () noexcept -> void * {
                 AV_TRACE ( "Edit box: set text" )
 
                 _content = std::move ( *pbr::UTF8Parser::ToU32String ( text ) );
@@ -495,18 +495,18 @@ void UIEditBox::OnDoubleClickEdit ( MouseButtonEvent const &event ) noexcept
     eLetterType const type = ResolveLetterType ( _content[ static_cast<size_t> ( c ) ] );
 
     int32_t s = c;
-    char32_t const* const content = _content.data ();
+    char32_t const *const content = _content.data ();
     int32_t const last = limit - 1;
 
     for ( ; ; )
     {
         int32_t const sCases[] = { s, std::max ( 0, s - 1 ) };
-        bool const sFactor = type == ResolveLetterType ( content[ static_cast<size_t> ( sCases[ 1U ] ) ] );
+        bool const sFactor = type == ResolveLetterType ( content[ static_cast<size_t> ( sCases[ 1UZ ] ) ] );
 
         int32_t const cCases[] = { c, std::min ( c + 1, limit ) };
 
         bool const cFactor = type == ResolveLetterType (
-            content[ static_cast<size_t> ( std::min ( cCases[ 1U ], last ) ) ]
+            content[ static_cast<size_t> ( std::min ( cCases[ 1UZ ], last ) ) ]
         );
 
         int32_t const sLast = std::exchange ( s, sCases[ static_cast<size_t> ( sFactor ) ] );
@@ -538,7 +538,7 @@ void UIEditBox::OnMouseButtonDownEdit ( MouseButtonEvent const &event ) noexcept
         {
             ._x = event._x,
             ._y = event._y,
-            ._eventID = _eventID - 1U
+            ._eventID = _eventID - 1UZ
         };
 
         MessageQueue &messageQueue = MessageQueue::Instance ();
@@ -656,7 +656,7 @@ void UIEditBox::OnMouseMoveNormal ( MouseMoveEvent const &event ) noexcept
 {
     Widget::OnMouseMove ( event );
 
-    if ( event._eventID - std::exchange ( _eventID, event._eventID ) < 2U ) [[likely]]
+    if ( event._eventID - std::exchange ( _eventID, event._eventID ) < 2UZ ) [[likely]]
         return;
 
     ChangeCursor ( eCursor::IBeam );
@@ -673,7 +673,7 @@ void UIEditBox::Append ( char32_t character ) noexcept
     AV_TRACE ( "Edit box: append" )
     std::ignore = RemoveSelectedContent ();
 
-    _content.insert ( static_cast<size_t> ( _cursor ), 1U, character );
+    _content.insert ( static_cast<size_t> ( _cursor ), 1UZ, character );
     _text.SetText ( _content );
     NotifyChange ();
 
@@ -778,7 +778,7 @@ void UIEditBox::Erase ( int32_t offset ) noexcept
             return;
 
         _cursor = c;
-        _content.erase ( static_cast<size_t> ( c ), 1U );
+        _content.erase ( static_cast<size_t> ( c ), 1UZ );
     }
 
     _text.SetText ( _content );
@@ -832,7 +832,7 @@ int32_t UIEditBox::FindClosestSymbol ( int32_t x ) const noexcept
 
 std::pair<int32_t, int32_t> UIEditBox::GetSelection () const noexcept
 {
-    int32_t const cases[ 2U ][ 2U ] = { { _cursor, _selection }, { _selection, _cursor } };
+    int32_t const cases[ 2UZ ][ 2UZ ] = { { _cursor, _selection }, { _selection, _cursor } };
     auto const [from, to] = cases[ static_cast<size_t> ( _cursor > _selection ) ];
     return std::make_pair ( from, to );
 }
@@ -872,7 +872,7 @@ void UIEditBox::OffsetCursor ( int32_t offset, KeyModifier modifier ) noexcept
     bool const shift = modifier.AnyShiftPressed ();
     bool const ctrl = modifier.AnyCtrlPressed ();
 
-    int32_t const cursorLimitCases[] = { static_cast<int32_t> ( _metrics.size () - 1U ), 0 };
+    int32_t const cursorLimitCases[] = { static_cast<int32_t> ( _metrics.size () - 1UZ ), 0 };
     int32_t const cursorLimit = cursorLimitCases[ static_cast<size_t> ( _metrics.empty () ) ];
 
     if ( shift )
@@ -935,7 +935,7 @@ int32_t UIEditBox::JumpOverWordLeft ( int32_t limit ) const noexcept
     if ( limit < 1 ) [[unlikely]]
         return 0;
 
-    char32_t const* const content = _content.data ();
+    char32_t const *const content = _content.data ();
     int32_t c = _cursor - 1;
     eLetterType type = ResolveLetterType ( content[ static_cast<size_t> ( c ) ] );
 
@@ -963,7 +963,7 @@ int32_t UIEditBox::JumpOverWordRight ( int32_t limit ) const noexcept
     if ( limit < 1 ) [[unlikely]]
         return 0;
 
-    char32_t const* const content = _content.data ();
+    char32_t const *const content = _content.data ();
     int32_t c = _cursor;
     eLetterType const current = ResolveLetterType ( content[ static_cast<size_t> ( c ) ] );
     eLetterType next = eLetterType::Whitespace;
@@ -1088,18 +1088,18 @@ void UIEditBox::UpdateCursor () noexcept
         auto const c = _metrics[ static_cast<size_t> ( _cursor ) ];
         auto const s = _metrics[ static_cast<size_t> ( _selection ) ];
 
-        float const cases[ 2U ][ 2U ] = { { c, s }, { s, c } };
+        float const cases[ 2UZ ][ 2UZ ] = { { c, s }, { s, c } };
         auto const [from, to] = cases[ static_cast<size_t> ( _cursor > _selection ) ];
         offsets.Multiply ( GXVec3 ( from, to - from, c ), pbr::CSSUnitToDevicePixel::GetInstance ()._devicePXtoCSSPX );
     }
 
     pbr::CSSComputedValues &selectionCSS = _selectionDIV.GetCSS ();
-    selectionCSS._left = pbr::LengthValue ( pbr::LengthValue::eType::PX, offsets._data[ 0U ] );
-    selectionCSS._width = pbr::LengthValue ( pbr::LengthValue::eType::PX, offsets._data[ 1U ] );
+    selectionCSS._left = pbr::LengthValue ( pbr::LengthValue::eType::PX, offsets._data[ 0UZ ] );
+    selectionCSS._width = pbr::LengthValue ( pbr::LengthValue::eType::PX, offsets._data[ 1UZ ] );
 
     _selectionDIV.Update ();
 
-    _cursorDIV.GetCSS ()._left = pbr::LengthValue ( pbr::LengthValue::eType::PX, offsets._data[ 2U ] );
+    _cursorDIV.GetCSS ()._left = pbr::LengthValue ( pbr::LengthValue::eType::PX, offsets._data[ 2UZ ] );
     _cursorDIV.Update ();
 }
 

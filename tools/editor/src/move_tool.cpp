@@ -143,7 +143,7 @@ void MoveTool::End () noexcept
     moveItems.reserve ( actors.size () );
     auto items = _items.cbegin ();
 
-    for ( Actor* actor : actors )
+    for ( Actor *actor : actors )
     {
         Item const &backup = *items++;
 
@@ -169,7 +169,7 @@ void MoveTool::Cancel () noexcept
     auto items = _items.cbegin ();
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         Item const &backup = *items++;
         actor->SetLocation ( backup._location );
@@ -285,7 +285,7 @@ bool MoveTool::Update ( GXVec3 const &rayDirection,
     PlaneCheck ( closest,
         _xPlane,
         GXVec3 ( PLANE_OFFSET._data[ 0UZ ], PLANE_OFFSET._data[ 1UZ ],
-        PLANE_OFFSET._data[ 1U ] ),
+        PLANE_OFFSET._data[ 1UZ ] ),
         yTest,
         zTest,
         eAxis::X,
@@ -364,7 +364,7 @@ std::optional<MoveTool::ColorSet> MoveTool::AcquirePlaneColorSet ( SDF &plane ) 
     return std::nullopt;
 }
 
-void MoveTool::ActivateSDF ( SDF &sdf, SDF* cap ) noexcept
+void MoveTool::ActivateSDF ( SDF &sdf, SDF *cap ) noexcept
 {
     if ( &sdf == _control )
         return;
@@ -391,7 +391,7 @@ void MoveTool::DeactivateSDF () noexcept
     if ( !_control )
         return;
 
-    SDF* c = std::exchange ( _control, nullptr );
+    SDF *c = std::exchange ( _control, nullptr );
 
     if ( auto const colorSet = AcquirePlaneColorSet ( *c ); colorSet )
     {
@@ -477,7 +477,7 @@ void MoveTool::UpdateChildren () noexcept
     auto items = _items.cbegin ();
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         alpha.Sum ( _location, ( items++ )->_offset );
         actor->SetLocation ( alpha );

@@ -31,9 +31,9 @@ class UIComboBox final : public Widget
     private:
         constexpr static size_t NO_INDEX = std::numeric_limits<size_t>::max ();
 
-        using MouseButtonHandler = void ( UIComboBox::* ) ( MouseButtonEvent const &event ) noexcept;
-        using MouseMoveHandler = void ( UIComboBox::* ) ( MouseMoveEvent const &event ) noexcept;
-        using UpdateRectHandler = void ( UIComboBox::* ) () noexcept;
+        using MouseButtonHandler = void ( UIComboBox:: * ) ( MouseButtonEvent const &event ) noexcept;
+        using MouseMoveHandler = void ( UIComboBox:: * ) ( MouseMoveEvent const &event ) noexcept;
+        using UpdateRectHandler = void ( UIComboBox:: * ) () noexcept;
 
         class MenuItem final
         {
@@ -135,7 +135,7 @@ class UIComboBox final : public Widget
         DIVUIElement                                _menuAnchorDIV;
 
         Callback                                    _callback {};
-        size_t                                      _eventID = 0U;
+        size_t                                      _eventID = 0UZ;
 
         std::string const                           _name;
         Items const                                 _items;
@@ -146,7 +146,7 @@ class UIComboBox final : public Widget
         MouseMoveHandler                            _onMouseMove = &UIComboBox::OnMouseMoveNormal;
         UpdateRectHandler                           _updateRect = &UIComboBox::UpdatedRectNormal;
 
-        Popup*                                      _popup = nullptr;
+        Popup                                       *_popup = nullptr;
         bool                                        _cancelNextLeftMouseButtonDownEvent = false;
 
     public:

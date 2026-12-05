@@ -34,13 +34,13 @@ class ClassDesc : public ClassDesc2
 
     private:
         [[nodiscard]] int IsPublic () override;
-        [[nodiscard]] void* Create ( BOOL loading ) override;
-        [[nodiscard]] MCHAR const* ClassName () override;
-        [[nodiscard]] MCHAR const* NonLocalizedClassName () override;
-        [[nodiscard]] MCHAR const* InternalName () override;
+        [[nodiscard]] void *Create ( BOOL loading ) override;
+        [[nodiscard]] MCHAR const *ClassName () override;
+        [[nodiscard]] MCHAR const *NonLocalizedClassName () override;
+        [[nodiscard]] MCHAR const *InternalName () override;
         [[nodiscard]] SClass_ID SuperClassID () override;
         [[nodiscard]] Class_ID ClassID () override;
-        [[nodiscard]] MCHAR const* Category () override;
+        [[nodiscard]] MCHAR const *Category () override;
         [[nodiscard]] HINSTANCE HInstance () override;
 };
 

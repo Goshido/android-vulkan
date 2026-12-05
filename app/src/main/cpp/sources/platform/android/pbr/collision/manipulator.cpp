@@ -16,8 +16,8 @@ constexpr float VELOCITY_LINEAR = 0.2F;
 void Manipulator::Capture ( android_vulkan::RigidBodyRef &body ) noexcept
 {
     _body = body;
-    _pitch = 0;
-    _roll = 0;
+    _pitch = INT8_C ( 0 );
+    _roll = INT8_C ( 0 );
 
     android_vulkan::Gamepad &gamepad = android_vulkan::Gamepad::GetInstance ();
 
@@ -112,13 +112,13 @@ void Manipulator::Free () noexcept
     gamepad.UnbindKey ( android_vulkan::eGamepadKey::Y, android_vulkan::eButtonState::Up );
 
     _body = nullptr;
-    _pitch = 0;
-    _roll = 0;
+    _pitch = INT8_C ( 0 );
+    _roll = INT8_C ( 0 );
 }
 
 void Manipulator::Update ( GXMat4 const &cameraLocal, float deltaTime ) noexcept
 {
-    if ( _pitch == 0 && _roll == 0 && _height == 0 )
+    if ( _pitch == INT8_C ( 0 ) && _roll == INT8_C ( 0 ) && _height == INT8_C ( 0 ) )
         return;
 
     float const angle = VELOCITY_ANGULAR * deltaTime;
@@ -146,75 +146,75 @@ void Manipulator::Update ( GXMat4 const &cameraLocal, float deltaTime ) noexcept
     b.SetLocation ( location, false );
 }
 
-void Manipulator::OnBDown ( void* context ) noexcept
+void Manipulator::OnBDown ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     --manipulator._height;
 }
 
-void Manipulator::OnBUp ( void* context ) noexcept
+void Manipulator::OnBUp ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     ++manipulator._height;
 }
 
-void Manipulator::OnDownDown ( void* context ) noexcept
+void Manipulator::OnDownDown ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     --manipulator._pitch;
 }
 
-void Manipulator::OnDownUp ( void* context ) noexcept
+void Manipulator::OnDownUp ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     ++manipulator._pitch;
 }
 
-void Manipulator::OnLeftDown ( void* context ) noexcept
+void Manipulator::OnLeftDown ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     --manipulator._roll;
 }
 
-void Manipulator::OnLeftUp ( void* context ) noexcept
+void Manipulator::OnLeftUp ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     ++manipulator._roll;
 }
 
-void Manipulator::OnRightDown ( void* context ) noexcept
+void Manipulator::OnRightDown ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     ++manipulator._roll;
 }
 
-void Manipulator::OnRightUp ( void* context ) noexcept
+void Manipulator::OnRightUp ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     --manipulator._roll;
 }
 
-void Manipulator::OnUpDown ( void* context ) noexcept
+void Manipulator::OnUpDown ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     ++manipulator._pitch;
 }
 
-void Manipulator::OnUpUp ( void* context ) noexcept
+void Manipulator::OnUpUp ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     --manipulator._pitch;
 }
 
-void Manipulator::OnYDown ( void* context ) noexcept
+void Manipulator::OnYDown ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     ++manipulator._height;
 }
 
-void Manipulator::OnYUp ( void* context ) noexcept
+void Manipulator::OnYUp ( void *context ) noexcept
 {
-    Manipulator &manipulator = *static_cast<Manipulator*> ( context );
+    Manipulator &manipulator = *static_cast<Manipulator *> ( context );
     --manipulator._height;
 }
 

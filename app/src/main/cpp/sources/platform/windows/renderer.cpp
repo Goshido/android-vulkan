@@ -27,7 +27,7 @@ constexpr Renderer::VulkanVersion VERSION
 
 bool Renderer::CreateShader ( VkShaderModule &/*shader*/,
     std::string &&shaderFile,
-    char const* errorMessage
+    char const *errorMessage
 ) const noexcept
 {
     LogError ( "Renderer::CreateShader - Trying to create shader module for '%s'. Provide SPIR-V blobs directly! "
@@ -75,7 +75,7 @@ bool Renderer::SelectTargetHardware ( std::string_view const &userGPU ) noexcept
     struct Candidate final
     {
         VkPhysicalDevice                    _device = VK_NULL_HANDLE;
-        VulkanPhysicalDeviceInfo const*     _info = nullptr;
+        VulkanPhysicalDeviceInfo const      *_info = nullptr;
     };
 
     std::optional<Candidate> user {};
@@ -123,7 +123,7 @@ bool Renderer::SelectTargetHardware ( std::string_view const &userGPU ) noexcept
     }
 
     using QueueFamilyInfo = std::vector<std::pair<VkFlags, uint32_t>>;
-    QueueFamilyInfo const* queueFamilyInfo;
+    QueueFamilyInfo const *queueFamilyInfo;
 
     auto const grab = [ this ] ( std::optional<Candidate> const &candidate ) noexcept -> QueueFamilyInfo const*
     {
@@ -161,7 +161,7 @@ bool Renderer::SelectTargetHardware ( std::string_view const &userGPU ) noexcept
     std::vector<std::pair<VkFlags, uint32_t>> const &info = *queueFamilyInfo;
     size_t const count = info.size ();
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         if ( ( info[ i ].first & target ) == target )
         {
@@ -185,7 +185,7 @@ void Renderer::DeployValidationFeatures ( VkInstanceCreateInfo &instanceCreateIn
     // [2024/08/28] Starting from VVL v1.3.290 3ffe98fe2781166df58903c18a71af7b717365aa
     // it's needed to additionaly activate 'syncval_shader_accesses_heuristic' to use sync validation.
     // See https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/8467
-    constexpr static char const* const vvlLayerName = "VK_LAYER_KHRONOS_validation";
+    constexpr static char const *const vvlLayerName = "VK_LAYER_KHRONOS_validation";
     constexpr static VkBool32 enable = VK_TRUE;
     constexpr static VkBool32 disable = VK_FALSE;
 
@@ -479,9 +479,9 @@ void Renderer::DeployValidationFeatures ( VkInstanceCreateInfo &instanceCreateIn
 
 #endif // AV_ENABLE_VVL
 
-std::span<char const* const> Renderer::GetDeviceExtensions () noexcept
+std::span<char const *const> Renderer::GetDeviceExtensions () noexcept
 {
-    constexpr static char const* const extensions[] =
+    constexpr static char const *const extensions[] =
     {
 
 #if defined ( AV_ENABLE_NSIGHT ) || defined ( AV_ENABLE_AFTERMATH ) || defined ( AV_ENABLE_RENDERDOC )
@@ -498,9 +498,9 @@ std::span<char const* const> Renderer::GetDeviceExtensions () noexcept
     return extensions;
 }
 
-std::span<char const* const> Renderer::GetInstanceExtensions () noexcept
+std::span<char const *const> Renderer::GetInstanceExtensions () noexcept
 {
-    constexpr static char const* const extensions[] =
+    constexpr static char const *const extensions[] =
     {
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_NSIGHT ) || defined ( AV_ENABLE_RENDERDOC )
@@ -539,7 +539,7 @@ bool Renderer::CheckRequiredFeatures ( std::vector<std::string> const &deviceExt
     VkPhysicalDeviceVulkan12Features features12
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES,
-        .pNext = const_cast<VkPhysicalDeviceVulkan11Features*> ( &features11 ),
+        .pNext = const_cast<VkPhysicalDeviceVulkan11Features *> ( &features11 ),
         .samplerMirrorClampToEdge = VK_FALSE,
         .drawIndirectCount = VK_FALSE,
         .storageBuffer8BitAccess = VK_FALSE,
@@ -831,9 +831,9 @@ void Renderer::GetPlatformFeatureProperties () noexcept
     _storageImageDescriptorSize = props.storageImageDescriptorSize;
 }
 
-std::span<std::pair<VkFormat, char const* const> const> Renderer::GetRequiredFormats () noexcept
+std::span<std::pair<VkFormat, char const *const> const> Renderer::GetRequiredFormats () noexcept
 {
-    constexpr static std::pair<VkFormat, char const* const> const formats[] =
+    constexpr static std::pair<VkFormat, char const *const> const formats[] =
     {
         { VK_FORMAT_A2R10G10B10_UNORM_PACK32, "VK_FORMAT_A2R10G10B10_UNORM_PACK32" },
         { VK_FORMAT_BC1_RGB_SRGB_BLOCK, "VK_FORMAT_BC1_RGB_SRGB_BLOCK" },
@@ -881,7 +881,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceDescriptorBufferFeaturesEXT descriptorBufferFeatures
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT,
-        .pNext = const_cast<VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT*> ( &mutableDescriptorTypeFeatures ),
+        .pNext = const_cast<VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT *> ( &mutableDescriptorTypeFeatures ),
         .descriptorBuffer = VK_TRUE,
         .descriptorBufferCaptureReplay = VK_FALSE,
         .descriptorBufferImageLayoutIgnored = VK_FALSE,
@@ -891,7 +891,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceVulkan11Features features11
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES,
-        .pNext = const_cast<VkPhysicalDeviceDescriptorBufferFeaturesEXT*> ( &descriptorBufferFeatures ),
+        .pNext = const_cast<VkPhysicalDeviceDescriptorBufferFeaturesEXT *> ( &descriptorBufferFeatures ),
         .storageBuffer16BitAccess = VK_FALSE,
         .uniformAndStorageBuffer16BitAccess = VK_FALSE,
 
@@ -913,7 +913,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceVulkan12Features features12
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES,
-        .pNext = const_cast<VkPhysicalDeviceVulkan11Features*> ( &features11 ),
+        .pNext = const_cast<VkPhysicalDeviceVulkan11Features *> ( &features11 ),
         .samplerMirrorClampToEdge = VK_FALSE,
         .drawIndirectCount = VK_FALSE,
         .storageBuffer8BitAccess = VK_FALSE,
@@ -966,7 +966,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceVulkan13Features features13
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES,
-        .pNext = const_cast<VkPhysicalDeviceVulkan12Features*> ( &features12 ),
+        .pNext = const_cast<VkPhysicalDeviceVulkan12Features *> ( &features12 ),
         .robustImageAccess = VK_FALSE,
         .inlineUniformBlock = VK_FALSE,
         .descriptorBindingInlineUniformBlockUpdateAfterBind = VK_FALSE,
@@ -987,7 +987,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     constexpr static VkPhysicalDeviceVulkan14Features features14
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_4_FEATURES,
-        .pNext = const_cast<VkPhysicalDeviceVulkan13Features*> ( &features13 ),
+        .pNext = const_cast<VkPhysicalDeviceVulkan13Features *> ( &features13 ),
         .globalPriorityQuery = VK_FALSE,
         .shaderSubgroupRotate = VK_FALSE,
         .shaderSubgroupRotateClustered = VK_FALSE,
@@ -1017,7 +1017,7 @@ VkPhysicalDeviceFeatures2 Renderer::GetRequiredPhysicalDeviceFeatures () noexcep
     return
     {
         .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2,
-        .pNext = const_cast<VkPhysicalDeviceVulkan14Features*> ( &features14 ),
+        .pNext = const_cast<VkPhysicalDeviceVulkan14Features *> ( &features14 ),
 
         .features
         {

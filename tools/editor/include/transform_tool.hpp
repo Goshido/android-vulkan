@@ -28,7 +28,7 @@ class TransformTool final
         };
 
     private:
-        UITransform*            _ui = nullptr;
+        UITransform             *_ui = nullptr;
         Hotkey                  _toggle {};
         Rect                    _rect {};
         std::vector<Item>       _updated {};

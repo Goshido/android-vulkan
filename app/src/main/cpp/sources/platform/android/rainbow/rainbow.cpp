@@ -165,7 +165,7 @@ bool Rainbow::OnInitDevice ( android_vulkan::Renderer &renderer ) noexcept
 
     VkDevice device = renderer.GetDevice ();
 
-    for ( size_t i = 0U; i < FRAMES_IN_FLIGHT; ++i )
+    for ( size_t i = 0UZ; i < FRAMES_IN_FLIGHT; ++i )
     {
         FrameInFlight &info = _framesInFlight[ i ];
 
@@ -307,7 +307,7 @@ bool Rainbow::CreateSwapchainInfo ( android_vulkan::Renderer &renderer ) noexcep
     size_t const imageCount = renderer.GetPresentImageCount ();
 
     _swapchainInfo.resize ( imageCount );
-    SwapchainInfo* swapchainInfo = _swapchainInfo.data ();
+    SwapchainInfo *swapchainInfo = _swapchainInfo.data ();
 
     VkExtent2D const &resolution = renderer.GetSurfaceSize ();
     _renderPassBeginInfo.renderArea.extent = resolution;
@@ -331,7 +331,7 @@ bool Rainbow::CreateSwapchainInfo ( android_vulkan::Renderer &renderer ) noexcep
         .flags = 0U
     };
 
-    for ( size_t i = 0U; i < imageCount; ++i )
+    for ( size_t i = 0UZ; i < imageCount; ++i )
     {
         SwapchainInfo &info = swapchainInfo[ i ];
 

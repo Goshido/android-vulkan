@@ -56,7 +56,7 @@ class Hotkey final
                 [[nodiscard]] size_t operator () ( Trigger const &me ) const noexcept;
         };
 
-        using Handler = std::pair<Hotkey*, Action>;
+        using Handler = std::pair<Hotkey *, Action>;
         using Handlers = std::deque<Handler>;
         using Hotkeys = std::unordered_map<Trigger, Handlers, Hasher>;
 

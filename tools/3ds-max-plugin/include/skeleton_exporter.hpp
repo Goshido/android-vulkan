@@ -13,26 +13,26 @@ class SkeletonExporter final : public BoneDataExporter
     private:
         struct Bone final
         {
-            IGameNode*                          _bone;
+            IGameNode                           *_bone;
 
-            IGameNode*                          _parentBone;
+            IGameNode                           *_parentBone;
             int32_t                             _parentIdx;
 
-            std::list<Bone*>                    _children {};
+            std::list<Bone *>                   _children {};
         };
 
         struct WriteInfo final
         {
-            android_vulkan::BoneJoint*          _referenceTransform;
-            android_vulkan::BoneJoint*          _inverseBindTransform;
-            android_vulkan::BoneParent*         _parent;
-            android_vulkan::UTF8Offset*         _nameOffset;
+            android_vulkan::BoneJoint           *_referenceTransform;
+            android_vulkan::BoneJoint           *_inverseBindTransform;
+            android_vulkan::BoneParent          *_parent;
+            android_vulkan::UTF8Offset          *_nameOffset;
 
             BoneCollector                       _boneCollector;
             android_vulkan::BoneParent          _boneIdx;
             android_vulkan::UTF8Offset          _currentNameOffset;
             HWND                                _parentWindow;
-            IGameSkin*                          _skin;
+            IGameSkin                           *_skin;
         };
 
     public:

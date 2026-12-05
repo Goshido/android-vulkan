@@ -36,7 +36,7 @@ void SDFRingBase::ComputeParams ( SDFVertex &vertex,
     float const pixelSize = SDF_PIXEL_SIZE_SCALE * viWorld.DotProduct ( alpha );
 
     Model &toWorld = vertex._toWorld;
-    GXMat3 &basis = *reinterpret_cast<GXMat3*> ( &toWorld );
+    GXMat3 &basis = *reinterpret_cast<GXMat3 *> ( &toWorld );
     GXQuat q {};
     q.FromFast ( basis );
 
@@ -46,17 +46,17 @@ void SDFRingBase::ComputeParams ( SDFVertex &vertex,
     GXVec3 s {};
     s.Multiply ( _scale, pixelSize );
 
-    float const thickness = -s._data[ 2U ];
-    float const radius = std::min ( s._data[ 0U ], s._data[ 1U ] );
+    float const thickness = -s._data[ 2UZ ];
+    float const radius = std::min ( s._data[ 0UZ ], s._data[ 1UZ ] );
 
     toWorld._w = _locationWorld;
     toWorld._x.Multiply ( toWorld._x, radius );
     toWorld._y.Multiply ( toWorld._y, radius );
-    toWorld._z.Multiply ( toWorld._z, s._data[ 2U ] );
+    toWorld._z.Multiply ( toWorld._z, s._data[ 2UZ ] );
 
     GXVec4 &sdfParams = pixel._sdfParams;
-    sdfParams._data[ 2U ] = radius + thickness;
-    sdfParams._data[ 3U ] = thickness;
+    sdfParams._data[ 2UZ ] = radius + thickness;
+    sdfParams._data[ 3UZ ] = thickness;
 
     alpha = _locationWorld;
     alpha.Reverse ();

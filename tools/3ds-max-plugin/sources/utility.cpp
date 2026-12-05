@@ -12,14 +12,14 @@
 #define AVP_STR( x )            L#x
 #define AVP_STRINGAZE( x )      AVP_STR ( x )
 
-#define AVP_CAPTION                         \
-    L"android-vulkan v"                     \
-    AVP_STRINGAZE ( AVP_VERSION_MAJOR )     \
-    L"."                                    \
-    AVP_STRINGAZE ( AVP_VERSION_MINOR )     \
-    L"."                                    \
-    AVP_STRINGAZE ( AVP_VERSION_RELEASE )   \
-    L"."                                    \
+#define AVP_CAPTION                                                                                                    \
+    L"android-vulkan v"                                                                                                \
+    AVP_STRINGAZE ( AVP_VERSION_MAJOR )                                                                                \
+    L"."                                                                                                               \
+    AVP_STRINGAZE ( AVP_VERSION_MINOR )                                                                                \
+    L"."                                                                                                               \
+    AVP_STRINGAZE ( AVP_VERSION_RELEASE )                                                                              \
+    L"."                                                                                                               \
     AVP_STRINGAZE ( AVP_VERSION_BUILD )
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ constexpr int const EDIT_CONTROLS[] =
 class AutoRelease final
 {
     private:
-        IUnknown*       _com;
+        IUnknown    *_com;
 
     public:
         AutoRelease () = delete;
@@ -60,12 +60,12 @@ class AutoRelease final
         AutoRelease ( AutoRelease && ) = delete;
         AutoRelease &operator = ( AutoRelease && ) = delete;
 
-        explicit AutoRelease ( IUnknown* com ) noexcept;
+        explicit AutoRelease ( IUnknown *com ) noexcept;
 
         ~AutoRelease () noexcept;
 };
 
-AutoRelease::AutoRelease ( IUnknown* com ) noexcept:
+AutoRelease::AutoRelease ( IUnknown *com ) noexcept:
     _com ( com )
 {
     // NOTHING
@@ -108,7 +108,7 @@ void Utility::Init ( HINSTANCE instance ) noexcept
     _messageHandlers.emplace ( static_cast<UINT> ( WM_MOUSEMOVE ), &Utility::OnMouseEvent );
 }
 
-void Utility::BeginEditParams ( Interface* interfacePointer, IUtil* /*util*/ )
+void Utility::BeginEditParams ( Interface *interfacePointer, IUtil */*util*/ )
 {
     _interfacePointer = interfacePointer;
 
@@ -122,13 +122,13 @@ void Utility::BeginEditParams ( Interface* interfacePointer, IUtil* /*util*/ )
     RestoreState ();
 }
 
-void Utility::EndEditParams ( Interface* interfacePointer, IUtil* /*util*/ )
+void Utility::EndEditParams ( Interface *interfacePointer, IUtil */*util*/ )
 {
     SaveState ();
     interfacePointer->DeleteRollupPage ( _ui );
 }
 
-void Utility::SelectionSetChanged ( Interface* /*interfacePointer*/, IUtil* /*util*/ )
+void Utility::SelectionSetChanged ( Interface */*interfacePointer*/, IUtil */*util*/ )
 {
     // NOTHING
 }
@@ -143,15 +143,15 @@ bool Utility::CheckCOMResult ( HRESULT result, char const *message ) const noexc
     if ( SUCCEEDED ( result ) )
         return true;
 
-    char buffer[ 1024U ];
+    char buffer[ 1024UZ ];
     std::snprintf ( buffer, std::size ( buffer ), "%s. Error: 0x%08X", message, static_cast<uint32_t> ( result ) );
     MessageBoxA ( _ui, buffer, "android-vulkan error", MB_ICONERROR );
     return false;
 }
 
-void Utility::GetPath ( COMDLG_FILTERSPEC filter, wchar_t const* extension, int targetID ) noexcept
+void Utility::GetPath ( COMDLG_FILTERSPEC filter, wchar_t const *extension, int targetID ) noexcept
 {
-    IFileSaveDialog* fileSaveDialog = nullptr;
+    IFileSaveDialog *fileSaveDialog = nullptr;
 
     bool result = CheckCOMResult (
         CoCreateInstance ( CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS ( &fileSaveDialog ) ),
@@ -181,7 +181,7 @@ void Utility::GetPath ( COMDLG_FILTERSPEC filter, wchar_t const* extension, int 
     if ( HRESULT_CODE ( status ) == ERROR_CANCELLED || !CheckCOMResult ( status, "Can't show save dialog" ) )
         return;
 
-    IShellItem* item = nullptr;
+    IShellItem *item = nullptr;
 
     if ( !CheckCOMResult ( fileSaveDialog->GetResult ( &item ), "Can't get path item" ) )
         return;
@@ -192,7 +192,7 @@ void Utility::GetPath ( COMDLG_FILTERSPEC filter, wchar_t const* extension, int 
     if ( !CheckCOMResult ( item->GetDisplayName ( SIGDN_FILESYSPATH, &path ), "Can't get path" ) )
         return;
 
-    ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, targetID ) );
+    ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, targetID ) );
     edit->SetText ( path );
     ReleaseICustEdit ( edit );
 
@@ -277,13 +277,13 @@ void Utility::OnBrowseSkinFile () noexcept
 
 void Utility::OnExportAnimation () noexcept
 {
-    ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_ANIMATION_FILE ) );
+    ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_ANIMATION_FILE ) );
     MSTR path {};
     edit->GetText ( path );
     ReleaseICustEdit ( edit );
 
     auto const extract = [ this ] ( int &v, int id ) noexcept -> bool {
-        ICustEdit* control = GetICustEdit ( GetDlgItem ( _ui, id ) );
+        ICustEdit *control = GetICustEdit ( GetDlgItem ( _ui, id ) );
 
         if ( control->GetTextLength () < 1 )
         {
@@ -322,7 +322,7 @@ void Utility::OnExportAnimation () noexcept
 
 void Utility::OnExportMesh () noexcept
 {
-    ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_MESH_FILE ) );
+    ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_MESH_FILE ) );
 
     MSTR path {};
     edit->GetText ( path );
@@ -333,7 +333,7 @@ void Utility::OnExportMesh () noexcept
 
 void Utility::OnExportSkeleton () noexcept
 {
-    ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_SKELETON_FILE ) );
+    ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_SKELETON_FILE ) );
 
     MSTR path {};
     edit->GetText ( path );
@@ -344,13 +344,13 @@ void Utility::OnExportSkeleton () noexcept
 
 void Utility::OnExportSkin () noexcept
 {
-    ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_SKIN_FILE ) );
+    ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, AVP_UI_EDITBOX_SKIN_FILE ) );
     MSTR path {};
     edit->GetText ( path );
     ReleaseICustEdit ( edit );
 
     auto const extract = [ this ] ( float &v, int id ) noexcept -> bool {
-        ICustEdit* control = GetICustEdit ( GetDlgItem ( _ui, id ) );
+        ICustEdit *control = GetICustEdit ( GetDlgItem ( _ui, id ) );
 
         if ( control->GetTextLength () < 1 )
         {
@@ -368,12 +368,12 @@ void Utility::OnExportSkin () noexcept
     GXAABB bounds {};
     bounds._vertices = 2U;
 
-    bool const status = extract ( bounds._min._data[ 0U ], AVP_UI_EDITBOX_SKIN_BOUNDS_MIN_X ) &&
-        extract ( bounds._min._data[ 1U ], AVP_UI_EDITBOX_SKIN_BOUNDS_MIN_Y ) &&
-        extract ( bounds._min._data[ 2U ], AVP_UI_EDITBOX_SKIN_BOUNDS_MIN_Z ) &&
-        extract ( bounds._max._data[ 0U ], AVP_UI_EDITBOX_SKIN_BOUNDS_MAX_X ) &&
-        extract ( bounds._max._data[ 1U ], AVP_UI_EDITBOX_SKIN_BOUNDS_MAX_Y ) &&
-        extract ( bounds._max._data[ 2U ], AVP_UI_EDITBOX_SKIN_BOUNDS_MAX_Z );
+    bool const status = extract ( bounds._min._data[ 0UZ ], AVP_UI_EDITBOX_SKIN_BOUNDS_MIN_X ) &&
+        extract ( bounds._min._data[ 1UZ ], AVP_UI_EDITBOX_SKIN_BOUNDS_MIN_Y ) &&
+        extract ( bounds._min._data[ 2UZ ], AVP_UI_EDITBOX_SKIN_BOUNDS_MIN_Z ) &&
+        extract ( bounds._max._data[ 0UZ ], AVP_UI_EDITBOX_SKIN_BOUNDS_MAX_X ) &&
+        extract ( bounds._max._data[ 1UZ ], AVP_UI_EDITBOX_SKIN_BOUNDS_MAX_Y ) &&
+        extract ( bounds._max._data[ 2UZ ], AVP_UI_EDITBOX_SKIN_BOUNDS_MAX_Z );
 
     if ( !status )
         bounds.Empty ();
@@ -393,7 +393,7 @@ void Utility::RestoreState () noexcept
         if ( findResult == end )
             continue;
 
-        ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, id ) );
+        ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, id ) );
         edit->SetText ( findResult->second.c_str () );
         ReleaseICustEdit ( edit );
     }
@@ -405,7 +405,7 @@ void Utility::SaveState () noexcept
 
     for ( int id : EDIT_CONTROLS )
     {
-        ICustEdit* edit = GetICustEdit ( GetDlgItem ( _ui, id ) );
+        ICustEdit *edit = GetICustEdit ( GetDlgItem ( _ui, id ) );
         MSTR path {};
         edit->GetText ( path );
 
@@ -422,7 +422,7 @@ void Utility::SaveState () noexcept
 
 INT_PTR CALLBACK Utility::DialogProc ( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam )
 {
-    auto* userData = reinterpret_cast<void*> ( GetWindowLongPtr ( hwnd, GWLP_USERDATA ) );
+    auto *userData = reinterpret_cast<void *> ( GetWindowLongPtr ( hwnd, GWLP_USERDATA ) );
 
     if ( !userData )
     {
@@ -434,7 +434,7 @@ INT_PTR CALLBACK Utility::DialogProc ( HWND hwnd, UINT msg, WPARAM wParam, LPARA
         return TRUE;
     }
 
-    auto &utility = *reinterpret_cast<Utility*> ( userData );
+    auto &utility = *reinterpret_cast<Utility *> ( userData );
     MessageHandlers const &messageHandlers = utility._messageHandlers;
     auto const findResult = messageHandlers.find ( msg );
 

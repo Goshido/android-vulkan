@@ -13,7 +13,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace editor {
 
-using CommandLine = std::span<char const* const>;
+using CommandLine = std::span<char const *const>;
 
 } // namespace editor
 

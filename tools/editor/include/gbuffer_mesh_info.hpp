@@ -24,7 +24,7 @@ enum class eMaterial : uint8_t
 
 struct GBufferMeshInfo final
 {
-    GBufferMeshNode*    _node = nullptr;
+    GBufferMeshNode     *_node = nullptr;
     Transform           _transform {};
     GXAABB              _boundWorld {};
     Shading             _shading {};

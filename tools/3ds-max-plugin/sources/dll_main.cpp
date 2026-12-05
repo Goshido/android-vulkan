@@ -14,7 +14,7 @@ BOOL WINAPI DllMain ( HINSTANCE instance, DWORD /*reason*/, LPVOID /*reserved*/ 
     return TRUE;
 }
 
-__declspec ( dllexport ) TCHAR const* LibDescription ()
+__declspec ( dllexport ) TCHAR const *LibDescription ()
 {
     return avp::Plugin::GetDescription ();
 }
@@ -24,7 +24,7 @@ __declspec ( dllexport ) int LibNumberClasses ()
     return avp::Plugin::GetNumberClasses ();
 }
 
-__declspec ( dllexport ) ClassDesc* LibClassDesc ( int idx )
+__declspec ( dllexport ) ClassDesc *LibClassDesc ( int idx )
 {
     return g_plugin.GetClassDesc ( idx );
 }

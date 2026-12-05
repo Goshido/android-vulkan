@@ -24,7 +24,7 @@ class MainWindow final
         bool                                    _handleTyping = false;
         std::optional<char16_t>                 _highSurrogate = std::nullopt;
         HWND                                    _hwnd = nullptr;
-        MessageQueue*                           _messageQueue = nullptr;
+        MessageQueue                            *_messageQueue = nullptr;
         size_t                                  _mouseMoveEventID = 0UZ;
         std::unordered_map<WPARAM, eKey>        _keyboardKeyMapper {};
 

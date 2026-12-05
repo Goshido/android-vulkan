@@ -26,8 +26,8 @@ void SDFRingBillboard::Show ( GXVec3 const &locationParent, GXQuat const &rotati
             GXMat3 const &cameraBasis,
             GXVec3 const &viWorld
         ) noexcept {
-            RingMath::MakeBillboard ( *reinterpret_cast<GXMat3*> ( &vertex._toWorld ),
-                *reinterpret_cast<GXVec2*> ( &pixel._sdfParams ),
+            RingMath::MakeBillboard ( *reinterpret_cast<GXMat3 *> ( &vertex._toWorld ),
+                *reinterpret_cast<GXVec2 *> ( &pixel._sdfParams ),
                 cameraBasis
             );
 

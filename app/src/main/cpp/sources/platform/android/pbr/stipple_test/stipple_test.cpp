@@ -118,16 +118,16 @@ void StippleTest::Animate ( float deltaTime ) noexcept
 {
     constexpr GXVec3 scale ( 0.5F, 2.0F, 0.3F );
 
-    constexpr GXVec3 renderScale ( scale._data[ 0U ] * UNITS_IN_METER,
-        scale._data[ 1U ] * UNITS_IN_METER,
-        scale._data[ 2U ] * UNITS_IN_METER
+    constexpr GXVec3 renderScale ( scale._data[ 0UZ ] * UNITS_IN_METER,
+        scale._data[ 1UZ ] * UNITS_IN_METER,
+        scale._data[ 2UZ ] * UNITS_IN_METER
     );
 
     constexpr GXVec3 location ( 0.0F, 2.5F, 0.0F );
 
-    constexpr GXVec3 renderLocation ( location._data[ 0U ] * UNITS_IN_METER,
-        location._data[ 1U ] * UNITS_IN_METER,
-        location._data[ 2U ] * UNITS_IN_METER
+    constexpr GXVec3 renderLocation ( location._data[ 0UZ ] * UNITS_IN_METER,
+        location._data[ 1UZ ] * UNITS_IN_METER,
+        location._data[ 2UZ ] * UNITS_IN_METER
     );
 
     constexpr GXVec3 rotationAxis ( 0.454F, 0.8677F, -0.20246F );
@@ -145,18 +145,18 @@ void StippleTest::Animate ( float deltaTime ) noexcept
     GXMat4 transform {};
     transform.From ( r, renderLocation );
 
-    GXVec3 &x = *reinterpret_cast<GXVec3*> ( transform._data[ 0U ] );
-    x.Multiply ( x, renderScale._data[ 0U ] );
+    GXVec3 &x = *reinterpret_cast<GXVec3 *> ( transform._data[ 0UZ ] );
+    x.Multiply ( x, renderScale._data[ 0UZ ] );
 
-    GXVec3 &y = *reinterpret_cast<GXVec3*> ( transform._data[ 1U ] );
-    y.Multiply ( y, renderScale._data[ 1U ] );
+    GXVec3 &y = *reinterpret_cast<GXVec3 *> ( transform._data[ 1UZ ] );
+    y.Multiply ( y, renderScale._data[ 1UZ ] );
 
-    GXVec3 &z = *reinterpret_cast<GXVec3*> ( transform._data[ 2U ] );
-    z.Multiply ( z, renderScale._data[ 2U ] );
+    GXVec3 &z = *reinterpret_cast<GXVec3 *> ( transform._data[ 2UZ ] );
+    z.Multiply ( z, renderScale._data[ 2UZ ] );
 
     _stipple->SetTransform ( transform );
 
-    _stippleColor._data[ 3U ] = static_cast<uint8_t> ( std::abs ( 128.0F + 127.0F * std::sin ( _stippleAnimation ) ) );
+    _stippleColor._data[ 3UZ ] = static_cast<uint8_t> ( std::abs ( 128.0F + 127.0F * std::sin ( _stippleAnimation ) ) );
     _stipple->SetColor0 ( _stippleColor );
 }
 
@@ -167,7 +167,7 @@ bool StippleTest::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     constexpr uint32_t commandBufferCount = meshCommandBuffers + materialCommandBuffers;
 
     std::array<VkCommandBuffer, commandBufferCount> commandBuffers {};
-    VkCommandBuffer* cb = commandBuffers.data ();
+    VkCommandBuffer *cb = commandBuffers.data ();
 
     VkCommandBufferAllocateInfo const allocateInfo
     {
@@ -215,23 +215,23 @@ bool StippleTest::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
 
     constexpr GXVec3 floorLocation ( 0.0F, -0.25F, 0.0F );
 
-    constexpr GXVec3 floorRenderLocation ( floorLocation._data[ 0U ] * UNITS_IN_METER,
-        floorLocation._data[ 1U ] * UNITS_IN_METER,
-        floorLocation._data[ 2U ] * UNITS_IN_METER
+    constexpr GXVec3 floorRenderLocation ( floorLocation._data[ 0UZ ] * UNITS_IN_METER,
+        floorLocation._data[ 1UZ ] * UNITS_IN_METER,
+        floorLocation._data[ 2UZ ] * UNITS_IN_METER
     );
 
     constexpr GXVec3 floorScale ( 10.0F, 0.5F, 30.0F );
 
-    constexpr GXVec3 floorRenderScale ( floorScale._data[ 0U ] * UNITS_IN_METER,
-        floorScale._data[ 1U ] * UNITS_IN_METER,
-        floorScale._data[ 2U ] * UNITS_IN_METER
+    constexpr GXVec3 floorRenderScale ( floorScale._data[ 0UZ ] * UNITS_IN_METER,
+        floorScale._data[ 1UZ ] * UNITS_IN_METER,
+        floorScale._data[ 2UZ ] * UNITS_IN_METER
     );
 
     GXMat4 transform {};
     transform.Translation ( floorRenderLocation );
-    transform._data[ 0U ][ 0U ] = floorRenderScale._data[ 0U ];
-    transform._data[ 1U ][ 1U ] = floorRenderScale._data[ 1U ];
-    transform._data[ 2U ][ 2U ] = floorRenderScale._data[ 2U ];
+    transform._data[ 0UZ ][ 0UZ ] = floorRenderScale._data[ 0UZ ];
+    transform._data[ 1UZ ][ 1UZ ] = floorRenderScale._data[ 1UZ ];
+    transform._data[ 2UZ ][ 2UZ ] = floorRenderScale._data[ 2UZ ];
     _floor->SetTransform ( transform );
 
     cb += consumed;
@@ -263,9 +263,9 @@ bool StippleTest::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
 
     constexpr GXVec3 lightBounds ( 100.0F, 100.0F, 100.0F );
 
-    constexpr GXVec3 lightRenderBounds ( lightBounds._data[ 0U ] * UNITS_IN_METER,
-        lightBounds._data[ 1U ] * UNITS_IN_METER,
-        lightBounds._data[ 2U ] * UNITS_IN_METER
+    constexpr GXVec3 lightRenderBounds ( lightBounds._data[ 0UZ ] * UNITS_IN_METER,
+        lightBounds._data[ 1UZ ] * UNITS_IN_METER,
+        lightBounds._data[ 2UZ ] * UNITS_IN_METER
     );
 
     _light.SetBoundDimensions ( lightRenderBounds );
@@ -273,9 +273,9 @@ bool StippleTest::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
 
     constexpr GXVec3 lightLocation ( 0.0F, 15.0F, -1.5F );
 
-    constexpr GXVec3 lightRenderLocation ( lightLocation._data[ 0U ] * UNITS_IN_METER,
-        lightLocation._data[ 1U ] * UNITS_IN_METER,
-        lightLocation._data[ 2U ] * UNITS_IN_METER
+    constexpr GXVec3 lightRenderLocation ( lightLocation._data[ 0UZ ] * UNITS_IN_METER,
+        lightLocation._data[ 1UZ ] * UNITS_IN_METER,
+        lightLocation._data[ 2UZ ] * UNITS_IN_METER
     );
 
     _light.SetLocation ( lightRenderLocation );

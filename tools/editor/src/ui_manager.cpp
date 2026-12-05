@@ -238,7 +238,7 @@ void UIManager::OnDoubleClick ( MessageQueue &messageQueue, Message &&message ) 
     AV_TRACE ( "Double click" )
     messageQueue.DequeueEnd ();
 
-    auto const &event = *static_cast<MouseButtonEvent const*> ( message._action () );
+    auto const &event = *static_cast<MouseButtonEvent const *> ( message._action () );
 
     if ( _typingCapture ) [[unlikely]]
     {
@@ -341,7 +341,7 @@ void UIManager::OnSetFocus ( MessageQueue &messageQueue, Message &&message ) noe
 {
     AV_TRACE ( "Set focus" )
     messageQueue.DequeueEnd ();
-    _typingCapture = static_cast<Widget*> ( message._action () );
+    _typingCapture = static_cast<Widget *> ( message._action () );
 }
 
 void UIManager::OnMouseHover ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -349,7 +349,7 @@ void UIManager::OnMouseHover ( MessageQueue &messageQueue, Message &&message ) n
     AV_TRACE ( "Mouse hover" )
     messageQueue.DequeueEnd ();
 
-    auto* widget = static_cast<Widget*> ( message._action () );
+    auto *widget = static_cast<Widget *> ( message._action () );
 
     if ( ( _hoverWidget != nullptr ) & ( _hoverWidget != widget ) ) [[likely]]
         _hoverWidget->OnMouseLeave ();
@@ -362,7 +362,7 @@ void UIManager::OnMouseButtonDown ( MessageQueue &messageQueue, Message &&messag
     AV_TRACE ( "Mouse button down" )
     messageQueue.DequeueEnd ();
 
-    auto const &event = *static_cast<MouseButtonEvent const*> ( message._action () );
+    auto const &event = *static_cast<MouseButtonEvent const *> ( message._action () );
 
     if ( _typingCapture ) [[unlikely]]
     {
@@ -398,7 +398,7 @@ void UIManager::OnMouseButtonUp ( MessageQueue &messageQueue, Message &&message 
     AV_TRACE ( "Mouse button up" )
     messageQueue.DequeueEnd ();
 
-    auto const &event = *static_cast<MouseButtonEvent const*> ( message._action () );
+    auto const &event = *static_cast<MouseButtonEvent const *> ( message._action () );
 
     if ( _typingCapture ) [[unlikely]]
     {
@@ -435,7 +435,7 @@ void UIManager::OnMouseMove ( MessageQueue &messageQueue, Message &&message ) no
 {
     AV_TRACE ( "Mouse move" )
     messageQueue.DequeueEnd ();
-    HandleMouseMove ( messageQueue, *static_cast<MouseMoveEvent const*> ( message._action () ) );
+    HandleMouseMove ( messageQueue, *static_cast<MouseMoveEvent const *> ( message._action () ) );
 }
 
 void UIManager::OnReadClipboardResponse ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -445,7 +445,7 @@ void UIManager::OnReadClipboardResponse ( MessageQueue &messageQueue, Message &&
 
     if ( _typingCapture ) [[likely]]
     {
-        _typingCapture->ApplyClipboard ( *static_cast<std::u32string const*> ( message._action () ) );
+        _typingCapture->ApplyClipboard ( *static_cast<std::u32string const *> ( message._action () ) );
     }
 }
 
@@ -480,7 +480,7 @@ void UIManager::OnStartWidgetCaptureMouse ( MessageQueue &messageQueue, Message 
 {
     AV_TRACE ( "Start widget capture input" )
     messageQueue.DequeueEnd ();
-    _mouseCapture = static_cast<Widget*> ( message._action () );
+    _mouseCapture = static_cast<Widget *> ( message._action () );
 }
 
 void UIManager::OnStopWidgetCaptureMouse ( MessageQueue &messageQueue ) noexcept
@@ -507,7 +507,7 @@ void UIManager::OnUIAppendWidget ( MessageQueue &messageQueue, Message &&message
     messageQueue.DequeueEnd ();
 
     std::lock_guard const lock ( _mutex );
-    _widgets.emplace_back ( static_cast<Widget*> ( message._action () ) );
+    _widgets.emplace_back ( static_cast<Widget *> ( message._action () ) );
 }
 
 void UIManager::OnUIPrependWidget ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -516,14 +516,14 @@ void UIManager::OnUIPrependWidget ( MessageQueue &messageQueue, Message &&messag
     messageQueue.DequeueEnd ();
 
     std::lock_guard const lock ( _mutex );
-    _widgets.emplace_front ( static_cast<Widget*> ( message._action () ) );
+    _widgets.emplace_front ( static_cast<Widget *> ( message._action () ) );
 }
 
 void UIManager::OnUIRemoveWidget ( MessageQueue &messageQueue, Message &&message ) noexcept
 {
     AV_TRACE ( "Remove widget" )
     messageQueue.DequeueEnd ();
-    auto const* widget = static_cast<Widget const*> ( message._action () );
+    auto const *widget = static_cast<Widget const *> ( message._action () );
 
     std::lock_guard const lock ( _mutex );
     auto const end = _widgets.cend ();
@@ -538,7 +538,7 @@ void UIManager::OnUIRemoveWidget ( MessageQueue &messageQueue, Message &&message
 
     if ( findResult != end ) [[likely]]
     {
-        Widget* const cases[] = { _hoverWidget, nullptr };
+        Widget *const cases[] = { _hoverWidget, nullptr };
         _hoverWidget = cases[ static_cast<uint32_t> ( _hoverWidget && widget->HasChild ( *_hoverWidget ) ) ];
         _widgets.erase ( findResult );
         _needRefill = true;
@@ -584,7 +584,7 @@ void UIManager::HandleMouseMove ( MessageQueue &messageQueue, MouseMoveEvent con
 
     messageQueue.EnqueueBack (
         Message ( eMessageType::ChangeCursor,
-            [ value = std::bit_cast<void*> ( eCursor::Arrow ) ] () noexcept {
+            [ value = std::bit_cast<void *> ( eCursor::Arrow ) ] () noexcept {
                 return value;
             }
         )

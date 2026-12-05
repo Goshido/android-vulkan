@@ -11,35 +11,35 @@ namespace editor {
 
 namespace {
 
-constexpr size_t MATRIX_ITEMS = 16U;
-constexpr size_t VEC3_ITEMS = 3U;
-constexpr size_t QUATERNION_ITEMS = 4U;
+constexpr size_t MATRIX_ITEMS = 16UZ;
+constexpr size_t VEC3_ITEMS = 3UZ;
+constexpr size_t QUATERNION_ITEMS = 4UZ;
 
 #pragma pack ( push, 1 )
 
 struct SaveStateInfo final
 {
-    android_vulkan::UTF8Offset      _bDataOffset = 0U;
+    android_vulkan::UTF8Offset      _bDataOffset = 0UZ;
 };
 
 struct Int8Info final
 {
-    int8_t      _data = 0;
+    int8_t      _data = INT8_C ( 0 );
 };
 
 struct UInt8Info final
 {
-    uint8_t     _data = 0U;
+    uint8_t     _data = UINT8_C ( 0 );
 };
 
 struct Int16Info final
 {
-    int16_t     _data = 0;
+    int16_t     _data = INT16_C ( 0 );
 };
 
 struct UInt16Info final
 {
-    uint16_t    _data = 0U;
+    uint16_t    _data = UINT16_C ( 0 );
 };
 
 struct Int32Info final
@@ -54,17 +54,17 @@ struct UInt32Info final
 
 struct Int64Info final
 {
-    int64_t     _data = 0;
+    int64_t     _data = INT64_C ( 0 );
 };
 
 struct UInt64Info final
 {
-    uint64_t    _data = 0U;
+    uint64_t    _data = UINT64_C ( 0 );
 };
 
 struct StringInfo final
 {
-    android_vulkan::UTF8Offset      _data = 0U;
+    android_vulkan::UTF8Offset      _data = 0UZ;
 };
 
 struct FloatInfo final
@@ -84,12 +84,12 @@ struct BoolInfo final
 
 struct ContainerInfo final
 {
-    uint64_t    _fields = 0U;
+    uint64_t    _fields = UINT64_C ( 0 );
 };
 
 struct ArrayInfo final
 {
-    uint64_t                        _size = 0U;
+    uint64_t                        _size = UINT64_C ( 0 );
     SaveState::Container::eType     _type = SaveState::Container::eType::Null;
 };
 
@@ -547,7 +547,7 @@ void SaveState::Container::Write ( std::string_view key, GXMat4 const &value ) n
     }
 
     Container &matrix = WriteArray ( key );
-    float const* src = value._data[ 0U ];
+    float const *src = value._data[ 0UZ ];
 
     for ( size_t i = 0U; i < MATRIX_ITEMS; ++i )
     {
@@ -565,9 +565,9 @@ void SaveState::Container::Write ( std::string_view key, GXVec3 const &value ) n
     }
 
     Container &matrix = WriteArray ( key );
-    float const* src = value._data;
+    float const *src = value._data;
 
-    for ( size_t i = 0U; i < VEC3_ITEMS; ++i )
+    for ( size_t i = 0UZ; i < VEC3_ITEMS; ++i )
     {
         matrix.Write ( src[ i ] );
     }
@@ -583,9 +583,9 @@ void SaveState::Container::Write ( std::string_view key, GXQuat const &value ) n
     }
 
     Container &matrix = WriteArray ( key );
-    float const* src = value._data;
+    float const *src = value._data;
 
-    for ( size_t i = 0U; i < QUATERNION_ITEMS; ++i )
+    for ( size_t i = 0UZ; i < QUATERNION_ITEMS; ++i )
     {
         matrix.Write ( src[ i ] );
     }
@@ -938,7 +938,7 @@ GXMat4 SaveState::Container::Read ( std::string_view key, GXMat4 const &defaultV
         return defaultValue;
 
     GXMat4 result {};
-    float* dst = result._data[ 0U ];
+    float *dst = result._data[ 0UZ ];
 
     Container const &matrix = ReadArray ( key );
     size_t const items = matrix.GetArraySize ();
@@ -949,7 +949,7 @@ GXMat4 SaveState::Container::Read ( std::string_view key, GXMat4 const &defaultV
         return defaultValue;
     }
 
-    for ( size_t i = 0U; i < MATRIX_ITEMS; ++i )
+    for ( size_t i = 0UZ; i < MATRIX_ITEMS; ++i )
         dst[ i ] = matrix.Read ( 0.0F );
 
     return result;
@@ -961,7 +961,7 @@ GXVec3 SaveState::Container::Read ( std::string_view key, GXVec3 const &defaultV
         return defaultValue;
 
     GXVec3 result {};
-    float* dst = result._data;
+    float *dst = result._data;
 
     Container const &vec3 = ReadArray ( key );
     size_t const items = vec3.GetArraySize ();
@@ -972,7 +972,7 @@ GXVec3 SaveState::Container::Read ( std::string_view key, GXVec3 const &defaultV
         return defaultValue;
     }
 
-    for ( size_t i = 0U; i < VEC3_ITEMS; ++i )
+    for ( size_t i = 0UZ; i < VEC3_ITEMS; ++i )
         dst[ i ] = vec3.Read ( 0.0F );
 
     return result;
@@ -984,10 +984,10 @@ GXQuat SaveState::Container::Read ( std::string_view key, GXQuat const &defaultV
         return defaultValue;
 
     GXQuat result {};
-    float* dst = result._data;
+    float *dst = result._data;
 
-    Container const &quatertnion = ReadArray ( key );
-    size_t const items = quatertnion.GetArraySize ();
+    Container const &quaternion = ReadArray ( key );
+    size_t const items = quaternion.GetArraySize ();
 
     if ( items != QUATERNION_ITEMS )
     {
@@ -995,8 +995,8 @@ GXQuat SaveState::Container::Read ( std::string_view key, GXQuat const &defaultV
         return defaultValue;
     }
 
-    for ( size_t i = 0U; i < QUATERNION_ITEMS; ++i )
-        dst[ i ] = quatertnion.Read ( 0.0F );
+    for ( size_t i = 0UZ; i < QUATERNION_ITEMS; ++i )
+        dst[ i ] = quaternion.Read ( 0.0F );
 
     return result;
 }
@@ -1112,12 +1112,12 @@ bool SaveState::Load ( std::string_view file, bool silent ) noexcept
 
     Binary content {};
     content.resize ( static_cast<size_t> ( size ) );
-    uint8_t* dst = content.data ();
-    stream.read ( reinterpret_cast<char*> ( dst ), size );
+    uint8_t *dst = content.data ();
+    stream.read ( reinterpret_cast<char *> ( dst ), size );
 
-    uint8_t const* aData = dst;
-    auto const& saveStatInfo = *reinterpret_cast<SaveStateInfo const*> ( aData );
-    uint8_t const* bData = aData + saveStatInfo._bDataOffset;
+    uint8_t const *aData = dst;
+    auto const &saveStatInfo = *reinterpret_cast<SaveStateInfo const *> ( aData );
+    uint8_t const *bData = aData + saveStatInfo._bDataOffset;
     aData += sizeof ( SaveStateInfo ) + sizeof ( Container::eType );
 
     DecodeContainer ( _container, aData, bData );
@@ -1130,7 +1130,7 @@ bool SaveState::Save ( std::string_view file ) noexcept
     Binary aData {};
     Binary bData {};
 
-    constexpr size_t initialSize = 32U * 1024U * 1024U;
+    constexpr size_t initialSize = 32UZ * 1024UZ * 1024UZ;
     aData.reserve ( initialSize );
 
     bData.reserve ( initialSize );
@@ -1138,7 +1138,7 @@ bool SaveState::Save ( std::string_view file ) noexcept
 
     EncodeContainer ( aData, bData, _container, true );
 
-    auto& saveStateInfo = *reinterpret_cast<SaveStateInfo*> ( aData.data () );
+    auto& saveStateInfo = *reinterpret_cast<SaveStateInfo *> ( aData.data () );
     saveStateInfo._bDataOffset = static_cast<android_vulkan::UTF8Offset> ( aData.size () );
 
     std::filesystem::path const path = OSUtils::ResolvePath ( file );
@@ -1152,8 +1152,8 @@ bool SaveState::Save ( std::string_view file ) noexcept
         return false;
     }
 
-    stream.write ( reinterpret_cast<char const*> ( &saveStateInfo ), static_cast<std::streamsize> ( aData.size () ) );
-    stream.write ( reinterpret_cast<char const*> ( bData.data () ), static_cast<std::streamsize> ( bData.size () ) );
+    stream.write ( reinterpret_cast<char const *> ( &saveStateInfo ), static_cast<std::streamsize> ( aData.size () ) );
+    stream.write ( reinterpret_cast<char const *> ( bData.data () ), static_cast<std::streamsize> ( bData.size () ) );
     return true;
 }
 
@@ -1175,7 +1175,7 @@ void SaveState::EncodeArray ( Binary &aData, Binary &bData, Container const &con
     aData.resize ( offset + sizeof ( ArrayInfo ) );
     size_t const size = arrayData.size ();
 
-    *reinterpret_cast<ArrayInfo*> ( aData.data () + offset ) = ArrayInfo
+    *reinterpret_cast<ArrayInfo *> ( aData.data () + offset ) = ArrayInfo
     {
         ._size = static_cast<uint64_t> ( size ),
         ._type = size == 0U ? Container::eType::Null : arrayData.front ().GetType ()
@@ -1258,7 +1258,7 @@ void SaveState::EncodeContainer ( Binary &aData, Binary &bData, Container const 
     std::unordered_map<std::string, Container> const &containerData = container._containerData;
     aData.resize ( aOffset + sizeof ( ContainerInfo ) );
 
-    *reinterpret_cast<ContainerInfo*> ( aData.data () + aOffset ) = ContainerInfo
+    *reinterpret_cast<ContainerInfo *> ( aData.data () + aOffset ) = ContainerInfo
     {
         ._fields = static_cast<uint64_t> ( containerData.size () )
     };
@@ -1355,7 +1355,7 @@ void SaveState::EncodeInt8 ( Binary &aData, Container const &container, bool wri
 
     aData.resize ( offset + sizeof ( Int8Info ) );
 
-    *reinterpret_cast<Int8Info*> ( aData.data () + offset ) = Int8Info
+    *reinterpret_cast<Int8Info *> ( aData.data () + offset ) = Int8Info
     {
         ._data = std::get<int8_t> ( container._data )
     };
@@ -1370,7 +1370,7 @@ void SaveState::EncodeUInt8 ( Binary &aData, Container const &container, bool wr
 
     aData.resize ( offset + sizeof ( UInt8Info ) );
 
-    *reinterpret_cast<UInt8Info*> ( aData.data () + offset ) = UInt8Info
+    *reinterpret_cast<UInt8Info *> ( aData.data () + offset ) = UInt8Info
     {
         ._data = std::get<uint8_t> ( container._data )
     };
@@ -1385,7 +1385,7 @@ void SaveState::EncodeInt16 ( Binary &aData, Container const &container, bool wr
 
     aData.resize ( offset + sizeof ( Int16Info ) );
 
-    *reinterpret_cast<Int16Info*> ( aData.data () + offset ) = Int16Info
+    *reinterpret_cast<Int16Info *> ( aData.data () + offset ) = Int16Info
     {
         ._data = std::get<int16_t> ( container._data )
     };
@@ -1400,7 +1400,7 @@ void SaveState::EncodeUInt16 ( Binary &aData, Container const &container, bool w
 
     aData.resize ( offset + sizeof ( UInt16Info ) );
 
-    *reinterpret_cast<UInt16Info*> ( aData.data () + offset ) = UInt16Info
+    *reinterpret_cast<UInt16Info *> ( aData.data () + offset ) = UInt16Info
     {
         ._data = std::get<uint16_t> ( container._data )
     };
@@ -1415,7 +1415,7 @@ void SaveState::EncodeInt32 ( Binary &aData, Container const &container, bool wr
 
     aData.resize ( offset + sizeof ( Int32Info ) );
 
-    *reinterpret_cast<Int32Info*> ( aData.data () + offset ) = Int32Info
+    *reinterpret_cast<Int32Info *> ( aData.data () + offset ) = Int32Info
     {
         ._data = std::get<int32_t> ( container._data )
     };
@@ -1430,7 +1430,7 @@ void SaveState::EncodeUInt32 ( Binary &aData, Container const &container, bool w
 
     aData.resize ( offset + sizeof ( UInt32Info ) );
 
-    *reinterpret_cast<UInt32Info*> ( aData.data () + offset ) = UInt32Info
+    *reinterpret_cast<UInt32Info *> ( aData.data () + offset ) = UInt32Info
     {
         ._data = std::get<uint32_t> ( container._data )
     };
@@ -1445,7 +1445,7 @@ void SaveState::EncodeInt64 ( Binary &aData, Container const &container, bool wr
 
     aData.resize ( offset + sizeof ( Int64Info ) );
 
-    *reinterpret_cast<Int64Info*> ( aData.data () + offset ) = Int64Info
+    *reinterpret_cast<Int64Info *> ( aData.data () + offset ) = Int64Info
     {
         ._data = std::get<int64_t> ( container._data )
     };
@@ -1460,7 +1460,7 @@ void SaveState::EncodeUInt64 ( Binary &aData, Container const &container, bool w
 
     aData.resize ( offset + sizeof ( UInt64Info ) );
 
-    *reinterpret_cast<UInt64Info*> ( aData.data () + offset ) = UInt64Info
+    *reinterpret_cast<UInt64Info *> ( aData.data () + offset ) = UInt64Info
     {
         ._data = std::get<uint64_t> ( container._data )
     };
@@ -1476,13 +1476,13 @@ void SaveState::EncodeString ( Binary &aData, Binary &bData, Container const &co
     aData.resize ( aOffset + sizeof ( StringInfo ) );
     size_t const bOffset = bData.size ();
 
-    *reinterpret_cast<StringInfo*> ( aData.data () + aOffset ) = StringInfo
+    *reinterpret_cast<StringInfo *> ( aData.data () + aOffset ) = StringInfo
     {
         ._data = static_cast<android_vulkan::UTF8Offset> ( bOffset )
     };
 
     std::string const &s = container._string;
-    size_t const len = s.size () + 1U;
+    size_t const len = s.size () + 1UZ;
     bData.resize ( bOffset + len );
     std::memcpy ( bData.data () + bOffset, s.c_str (), len );
 }
@@ -1496,7 +1496,7 @@ void SaveState::EncodeFloat ( Binary &aData, Container const &container, bool wr
 
     aData.resize ( offset + sizeof ( FloatInfo ) );
 
-    *reinterpret_cast<FloatInfo*> ( aData.data () + offset ) = FloatInfo
+    *reinterpret_cast<FloatInfo *> ( aData.data () + offset ) = FloatInfo
     {
         ._data = std::get<float> ( container._data )
     };
@@ -1511,7 +1511,7 @@ void SaveState::EncodeDouble ( Binary &aData, Container const &container, bool w
 
     aData.resize ( offset + sizeof ( DoubleInfo ) );
 
-    *reinterpret_cast<DoubleInfo*> ( aData.data () + offset ) = DoubleInfo
+    *reinterpret_cast<DoubleInfo *> ( aData.data () + offset ) = DoubleInfo
     {
         ._data = std::get<double> ( container._data )
     };
@@ -1526,7 +1526,7 @@ void SaveState::EncodeBool ( Binary &aData, Container const &container, bool wri
 
     aData.resize ( offset + sizeof ( BoolInfo ) );
 
-    *reinterpret_cast<BoolInfo*> ( aData.data () + offset ) = BoolInfo
+    *reinterpret_cast<BoolInfo *> ( aData.data () + offset ) = BoolInfo
     {
         ._data = std::get<bool> ( container._data ) ? android_vulkan::AV_TRUE : android_vulkan::AV_FALSE
     };
@@ -1535,7 +1535,7 @@ void SaveState::EncodeBool ( Binary &aData, Container const &container, bool wri
 size_t SaveState::EncodeType ( Binary& aData, size_t offset, Container::eType type ) noexcept
 {
     aData.resize ( offset + sizeof ( Container::eType ) );
-    *reinterpret_cast<Container::eType*> ( aData.data () + offset ) = type;
+    *reinterpret_cast<Container::eType *> ( aData.data () + offset ) = type;
     return offset + sizeof ( Container::eType );
 }
 
@@ -1545,110 +1545,110 @@ void SaveState::EncodeKey ( Binary &aData, Binary &bData, std::string const &key
     aData.resize ( aOffset + sizeof ( StringInfo ) );
     size_t const bOffset = bData.size ();
 
-    *reinterpret_cast<StringInfo*> ( aData.data () + aOffset ) = StringInfo
+    *reinterpret_cast<StringInfo *> ( aData.data () + aOffset ) = StringInfo
     {
         ._data = static_cast<android_vulkan::UTF8Offset> ( bOffset )
     };
 
-    size_t const len = key.size () + 1U;
+    size_t const len = key.size () + 1UZ;
     bData.resize ( bOffset + len );
     std::memcpy ( bData.data () + bOffset, key.c_str (), len );
 }
 
-void SaveState::DecodeArray ( Container &root, uint8_t const* &aData, uint8_t const* bData ) noexcept
+void SaveState::DecodeArray ( Container &root, uint8_t const *&aData, uint8_t const *bData ) noexcept
 {
-    auto const &info = *reinterpret_cast<ArrayInfo const*> ( aData );
+    auto const &info = *reinterpret_cast<ArrayInfo const *> ( aData );
     aData += sizeof ( ArrayInfo );
     uint64_t const count = info._size;
 
     switch ( info._type )
     {
         case Container::eType::Container:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 DecodeContainer ( root.WriteContainer (), aData, bData );
             }
         break;
 
         case Container::eType::Int8:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeInt8 ( aData ) );
             }
         break;
 
         case Container::eType::UInt8:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeUInt8 ( aData ) );
             }
         break;
 
         case Container::eType::Int16:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeInt16 ( aData ) );
             }
         break;
 
         case Container::eType::UInt16:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeUInt16 ( aData ) );
             }
         break;
 
         case Container::eType::Int32:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeInt32 ( aData ) );
             }
         break;
 
         case Container::eType::UInt32:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeUInt32 ( aData ) );
             }
         break;
 
         case Container::eType::Int64:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeInt64 ( aData ) );
             }
         break;
 
         case Container::eType::UInt64:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeUInt64 ( aData ) );
             }
         break;
 
         case Container::eType::String:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeString ( aData, bData ) );
             }
         break;
 
         case Container::eType::Float:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeFloat ( aData ) );
             }
         break;
 
         case Container::eType::Double:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeDouble ( aData ) );
             }
         break;
 
         case Container::eType::Bool:
-            for ( uint64_t i = 0U; i < count; ++i )
+            for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
             {
                 root.Write ( DecodeBool ( aData ) );
             }
@@ -1664,13 +1664,13 @@ void SaveState::DecodeArray ( Container &root, uint8_t const* &aData, uint8_t co
     }
 }
 
-void SaveState::DecodeContainer ( Container &root, uint8_t const* &aData, uint8_t const* bData ) noexcept
+void SaveState::DecodeContainer ( Container &root, uint8_t const *&aData, uint8_t const *bData ) noexcept
 {
-    auto const &info = *reinterpret_cast<ContainerInfo const*> ( aData );
+    auto const &info = *reinterpret_cast<ContainerInfo const *> ( aData );
     aData += sizeof ( ContainerInfo );
     uint64_t const count = info._fields;
 
-    for ( uint64_t i = 0U; i < count; ++i )
+    for ( uint64_t i = UINT64_C ( 0 ); i < count; ++i )
     {
         std::string_view const key = DecodeKey ( aData, bData );
 
@@ -1741,103 +1741,103 @@ void SaveState::DecodeContainer ( Container &root, uint8_t const* &aData, uint8_
     }
 }
 
-int8_t SaveState::DecodeInt8 ( uint8_t const* &aData ) noexcept
+int8_t SaveState::DecodeInt8 ( uint8_t const *&aData ) noexcept
 {
-    int8_t const result = reinterpret_cast<Int8Info const*> ( aData )->_data;
+    int8_t const result = reinterpret_cast<Int8Info const *> ( aData )->_data;
     aData += sizeof ( Int8Info );
     return result;
 }
 
-uint8_t SaveState::DecodeUInt8 ( uint8_t const* &aData ) noexcept
+uint8_t SaveState::DecodeUInt8 ( uint8_t const *&aData ) noexcept
 {
-    uint8_t const result = reinterpret_cast<UInt8Info const*> ( aData )->_data;
+    uint8_t const result = reinterpret_cast<UInt8Info const *> ( aData )->_data;
     aData += sizeof ( UInt8Info );
     return result;
 }
 
-int16_t SaveState::DecodeInt16 ( uint8_t const* &aData ) noexcept
+int16_t SaveState::DecodeInt16 ( uint8_t const *&aData ) noexcept
 {
-    int16_t const result = reinterpret_cast<Int16Info const*> ( aData )->_data;
+    int16_t const result = reinterpret_cast<Int16Info const *> ( aData )->_data;
     aData += sizeof ( Int16Info );
     return result;
 }
 
-uint16_t SaveState::DecodeUInt16 ( uint8_t const* &aData ) noexcept
+uint16_t SaveState::DecodeUInt16 ( uint8_t const *&aData ) noexcept
 {
-    uint16_t const result = reinterpret_cast<UInt16Info const*> ( aData )->_data;
+    uint16_t const result = reinterpret_cast<UInt16Info const *> ( aData )->_data;
     aData += sizeof ( UInt16Info );
     return result;
 }
 
-int32_t SaveState::DecodeInt32 ( uint8_t const* &aData ) noexcept
+int32_t SaveState::DecodeInt32 ( uint8_t const *&aData ) noexcept
 {
-    int32_t const result = reinterpret_cast<Int32Info const*> ( aData )->_data;
+    int32_t const result = reinterpret_cast<Int32Info const *> ( aData )->_data;
     aData += sizeof ( Int32Info );
     return result;
 }
 
-uint32_t SaveState::DecodeUInt32 ( uint8_t const* &aData ) noexcept
+uint32_t SaveState::DecodeUInt32 ( uint8_t const *&aData ) noexcept
 {
-    uint32_t const result = reinterpret_cast<UInt32Info const*> ( aData )->_data;
+    uint32_t const result = reinterpret_cast<UInt32Info const *> ( aData )->_data;
     aData += sizeof ( UInt32Info );
     return result;
 }
 
-int64_t SaveState::DecodeInt64 ( uint8_t const* &aData ) noexcept
+int64_t SaveState::DecodeInt64 ( uint8_t const *&aData ) noexcept
 {
-    int64_t const result = reinterpret_cast<Int64Info const*> ( aData )->_data;
+    int64_t const result = reinterpret_cast<Int64Info const *> ( aData )->_data;
     aData += sizeof ( Int64Info );
     return result;
 }
 
-uint64_t SaveState::DecodeUInt64 ( uint8_t const* &aData ) noexcept
+uint64_t SaveState::DecodeUInt64 ( uint8_t const *&aData ) noexcept
 {
-    uint64_t const result = reinterpret_cast<UInt64Info const*> ( aData )->_data;
+    uint64_t const result = reinterpret_cast<UInt64Info const *> ( aData )->_data;
     aData += sizeof ( UInt64Info );
     return result;
 }
 
-std::string_view SaveState::DecodeString ( uint8_t const* &aData, uint8_t const* bData ) noexcept
+std::string_view SaveState::DecodeString ( uint8_t const *&aData, uint8_t const *bData ) noexcept
 {
     std::string_view result =
-        reinterpret_cast<char const*> ( bData + reinterpret_cast<StringInfo const*> ( aData )->_data );
+        reinterpret_cast<char const *> ( bData + reinterpret_cast<StringInfo const *> ( aData )->_data );
 
     aData += sizeof ( StringInfo );
     return result;
 }
 
-float SaveState::DecodeFloat ( uint8_t const* &aData ) noexcept
+float SaveState::DecodeFloat ( uint8_t const *&aData ) noexcept
 {
-    float const result = reinterpret_cast<FloatInfo const*> ( aData )->_data;
+    float const result = reinterpret_cast<FloatInfo const *> ( aData )->_data;
     aData += sizeof ( FloatInfo );
     return result;
 }
 
-double SaveState::DecodeDouble ( uint8_t const* &aData ) noexcept
+double SaveState::DecodeDouble ( uint8_t const *&aData ) noexcept
 {
-    double const result = reinterpret_cast<DoubleInfo const*> ( aData )->_data;
+    double const result = reinterpret_cast<DoubleInfo const *> ( aData )->_data;
     aData += sizeof ( DoubleInfo );
     return result;
 }
 
-bool SaveState::DecodeBool ( uint8_t const* &aData ) noexcept
+bool SaveState::DecodeBool ( uint8_t const *&aData ) noexcept
 {
-    bool const result = reinterpret_cast<BoolInfo const*> ( aData )->_data == android_vulkan::AV_TRUE;
+    bool const result = reinterpret_cast<BoolInfo const *> ( aData )->_data == android_vulkan::AV_TRUE;
     aData += sizeof ( BoolInfo );
     return result;
 }
 
-SaveState::Container::eType SaveState::DecodeType ( uint8_t const* &aData ) noexcept
+SaveState::Container::eType SaveState::DecodeType ( uint8_t const *&aData ) noexcept
 {
-    auto const result = *reinterpret_cast<Container::eType const*> ( aData );
+    auto const result = *reinterpret_cast<Container::eType const *> ( aData );
     aData += sizeof ( Container::eType );
     return result;
 }
 
-std::string_view SaveState::DecodeKey ( uint8_t const* &aData, uint8_t const* bData ) noexcept
+std::string_view SaveState::DecodeKey ( uint8_t const *&aData, uint8_t const *bData ) noexcept
 {
     std::string_view result =
-        reinterpret_cast<char const*> ( bData + reinterpret_cast<StringInfo const*> ( aData )->_data );
+        reinterpret_cast<char const *> ( bData + reinterpret_cast<StringInfo const *> ( aData )->_data );
 
     aData += sizeof ( StringInfo );
     return result;

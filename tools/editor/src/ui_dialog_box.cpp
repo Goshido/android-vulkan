@@ -27,12 +27,12 @@ bool UIDialogBox::Gizmo::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     if ( !_rect.IsOverlapped ( event._x, event._y ) )
         return false;
 
-    if ( event._eventID - std::exchange ( _eventID, event._eventID ) < 2U ) [[likely]]
+    if ( event._eventID - std::exchange ( _eventID, event._eventID ) < 2UZ ) [[likely]]
         return true;
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::ChangeCursor,
-            [ cursor = std::bit_cast<void*> ( _cursor ) ] () noexcept {
+            [ cursor = std::bit_cast<void *> ( _cursor ) ] () noexcept {
                 return cursor;
             }
         )
@@ -237,7 +237,7 @@ Widget::LayoutStatus UIDialogBox::ApplyLayout ( android_vulkan::Renderer &render
         ._parentPaddingExtent = GXVec2::ZERO,
         ._pen = GXVec2::ZERO,
         ._renderer = &renderer,
-        ._vertices = 0U
+        ._vertices = 0UZ
     };
 
     _div.ApplyLayout ( info );
@@ -255,7 +255,7 @@ bool UIDialogBox::UpdateCache ( pbr::FontStorage &fontStorage, VkExtent2D const 
     pbr::UIElement::UpdateInfo info
     {
         ._fontStorage = &fontStorage,
-        ._line = 0U,
+        ._line = 0UZ,
         ._parentLineHeights = _lineHeights.data (),
         ._parentSize = GXVec2 ( static_cast<float> ( viewport.width ), static_cast<float> ( viewport.height ) ),
         ._parentTopLeft = GXVec2::ZERO,
@@ -340,7 +340,7 @@ void UIDialogBox::DoHover ( MouseMoveEvent const &event ) noexcept
     if ( handled )
         return;
 
-    if ( size_t const eventID = event._eventID; eventID - std::exchange ( _eventID, eventID ) > 1U ) [[unlikely]]
+    if ( size_t const eventID = event._eventID; eventID - std::exchange ( _eventID, eventID ) > 1UZ ) [[unlikely]]
     {
         ChangeCursor ( eCursor::Arrow );
     }
@@ -361,16 +361,20 @@ void UIDialogBox::UpdateAreas () noexcept
     GXVec2 d {};
     d.Subtract ( b, t );
 
-    _dragArea._rect.From ( c, GXVec2 ( d._data[ 0U ], c._data[ 1U ] + DRAG_THICKNESS * fromMM ) );
+    _dragArea._rect.From ( c, GXVec2 ( d._data[ 0UZ ], c._data[ 1UZ ] + DRAG_THICKNESS * fromMM ) );
 
-    _resizeUp._rect.From ( GXVec2 ( c._data[ 0U ], a._data[ 1U ] ), GXVec2 ( d._data[ 0U ], c._data[ 1U ] ) );
-    _resizeDown._rect.From ( GXVec2 ( c._data[ 0U ], d._data[ 1U ] ), GXVec2 ( d._data[ 0U ], b._data[ 1U ] ) );
-    _resizeLeft._rect.From ( GXVec2 ( a._data[ 0U ], c._data[ 1U ] ), GXVec2 ( c._data[ 0U ], d._data[ 1U ] ) );
-    _resizeRight._rect.From ( GXVec2 ( d._data[ 0U ], c._data[ 1U ] ), GXVec2 ( b._data[ 0U ], d._data[ 1U ] ) );
+    _resizeUp._rect.From ( GXVec2 ( c._data[ 0UZ ], a._data[ 1UZ ] ), GXVec2 ( d._data[ 0UZ ], c._data[ 1UZ ] ) );
+    _resizeDown._rect.From ( GXVec2 ( c._data[ 0UZ ], d._data[ 1UZ ] ), GXVec2 ( d._data[ 0UZ ], b._data[ 1UZ ] ) );
+    _resizeLeft._rect.From ( GXVec2 ( a._data[ 0UZ ], c._data[ 1UZ ] ), GXVec2 ( c._data[ 0UZ ], d._data[ 1UZ ] ) );
+    _resizeRight._rect.From ( GXVec2 ( d._data[ 0UZ ], c._data[ 1UZ ] ), GXVec2 ( b._data[ 0UZ ], d._data[ 1UZ ] ) );
 
     _resizeTopLeft._rect.From ( a, c );
-    _resizeTopRight._rect.From ( GXVec2 ( d._data[ 0U ], a._data[ 1U ] ), GXVec2 ( b._data[ 0U ], c._data[ 1U ] ) );
-    _resizeBottomLeft._rect.From ( GXVec2 ( a._data[ 0U ], d._data[ 1U ] ), GXVec2 ( c._data[ 0U ], b._data[ 1U ] ) );
+    _resizeTopRight._rect.From ( GXVec2 ( d._data[ 0UZ ], a._data[ 1UZ ] ), GXVec2 ( b._data[ 0UZ ], c._data[ 1UZ ] ) );
+
+    _resizeBottomLeft._rect.From ( GXVec2 ( a._data[ 0UZ ], d._data[ 1UZ ] ),
+        GXVec2 ( c._data[ 0UZ ], b._data[ 1UZ ] )
+    );
+
     _resizeBottomRight._rect.From ( d, b );
 
     _rect.ToCSSBounds ( _div.GetCSS () );

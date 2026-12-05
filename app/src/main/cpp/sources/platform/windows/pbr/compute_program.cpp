@@ -6,7 +6,7 @@
 
 namespace pbr {
 
-void ComputeProgram::SetPushConstants ( VkCommandBuffer commandBuffer, void const* constants ) const noexcept
+void ComputeProgram::SetPushConstants ( VkCommandBuffer commandBuffer, void const *constants ) const noexcept
 {
     vkCmdPushConstants ( commandBuffer,
         UniversalPipelineLayout::GetPipelineLayout (),

@@ -25,7 +25,7 @@ class Selection final
             Toggle
         };
 
-        using Actors = std::unordered_set<Actor*>;
+        using Actors = std::unordered_set<Actor *>;
 
     private:
         class Buffer final
@@ -34,7 +34,7 @@ class Selection final
                 VkBuffer                            _buffer = VK_NULL_HANDLE;
                 VkDeviceMemory                      _memory = VK_NULL_HANDLE;
                 VkDeviceSize                        _offset = std::numeric_limits<VkDeviceSize>::max ();
-                uint64_t*                           _data = nullptr;
+                uint64_t                            *_data = nullptr;
                 std::optional<uint32_t>             _resourceIdx = std::nullopt;
 
             public:
@@ -52,7 +52,7 @@ class Selection final
                     size_t size,
                     VkBufferUsageFlags usage,
                     bool map,
-                    char const* name
+                    char const *name
                 ) noexcept;
 
                 void Destroy ( android_vulkan::Renderer &renderer ) noexcept;
@@ -69,13 +69,13 @@ class Selection final
 
         Buffer                                      _idSet {};
         Buffer                                      _idDevice {};
-        Buffer                                      _idHost[ 2U ];
+        Buffer                                      _idHost[ 2UZ ];
 
-        Buffer*                                     _free[ 2U ] = { _idHost, _idHost + 1U };
-        Buffer*                                     _counting = nullptr;
-        Buffer*                                     _ready = nullptr;
+        Buffer                                      *_free[ 2UZ ] = { _idHost, _idHost + 1UZ };
+        Buffer                                      *_counting = nullptr;
+        Buffer                                      *_ready = nullptr;
 
-        std::vector<Actor*>                         _lastSelection {};
+        std::vector<Actor *>                        _lastSelection {};
         Actors                                      _actors {};
         Actors                                      _lastActors {};
         VkOffset2D                                  _begin {};
@@ -190,7 +190,7 @@ class Selection final
             .size = ID_PREFETCH_SIZE
         };
 
-        VkBufferMemoryBarrier2                      _barriers0[ 3U ]
+        VkBufferMemoryBarrier2                      _barriers0[ 3UZ ]
         {
             // ID Set
             {
@@ -240,7 +240,7 @@ class Selection final
             }
         };
 
-        VkBufferMemoryBarrier2                      _barriers1[ 3U ]
+        VkBufferMemoryBarrier2                      _barriers1[ 3UZ ]
         {
             // ID Set
             {
@@ -324,7 +324,7 @@ class Selection final
         void ProcessAdd ( Actors &&selected ) noexcept;
         void ProcessNew ( Actors &&selected ) noexcept;
         void ProcessRemove ( Actors &&selected ) noexcept;
-        void ProcessToggle ( std::vector<Actor*> const &selected ) noexcept;
+        void ProcessToggle ( std::vector<Actor *> const &selected ) noexcept;
 };
 
 } // namespace editor

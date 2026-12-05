@@ -10,13 +10,13 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t ALLOCATE_COMMAND_BUFFERS = 8U;
-constexpr size_t COMMAND_BUFFERS_PER_TEXTURE = 1U;
-constexpr size_t INITIAL_COMMAND_BUFFERS = 32U;
+constexpr size_t ALLOCATE_COMMAND_BUFFERS = 8UZ;
+constexpr size_t COMMAND_BUFFERS_PER_TEXTURE = 1UZ;
+constexpr size_t INITIAL_COMMAND_BUFFERS = 32UZ;
 
-constexpr size_t INITIAL_USED_IMAGE_CAPACITY = 128U;
+constexpr size_t INITIAL_USED_IMAGE_CAPACITY = 128UZ;
 
-constexpr size_t MAX_VERTICES = 762600U;
+constexpr size_t MAX_VERTICES = 762600UZ;
 
 constexpr std::string_view TEXT_LUT = "pbr/system/text-lut.png";
 
@@ -34,7 +34,7 @@ class ImageStorage final
         {
             public:
                 android_vulkan::Texture2D                       _texture {};
-                size_t                                          _refs = 1U;
+                size_t                                          _refs = 1UZ;
                 uint16_t                                        _image = ResourceHeap::INVALID_UI_IMAGE;
 
             public:
@@ -54,9 +54,9 @@ class ImageStorage final
         static std::vector<VkCommandBuffer>                     _commandBuffers;
         static VkCommandPool                                    _commandPool;
         static std::vector<VkFence>                             _fences;
-        static android_vulkan::Renderer*                        _renderer;
-        static ResourceHeap*                                    _resourceHeap;
-        static std::unordered_map<std::string_view, Asset*>     _assetMap;
+        static android_vulkan::Renderer                         *_renderer;
+        static ResourceHeap                                     *_resourceHeap;
+        static std::unordered_map<std::string_view, Asset *>    _assetMap;
         static std::unordered_map<uint16_t, Asset>              _assets;
         static std::vector<Asset>                               _brokenAssets;
 
@@ -84,7 +84,7 @@ class ImageStorage final
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC ) || defined ( AV_ENABLE_NSIGHT )
 
-        static void SetName ( uint16_t image, char const* name ) noexcept;
+        static void SetName ( uint16_t image, char const *name ) noexcept;
 
 #endif // AV_ENABLE_VVL || AV_ENABLE_RENDERDOC || AV_ENABLE_NSIGHT
 
@@ -92,13 +92,13 @@ class ImageStorage final
         [[nodiscard]] static bool AllocateCommandBuffers ( size_t amount ) noexcept;
 };
 
-size_t ImageStorage::_commandBufferIndex = 0U;
+size_t ImageStorage::_commandBufferIndex = 0UZ;
 std::vector<VkCommandBuffer> ImageStorage::_commandBuffers {};
 VkCommandPool ImageStorage::_commandPool = VK_NULL_HANDLE;
 std::vector<VkFence> ImageStorage::_fences {};
-android_vulkan::Renderer* ImageStorage::_renderer = nullptr;
-ResourceHeap* ImageStorage::_resourceHeap = nullptr;
-std::unordered_map<std::string_view, ImageStorage::Asset*> ImageStorage::_assetMap {};
+android_vulkan::Renderer *ImageStorage::_renderer = nullptr;
+ResourceHeap *ImageStorage::_resourceHeap = nullptr;
+std::unordered_map<std::string_view, ImageStorage::Asset *> ImageStorage::_assetMap {};
 std::unordered_map<uint16_t, ImageStorage::Asset> ImageStorage::_assets {};
 std::vector<ImageStorage::Asset> ImageStorage::_brokenAssets {};
 
@@ -107,7 +107,7 @@ void ImageStorage::ReleaseImage ( uint16_t image ) noexcept
     auto const findResult = _assets.find ( image );
     Asset &asset = findResult->second;
 
-    if ( --asset._refs > 0U )
+    if ( --asset._refs > 0UZ )
         return;
 
     asset._texture.FreeResources ( *_renderer );
@@ -269,7 +269,7 @@ bool ImageStorage::SyncGPU () noexcept
 
     VkDevice device = _renderer->GetDevice ();
     auto const fenceCount = static_cast<uint32_t> ( _commandBufferIndex );
-    VkFence* fences = _fences.data ();
+    VkFence *fences = _fences.data ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
         vkWaitForFences ( device, fenceCount, fences, VK_TRUE, std::numeric_limits<uint64_t>::max () ),
@@ -303,7 +303,7 @@ bool ImageStorage::SyncGPU () noexcept
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC ) || defined ( AV_ENABLE_NSIGHT )
 
-void ImageStorage::SetName ( uint16_t image, char const* name ) noexcept
+void ImageStorage::SetName ( uint16_t image, char const *name ) noexcept
 {
     android_vulkan::Texture2D const &tex = _assets.find ( image )->second._texture;
     VkDevice device = _renderer->GetDevice ();
@@ -348,7 +348,7 @@ bool ImageStorage::AllocateCommandBuffers ( size_t amount ) noexcept
         .flags = 0U
     };
 
-    VkFence* const fences = _fences.data ();
+    VkFence *const fences = _fences.data ();
 
     for ( size_t i = current; i < size; ++i )
     {
@@ -365,7 +365,7 @@ bool ImageStorage::AllocateCommandBuffers ( size_t amount ) noexcept
 
 #if defined ( AV_ENABLE_VVL ) || defined ( AV_ENABLE_RENDERDOC ) || defined ( AV_ENABLE_NSIGHT )
 
-    VkCommandBuffer* const buffers = _commandBuffers.data ();
+    VkCommandBuffer *const buffers = _commandBuffers.data ();
 
     for ( size_t i = current; i < size; ++i )
         AV_SET_VULKAN_OBJECT_NAME ( device, buffers[ i ], VK_OBJECT_TYPE_COMMAND_BUFFER, "UI #%zu", i )
@@ -383,7 +383,7 @@ bool UIPass::Buffer::Init ( android_vulkan::Renderer &renderer,
     size_t size,
     VkBufferUsageFlags usage,
     VkMemoryPropertyFlags memoryProperties,
-    char const* name
+    char const *name
 ) noexcept
 {
     VkBufferCreateInfo const bufferInfo
@@ -439,7 +439,7 @@ void UIPass::Buffer::Destroy ( android_vulkan::Renderer &renderer ) noexcept
         return;
 
     renderer.FreeMemory ( std::exchange ( _memory, VK_NULL_HANDLE ), _memoryOffset );
-    _memoryOffset = 0U;
+    _memoryOffset = 0UZ;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -453,13 +453,13 @@ bool UIPass::BufferStream::Init ( android_vulkan::Renderer &renderer ) noexcept
         AV_VK_FLAG ( VK_BUFFER_USAGE_STORAGE_BUFFER_BIT ) |
         AV_VK_FLAG ( VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT );
 
-    static_assert ( sizeof ( UIVertexBufferStream1 ) % 2U == 0U );
+    static_assert ( sizeof ( UIVertexBufferStream1 ) % 2UZ == 0UZ );
     constexpr size_t size = MAX_VERTICES * ( sizeof ( UIVertexBufferStream0 ) + sizeof ( UIVertexBufferStream1 ) );
 
     bool const result =
         _staging.Init ( renderer, size, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, stagingProps, "UI staging" ) &&
 
-        renderer.MapMemory ( reinterpret_cast<void* &> ( _data ),
+        renderer.MapMemory ( reinterpret_cast<void *&> ( _data ),
             _staging._memory,
             _staging._memoryOffset,
             "pbr::UIPass::BufferStream::Init",
@@ -481,8 +481,8 @@ bool UIPass::BufferStream::Init ( android_vulkan::Renderer &renderer ) noexcept
     _bdaStream0 = vkGetBufferDeviceAddress ( renderer.GetDevice (), &info );
     _bdaStream1 = _bdaStream0 + static_cast<VkDeviceAddress> ( STREAM_1_OFFSET );
 
-    _barriers[ 0U ].buffer = _gpuBuffer._buffer;
-    _barriers[ 1U ].buffer = _gpuBuffer._buffer;
+    _barriers[ 0UZ ].buffer = _gpuBuffer._buffer;
+    _barriers[ 1UZ ].buffer = _gpuBuffer._buffer;
 
     return true;
 }
@@ -515,13 +515,13 @@ UIBufferStreams UIPass::BufferStream::GetData ( size_t startIndex, size_t needed
     {
         ._stream0
         {
-            reinterpret_cast<UIVertexStream0*> ( _data + startIndex * sizeof ( UIVertexStream0 ) ),
+            reinterpret_cast<UIVertexStream0 *> ( _data + startIndex * sizeof ( UIVertexStream0 ) ),
             neededVertices
         },
 
         ._stream1
         {
-            reinterpret_cast<UIVertexStream1*> ( _data + STREAM_1_OFFSET + startIndex * sizeof ( UIVertexStream1 ) ),
+            reinterpret_cast<UIVertexStream1 *> ( _data + STREAM_1_OFFSET + startIndex * sizeof ( UIVertexStream1 ) ),
             neededVertices
         }
     };
@@ -554,13 +554,13 @@ void UIPass::BufferStream::UpdateGeometry ( VkCommandBuffer commandBuffer, size_
         copy
     );
 
-    VkBufferMemoryBarrier2 &b0 = _barriers[ 0U ];
+    VkBufferMemoryBarrier2 &b0 = _barriers[ 0UZ ];
     b0.offset = offset0;
-    b0.size = copy[ 0U ].size;
+    b0.size = copy[ 0UZ ].size;
 
-    VkBufferMemoryBarrier2 &b1 = _barriers[ 1U ];
+    VkBufferMemoryBarrier2 &b1 = _barriers[ 1UZ ];
     b1.offset = offset1;
-    b1.size = copy[ 1U ].size;
+    b1.size = copy[ 1UZ ].size;
 
     vkCmdPipelineBarrier2 ( commandBuffer, &_depInfo );
 }
@@ -603,7 +603,7 @@ void UIPass::InUseImageTracker::CollectGarbage ( size_t commandBufferIndex ) noe
 
 void UIPass::InUseImageTracker::MarkInUse ( uint16_t image, size_t commandBufferIndex ) noexcept
 {
-    _registry[ commandBufferIndex ][ image ] = 2U;
+    _registry[ commandBufferIndex ][ image ] = 2UZ;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -692,8 +692,8 @@ void UIPass::OnDestroyDevice ( android_vulkan::Renderer &renderer ) noexcept
     _inUseImageTracker.Destroy ();
     _fontStorage.Destroy ( renderer );
 
-    _writeVertexIndex = 0U;
-    _readVertexIndex = 0U;
+    _writeVertexIndex = 0UZ;
+    _readVertexIndex = 0UZ;
 
     _usedImages.clear ();
     _usedImages.shrink_to_fit ();
@@ -729,9 +729,9 @@ void UIPass::OnSwapchainDestroyed () noexcept
 
 void UIPass::RequestEmptyUI () noexcept
 {
-    _hasChanges = _hasChanges | ( std::exchange ( _vertices, 0U ) > 0U );
+    _hasChanges = _hasChanges | ( std::exchange ( _vertices, UINT8_C ( 0 ) ) > UINT8_C ( 0 ) );
     _usedImages.clear ();
-    _vertices = 0U;
+    _vertices = UINT8_C ( 0 );
 }
 
 UIPass::UIBufferResponse UIPass::RequestUIBuffer ( size_t neededVertices ) noexcept
@@ -750,7 +750,7 @@ UIPass::UIBufferResponse UIPass::RequestUIBuffer ( size_t neededVertices ) noexc
         return std::nullopt;
     }
 
-    size_t const cases[] = { 0U, _writeVertexIndex };
+    size_t const cases[] = { 0UZ, _writeVertexIndex };
     size_t const nextIdx = cases[ _writeVertexIndex + neededVertices <= MAX_VERTICES ];
 
     _readVertexIndex = nextIdx;
@@ -806,121 +806,121 @@ void UIPass::UploadGPUGeometryData ( android_vulkan::Renderer &renderer, VkComma
     }
 }
 
-void UIPass::AppendImage ( UIVertexStream0* stream0,
-    UIVertexStream1* stream1,
+void UIPass::AppendImage ( UIVertexStream0 *stream0,
+    UIVertexStream1 *stream1,
     GXColorUNORM color,
     GXVec2 const &topLeft,
     GXVec2 const &bottomRight,
     uint16_t image
 ) noexcept
 {
-    stream0[ 0U ] =
+    stream0[ 0UZ ] =
     {
         ._position = topLeft,
         ._uv = IMAGE_TOP_LEFT,
         ._color = color
     };
 
-    stream0[ 1U ] =
+    stream0[ 1UZ ] =
     {
-        ._position = GXVec2 ( bottomRight._data[ 0U ], topLeft._data[ 1U ] ),
-        ._uv = android_vulkan::Half2 ( IMAGE_BOTTOM_RIGHT._data[ 0U ], IMAGE_TOP_LEFT._data[ 1U ] ),
+        ._position = GXVec2 ( bottomRight._data[ 0UZ ], topLeft._data[ 1UZ ] ),
+        ._uv = android_vulkan::Half2 ( IMAGE_BOTTOM_RIGHT._data[ 0UZ ], IMAGE_TOP_LEFT._data[ 1UZ ] ),
         ._color = color
     };
 
-    stream0[ 2U ] =
-    {
-        ._position = bottomRight,
-        ._uv = IMAGE_BOTTOM_RIGHT,
-        ._color = color
-    };
-
-    stream0[ 3U ] =
+    stream0[ 2UZ ] =
     {
         ._position = bottomRight,
         ._uv = IMAGE_BOTTOM_RIGHT,
         ._color = color
     };
 
-    stream0[ 4U ] =
+    stream0[ 3UZ ] =
     {
-        ._position = GXVec2 ( topLeft._data[ 0U ], bottomRight._data[ 1U ] ),
-        ._uv = android_vulkan::Half2 ( IMAGE_TOP_LEFT._data[ 0U ], IMAGE_BOTTOM_RIGHT._data[ 1U ] ),
+        ._position = bottomRight,
+        ._uv = IMAGE_BOTTOM_RIGHT,
         ._color = color
     };
 
-    stream0[ 5U ] =
+    stream0[ 4UZ ] =
+    {
+        ._position = GXVec2 ( topLeft._data[ 0UZ ], bottomRight._data[ 1UZ ] ),
+        ._uv = android_vulkan::Half2 ( IMAGE_TOP_LEFT._data[ 0UZ ], IMAGE_BOTTOM_RIGHT._data[ 1UZ ] ),
+        ._color = color
+    };
+
+    stream0[ 5UZ ] =
     {
         ._position = topLeft,
         ._uv = IMAGE_TOP_LEFT,
         ._color = color
     };
 
-    stream1[ 0U ] =
+    stream1[ 0UZ ] =
     {
         ._image = image,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
     };
 
-    stream1[ 1U ] =
+    stream1[ 1UZ ] =
     {
         ._image = image,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
     };
 
-    stream1[ 2U ] =
+    stream1[ 2UZ ] =
     {
         ._image = image,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
     };
 
-    stream1[ 3U ] =
+    stream1[ 3UZ ] =
     {
         ._image = image,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
     };
 
-    stream1[ 4U ] =
+    stream1[ 4UZ ] =
     {
         ._image = image,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
     };
 
-    stream1[ 5U ] =
+    stream1[ 5UZ ] =
     {
         ._image = image,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
     };
 }
 
-void UIPass::AppendRectangle ( UIVertexStream0* stream0,
-    UIVertexStream1* stream1,
+void UIPass::AppendRectangle ( UIVertexStream0 *stream0,
+    UIVertexStream1 *stream1,
     GXColorUNORM color,
     GXVec2 const &topLeft,
     GXVec2 const &bottomRight
 ) noexcept
 {
-    UIVertexStream0 &x0 = stream0[ 0U ];
+    UIVertexStream0 &x0 = stream0[ 0UZ ];
     x0._position = topLeft;
     x0._color = color;
 
-    UIVertexStream0 &x1 = stream0[ 1U ];
-    x1._position = GXVec2 ( bottomRight._data[ 0U ], topLeft._data[ 1U ] ),
+    UIVertexStream0 &x1 = stream0[ 1UZ ];
+    x1._position = GXVec2 ( bottomRight._data[ 0UZ ], topLeft._data[ 1UZ ] ),
     x1._color = color;
 
-    UIVertexStream0 &x2 = stream0[ 2U ];
+    UIVertexStream0 &x2 = stream0[ 2UZ ];
     x2._position = bottomRight;
     x2._color = color;
 
-    UIVertexStream0 &x3 = stream0[ 3U ];
+    UIVertexStream0 &x3 = stream0[ 3UZ ];
     x3._position = bottomRight;
     x3._color = color;
 
-    UIVertexStream0 &x4 = stream0[ 4U ];
-    x4._position = GXVec2 ( topLeft._data[ 0U ], bottomRight._data[ 1U ] );
+    UIVertexStream0 &x4 = stream0[ 4UZ ];
+    x4._position = GXVec2 ( topLeft._data[ 0UZ ], bottomRight._data[ 1UZ ] );
     x4._color = color;
 
-    UIVertexStream0 &x5 = stream0[ 5U ];
+    UIVertexStream0 &x5 = stream0[ 5UZ ];
     x5._position = topLeft;
     x5._color = color;
 
@@ -932,8 +932,8 @@ void UIPass::AppendRectangle ( UIVertexStream0* stream0,
     stream1[ 5U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
 }
 
-void UIPass::AppendText ( UIVertexStream0* stream0,
-    UIVertexStream1* stream1,
+void UIPass::AppendText ( UIVertexStream0 *stream0,
+    UIVertexStream1 *stream1,
     GXColorUNORM color,
     GXVec2 const &topLeft,
     GXVec2 const &bottomRight,
@@ -942,79 +942,79 @@ void UIPass::AppendText ( UIVertexStream0* stream0,
     uint16_t atlas
 ) noexcept
 {
-    stream0[ 0U ] =
+    stream0[ 0UZ ] =
     {
         ._position = topLeft,
         ._uv = glyphTopLeft,
         ._color = color
     };
 
-    stream0[ 1U ] =
+    stream0[ 1UZ ] =
     {
-        ._position = GXVec2 ( bottomRight._data[ 0U ], topLeft._data[ 1U ] ),
-        ._uv = android_vulkan::Half2 ( glyphBottomRight._data[ 0U ], glyphTopLeft._data[ 1U ] ),
+        ._position = GXVec2 ( bottomRight._data[ 0UZ ], topLeft._data[ 1UZ ] ),
+        ._uv = android_vulkan::Half2 ( glyphBottomRight._data[ 0UZ ], glyphTopLeft._data[ 1UZ ] ),
         ._color = color
     };
 
-    stream0[ 2U ] =
-    {
-        ._position = bottomRight,
-        ._uv = glyphBottomRight,
-        ._color = color
-    };
-
-    stream0[ 3U ] =
+    stream0[ 2UZ ] =
     {
         ._position = bottomRight,
         ._uv = glyphBottomRight,
         ._color = color
     };
 
-    stream0[ 4U ] =
+    stream0[ 3UZ ] =
     {
-        ._position = GXVec2 ( topLeft._data[ 0U ], bottomRight._data[ 1U ] ),
-        ._uv = android_vulkan::Half2 ( glyphTopLeft._data[ 0U ], glyphBottomRight._data[ 1U ] ),
+        ._position = bottomRight,
+        ._uv = glyphBottomRight,
         ._color = color
     };
 
-    stream0[ 5U ] =
+    stream0[ 4UZ ] =
+    {
+        ._position = GXVec2 ( topLeft._data[ 0UZ ], bottomRight._data[ 1UZ ] ),
+        ._uv = android_vulkan::Half2 ( glyphTopLeft._data[ 0UZ ], glyphBottomRight._data[ 1UZ ] ),
+        ._color = color
+    };
+
+    stream0[ 5UZ ] =
     {
         ._position = topLeft,
         ._uv = glyphTopLeft,
         ._color = color
     };
 
-    stream1[ 0U ] =
+    stream1[ 0UZ ] =
     {
         ._image = atlas,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
     };
 
-    stream1[ 1U ] =
+    stream1[ 1UZ ] =
     {
         ._image = atlas,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
     };
 
-    stream1[ 2U ] =
+    stream1[ 2UZ ] =
     {
         ._image = atlas,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
     };
 
-    stream1[ 3U ] =
+    stream1[ 3UZ ] =
     {
         ._image = atlas,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
     };
 
-    stream1[ 4U ] =
+    stream1[ 4UZ ] =
     {
         ._image = atlas,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
     };
 
-    stream1[ 5U ] =
+    stream1[ 5UZ ] =
     {
         ._image = atlas,
         ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
@@ -1042,12 +1042,12 @@ void UIPass::UpdateGeometry ( VkCommandBuffer commandBuffer ) noexcept
 void UIPass::UpdateTransform ( android_vulkan::Renderer &renderer ) noexcept
 {
     AV_TRACE ( "Upload UI transform" )
-    float const scaleX = 2.0F / _bottomRight._data[ 0U ];
-    float const scaleY = 2.0F / _bottomRight._data[ 1U ];
+    float const scaleX = 2.0F / _bottomRight._data[ 0UZ ];
+    float const scaleY = 2.0F / _bottomRight._data[ 1UZ ];
     GXMat4 const &orientation = renderer.GetPresentationEngineTransform ();
 
-    _pushConstants._rotateScaleRow0.Multiply ( *reinterpret_cast<GXVec2 const*> ( orientation._data[ 0U ] ), scaleX );
-    _pushConstants._rotateScaleRow1.Multiply ( *reinterpret_cast<GXVec2 const*> ( orientation._data[ 1U ] ), scaleY );
+    _pushConstants._rotateScaleRow0.Multiply ( *reinterpret_cast<GXVec2 const *> ( orientation._data[ 0UZ ] ), scaleX );
+    _pushConstants._rotateScaleRow1.Multiply ( *reinterpret_cast<GXVec2 const *> ( orientation._data[ 1UZ ] ), scaleY );
     _pushConstants._offset.Multiply ( _bottomRight, -0.5F );
 
     _isTransformChanged = false;

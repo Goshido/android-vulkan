@@ -22,8 +22,8 @@ void SDFRing::Show ( GXVec3 const &locationParent, GXQuat const &rotationParent 
             GXMat3 const &cameraBasis,
             GXVec3 const &viWorld
         ) noexcept {
-            RingMath::MakeGeneral ( *reinterpret_cast<GXMat3*> ( &vertex._toWorld ),
-                *reinterpret_cast<GXVec2*> ( &pixel._sdfParams ),
+            RingMath::MakeGeneral ( *reinterpret_cast<GXMat3 *> ( &vertex._toWorld ),
+                *reinterpret_cast<GXVec2 *> ( &pixel._sdfParams ),
                 _rotationWorld,
                 cameraBasis
             );

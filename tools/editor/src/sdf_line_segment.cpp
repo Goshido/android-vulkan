@@ -32,7 +32,7 @@ void SDFLineSegment::Show ( GXVec3 const &locationParent, GXQuat const &rotation
 
             GXVec3 s {};
             s.Multiply ( _scale, pixelSize );
-            float const side = std::min ( s._data[ 1U ], s._data[ 2U ] );
+            float const side = std::min ( s._data[ 1UZ ], s._data[ 2UZ ] );
             float const negativeR = -side;
 
             Model &toWorld = vertex._toWorld;
@@ -43,20 +43,20 @@ void SDFLineSegment::Show ( GXVec3 const &locationParent, GXQuat const &rotation
             GXQuat &sdfOrientation = vertex._sdfOrientation;
             sdfOrientation.InverseFast ( _rotationWorld );
 
-            reinterpret_cast<GXMat3*> ( &toWorld )->FromFast ( _rotationWorld );
+            reinterpret_cast<GXMat3 *> ( &toWorld )->FromFast ( _rotationWorld );
             alpha.Sum ( p, side, toWorld._x );
             alpha.Reverse ();
 
             GXVec3 &sdfOffset = vertex._sdfOffset;
             sdfOrientation.TransformFast ( sdfOffset, alpha );
 
-            toWorld._x.Multiply ( toWorld._x, s._data[ 0U ] );
+            toWorld._x.Multiply ( toWorld._x, s._data[ 0UZ ] );
             toWorld._y.Multiply ( toWorld._y, side );
             toWorld._z.Multiply ( toWorld._z, side );
 
             GXVec4 &sdfParams = pixel._sdfParams;
-            sdfParams._data[ 0U ] = s._data[ 0U ] + negativeR + negativeR;
-            sdfParams._data[ 1U ] = negativeR;
+            sdfParams._data[ 0UZ ] = s._data[ 0UZ ] + negativeR + negativeR;
+            sdfParams._data[ 1UZ ] = negativeR;
 
             GXVec3 &cameraLocationSDF = pixel._cameraLocationSDF;
             sdfOrientation.TransformFast ( cameraLocationSDF, cameraLocation );

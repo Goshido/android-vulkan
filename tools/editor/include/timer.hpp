@@ -63,7 +63,7 @@ class Timer final
         };
 
     private:
-        State*                      _state = nullptr;
+        State                       *_state = nullptr;
 
     public:
         Timer () = delete;

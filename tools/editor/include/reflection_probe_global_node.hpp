@@ -13,7 +13,7 @@ class Workspace;
 class ReflectionProbeGlobalNode final : public WorkspaceNode
 {
     private:
-        ReflectionProbeGlobalInfo*      _internal = nullptr;
+        ReflectionProbeGlobalInfo       *_internal = nullptr;
         ReflectionProbeGlobalInfo       _info {};
 
     public:

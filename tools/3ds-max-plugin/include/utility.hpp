@@ -18,10 +18,10 @@ namespace avp {
 class Utility final : public UtilityObj
 {
     private:
-        using ButtonHandler = void ( Utility::* ) () noexcept;
+        using ButtonHandler = void ( Utility:: * ) () noexcept;
         using ButtonHandlers = std::unordered_map<uint16_t, ButtonHandler>;
 
-        using MessageHandler = INT_PTR ( Utility::* ) ( UINT msg, WPARAM wParam, LPARAM lParam ) noexcept;
+        using MessageHandler = INT_PTR ( Utility:: * ) ( UINT msg, WPARAM wParam, LPARAM lParam ) noexcept;
         using MessageHandlers = std::unordered_map<UINT, MessageHandler>;
 
     private:
@@ -29,7 +29,7 @@ class Utility final : public UtilityObj
         LPARAM                                                  _currentPoseState = BST_UNCHECKED;
         std::unordered_map<int, std::basic_string<MCHAR>>       _editStates {};
         HINSTANCE                                               _instance = nullptr;
-        Interface*                                              _interfacePointer = nullptr;
+        Interface                                               *_interfacePointer = nullptr;
         MessageHandlers                                         _messageHandlers {};
         HWND                                                    _ui = nullptr;
 
@@ -47,13 +47,13 @@ class Utility final : public UtilityObj
         void Init ( HINSTANCE instance ) noexcept;
 
     private:
-        void BeginEditParams ( Interface* interfacePointer, IUtil* util ) override;
-        void EndEditParams ( Interface* interfacePointer, IUtil* util ) override;
-        void SelectionSetChanged ( Interface* interfacePointer, IUtil* util ) override;
+        void BeginEditParams ( Interface *interfacePointer, IUtil *util ) override;
+        void EndEditParams ( Interface *interfacePointer, IUtil *util ) override;
+        void SelectionSetChanged ( Interface *interfacePointer, IUtil *util ) override;
         void DeleteThis () override;
 
-        [[nodiscard]] bool CheckCOMResult ( HRESULT result, char const* message ) const noexcept;
-        void GetPath ( COMDLG_FILTERSPEC filter, wchar_t const* extension, int targetID ) noexcept;
+        [[nodiscard]] bool CheckCOMResult ( HRESULT result, char const *message ) const noexcept;
+        void GetPath ( COMDLG_FILTERSPEC filter, wchar_t const *extension, int targetID ) noexcept;
 
         [[nodiscard]] INT_PTR OnCommand ( UINT msg, WPARAM wParam, LPARAM lParam ) noexcept;
         [[nodiscard]] INT_PTR OnMouseEvent ( UINT msg, WPARAM wParam, LPARAM lParam ) noexcept;

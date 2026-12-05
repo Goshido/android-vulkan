@@ -8,8 +8,8 @@ namespace {
 GXQuat RecoverTBN ( GXVec3 imaginaryTBN ) noexcept
 {
     GXQuat res {};
-    res._data[ 0U ] = std::sqrt ( std::abs ( 1.0F - imaginaryTBN.DotProduct ( imaginaryTBN ) ) );
-    *reinterpret_cast<GXVec3*> ( res._data + 1U ) = imaginaryTBN;
+    res._data[ 0UZ ] = std::sqrt ( std::abs ( 1.0F - imaginaryTBN.DotProduct ( imaginaryTBN ) ) );
+    *reinterpret_cast<GXVec3 *> ( res._data + 1UZ ) = imaginaryTBN;
     return res;
 }
 
@@ -26,16 +26,16 @@ GXQuat DecompressTBN ( uint32_t compressedTBN ) noexcept
 
 uint32_t CompressTBN ( GXQuat tbn, uint32_t oldCompressedTBN ) noexcept
 {
-    GXVec3 &img = *reinterpret_cast<GXVec3*> ( tbn._data + 1U );
+    GXVec3 &img = *reinterpret_cast<GXVec3 *> ( tbn._data + 1UZ );
 
     if ( tbn._data[ 0U ] < 0.0F )
         img.Reverse ();
 
     img.Sum ( GXVec3 ( 512.0F, 512.0F, 512.0F ), 511.0F, img );
 
-    uint32_t const unormDataX = static_cast<uint32_t> ( img._data[ 0U ] ) << 20U;
-    uint32_t const unormDataY = static_cast<uint32_t> ( img._data[ 1U ] ) << 10U;
-    uint32_t const unormDataZ = static_cast<uint32_t> ( img._data[ 2U ] );
+    uint32_t const unormDataX = static_cast<uint32_t> ( img._data[ 0UZ ] ) << 20U;
+    uint32_t const unormDataY = static_cast<uint32_t> ( img._data[ 1UZ ] ) << 10U;
+    uint32_t const unormDataZ = static_cast<uint32_t> ( img._data[ 2UZ ] );
 
     return ( oldCompressedTBN & 0xC0000000U ) | unormDataX | unormDataY | unormDataZ;
 }

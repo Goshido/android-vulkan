@@ -9,20 +9,20 @@ namespace rotating_mesh {
 
 namespace {
 
-constexpr char const* VERTEX_SHADER = "shaders/static_mesh.vs.spv";
-constexpr char const* VERTEX_SHADER_ENTRY_POINT = "VS";
+constexpr char const *VERTEX_SHADER = "shaders/static_mesh.vs.spv";
+constexpr char const *VERTEX_SHADER_ENTRY_POINT = "VS";
 
-constexpr char const* FRAGMENT_SHADER_ENTRY_POINT = "PS";
+constexpr char const *FRAGMENT_SHADER_ENTRY_POINT = "PS";
 
 constexpr std::string_view MATERIAL_1_DIFFUSE = "textures/rotating_mesh/sonic-material-1-diffuse.ktx";
-constexpr char const* MATERIAL_1_MESH = "meshes/rotating_mesh/sonic-material-1.mesh2";
+constexpr char const *MATERIAL_1_MESH = "meshes/rotating_mesh/sonic-material-1.mesh2";
 
 constexpr std::string_view MATERIAL_2_DIFFUSE = "textures/rotating_mesh/sonic-material-2-diffuse.ktx";
-constexpr char const* MATERIAL_2_MESH = "meshes/rotating_mesh/sonic-material-2.mesh2";
+constexpr char const *MATERIAL_2_MESH = "meshes/rotating_mesh/sonic-material-2.mesh2";
 constexpr std::string_view MATERIAL_2_NORMAL = "textures/rotating_mesh/sonic-material-2-normal.png";
 
 constexpr std::string_view MATERIAL_3_DIFFUSE = "textures/rotating_mesh/sonic-material-3-diffuse.ktx";
-constexpr char const* MATERIAL_3_MESH = "meshes/rotating_mesh/sonic-material-3.mesh2";
+constexpr char const *MATERIAL_3_MESH = "meshes/rotating_mesh/sonic-material-3.mesh2";
 constexpr std::string_view MATERIAL_3_NORMAL = "textures/rotating_mesh/sonic-material-3-normal.png";
 
 constexpr float ROTATION_SPEED = GX_MATH_HALF_PI;
@@ -33,7 +33,7 @@ constexpr float Z_NEAR = 0.1F;
 
 //----------------------------------------------------------------------------------------------------------------------
 
-Game::Game ( char const* fragmentShader ) noexcept:
+Game::Game ( char const *fragmentShader ) noexcept:
     _fragmentShader ( fragmentShader )
 {
     // NOTHING
@@ -94,7 +94,7 @@ void Game::DestroyTextures ( android_vulkan::Renderer &renderer ) noexcept
     }
 }
 
-bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandBuffer* commandBuffers ) noexcept
+bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandBuffer *commandBuffers ) noexcept
 {
     constexpr std::string_view const textureFiles[ MATERIAL_COUNT ] =
     {
@@ -103,7 +103,7 @@ bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandB
         MATERIAL_3_DIFFUSE
     };
 
-    for ( size_t i = 0U; i < MATERIAL_COUNT; ++i )
+    for ( size_t i = 0UZ; i < MATERIAL_COUNT; ++i )
     {
         auto &drawcall = _drawcalls[ i ];
 
@@ -129,7 +129,7 @@ bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandB
         }
     }
 
-    Drawcall &secondMaterial = _drawcalls[ 1U ];
+    Drawcall &secondMaterial = _drawcalls[ 1UZ ];
 
     bool result =
         secondMaterial._normal.UploadToStagingBuffer ( renderer,
@@ -139,7 +139,7 @@ bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandB
         ) &&
 
         secondMaterial._normal.UploadToGPU ( renderer,
-            commandBuffers[ 3U ],
+            commandBuffers[ 3UZ ],
             VK_ACCESS_SHADER_READ_BIT,
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
@@ -150,7 +150,7 @@ bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandB
     if ( !result ) [[unlikely]]
         return false;
 
-    Drawcall &thirdMaterial = _drawcalls[ 2U ];
+    Drawcall &thirdMaterial = _drawcalls[ 2UZ ];
 
     result =
         thirdMaterial._normal.UploadToStagingBuffer ( renderer,
@@ -171,21 +171,27 @@ bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandB
     if ( !result ) [[unlikely]]
         return false;
 
-    Drawcall &firstMaterial = _drawcalls[ 0U ];
-    constexpr uint8_t const defaultNormal[] = { 128U, 128U, 255U, 128U };
+    Drawcall &firstMaterial = _drawcalls[ 0UZ ];
+    constexpr uint8_t const defaultNormal[] = { UINT8_C ( 128 ), UINT8_C ( 128 ), UINT8_C ( 255 ), UINT8_C ( 128 ) };
 
     return
         firstMaterial._normal.UploadToStagingBuffer ( renderer,
             defaultNormal,
             std::size ( defaultNormal ),
-            VkExtent2D { .width = 1U, .height = 1U },
+
+            VkExtent2D
+            {
+                .width = 1U,
+                .height = 1U
+            },
+
             VK_FORMAT_R8G8B8A8_UNORM,
             VK_IMAGE_USAGE_SAMPLED_BIT,
             false
         ) &&
 
         firstMaterial._normal.UploadToGPU ( renderer,
-            commandBuffers[ 5U ],
+            commandBuffers[ 5UZ ],
             VK_ACCESS_SHADER_READ_BIT,
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
@@ -196,9 +202,9 @@ bool Game::CreateCommonTextures ( android_vulkan::Renderer &renderer, VkCommandB
 
 bool Game::CreateMeshes ( android_vulkan::Renderer &renderer ) noexcept
 {
-    constexpr char const* meshFiles[ MATERIAL_COUNT ] = { MATERIAL_1_MESH, MATERIAL_2_MESH, MATERIAL_3_MESH };
+    constexpr char const *meshFiles[ MATERIAL_COUNT ] = { MATERIAL_1_MESH, MATERIAL_2_MESH, MATERIAL_3_MESH };
 
-    for ( size_t i = 0U; i < MATERIAL_COUNT; ++i )
+    for ( size_t i = 0UZ; i < MATERIAL_COUNT; ++i )
     {
         if ( bool const result = _drawcalls[ i ]._mesh.LoadMesh ( renderer, meshFiles[ i ] ); !result ) [[unlikely]]
         {
@@ -264,11 +270,11 @@ bool Game::OnFrame ( android_vulkan::Renderer &renderer, double deltaTime ) noex
         .pInheritanceInfo = nullptr
     };
 
-    VkClearValue clearValues[ 2U ];
-    VkClearValue &colorTarget = clearValues[ 0U ];
+    VkClearValue clearValues[ 2UZ ];
+    VkClearValue &colorTarget = clearValues[ 0UZ ];
     std::memset ( &colorTarget.color, 0, sizeof ( colorTarget.color ) );
 
-    VkClearValue &depthStencilTarget = clearValues[ 1U ];
+    VkClearValue &depthStencilTarget = clearValues[ 1UZ ];
     depthStencilTarget.depthStencil.depth = 0.0F;
     depthStencilTarget.depthStencil.stencil = 0x00000000U;
 
@@ -666,7 +672,7 @@ bool Game::CreateFramebuffers ( android_vulkan::Renderer &renderer ) noexcept
     _framebufferInfo.reserve ( framebufferCount );
     VkFramebuffer framebuffer;
 
-    VkImageView attachments[ 2U ] = { VK_NULL_HANDLE, _depthStencilRenderTarget.GetImageView () };
+    VkImageView attachments[ 2UZ ] = { VK_NULL_HANDLE, _depthStencilRenderTarget.GetImageView () };
 
     VkFramebufferCreateInfo framebufferInfo
     {
@@ -688,9 +694,9 @@ bool Game::CreateFramebuffers ( android_vulkan::Renderer &renderer ) noexcept
         .flags = 0U
     };
 
-    for ( size_t i = 0U; i < framebufferCount; ++i )
+    for ( size_t i = 0UZ; i < framebufferCount; ++i )
     {
-        attachments[ 0U ] = renderer.GetPresentImageView ( i );
+        attachments[ 0UZ ] = renderer.GetPresentImageView ( i );
 
         result = android_vulkan::Renderer::CheckVkResult (
             vkCreateFramebuffer ( device, &framebufferInfo, nullptr, &framebuffer ),
@@ -1250,8 +1256,8 @@ void Game::UpdateUniformBuffer ( android_vulkan::Renderer &renderer,
 
     VkDescriptorBufferInfo const bufferInfo
     {
-        .buffer = _transformBuffer.Update ( commandBuffer, reinterpret_cast<uint8_t const*> ( &_transform ) ),
-        .offset = 0U,
+        .buffer = _transformBuffer.Update ( commandBuffer, reinterpret_cast<uint8_t const *> ( &_transform ) ),
+        .offset = 0UZ,
         .range = VK_WHOLE_SIZE
     };
 

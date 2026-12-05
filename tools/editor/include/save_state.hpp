@@ -27,21 +27,21 @@ class SaveState final
             public:
                 enum class eType : uint8_t
                 {
-                    Null = 0U,
-                    Container = 1U,
-                    Array = 2U,
-                    Int8 = 3U,
-                    UInt8 = 4U,
-                    Int16 = 5U,
-                    UInt16 = 6U,
-                    Int32 = 7U,
-                    UInt32 = 8U,
-                    Int64 = 9U,
-                    UInt64 = 10U,
-                    String = 11U,
-                    Float = 12U,
-                    Double = 13U,
-                    Bool = 14U
+                    Null = UINT8_C ( 0 ),
+                    Container = UINT8_C ( 1 ),
+                    Array = UINT8_C ( 2 ),
+                    Int8 = UINT8_C ( 3 ),
+                    UInt8 = UINT8_C ( 4 ),
+                    Int16 = UINT8_C ( 5 ),
+                    UInt16 = UINT8_C ( 6 ),
+                    Int32 = UINT8_C ( 7 ),
+                    UInt32 = UINT8_C ( 8 ),
+                    Int64 = UINT8_C ( 9 ),
+                    UInt64 = UINT8_C ( 10 ),
+                    String = UINT8_C ( 11 ),
+                    Float = UINT8_C ( 12 ),
+                    Double = UINT8_C ( 13 ),
+                    Bool = UINT8_C ( 14 )
                 };
 
             private:
@@ -219,22 +219,22 @@ class SaveState final
         [[nodiscard]] static size_t EncodeType ( Binary &aData, size_t offset, Container::eType type ) noexcept;
         static void EncodeKey ( Binary &aData, Binary &bData, std::string const &key ) noexcept;
 
-        static void DecodeArray ( Container &root, uint8_t const* &aData, uint8_t const* bData ) noexcept;
-        static void DecodeContainer ( Container &root, uint8_t const* &aData, uint8_t const* bData ) noexcept;
-        [[nodiscard]] static int8_t DecodeInt8 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static uint8_t DecodeUInt8 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static int16_t DecodeInt16 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static uint16_t  DecodeUInt16 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static int32_t DecodeInt32 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static uint32_t  DecodeUInt32 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static int64_t DecodeInt64 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static uint64_t  DecodeUInt64 ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static std::string_view DecodeString ( uint8_t const* &aData, uint8_t const* bData ) noexcept;
-        [[nodiscard]] static float DecodeFloat ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static double DecodeDouble ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static bool DecodeBool ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static Container::eType DecodeType ( uint8_t const* &aData ) noexcept;
-        [[nodiscard]] static std::string_view DecodeKey ( uint8_t const* &aData, uint8_t const* bData ) noexcept;
+        static void DecodeArray ( Container &root, uint8_t const *&aData, uint8_t const *bData ) noexcept;
+        static void DecodeContainer ( Container &root, uint8_t const *&aData, uint8_t const *bData ) noexcept;
+        [[nodiscard]] static int8_t DecodeInt8 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static uint8_t DecodeUInt8 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static int16_t DecodeInt16 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static uint16_t  DecodeUInt16 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static int32_t DecodeInt32 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static uint32_t  DecodeUInt32 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static int64_t DecodeInt64 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static uint64_t  DecodeUInt64 ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static std::string_view DecodeString ( uint8_t const *&aData, uint8_t const *bData ) noexcept;
+        [[nodiscard]] static float DecodeFloat ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static double DecodeDouble ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static bool DecodeBool ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static Container::eType DecodeType ( uint8_t const *&aData ) noexcept;
+        [[nodiscard]] static std::string_view DecodeKey ( uint8_t const *&aData, uint8_t const *bData ) noexcept;
 };
 
 } // namespace editor

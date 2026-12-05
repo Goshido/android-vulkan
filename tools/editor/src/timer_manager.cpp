@@ -32,7 +32,7 @@ void TimerManager::Destroy () noexcept
     if ( _thread.joinable () ) [[likely]]
         _thread.join ();
 
-    for ( Timer::State* timer : _timers )
+    for ( Timer::State *timer : _timers )
         delete timer;
 
     _timers.clear ();
@@ -77,7 +77,7 @@ void TimerManager::EventLoop () noexcept
 
         for ( auto it = _timers.begin (); it != _timers.end (); )
         {
-            if ( Timer::State* timer = *it; timer->Invoke ( now ) ) [[unlikely]]
+            if ( Timer::State *timer = *it; timer->Invoke ( now ) ) [[unlikely]]
             {
                 delete timer;
                 it = _timers.erase ( it );
@@ -95,7 +95,7 @@ void TimerManager::OnStartTimer ( MessageQueue &messageQueue, Message &&message 
 {
     AV_TRACE ( "Start timer" )
     messageQueue.DequeueEnd ();
-    _timers.insert ( static_cast<Timer::State*> ( message._action () ) );
+    _timers.insert ( static_cast<Timer::State *> ( message._action () ) );
 }
 
 void TimerManager::OnStopTimer ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -103,7 +103,7 @@ void TimerManager::OnStopTimer ( MessageQueue &messageQueue, Message &&message )
     AV_TRACE ( "Stop timer" )
     messageQueue.DequeueEnd ();
 
-    auto* timer = static_cast<Timer::State*> ( message._action () );
+    auto *timer = static_cast<Timer::State *> ( message._action () );
     _timers.erase ( timer );
     delete timer;
 }

@@ -68,7 +68,7 @@ bool PresentPass::OnSwapchainCreated ( android_vulkan::Renderer &renderer, Resou
     };
 
     _renderEnd.resize ( imageCount );
-    VkSemaphore* s = _renderEnd.data () + semaphoreCount;
+    VkSemaphore *s = _renderEnd.data () + semaphoreCount;
 
     for ( size_t i = semaphoreCount; i < imageCount; ++i )
     {
@@ -130,7 +130,7 @@ std::optional<VkResult> PresentPass::End ( android_vulkan::Renderer &renderer,
     VkCommandBuffer commandBuffer,
     VkSemaphore acquire,
     VkFence fence,
-    std::mutex* submitMutex
+    std::mutex *submitMutex
 ) noexcept
 {
     vkCmdEndRendering ( commandBuffer );
@@ -146,14 +146,14 @@ std::optional<VkResult> PresentPass::End ( android_vulkan::Renderer &renderer,
     if ( !result ) [[unlikely]]
         return std::nullopt;
 
-    VkSemaphore* renderEnd = &_renderEnd[ _swapchainImageIndex ];
+    VkSemaphore *renderEnd = &_renderEnd[ _swapchainImageIndex ];
     VkQueue queue = renderer.GetQueue ();
 
     _submitInfo.pWaitSemaphores = &acquire;
     _submitInfo.pCommandBuffers = &commandBuffer;
     _submitInfo.pSignalSemaphores = renderEnd;
 
-    auto const submit = [ & ]() noexcept -> bool
+    auto const submit = [ & ] () noexcept -> bool
     {
         return android_vulkan::Renderer::CheckVkResult ( vkQueueSubmit ( queue, 1U, &_submitInfo, fence ),
             "pbr::PresentPass::End",

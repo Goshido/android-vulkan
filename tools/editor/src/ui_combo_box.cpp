@@ -78,19 +78,19 @@ UIComboBox::Popup::Popup ( DIVUIElement const &positionAnchor,
     topLeft.Multiply ( positionAnchor.GetAbsoluteRect ()._topLeft, devicePXtoCSSPX );
 
     pbr::CSSComputedValues &css = _div.GetCSS ();
-    css._left = pbr::LengthValue ( pbr::LengthValue::eType::PX, topLeft._data[ 0U ] );
-    css._top = pbr::LengthValue ( pbr::LengthValue::eType::PX, topLeft._data[ 1U ] );
+    css._left = pbr::LengthValue ( pbr::LengthValue::eType::PX, topLeft._data[ 0UZ ] );
+    css._top = pbr::LengthValue ( pbr::LengthValue::eType::PX, topLeft._data[ 1UZ ] );
 
     pbr::DIVUIElement::Rect const &widthRect = widthAnchor.GetAbsoluteRect ();
 
     css._width = pbr::LengthValue ( pbr::LengthValue::eType::PX,
-        devicePXtoCSSPX * ( widthRect._bottomRight._data[ 0U ] - widthRect._topLeft._data[ 0U ] )
+        devicePXtoCSSPX * ( widthRect._bottomRight._data[ 0UZ ] - widthRect._topLeft._data[ 0UZ ] )
     );
 
     size_t const count = items.size ();
     _menuItems.reserve ( count );
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         Item const &item = items[ i ];
 
@@ -152,7 +152,7 @@ UIComboBox::Popup::Popup ( DIVUIElement const &positionAnchor,
 
 void UIComboBox::Popup::OnMouseMove ( MouseMoveEvent const &event ) noexcept
 {
-    MenuItem* menuItems = _menuItems.data ();
+    MenuItem *menuItems = _menuItems.data ();
 
     auto const isOverlap = [ &event, menuItems ] ( size_t idx ) noexcept -> bool {
         return Rect ( menuItems[ idx ]._div->GetAbsoluteRect () ).IsOverlapped ( event._x, event._y );
@@ -164,7 +164,7 @@ void UIComboBox::Popup::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     size_t const oldFocused = std::exchange ( _focused, NO_INDEX );
     size_t const count = _items.size ();
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         if ( isOverlap ( i ) )
         {
@@ -208,7 +208,7 @@ Widget::LayoutStatus UIComboBox::Popup::ApplyLayout ( android_vulkan::Renderer &
         ._parentPaddingExtent = GXVec2 ( 0.0F, 0.0F ),
         ._pen = GXVec2 ( 0.0F, 0.0F ),
         ._renderer = &renderer,
-        ._vertices = 0U
+        ._vertices = 0UZ
     };
 
     _div.ApplyLayout ( info );
@@ -241,7 +241,7 @@ bool UIComboBox::Popup::UpdateCache ( pbr::FontStorage &fontStorage, VkExtent2D 
     pbr::UIElement::UpdateInfo info
     {
         ._fontStorage = &fontStorage,
-        ._line = 0U,
+        ._line = 0UZ,
         ._parentLineHeights = _lineHeights.data (),
         ._parentSize = GXVec2 ( static_cast<float> ( viewport.width ), static_cast<float> ( viewport.height ) ),
         ._parentTopLeft = GXVec2 ( 0.0F, 0.0F ),
@@ -544,7 +544,7 @@ UIComboBox::UIComboBox ( DIVUIElement &parent,
 
     size_t const count = items.size ();
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         Item const &item = items[ i ];
 
@@ -555,7 +555,7 @@ UIComboBox::UIComboBox ( DIVUIElement &parent,
     if ( _selected == NO_INDEX ) [[unlikely]]
     {
         AV_ASSERT ( false )
-        _selected = 0U;
+        _selected = 0UZ;
     }
 
     Item const &item = items[ _selected ];
@@ -668,7 +668,7 @@ void UIComboBox::OnMouseMoveNormal ( MouseMoveEvent const &event ) noexcept
 {
     Widget::OnMouseMove ( event );
 
-    if ( event._eventID - std::exchange ( _eventID, event._eventID ) < 2U ) [[likely]]
+    if ( event._eventID - std::exchange ( _eventID, event._eventID ) < 2UZ ) [[likely]]
         return;
 
     ChangeCursor ( eCursor::Arrow );

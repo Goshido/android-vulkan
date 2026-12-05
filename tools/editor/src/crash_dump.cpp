@@ -11,7 +11,7 @@ namespace editor {
 namespace {
 
 constexpr char const CRASH_DIRECTORY_TARGET[] = R"__(%APPDATA%\Goshido Inc\Editor\Crash dumps)__";
-char CRASH_DIRECTORY[ 256U ];
+char CRASH_DIRECTORY[ 256UZ ];
 
 } // end of anonymous namespace
 
@@ -22,7 +22,7 @@ bool CrashDump::Install () noexcept
     return true;
 }
 
-LONG CALLBACK CrashDump::CrashHandler ( EXCEPTION_POINTERS* exceptionPointers )
+LONG CALLBACK CrashDump::CrashHandler ( EXCEPTION_POINTERS *exceptionPointers )
 {
     // Note code here is executed in very unstable environment: stack corruption, heap corruption.
     // Note all variables are allocated in global memory (not stack) by design to successfully generate crash dump file.
@@ -41,7 +41,7 @@ LONG CALLBACK CrashDump::CrashHandler ( EXCEPTION_POINTERS* exceptionPointers )
         static_cast<DWORD> ( std::size ( CRASH_DIRECTORY ) )
     );
 
-    static char dumpFilePath[ 256U ];
+    static char dumpFilePath[ 256UZ ];
 
     std::snprintf ( dumpFilePath,
         std::size ( dumpFilePath ),
@@ -82,7 +82,7 @@ LONG CALLBACK CrashDump::CrashHandler ( EXCEPTION_POINTERS* exceptionPointers )
     if ( !dbghelp ) [[unlikely]]
         return EXCEPTION_CONTINUE_SEARCH;
 
-    using MiniDumpWriteDumpProc = BOOL ( WINAPI* ) ( HANDLE hProcess,
+    using MiniDumpWriteDumpProc = BOOL ( WINAPI * ) ( HANDLE hProcess,
         DWORD ProcessId,
         HANDLE hFile,
         MINIDUMP_TYPE DumpType,
@@ -92,7 +92,7 @@ LONG CALLBACK CrashDump::CrashHandler ( EXCEPTION_POINTERS* exceptionPointers )
     );
 
     static auto MiniDumpWriteDump = static_cast<MiniDumpWriteDumpProc> (
-        static_cast<void*> ( GetProcAddress ( dbghelp, "MiniDumpWriteDump" ) )
+        static_cast<void *> ( GetProcAddress ( dbghelp, "MiniDumpWriteDump" ) )
     );
 
     if ( !MiniDumpWriteDump ) [[unlikely]]

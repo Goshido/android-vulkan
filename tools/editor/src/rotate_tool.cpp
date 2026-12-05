@@ -38,7 +38,7 @@ class RotateActorAction final : public Action
 
         struct Item final
         {
-            Actor*      _actor = nullptr;
+            Actor       *_actor = nullptr;
             State       _before {};
             State       _after {};
         };
@@ -168,7 +168,7 @@ void RotateTool::End () noexcept
     rotateItems.reserve ( actors.size () );
     auto items = _items.cbegin ();
 
-    for ( Actor* actor : actors )
+    for ( Actor *actor : actors )
     {
         Item const &backup = *items++;
 
@@ -204,7 +204,7 @@ void RotateTool::Cancel () noexcept
     auto items = _items.cbegin ();
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         Item const &backup = *items++;
         actor->SetLocal ( backup._actorRotation, backup._actorLocation );
@@ -658,7 +658,7 @@ void RotateTool::UpdateChildren () noexcept
     GXVec3 beta {};
     GXQuat zeta {};
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         Item const &item = *items++;
         zeta.Multiply ( _rotation, item._gizmoRotation );

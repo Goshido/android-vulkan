@@ -410,28 +410,28 @@ void ViewportWidget::OnSelectionChanged ( Selection::Actors &actors ) noexcept
 void ViewportWidget::OnKeyboardKeyDown ( eKey key, KeyModifier modifier ) noexcept
 {
     AV_TRACE ( "Viewport: key down" )
-    UpdateKeyboardState ( key, modifier, 1U );
+    UpdateKeyboardState ( key, modifier, UINT8_C ( 1 ) );
     ( this->*_stateHandlers._keyDown ) ();
 }
 
 void ViewportWidget::OnKeyboardKeyUp ( eKey key, KeyModifier modifier ) noexcept
 {
     AV_TRACE ( "Viewport: key up" )
-    UpdateKeyboardState ( key, modifier, 0U );
+    UpdateKeyboardState ( key, modifier, UINT8_C ( 0 ) );
     ( this->*_stateHandlers._keyUp ) ();
 }
 
 void ViewportWidget::OnMouseButtonDown ( MouseButtonEvent const &event ) noexcept
 {
     AV_TRACE ( "Viewport: mouse key down" )
-    UpdateMouseState ( event, 1U );
+    UpdateMouseState ( event, UINT8_C ( 1 ) );
     ( this->*_stateHandlers._keyDown ) ();
 }
 
 void ViewportWidget::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept
 {
     AV_TRACE ( "Viewport: mouse key up" )
-    UpdateMouseState ( event, 0U );
+    UpdateMouseState ( event, UINT8_C ( 0 ) );
     ( this->*_stateHandlers._keyUp ) ();
 }
 
@@ -460,8 +460,8 @@ Widget::LayoutStatus ViewportWidget::ApplyLayout ( android_vulkan::Renderer &ren
 
     if ( ( viewport.width != _resolution.width ) | ( viewport.height != _resolution.height ) ) [[unlikely]]
     {
-        _invHeight = 1.0F / size._data[ 1U ];
-        _projection.Perspective ( FOV_Y, size._data[ 0U ] * _invHeight, Z_NEAR );
+        _invHeight = 1.0F / size._data[ 1UZ ];
+        _projection.Perspective ( FOV_Y, size._data[ 0UZ ] * _invHeight, Z_NEAR );
         UpdateViewProjection ();
         _resolution = viewport;
     }
@@ -514,7 +514,7 @@ bool ViewportWidget::UpdateCache ( pbr::FontStorage &fontStorage, VkExtent2D con
     pbr::UIElement::UpdateInfo info
     {
         ._fontStorage = &fontStorage,
-        ._line = 0U,
+        ._line = 0UZ,
         ._parentLineHeights = _lineHeights.data (),
         ._parentSize = GXVec2 ( static_cast<float> ( viewport.width ), static_cast<float> ( viewport.height ) ),
         ._parentTopLeft = GXVec2::ZERO,
@@ -540,7 +540,7 @@ GXVec3 ViewportWidget::ComputeRayDirection ( GXMat3 const &basis ) const noexcep
     alpha.Multiply ( alpha, vi.DotProduct ( forward ) );
 
     GXVec3 result {};
-    basis.MultiplyVectorMatrix ( result, GXVec3 ( alpha._data[ 0U ], alpha._data[ 1U ], 1.0F ) );
+    basis.MultiplyVectorMatrix ( result, GXVec3 ( alpha._data[ 0UZ ], alpha._data[ 1UZ ], 1.0F ) );
     result.Normalize ();
     return result;
 }
@@ -636,10 +636,10 @@ void ViewportWidget::UpdateMouseState ( MouseButtonEvent const &event, uint8_t m
 void ViewportWidget::UpdateRotation () noexcept
 {
     GXQuat pitchFactor {};
-    pitchFactor.FromAxisAngle ( GXVec3::RIGHT, _eulerAngles._data[ 0U ] );
+    pitchFactor.FromAxisAngle ( GXVec3::RIGHT, _eulerAngles._data[ 0UZ ] );
 
     GXQuat yawFactor {};
-    yawFactor.FromAxisAngle ( GXVec3::UP, _eulerAngles._data[ 1U ] );
+    yawFactor.FromAxisAngle ( GXVec3::UP, _eulerAngles._data[ 1UZ ] );
 
     _rotation.Multiply ( yawFactor, pitchFactor );
 }
@@ -656,7 +656,7 @@ void ViewportWidget::UpdateSelection ( int32_t left, int32_t top, int32_t width,
                 top = pbr::LengthValue ( pbr::LengthValue::eType::PX, scale * static_cast<float> ( top ) ),
                 width = pbr::LengthValue ( pbr::LengthValue::eType::PX, scale * static_cast<float> ( width ) ),
                 height = pbr::LengthValue ( pbr::LengthValue::eType::PX, scale * static_cast<float> ( height ) )
-            ] () noexcept -> void* {
+            ] () noexcept -> void * {
                 pbr::CSSComputedValues &css = _selectionBody.GetCSS ();
                 css._left = left;
                 css._top = top;
@@ -951,7 +951,7 @@ void ViewportWidget::OnMoveToolMouseMove () noexcept
     basis.FromFast ( _rotation );
 
     _state._toolHit = static_cast<uint8_t> (
-        _moveTool.Update ( ComputeRayDirection ( basis ), _location, GetVI (), _state._lmb == 1U )
+        _moveTool.Update ( ComputeRayDirection ( basis ), _location, GetVI (), _state._lmb == UINT8_C ( 1 ) )
     );
 }
 
@@ -961,7 +961,13 @@ void ViewportWidget::OnRotateToolMouseMove () noexcept
     basis.FromFast ( _rotation );
 
     _state._toolHit = static_cast<uint8_t> (
-        _rotateTool.Update ( ComputeRayDirection ( basis ), _location, basis, GetVI (), _mouseNow, _state._lmb == 1U )
+        _rotateTool.Update ( ComputeRayDirection ( basis ),
+            _location,
+            basis,
+            GetVI (),
+            _mouseNow,
+            _state._lmb == UINT8_C ( 1 )
+        )
     );
 }
 
@@ -978,7 +984,7 @@ void ViewportWidget::OnScaleToolMouseMove () noexcept
             _resolution,
             GetVI (),
             _mouseNow,
-            _state._lmb == 1U
+            _state._lmb == UINT8_C ( 1 )
         )
     );
 }
@@ -1000,7 +1006,7 @@ void ViewportWidget::DoFreeFly ( float deltaTime, float dpi ) noexcept
 
     _mouseCommit = _mouseNow;
 
-    _eulerAngles._data[ 0U ] = GXClampf ( _eulerAngles._data[ 0U ], -GX_MATH_HALF_PI, GX_MATH_HALF_PI );
+    _eulerAngles._data[ 0UZ ] = GXClampf ( _eulerAngles._data[ 0UZ ], -GX_MATH_HALF_PI, GX_MATH_HALF_PI );
 
     float yaw = _eulerAngles._data[ 1U ];
     constexpr float mirrorCases[] = { 1.0F, -1.0F };
@@ -1010,7 +1016,7 @@ void ViewportWidget::DoFreeFly ( float deltaTime, float dpi ) noexcept
     while ( yaw > GX_MATH_DOUBLE_PI )
         yaw -= GX_MATH_DOUBLE_PI;
 
-    _eulerAngles._data[ 1U ] = yaw * mirroring;
+    _eulerAngles._data[ 1UZ ] = yaw * mirroring;
     UpdateRotation ();
 
     if ( !( _state._right | _state._left | _state._forward | _state._backward ) )
@@ -1021,10 +1027,10 @@ void ViewportWidget::DoFreeFly ( float deltaTime, float dpi ) noexcept
 
     constexpr float directionCases[] = { 0.0F, 1.0F };
     GXVec3 displacementLocal = GXVec3::ZERO;
-    displacementLocal._data[ 0U ] = directionCases[ static_cast<size_t> ( _state._right ) ];
-    displacementLocal._data[ 0U ] += -directionCases[ static_cast<size_t> ( _state._left ) ];
-    displacementLocal._data[ 2U ] = directionCases[ static_cast<size_t> ( _state._forward ) ];
-    displacementLocal._data[ 2U ] += -directionCases[ static_cast<size_t> ( _state._backward ) ];
+    displacementLocal._data[ 0UZ ] = directionCases[ static_cast<size_t> ( _state._right ) ];
+    displacementLocal._data[ 0UZ ] += -directionCases[ static_cast<size_t> ( _state._left ) ];
+    displacementLocal._data[ 2UZ ] = directionCases[ static_cast<size_t> ( _state._forward ) ];
+    displacementLocal._data[ 2UZ ] += -directionCases[ static_cast<size_t> ( _state._backward ) ];
 
     float const l = displacementLocal.SquaredLength ();
 
@@ -1046,7 +1052,7 @@ void ViewportWidget::DoFreeFly ( float deltaTime, float dpi ) noexcept
 
 void ViewportWidget::SwitchTool ( Tool &tool ) noexcept
 {
-    Tool* old = std::exchange ( _activeTool, &tool );
+    Tool *old = std::exchange ( _activeTool, &tool );
 
     if ( old == &tool ) [[unlikely]]
         return;

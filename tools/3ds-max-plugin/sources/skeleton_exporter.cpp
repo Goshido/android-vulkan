@@ -25,7 +25,7 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
     if ( !autoRelease1.Init ( parent, scene, node ) )
         return;
 
-    IGameSkin* skin = autoRelease1.GetGameObject ().GetIGameSkin ();
+    IGameSkin *skin = autoRelease1.GetGameObject ().GetIGameSkin ();
 
     if ( !CheckResult ( skin != nullptr, parent, "Please add skin modifier.", MB_ICONINFORMATION ) )
         return;
@@ -35,8 +35,8 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
     if ( !CheckResult ( boneCount > 0, parent, "Bone count is zero", MB_ICONINFORMATION ) )
         return;
 
-    std::unordered_map<IGameNode*, int32_t> knownBones {};
-    std::unordered_set<IGameNode*> unknownParentBones {};
+    std::unordered_map<IGameNode *, int32_t> knownBones {};
+    std::unordered_set<IGameNode *> unknownParentBones {};
 
     std::vector<Bone> skeleton {};
     skeleton.reserve ( static_cast<size_t> ( boneCount ) );
@@ -44,11 +44,11 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
 
     for ( int boneIdx = 0; boneIdx < boneCount; ++boneIdx )
     {
-        IGameNode* bone = skin->GetIGameBone ( boneIdx, false );
+        IGameNode *bone = skin->GetIGameBone ( boneIdx, false );
         unknownParentBones.erase ( bone );
         knownBones.emplace ( bone, static_cast<int32_t> ( boneIdx ) );
 
-        IGameNode* parentBone = bone->GetNodeParent ();
+        IGameNode *parentBone = bone->GetNodeParent ();
 
         if ( !knownBones.contains ( parentBone ) )
             unknownParentBones.insert ( parentBone );
@@ -64,12 +64,12 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
         );
     }
 
-    Bone* allBones = skeleton.data ();
-    std::list<Bone*> rootBones {};
+    Bone *allBones = skeleton.data ();
+    std::list<Bone *> rootBones {};
 
     for ( Bone &bone : skeleton )
     {
-        IGameNode* parentBone = bone._parentBone;
+        IGameNode *parentBone = bone._parentBone;
 
         if ( !parentBone || unknownParentBones.contains ( parentBone ) )
         {
@@ -95,7 +95,7 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
 
     auto const dataSize = jointSize + jointSize + parentSize + nameInfoSize;
     std::vector<uint8_t> data ( dataSize );
-    uint8_t* d = data.data ();
+    uint8_t *d = data.data ();
 
     android_vulkan::SkeletonHeader const header
     {
@@ -106,14 +106,14 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
         ._nameInfoOffset = sizeof ( android_vulkan::SkeletonHeader ) + jointSize + jointSize + parentSize,
     };
 
-    file.write ( reinterpret_cast<char const*> ( &header ), sizeof ( header ) );
+    file.write ( reinterpret_cast<char const *> ( &header ), sizeof ( header ) );
 
     WriteInfo writeInfo
     {
-        ._referenceTransform = reinterpret_cast<android_vulkan::BoneJoint*> ( d ),
-        ._inverseBindTransform = reinterpret_cast<android_vulkan::BoneJoint*> ( d + jointSize ),
-        ._parent = reinterpret_cast<android_vulkan::BoneParent*> ( d + jointSize + jointSize ),
-        ._nameOffset = reinterpret_cast<android_vulkan::UTF8Offset*> ( d + jointSize + jointSize + parentSize ),
+        ._referenceTransform = reinterpret_cast<android_vulkan::BoneJoint *> ( d ),
+        ._inverseBindTransform = reinterpret_cast<android_vulkan::BoneJoint *> ( d + jointSize ),
+        ._parent = reinterpret_cast<android_vulkan::BoneParent *> ( d + jointSize + jointSize ),
+        ._nameOffset = reinterpret_cast<android_vulkan::UTF8Offset *> ( d + jointSize + jointSize + parentSize ),
         ._boneCollector { parent },
         ._boneIdx = 0,
         ._currentNameOffset = header._nameInfoOffset + nameInfoSize,
@@ -121,7 +121,7 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
         ._skin = skin
     };
 
-    for ( Bone* bone : rootBones )
+    for ( Bone *bone : rootBones )
     {
         if ( !ProcessBone ( *bone, writeInfo, android_vulkan::ROOT_BONE ) )
         {
@@ -129,10 +129,10 @@ void SkeletonExporter::Run ( HWND parent, MSTR const &path ) noexcept
         }
     }
 
-    file.write ( reinterpret_cast<char const*> ( d ), static_cast<std::streamsize> ( dataSize ) );
+    file.write ( reinterpret_cast<char const *> ( d ), static_cast<std::streamsize> ( dataSize ) );
 
     for ( auto const &name : writeInfo._boneCollector._names )
-        file.write ( name.c_str (), static_cast<std::streamsize> ( name.size () + 1U ) );
+        file.write ( name.c_str (), static_cast<std::streamsize> ( name.size () + 1UZ ) );
 
     MessageBoxA ( parent, "Done.", "android-vulkan", MB_ICONINFORMATION );
 }
@@ -204,7 +204,7 @@ bool SkeletonExporter::ProcessBone ( Bone &bone, WriteInfo &writeInfo, int32_t p
     ++writeInfo._referenceTransform;
     parentIdx = writeInfo._boneIdx++;
 
-    for ( Bone* childBone : bone._children )
+    for ( Bone *childBone : bone._children )
     {
         if ( !ProcessBone ( *childBone, writeInfo, parentIdx ) )
         {

@@ -15,24 +15,24 @@ int ClassDesc::IsPublic ()
     return TRUE;
 }
 
-void* ClassDesc::Create ( BOOL /*loading*/ )
+void *ClassDesc::Create ( BOOL /*loading*/ )
 {
     return &_utility;
 }
 
-MCHAR const* ClassDesc::ClassName ()
+MCHAR const *ClassDesc::ClassName ()
 {
     return _T ( "android-vulkan" );
 }
 
-MCHAR const* ClassDesc::NonLocalizedClassName ()
+MCHAR const *ClassDesc::NonLocalizedClassName ()
 {
     return _T ( "AndroidVulkanExporter" );
 }
 
-MCHAR const* ClassDesc::InternalName ()
+MCHAR const *ClassDesc::InternalName ()
 {
-    constexpr MCHAR const* nonExportableToScripts = nullptr;
+    constexpr MCHAR const *nonExportableToScripts = nullptr;
     return nonExportableToScripts;
 }
 
@@ -46,7 +46,7 @@ Class_ID ClassDesc::ClassID ()
     return Class_ID ( 0x5BA96F0EU, 0x44345F2DU );
 }
 
-MCHAR const* ClassDesc::Category ()
+MCHAR const *ClassDesc::Category ()
 {
     return nullptr;
 }

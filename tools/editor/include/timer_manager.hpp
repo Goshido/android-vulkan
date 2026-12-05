@@ -18,7 +18,7 @@ class TimerManager final
 {
     private:
         std::thread                             _thread {};
-        std::unordered_set<Timer::State*>       _timers {};
+        std::unordered_set<Timer::State *>      _timers {};
 
     public:
         explicit TimerManager () = default;

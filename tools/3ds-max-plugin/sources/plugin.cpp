@@ -4,9 +4,9 @@
 
 namespace avp {
 
-ClassDesc* Plugin::GetClassDesc ( int idx ) noexcept
+ClassDesc *Plugin::GetClassDesc ( int idx ) noexcept
 {
-    ClassDesc* cases[] = { &_classDesc, nullptr };
+    ClassDesc *cases[] = { &_classDesc, nullptr };
     return cases[ static_cast<size_t> ( idx >= GetNumberClasses () ) ];
 }
 

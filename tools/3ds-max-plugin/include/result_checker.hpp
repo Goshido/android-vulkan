@@ -13,7 +13,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace avp {
 
-[[nodiscard]] bool CheckResult ( bool result, HWND parent, char const* message, UINT icon ) noexcept;
+[[nodiscard]] bool CheckResult ( bool result, HWND parent, char const *message, UINT icon ) noexcept;
 
 } // namespace avp
 

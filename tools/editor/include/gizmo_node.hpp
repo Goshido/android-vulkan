@@ -27,7 +27,7 @@ class GizmoNode final : public WorkspaceNode
         >;
 
     private:
-        GizmoInfo*          _gizmoInfo = nullptr;
+        GizmoInfo           *_gizmoInfo = nullptr;
         UpdateHandler       _update = nullptr;
 
     public:

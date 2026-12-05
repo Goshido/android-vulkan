@@ -34,7 +34,7 @@ class RotateTool final : public Tool
 
         struct Closest final
         {
-            SDF*                                    _control = nullptr;
+            SDF                                     *_control = nullptr;
             float                                   _distance = std::numeric_limits<float>::max ();
         };
 
@@ -118,15 +118,15 @@ class RotateTool final : public Tool
             0.0F
         };
 
-        GizmoRingCollider                           _xCollider { _x.GetScale ()._data[ 0U ], TORUS_THICKNESS };
-        GizmoRingCollider                           _yCollider { _y.GetScale ()._data[ 0U ], TORUS_THICKNESS };
-        GizmoRingCollider                           _zCollider { _z.GetScale ()._data[ 0U ], TORUS_THICKNESS };
+        GizmoRingCollider                           _xCollider { _x.GetScale ()._data[ 0UZ ], TORUS_THICKNESS };
+        GizmoRingCollider                           _yCollider { _y.GetScale ()._data[ 0UZ ], TORUS_THICKNESS };
+        GizmoRingCollider                           _zCollider { _z.GetScale ()._data[ 0UZ ], TORUS_THICKNESS };
         GizmoRingCollider                           _ringCollider { RING_SIZE, RING_THICKNESS };
         GizmoSphereCollider                         _bodyCollider { SPHERE_SIZE };
 
-        SDF*                                        _control = nullptr;
+        SDF                                         *_control = nullptr;
 
-        std::unordered_map<SDF*, GXVec3>            _inactiveSize
+        std::unordered_map<SDF *, GXVec3>            _inactiveSize
         {
             { &_x, _x.GetScale () },
             { &_y, _y.GetScale () },

@@ -273,7 +273,7 @@ class ScaleTool final : public CrossLikeTool
         // Note method will return std::nullopt in case of unknown box.
         [[nodiscard]] std::optional<ColorSet> AcquirePlaneColorSet ( SDF &plane ) noexcept;
 
-        void ActivateSDF ( SDF &sdf, SDF* cap ) noexcept;
+        void ActivateSDF ( SDF &sdf, SDF *cap ) noexcept;
         void DeactivateSDF () noexcept;
 
         void HandleAxisScale ( VkOffset2D const &mouse ) noexcept;

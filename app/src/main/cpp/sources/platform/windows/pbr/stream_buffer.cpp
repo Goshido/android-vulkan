@@ -8,7 +8,7 @@ namespace pbr {
 bool StreamBuffer::Init ( android_vulkan::Renderer &renderer,
     size_t count,
     size_t itemSize,
-    char const* name
+    char const *name
 ) noexcept
 {
     _count = count;
@@ -40,7 +40,7 @@ bool StreamBuffer::Init ( android_vulkan::Renderer &renderer,
         AV_VK_FLAG ( VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT );
 
     bool const result = CreateBuffer ( _staging, renderer, bufferInfo, cpuProperties, name ) &&
-        renderer.MapMemory ( reinterpret_cast<void* &> ( _data ),
+        renderer.MapMemory ( reinterpret_cast<void *&> ( _data ),
             _staging._memory,
             _staging._offset,
             "pbr::StreamBuffer::Init",
@@ -73,12 +73,12 @@ void StreamBuffer::Destroy ( android_vulkan::Renderer &renderer ) noexcept
         if ( buffer._memory == VK_NULL_HANDLE ) [[unlikely]]
             return;
 
-        renderer.FreeMemory ( std::exchange ( buffer._memory, VK_NULL_HANDLE ), std::exchange ( buffer._offset, 0U ) );
+        renderer.FreeMemory ( std::exchange ( buffer._memory, VK_NULL_HANDLE ), std::exchange ( buffer._offset, 0UZ ) );
     };
 
     freeBuffer ( _staging );
     freeBuffer ( _gpu );
-    _bda = 0U;
+    _bda = 0UZ;
 }
 
 VkDeviceAddress StreamBuffer::AcquireAndConsume ( size_t count ) noexcept
@@ -89,7 +89,7 @@ VkDeviceAddress StreamBuffer::AcquireAndConsume ( size_t count ) noexcept
 void StreamBuffer::Commit () noexcept
 {
     _baseIndex = _writeIndex;
-    _written = 0U;
+    _written = 0UZ;
 }
 
 void StreamBuffer::IssueSync ( VkCommandBuffer commandBuffer ) noexcept
@@ -110,15 +110,15 @@ void StreamBuffer::IssueSync ( VkCommandBuffer commandBuffer ) noexcept
     vkCmdPipelineBarrier2 ( commandBuffer, &_depInfo );
 }
 
-void StreamBuffer::Push ( void const* item ) noexcept
+void StreamBuffer::Push ( void const *item ) noexcept
 {
     if ( _writeIndex >= _count ) [[unlikely]]
     {
-        if ( _written > 0U ) [[likely]]
+        if ( _written > 0UZ ) [[likely]]
             std::memcpy ( _data, _data + _itemSize * _baseIndex, _itemSize * _written );
 
-        _baseIndex = 0U;
-        _readIndex = 0U;
+        _baseIndex = 0UZ;
+        _readIndex = 0UZ;
         _writeIndex = _written;
     }
 
@@ -130,7 +130,7 @@ bool StreamBuffer::CreateBuffer ( Buffer &buffer,
     android_vulkan::Renderer &renderer,
     VkBufferCreateInfo const &bufferInfo,
     VkMemoryPropertyFlags memoryProperties,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
     VkDevice device = renderer.GetDevice ();

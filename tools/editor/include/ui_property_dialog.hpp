@@ -21,7 +21,7 @@ class UIPropertyDialog final : public UIDialogBox
                 std::unique_ptr<UIEditBox>                  _editBox {};
 
             private:
-                StringProperty*                             _property = nullptr;
+                StringProperty                              *_property = nullptr;
                 Property::Connection                        _connection = 42U;
 
             public:

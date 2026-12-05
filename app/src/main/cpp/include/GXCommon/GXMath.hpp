@@ -41,7 +41,7 @@ struct [[maybe_unused]] GXVec2 final
     [[maybe_unused]] static GXVec2 const    ZERO;
 
     // Stores vector components in x, y order.
-    float                                   _data[ 2U ];
+    float                                   _data[ 2UZ ];
 
     [[maybe_unused]] GXVec2 () = default;
 
@@ -239,7 +239,7 @@ struct [[maybe_unused]] GXEuler final
 struct [[maybe_unused]] GXVec4 final
 {
     // Stores vector components in x, y, z, w order.
-    float       _data[ 4U ];
+    float       _data[ 4UZ ];
 
     [[maybe_unused]] GXVec4 () = default;
 
@@ -295,7 +295,7 @@ struct [[maybe_unused]] GXVec4 final
 
 struct [[maybe_unused]] GXVec6 final
 {
-    float       _data[ 6U ];
+    float       _data[ 6UZ ];
 
     [[maybe_unused]] GXVec6 () = default;
 
@@ -324,12 +324,12 @@ struct [[maybe_unused]] GXVec6 final
     [[maybe_unused]] constexpr GXVec6 ( GXVec3 const &part1, GXVec3 const &part2 ) noexcept:
         _data
         {
-            part1._data[ 0U ],
-            part1._data[ 1U ],
-            part1._data[ 2U ],
-            part2._data[ 0U ],
-            part2._data[ 1U ],
-            part2._data[ 2U ]
+            part1._data[ 0UZ ],
+            part1._data[ 1UZ ],
+            part1._data[ 2UZ ],
+            part2._data[ 0UZ ],
+            part2._data[ 1UZ ],
+            part2._data[ 2UZ ]
         }
     {
         // NOTHING
@@ -351,7 +351,7 @@ struct [[maybe_unused]] GXVec6 final
 struct [[maybe_unused]] GXColorUNORM final
 {
     // Stores components in red, green, blue, alpha order.
-    uint8_t     _data[ 4U ];
+    uint8_t     _data[ 4UZ ];
 
     [[maybe_unused]] GXColorUNORM () = default;
 
@@ -466,7 +466,7 @@ struct [[maybe_unused]] GXColorRGB final
 struct [[maybe_unused]] GXColorHSV final
 {
     // Stores components in hue, saturation, value, alpha order.
-    float       _data[ 4U ];
+    float       _data[ 4UZ ];
 
     [[maybe_unused]] GXColorHSV () = default;
 
@@ -564,7 +564,7 @@ struct [[maybe_unused]] GXQuat final
     [[maybe_unused]] static GXQuat const    IDENTITY;
 
     // Stores quaternion components in r, a, b, c order.
-    float                                   _data[ 4U ];
+    float                                   _data[ 4UZ ];
 
     [[maybe_unused]] GXQuat () = default;
 
@@ -685,7 +685,7 @@ struct [[maybe_unused]] GXQuat final
 
 struct [[maybe_unused]] GXMat3 final
 {
-    float       _data[ 3U ][ 3U ];
+    float       _data[ 3UZ ][ 3UZ ];
 
     [[maybe_unused]] GXMat3 () = default;
 
@@ -767,7 +767,7 @@ struct [[maybe_unused]] GXMat4 final
 {
     [[maybe_unused]] static GXMat4 const    IDENTITY;
 
-    float                                   _data[ 4U ][ 4U ];
+    float                                   _data[ 4UZ ][ 4UZ ];
 
     [[maybe_unused]] GXMat4 () = default;
 
@@ -980,7 +980,7 @@ struct [[maybe_unused]] GXPlane final
 class [[maybe_unused]] GXProjectionClipPlanes final
 {
     private:
-        GXPlane     _planes[ 6U ];
+        GXPlane     _planes[ 6UZ ];
 
     public:
         [[maybe_unused]] GXProjectionClipPlanes () = default;
@@ -1010,7 +1010,7 @@ class [[maybe_unused]] GXProjectionClipPlanes final
 class [[maybe_unused]] GXProjectionInfiniteFarClipPlanes final
 {
     private:
-        GXPlane     _planes[ 5U ];
+        GXPlane     _planes[ 5UZ ];
 
     public:
         [[maybe_unused]] GXProjectionInfiniteFarClipPlanes () = default;

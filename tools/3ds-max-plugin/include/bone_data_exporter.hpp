@@ -56,7 +56,7 @@ class BoneDataExporter : public Exporter
 
         ~BoneDataExporter () = delete;
 
-        [[nodiscard]] static std::optional<GXMat4 const*> ExtractTransform ( HWND parentWindow,
+        [[nodiscard]] static std::optional<GXMat4 const *> ExtractTransform ( HWND parentWindow,
             GMatrix const &scratch
         ) noexcept;
 

@@ -10,14 +10,14 @@
 namespace pbr {
 
 template<typename E, typename S0, typename S1, typename U>
-DIVUIElementBase<E, S0, S1, U>::DIVUIElementBase ( E const* parent, CSSComputedValues &&css ) noexcept:
+DIVUIElementBase<E, S0, S1, U>::DIVUIElementBase ( E const *parent, CSSComputedValues &&css ) noexcept:
     E ( css._display != DisplayProperty::eValue::None, parent, std::move ( css ) )
 {
     E::_css._fontFile = std::move ( android_vulkan::File ( std::move ( E::_css._fontFile ) ).GetPath () );
 }
 
 template<typename E, typename S0, typename S1, typename U>
-DIVUIElementBase<E, S0, S1, U>::DIVUIElementBase ( E const* parent,
+DIVUIElementBase<E, S0, S1, U>::DIVUIElementBase ( E const *parent,
     CSSComputedValues &&css,
     std::string &&name
 ) noexcept:
@@ -36,33 +36,33 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
 
     // Method contains a lot of branchless optimizations.
     std::vector<float> &lineHeights = *info._lineHeights;
-    _parentLine = lineHeights.size () - 1U;
+    _parentLine = lineHeights.size () - 1UZ;
 
     size_t const oldVertices = info._vertices;
     GXVec2 const &canvasSize = info._canvasSize;
 
-    _marginTopLeft = GXVec2 ( E::ResolvePixelLength ( E::_css._marginLeft, canvasSize._data[ 0U ], false ),
-        E::ResolvePixelLength ( E::_css._marginTop, canvasSize._data[ 1U ], true )
+    _marginTopLeft = GXVec2 ( E::ResolvePixelLength ( E::_css._marginLeft, canvasSize._data[ 0UZ ], false ),
+        E::ResolvePixelLength ( E::_css._marginTop, canvasSize._data[ 1UZ ], true )
     );
 
-    GXVec2 const paddingTopLeft ( E::ResolvePixelLength ( E::_css._paddingLeft, canvasSize._data[ 0U ], false ),
-        E::ResolvePixelLength ( E::_css._paddingTop, canvasSize._data[ 1U ], true )
+    GXVec2 const paddingTopLeft ( E::ResolvePixelLength ( E::_css._paddingLeft, canvasSize._data[ 0UZ ], false ),
+        E::ResolvePixelLength ( E::_css._paddingTop, canvasSize._data[ 1UZ ], true )
     );
 
-    GXVec2 marginBottomRight ( E::ResolvePixelLength ( E::_css._marginRight, canvasSize._data[ 0U ], false ),
-        E::ResolvePixelLength ( E::_css._marginBottom, canvasSize._data[ 1U ], true )
+    GXVec2 marginBottomRight ( E::ResolvePixelLength ( E::_css._marginRight, canvasSize._data[ 0UZ ], false ),
+        E::ResolvePixelLength ( E::_css._marginBottom, canvasSize._data[ 1UZ ], true )
     );
 
-    GXVec2 const paddingBottomRight ( E::ResolvePixelLength ( E::_css._paddingRight, canvasSize._data[ 0U ], false ),
-        E::ResolvePixelLength ( E::_css._paddingBottom, canvasSize._data[ 1U ], true )
+    GXVec2 const paddingBottomRight ( E::ResolvePixelLength ( E::_css._paddingRight, canvasSize._data[ 0UZ ], false ),
+        E::ResolvePixelLength ( E::_css._paddingBottom, canvasSize._data[ 1UZ ], true )
     );
 
     _canvasTopLeftOffset.Sum ( _marginTopLeft, paddingTopLeft );
     GXVec2 pen {};
 
     auto const newLine = [ & ] () noexcept {
-        pen._data[ 0U ] = _canvasTopLeftOffset._data[ 0U ];
-        pen._data[ 1U ] += _canvasTopLeftOffset._data[ 1U ] + lineHeights.back ();
+        pen._data[ 0UZ ] = _canvasTopLeftOffset._data[ 0UZ ];
+        pen._data[ 1UZ ] += _canvasTopLeftOffset._data[ 1UZ ] + lineHeights.back ();
         ++_parentLine;
     };
 
@@ -85,7 +85,7 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
             [[fallthrough]];
         case PositionProperty::eValue::Static:
         {
-            if ( penOut._data[ 0U ] == 0.0F )
+            if ( penOut._data[ 0UZ ] == 0.0F )
             {
                 pen.Sum ( penOut, _canvasTopLeftOffset );
                 break;
@@ -106,14 +106,14 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         return;
     }
 
-    float const &parentWidth = referenceSize._data[ 0U ];
-    float const &paddingRight = paddingBottomRight._data[ 0U ];
-    float const &marginRight = marginBottomRight._data[ 0U ];
+    float const &parentWidth = referenceSize._data[ 0UZ ];
+    float const &paddingRight = paddingBottomRight._data[ 0UZ ];
+    float const &marginRight = marginBottomRight._data[ 0UZ ];
 
     float const widthCases[] =
     {
         E::ResolvePixelLength ( E::_css._width, parentWidth, false ),
-        parentWidth - ( pen._data[ 0U ] + paddingRight + marginRight )
+        parentWidth - ( pen._data[ 0UZ ] + paddingRight + marginRight )
     };
 
     bool const isAutoWidth = E::_css._width.GetType () == LengthValue::eType::Auto;
@@ -123,12 +123,12 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         E::ResolvePixelLength ( E::_css._height, referenceSize._data[ 1U ], true )
     );
 
-    if ( _canvasSize._data[ 0U ] == 0.0F )
+    if ( _canvasSize._data[ 0UZ ] == 0.0F )
     {
         // Trying to resolve recursion with 'auto' width from parent and 'percentage' width from child.
         bool const isPercent = E::_css._width.GetType () == LengthValue::eType::Percent;
         float const cases[] = { 0.0F, 1.0e-2F * parentWidth * E::_css._width.GetValue () };
-        _canvasSize._data[ 0U ] = cases[ static_cast<size_t> ( isPercent & !isInlineBlock ) ];
+        _canvasSize._data[ 0UZ ] = cases[ static_cast<size_t> ( isPercent & !isInlineBlock ) ];
     }
 
     _lineHeights.clear ();
@@ -149,31 +149,31 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         ._vertices = 0U
     };
 
-    for ( auto* child : _children )
+    for ( auto *child : _children )
         child->ApplyLayout ( childInfo );
 
     bool const hasLines = !_lineHeights.empty ();
 
     if ( ( E::_css._height.GetType () == LengthValue::eType::Auto ) & hasLines )
-        _canvasSize._data[ 1U ] = childInfo._pen._data[ 1U ] + _lineHeights.back ();
+        _canvasSize._data[ 1UZ ] = childInfo._pen._data[ 1UZ ] + _lineHeights.back ();
 
     float const finalWidth[] =
     {
-        widthCases[ 0U ],
-        widthCases[ 0U ],
-        widthCases[ 1U ],
-        widthCases[ 1U ],
-        widthCases[ 0U ],
-        widthCases[ 0U ],
-        childInfo._pen._data[ 0U ],
-        widthCases[ 1U ]
+        widthCases[ 0UZ ],
+        widthCases[ 0UZ ],
+        widthCases[ 1UZ ],
+        widthCases[ 1UZ ],
+        widthCases[ 0UZ ],
+        widthCases[ 0UZ ],
+        childInfo._pen._data[ 0UZ ],
+        widthCases[ 1UZ ]
     };
 
     selector = ( static_cast<size_t> ( isInlineBlock ) << 2U ) |
         ( static_cast<size_t> ( isAutoWidth ) << 1U ) |
-        static_cast<size_t> ( _lineHeights.size () > 1U );
+        static_cast<size_t> ( _lineHeights.size () > 1UZ );
 
-    _canvasSize._data[ 0U ] = finalWidth[ selector ];
+    _canvasSize._data[ 0UZ ] = finalWidth[ selector ];
 
     GXVec2 padding {};
     padding.Sum ( paddingTopLeft, paddingBottomRight );
@@ -181,7 +181,7 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
     _borderSize.Sum ( _canvasSize, padding );
 
     constexpr auto sizeCheck = [] ( GXVec2 const &size ) noexcept -> bool {
-        return ( size._data[ 0U ] > 0.0F ) & ( size._data[ 1U ] > 0.0F );
+        return ( size._data[ 0UZ ] > 0.0F ) & ( size._data[ 1UZ ] > 0.0F );
     };
 
     // Opaque background requires rectangle (two triangles).
@@ -192,7 +192,7 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         childInfo._vertices + U::GetVerticesPerRectangle ()
     };
 
-    bool const hasBackgroundColor = E::_css._backgroundColor.GetSRGB()._data[ 3U ] != 0U;
+    bool const hasBackgroundColor = E::_css._backgroundColor.GetSRGB()._data[ 3UZ ] != 0U;
     bool const hasBackgroundArea = sizeCheck ( _borderSize );
     _hasBackground = hasBackgroundColor & hasBackgroundArea;
     info._vertices += vertices[ static_cast<size_t> ( _hasBackground ) ];
@@ -218,14 +218,14 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
     {
         // Block starts from new line and consumes whole parent block line.
         float const currentLineHeight = lineHeights.back ();
-        float const cases[] = { _blockSize._data[ 1U ], currentLineHeight };
+        float const cases[] = { _blockSize._data[ 1UZ ], currentLineHeight };
         float const h = cases[ static_cast<size_t> ( currentLineHeight != 0.0F ) ];
 
         lineHeights.back () = h;
         lineHeights.push_back ( 0.0F );
 
-        penOut._data[ 0U ] = 0.0F;
-        penOut._data[ 1U ] += h;
+        penOut._data[ 0UZ ] = 0.0F;
+        penOut._data[ 1UZ ] += h;
 
         info._hasChanges |= childInfo._hasChanges;
         return;
@@ -245,21 +245,21 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
 
     constexpr GXVec2 zero ( 0.0F, 0.0F );
     bool const firstBlock = penOut.IsEqual ( zero );
-    float const rest = parentWidth - penOut._data[ 0U ];
-    bool const blockCanFit = rest >= _blockSize._data[ 0U ] - 0.25F;
+    float const rest = parentWidth - penOut._data[ 0UZ ];
+    bool const blockCanFit = rest >= _blockSize._data[ 0UZ ] - 0.25F;
 
     if ( firstBlock | blockCanFit )
     {
-        float const h = std::max ( lineHeights.back (), _blockSize._data[ 1U ] );
+        float const h = std::max ( lineHeights.back (), _blockSize._data[ 1UZ ] );
         lineHeights.back () = h;
-        penOut._data[ 0U ] += _blockSize._data[ 0U ];
+        penOut._data[ 0UZ ] += _blockSize._data[ 0UZ ];
         info._hasChanges |= childInfo._hasChanges;
         return;
     }
 
     // Block goes to the new line of parent block and requires recalculation.
-    penOut._data[ 0U ] = 0.0F;
-    penOut._data[ 1U ] += lineHeights.back ();
+    penOut._data[ 0UZ ] = 0.0F;
+    penOut._data[ 1UZ ] += lineHeights.back ();
     lineHeights.push_back ( 0.0F );
     info._vertices = oldVertices;
 
@@ -291,7 +291,7 @@ void DIVUIElementBase<E, S0, S1, U>::Submit ( E::SubmitInfo &info ) noexcept
         info._uiPass->SubmitRectangle ();
     }
 
-    for ( auto* child : _children )
+    for ( auto *child : _children )
     {
         child->Submit ( info );
     }
@@ -314,20 +314,20 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
 
     if ( ( position == PositionProperty::eValue::Static ) | ( position == PositionProperty::eValue::Relative ) )
     {
-        pen = GXVec2 ( outPen[ 0U ], outPen[ 1U ] );
+        pen = GXVec2 ( outPen[ 0UZ ], outPen[ 1UZ ] );
         verticalAlign = E::ResolveVerticalAlignment ( *this );
         parentHeight = info._parentLineHeights[ _parentLine ];
 
         if ( info._line != _parentLine )
         {
-            pen._data[ 0U ] = info._parentTopLeft._data[ 0U ];
-            pen._data[ 1U ] += info._parentLineHeights[ info._line ];
+            pen._data[ 0UZ ] = info._parentTopLeft._data[ 0UZ ];
+            pen._data[ 1UZ ] += info._parentLineHeights[ info._line ];
 
-            outPen[ 1U ] = pen._data[ 1U ];
+            outPen[ 1U ] = pen._data[ 1UZ ];
             info._line = _parentLine;
         }
 
-        outPen[ 0U ] += _blockSize._data[ 0U ];
+        outPen[ 0UZ ] += _blockSize._data[ 0UZ ];
         staticOrRelative = 1U;
     }
     else
@@ -335,7 +335,7 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
         // 'absolute' block territory.
         pen = info._parentTopLeft;
 
-        for ( E const* p = E::_parent; p; p = p->E::_parent )
+        for ( E const *p = E::_parent; p; p = p->E::_parent )
         {
             // According to CSS calculations should be done relative Nearest Positioned Ancestor.
             // Long story short: it's needed to work relative closest 'position: absolute or relative' element.
@@ -343,38 +343,38 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
                 continue;
 
             // NOLINTNEXTLINE - downcast
-            pen = static_cast<DIVUIElementBase<E, S0, S1, U> const*> ( p )->_absoluteRect._topLeft;
+            pen = static_cast<DIVUIElementBase<E, S0, S1, U> const *> ( p )->_absoluteRect._topLeft;
             break;
         }
 
         if ( E::_css._top.GetType () != LengthValue::eType::Auto )
-            pen._data[ 1U ] += E::ResolvePixelLength ( E::_css._top, info._parentSize._data[ 1U ], true );
+            pen._data[ 1UZ ] += E::ResolvePixelLength ( E::_css._top, info._parentSize._data[ 1UZ ], true );
 
         if ( E::_css._bottom.GetType () != LengthValue::eType::Auto )
         {
             float const offset = E::ResolvePixelLength ( E::_css._bottom,
-                info._parentSize._data[ 1U ],
+                info._parentSize._data[ 1UZ ],
                 true
             );
 
-            pen._data[ 1U ] += info._parentSize._data[ 1U ] - ( _blockSize._data[ 1U ] + offset );
+            pen._data[ 1UZ ] += info._parentSize._data[ 1UZ ] - ( _blockSize._data[ 1UZ ] + offset );
         }
 
         if ( E::_css._left.GetType () != LengthValue::eType::Auto )
-            pen._data[ 0U ] += E::ResolvePixelLength ( E::_css._left, info._parentSize._data[ 0U ], false );
+            pen._data[ 0UZ ] += E::ResolvePixelLength ( E::_css._left, info._parentSize._data[ 0UZ ], false );
 
         if ( E::_css._right.GetType () != LengthValue::eType::Auto )
         {
             float const offset = E::ResolvePixelLength ( E::_css._right,
-                info._parentSize._data[ 0U ],
+                info._parentSize._data[ 0UZ ],
                 false
             );
 
-            pen._data[ 0U ] += info._parentSize._data[ 0U ] - ( _blockSize._data[ 0U ] + offset );
+            pen._data[ 0UZ ] += info._parentSize._data[ 0UZ ] - ( _blockSize._data[ 0UZ ] + offset );
         }
     }
 
-    pen._data[ 1U ] = verticalAlign ( pen._data[ 1U ], parentHeight, _blockSize._data[ 1U ] );
+    pen._data[ 1UZ ] = verticalAlign ( pen._data[ 1UZ ], parentHeight, _blockSize._data[ 1UZ ] );
 
     GXVec2 topLeft {};
     topLeft.Sum ( pen, _marginTopLeft );
@@ -383,17 +383,17 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
     // https://github.com/Goshido/android-vulkan/issues/113#issuecomment-6677138688
 
     CSSUnitToDevicePixel const &units = CSSUnitToDevicePixel::GetInstance ();
-    auto const jndX = static_cast<uint32_t> ( _borderSize._data[ 0U ] < units._jndDevicePX );
-    auto const jndY = static_cast<uint32_t> ( _borderSize._data[ 1U ] < units._jndDevicePX );
+    auto const jndX = static_cast<uint32_t> ( _borderSize._data[ 0UZ ] < units._jndDevicePX );
+    auto const jndY = static_cast<uint32_t> ( _borderSize._data[ 1UZ ] < units._jndDevicePX );
 
-    float const casesX[] = { topLeft._data[ 0U ], std::floor ( topLeft._data[ 0U ] ) };
-    float const casesY[] = { topLeft._data[ 1U ], std::floor ( topLeft._data[ 1U ] ) };
+    float const casesX[] = { topLeft._data[ 0UZ ], std::floor ( topLeft._data[ 0UZ ] ) };
+    float const casesY[] = { topLeft._data[ 1UZ ], std::floor ( topLeft._data[ 1UZ ] ) };
 
     GXVec2 &absoluteTopLeft = _absoluteRect._topLeft;
     GXVec2 &absoluteBottomRight = _absoluteRect._bottomRight;
     auto &tl = absoluteTopLeft._data;
-    tl[ 0U ] = casesX[ jndX ];
-    tl[ 1U ] = casesY[ jndY ];
+    tl[ 0UZ ] = casesX[ jndX ];
+    tl[ 1UZ ] = casesY[ jndY ];
     absoluteBottomRight.Sum ( absoluteTopLeft, _borderSize );
 
     if ( _hasBackground )
@@ -406,10 +406,10 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
         );
     }
 
-    float const casesPenX[] = { outPen[ 0U ], std::floor ( outPen[ 0U ] ) };
-    float const casesPenY[] = { outPen[ 1U ], std::floor ( outPen[ 1U ] ) };
-    outPen[ 0U ] = casesPenX[ jndX & staticOrRelative ];
-    outPen[ 1U ] = casesPenY[ jndY & staticOrRelative ];
+    float const casesPenX[] = { outPen[ 0UZ ], std::floor ( outPen[ 0UZ ] ) };
+    float const casesPenY[] = { outPen[ 1UZ ], std::floor ( outPen[ 1UZ ] ) };
+    outPen[ 0UZ ] = casesPenX[ jndX & staticOrRelative ];
+    outPen[ 1UZ ] = casesPenY[ jndY & staticOrRelative ];
 
     auto fontProbe = info._fontStorage->GetFont ( E::ResolveFont (), static_cast<uint32_t> ( E::ResolveFontSize () ) );
 
@@ -418,15 +418,15 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
 
     topLeft.Sum ( pen, _canvasTopLeftOffset );
 
-    float const casesOffsetX[] = { topLeft._data[ 0U ], std::floor ( topLeft._data[ 0U ] ) };
-    float const casesOffsetY[] = { topLeft._data[ 1U ], std::floor ( topLeft._data[ 1U ] ) };
-    topLeft._data[ 0U ] = casesOffsetX[ jndX ];
-    topLeft._data[ 1U ] = casesOffsetY[ jndY ];
+    float const casesOffsetX[] = { topLeft._data[ 0UZ ], std::floor ( topLeft._data[ 0UZ ] ) };
+    float const casesOffsetY[] = { topLeft._data[ 1UZ ], std::floor ( topLeft._data[ 1UZ ] ) };
+    topLeft._data[ 0UZ ] = casesOffsetX[ jndX ];
+    topLeft._data[ 1UZ ] = casesOffsetY[ jndY ];
 
     typename E::UpdateInfo updateInfo
     {
         ._fontStorage = info._fontStorage,
-        ._line = 0U,
+        ._line = 0UZ,
         ._lineHeight = E::ResolveLineHeight ( fontProbe->_font ),
         ._parentLineHeights = _lineHeights.data (),
         ._parentSize = _canvasSize,
@@ -436,7 +436,7 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
 
     fontProbe = std::nullopt;
 
-    for ( auto* child : _children )
+    for ( auto *child : _children )
         needRefill |= child->UpdateCache ( updateInfo );
 
     return needRefill;

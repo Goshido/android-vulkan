@@ -86,7 +86,7 @@ bool FontStorage::Atlas::AddPages ( android_vulkan::Renderer &renderer,
     uint32_t i = static_cast<uint32_t> ( _pages.size () );
     uint32_t const limit = pages + i;
     _pages.resize ( static_cast<size_t> ( limit  ) );
-    ImageResource* p = _pages.data ();
+    ImageResource *p = _pages.data ();
     VkDevice device = renderer.GetDevice ();
 
     for ( ; i < limit; ++i )
@@ -204,36 +204,40 @@ bool FontStorage::UploadGPUData ( android_vulkan::Renderer &renderer, VkCommandB
     AV_VULKAN_GROUP ( commandBuffer, "Upload GPU font data" )
 
     auto const wasPages = static_cast<uint16_t> ( _atlas._pages.size () );
-    auto const emptyAtlasCorrection = static_cast<uint16_t> ( wasPages == 0U );
+    auto const emptyAtlasCorrection = static_cast<uint16_t> ( wasPages == UINT16_C ( 0 ) );
 
     // Considering scenario: no full staging buffers.
     // It's needed to request one layer if atlas is empty.
     uint16_t newLayers = emptyAtlasCorrection;
-    uint16_t neededBarriers = 1U;
-    uint16_t pageIndexCases[] = { wasPages - 1U, 0U };
+    uint16_t neededBarriers = UINT16_C ( 1 );
+    uint16_t pageIndexCases[] = { static_cast<uint16_t> ( wasPages - UINT16_C ( 1 ) ), UINT16_C ( 0 ) };
 
     if ( size_t const fullBuffers = _fullStagingBuffers.size (); fullBuffers > 0U ) [[unlikely]]
     {
         // It's needed to add one more layer if full buffer in the front starts from top left corner.
         FontAtlasLine const &line = _fullStagingBuffers.front ()._startLine;
-        auto const partialCorrection = static_cast<uint16_t> ( static_cast<uint16_t> ( line._x + line._y ) > 0U );
+
+        auto const partialCorrection = static_cast<uint16_t> (
+            static_cast<uint16_t> ( line._x + line._y ) > UINT16_C ( 0 )
+        );
+
         neededBarriers = static_cast<uint16_t> ( 1U + fullBuffers );
         newLayers = static_cast<uint16_t> ( neededBarriers - partialCorrection );
-        pageIndexCases[ 0U ] = static_cast<uint16_t> ( wasPages - partialCorrection );
+        pageIndexCases[ 0UZ ] = static_cast<uint16_t> ( wasPages - partialCorrection );
     }
 
-    if ( newLayers > 0U && !_atlas.AddPages ( renderer, _resourceHeap, static_cast<uint32_t> ( newLayers ) ) )
-    {
-        [[unlikely]]
+    bool const status = newLayers > UINT16_C ( 0 ) &&
+        !_atlas.AddPages ( renderer, _resourceHeap, static_cast<uint32_t> ( newLayers ) );
+
+    if ( status ) [[unlikely]]
         return false;
-    }
 
-    ImageResource const* pages = _atlas._pages.data () + pageIndexCases[ emptyAtlasCorrection ];
+    ImageResource const *pages = _atlas._pages.data () + pageIndexCases[ emptyAtlasCorrection ];
 
     if ( _transparentGlyph._pageID == ResourceHeap::INVALID_UI_IMAGE ) [[unlikely]]
         _transparentGlyph._pageID = pages->_heapResource;
 
-    uint16_t i = 0U;
+    uint16_t i = UINT16_C ( 0 );
 
     for ( auto &fullStagingBuffer : _fullStagingBuffers )
         fullStagingBuffer.BindGlyphs ( pages[ i++ ]._heapResource );
@@ -264,7 +268,7 @@ bool FontStorage::UploadGPUData ( android_vulkan::Renderer &renderer, VkCommandB
         }
     };
 
-    VkImageMemoryBarrier2* barriers = _barriers.data ();
+    VkImageMemoryBarrier2 *barriers = _barriers.data ();
     _dependencies.imageMemoryBarrierCount = static_cast<uint32_t> ( neededBarriers );
 
     if ( auto const count = static_cast<uint16_t> ( _barriers.size () ); count < neededBarriers ) [[unlikely]]
@@ -278,7 +282,7 @@ bool FontStorage::UploadGPUData ( android_vulkan::Renderer &renderer, VkCommandB
         _dependencies.pImageMemoryBarriers = barriers;
     }
 
-    i = 0U;
+    i = UINT16_C ( 0 );
 
     if ( ( newLayers != neededBarriers ) | emptyAtlasCorrection ) [[likely]]
     {
@@ -392,19 +396,19 @@ bool FontStorage::MakeTransparentGlyph ( android_vulkan::Renderer &renderer ) no
     };
 
     FontStagingBuffer &stagingBuffer = *query.value ();
-    stagingBuffer._data[ 0U ] = 0U;
+    stagingBuffer._data[ 0UZ ] = UINT8_C ( 0 );
 
     stagingBuffer._endLine =
     {
-        ._height = 1U,
-        ._x = 0U,
-        ._y = 0U
+        ._height = UINT16_C ( 1 ),
+        ._x = UINT16_C ( 0 ),
+        ._y = UINT16_C ( 0 )
     };
 
     return true;
 }
 
-void FontStorage::TransferPixels ( VkCommandBuffer commandBuffer, ImageResource const* pages ) noexcept
+void FontStorage::TransferPixels ( VkCommandBuffer commandBuffer, ImageResource const *pages ) noexcept
 {
     constexpr auto offset = [] ( uint16_t x, uint16_t y ) noexcept -> VkDeviceSize {
         return static_cast<VkDeviceSize> ( x ) +
@@ -515,7 +519,7 @@ void FontStorage::TransferPixels ( VkCommandBuffer commandBuffer, ImageResource 
         FontStagingBuffer &b = *begin;
         VkBufferImageCopy &imageCopy = _imageCopy;
 
-        imageCopy.bufferOffset = 0U;
+        imageCopy.bufferOffset = 0UZ;
         imageCopy.bufferRowLength = 0U;
         imageCopy.bufferImageHeight = 0U;
         imageCopy.imageOffset.x = 0;
@@ -546,7 +550,7 @@ void FontStorage::TransferPixels ( VkCommandBuffer commandBuffer, ImageResource 
     b._startLine =
     {
         ._height = b._endLine._height,
-        ._x = static_cast<uint16_t> ( b._endLine._x + 1U ),
+        ._x = static_cast<uint16_t> ( b._endLine._x + UINT16_C ( 1 ) ),
         ._y = b._endLine._y
     };
 
@@ -556,8 +560,8 @@ void FontStorage::TransferPixels ( VkCommandBuffer commandBuffer, ImageResource 
     {
         b._startLine =
         {
-            ._height = 0U,
-            ._x = 0U,
+            ._height = UINT16_C ( 0 ),
+            ._x = UINT16_C ( 0 ),
             ._y = static_cast<uint16_t> ( b._startLine._y + b._endLine._height )
         };
     }

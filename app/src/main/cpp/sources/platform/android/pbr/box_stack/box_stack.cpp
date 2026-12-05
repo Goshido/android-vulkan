@@ -25,7 +25,7 @@ constexpr uint32_t RESOLUTION_SCALE_HEIGHT = 70U;
 constexpr GXVec3 FREE_FALL_ACCELERATION ( 0.0F, -9.81F, 0.0F );
 constexpr float TIME_SPEED = 1.0F;
 
-constexpr size_t CUBES = 6U;
+constexpr size_t CUBES = 6UZ;
 
 } // end of anonymous namespace
 
@@ -82,13 +82,13 @@ bool BoxStack::OnFrame ( android_vulkan::Renderer &renderer, double deltaTime ) 
 
     for ( auto const &manifold : _physics.GetContactManifolds () )
     {
-        android_vulkan::Contact* contact = manifold._contacts;
+        android_vulkan::Contact *contact = manifold._contacts;
 
         for ( size_t i = 0U; i < manifold._contactCount; ++i )
         {
             android_vulkan::Contact const &c = contact[ i ];
-            submit ( c._pointA, _colors[ 0U ] );
-            submit ( c._pointB, _colors[ 2U ] );
+            submit ( c._pointA, _colors[ 0UZ ] );
+            submit ( c._pointB, _colors[ 2UZ ] );
         }
     }
 
@@ -204,12 +204,12 @@ void BoxStack::OnSwapchainDestroyed ( android_vulkan::Renderer &renderer ) noexc
 }
 
 bool BoxStack::AppendCuboid ( android_vulkan::Renderer &renderer,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences,
     size_t &commandBufferConsumed,
     std::string &&tag,
     ComponentRef &visual,
-    char const* material,
+    char const *material,
     GXColorUNORM color,
     android_vulkan::RigidBodyRef &physical,
     float x,
@@ -239,7 +239,7 @@ bool BoxStack::AppendCuboid ( android_vulkan::Renderer &renderer,
     }
 
     // NOLINTNEXTLINE
-    auto &v = *static_cast<StaticMeshComponent*> ( visual.get () );
+    auto &v = *static_cast<StaticMeshComponent *> ( visual.get () );
     v.SetColor0 ( color );
 
     _components.push_back ( visual );
@@ -287,8 +287,8 @@ bool BoxStack::CreateSceneManual ( android_vulkan::Renderer &renderer ) noexcept
         return false;
     }
 
-    constexpr size_t const defaultMaterialCommandBuffers = 5U;
-    constexpr size_t const unlitMaterialCommandBuffers = 5U;
+    constexpr size_t const defaultMaterialCommandBuffers = 5UZ;
+    constexpr size_t const unlitMaterialCommandBuffers = 5UZ;
     constexpr size_t const comBuffs = defaultMaterialCommandBuffers + unlitMaterialCommandBuffers;
 
     VkCommandBufferAllocateInfo const allocateInfo
@@ -301,7 +301,7 @@ bool BoxStack::CreateSceneManual ( android_vulkan::Renderer &renderer ) noexcept
     };
 
     _commandBuffers.resize ( comBuffs );
-    VkCommandBuffer* commandBuffers = _commandBuffers.data ();
+    VkCommandBuffer *commandBuffers = _commandBuffers.data ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
         vkAllocateCommandBuffers ( renderer.GetDevice (), &allocateInfo, commandBuffers ),
@@ -322,9 +322,9 @@ bool BoxStack::CreateSceneManual ( android_vulkan::Renderer &renderer ) noexcept
 #endif // AV_ENABLE_VVL || AV_ENABLE_RENDERDOC
 
     std::vector<VkFence> const fences ( comBuffs, VK_NULL_HANDLE );
-    VkFence const* fncs = fences.data ();
+    VkFence const *fncs = fences.data ();
 
-    size_t consumed = 0U;
+    size_t consumed = 0UZ;
     ComponentRef cuboid {};
     android_vulkan::RigidBodyRef body {};
 
@@ -356,7 +356,7 @@ bool BoxStack::CreateSceneManual ( android_vulkan::Renderer &renderer ) noexcept
     _cubeBodies.resize ( CUBES );
     size_t const paletteSize = _colors.size ();
 
-    for ( size_t i = 0U; i < CUBES; ++i )
+    for ( size_t i = 0UZ; i < CUBES; ++i )
     {
         result = AppendCuboid ( renderer,
             commandBuffers,
@@ -396,7 +396,7 @@ bool BoxStack::CreateSceneManual ( android_vulkan::Renderer &renderer ) noexcept
     _cameraLight = std::make_shared<PointLightComponent> ();
 
     // NOLINTNEXTLINE
-    auto &light = *static_cast<PointLightComponent*> ( _cameraLight.get () );
+    auto &light = *static_cast<PointLightComponent *> ( _cameraLight.get () );
     light.SetIntensity ( 16.0F );
     light.SetBoundDimensions ( 1600.0F, 1600.0F, 1600.0F );
     _components.push_back ( _cameraLight );
@@ -427,7 +427,7 @@ void BoxStack::DestroyPhysics () noexcept
 
 void BoxStack::UpdatePhysicsActors () noexcept
 {
-    for ( size_t i = 0U; i < CUBES; ++i )
+    for ( size_t i = 0UZ; i < CUBES; ++i )
     {
         UpdateCuboid ( _cubes[ i ], _cubeBodies[ i ] );
     }
@@ -457,9 +457,9 @@ void BoxStack::InitColors () noexcept
     _colors[ 6U ] = GXColorUNORM ( 79U, 223U, 107U, 255U );
 }
 
-void BoxStack::OnLeftBumper ( void* context ) noexcept
+void BoxStack::OnLeftBumper ( void *context ) noexcept
 {
-    auto &sandbox = *static_cast<BoxStack*> ( context );
+    auto &sandbox = *static_cast<BoxStack *> ( context );
     android_vulkan::Physics &p = sandbox._physics;
 
     if ( p.IsPaused () )
@@ -471,16 +471,16 @@ void BoxStack::OnLeftBumper ( void* context ) noexcept
     p.Pause ();
 }
 
-void BoxStack::OnRightBumper ( void* context ) noexcept
+void BoxStack::OnRightBumper ( void *context ) noexcept
 {
-    auto &sandbox = *static_cast<BoxStack*> ( context );
+    auto &sandbox = *static_cast<BoxStack *> ( context );
     sandbox._physics.OnDebugRun ();
 }
 
 void BoxStack::UpdateCuboid ( ComponentRef &cuboid, android_vulkan::RigidBodyRef &body ) noexcept
 {
     // NOLINTNEXTLINE
-    auto &c = *static_cast<StaticMeshComponent*> ( cuboid.get () );
+    auto &c = *static_cast<StaticMeshComponent *> ( cuboid.get () );
 
     // NOLINTNEXTLINE
     auto &s = static_cast<android_vulkan::ShapeBox &> ( body->GetShape () );
@@ -490,7 +490,7 @@ void BoxStack::UpdateCuboid ( ComponentRef &cuboid, android_vulkan::RigidBodyRef
     dims.Multiply ( dims, UNITS_IN_METER );
 
     GXMat4 scale {};
-    scale.Scale ( dims._data[ 0U ], dims._data[ 1U ], dims._data[ 2U ] );
+    scale.Scale ( dims._data[ 0UZ ], dims._data[ 1UZ ], dims._data[ 2UZ ] );
 
     GXVec3 location {};
     transform.GetW ( location );

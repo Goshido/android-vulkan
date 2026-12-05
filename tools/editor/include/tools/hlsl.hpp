@@ -46,8 +46,8 @@ class swizzle_uint32_t2 final
     friend class swizzle_uint64_t2;
 
     private:
-        uint32_t*       x = nullptr;
-        uint32_t*       y = nullptr;
+        uint32_t    *x = nullptr;
+        uint32_t    *y = nullptr;
 
     public:
         [[maybe_unused, nodiscard]] operator uint32_t2 () const noexcept;
@@ -81,7 +81,7 @@ class swizzle_uint32_t2 final
         [[maybe_unused]] swizzle_uint32_t2 ( swizzle_uint32_t2 && ) = default;
         [[maybe_unused]] swizzle_uint32_t2 &operator = ( swizzle_uint32_t2 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_uint32_t2 ( uint32_t* xRef, uint32_t* yRef ) noexcept:
+        [[maybe_unused]] constexpr swizzle_uint32_t2 ( uint32_t *xRef, uint32_t *yRef ) noexcept:
             x ( xRef ),
             y ( yRef )
         {
@@ -101,9 +101,9 @@ class swizzle_uint32_t3 final
     friend class swizzle_uint64_t3;
 
     private:
-        uint32_t*       x = nullptr;
-        uint32_t*       y = nullptr;
-        uint32_t*       z = nullptr;
+        uint32_t    *x = nullptr;
+        uint32_t    *y = nullptr;
+        uint32_t    *z = nullptr;
 
     public:
         [[maybe_unused]] ~swizzle_uint32_t3 () = default;
@@ -139,7 +139,7 @@ class swizzle_uint32_t3 final
         [[maybe_unused]] swizzle_uint32_t3 ( swizzle_uint32_t3 && ) = default;
         [[maybe_unused]] swizzle_uint32_t3 &operator = ( swizzle_uint32_t3 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_uint32_t3 ( uint32_t* xRef, uint32_t* yRef, uint32_t* zRef ) noexcept:
+        [[maybe_unused]] constexpr swizzle_uint32_t3 ( uint32_t *xRef, uint32_t *yRef, uint32_t *zRef ) noexcept:
             x ( xRef ),
             y ( yRef ),
             z ( zRef )
@@ -157,10 +157,10 @@ class swizzle_uint32_t4 final
     friend class uint32_t4;
 
     private:
-        uint32_t*       x = nullptr;
-        uint32_t*       y = nullptr;
-        uint32_t*       z = nullptr;
-        uint32_t*       w = nullptr;
+        uint32_t    *x = nullptr;
+        uint32_t    *y = nullptr;
+        uint32_t    *z = nullptr;
+        uint32_t    *w = nullptr;
 
     public:
         [[maybe_unused]] ~swizzle_uint32_t4 () = default;
@@ -194,10 +194,10 @@ class swizzle_uint32_t4 final
         [[maybe_unused]] swizzle_uint32_t4 ( swizzle_uint32_t4 && ) = default;
         [[maybe_unused]] swizzle_uint32_t4 &operator = ( swizzle_uint32_t4 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_uint32_t4 ( uint32_t* xRef,
-            uint32_t* yRef,
-            uint32_t* zRef,
-            uint32_t* wRef
+        [[maybe_unused]] constexpr swizzle_uint32_t4 ( uint32_t *xRef,
+            uint32_t *yRef,
+            uint32_t *zRef,
+            uint32_t *wRef
         ) noexcept:
             x ( xRef ),
             y ( yRef ),
@@ -425,8 +425,8 @@ class swizzle_uint64_t2 final
     friend class uint64_t4;
 
     private:
-        uint64_t*       x = nullptr;
-        uint64_t*       y = nullptr;
+        uint64_t    *x = nullptr;
+        uint64_t    *y = nullptr;
 
     public:
         [[maybe_unused, nodiscard]] operator uint64_t2 () const noexcept;
@@ -466,7 +466,7 @@ class swizzle_uint64_t2 final
         [[maybe_unused]] swizzle_uint64_t2 ( swizzle_uint64_t2 && ) = default;
         [[maybe_unused]] swizzle_uint64_t2 &operator = ( swizzle_uint64_t2 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_uint64_t2 ( uint64_t* xRef, uint64_t* yRef ) noexcept:
+        [[maybe_unused]] constexpr swizzle_uint64_t2 ( uint64_t *xRef, uint64_t *yRef ) noexcept:
             x ( xRef ),
             y ( yRef )
         {
@@ -484,9 +484,9 @@ class swizzle_uint64_t3 final
     friend class uint64_t4;
 
     private:
-        uint64_t*       x = nullptr;
-        uint64_t*       y = nullptr;
-        uint64_t*       z = nullptr;
+        uint64_t    *x = nullptr;
+        uint64_t    *y = nullptr;
+        uint64_t    *z = nullptr;
 
     public:
         [[maybe_unused]] ~swizzle_uint64_t3 () = default;
@@ -524,7 +524,7 @@ class swizzle_uint64_t3 final
         [[maybe_unused]] swizzle_uint64_t3 ( swizzle_uint64_t3 && ) = default;
         [[maybe_unused]] swizzle_uint64_t3 &operator = ( swizzle_uint64_t3 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_uint64_t3 ( uint64_t* xRef, uint64_t* yRef, uint64_t* zRef ) noexcept:
+        [[maybe_unused]] constexpr swizzle_uint64_t3 ( uint64_t *xRef, uint64_t *yRef, uint64_t *zRef ) noexcept:
             x ( xRef ),
             y ( yRef ),
             z ( zRef )
@@ -705,9 +705,9 @@ class swizzle_float32_t3 final
     friend class float32_t4;
 
     private:
-        float32_t*      x = nullptr;
-        float32_t*      y = nullptr;
-        float32_t*      z = nullptr;
+        float32_t       *x = nullptr;
+        float32_t       *y = nullptr;
+        float32_t       *z = nullptr;
 
     public:
         [[maybe_unused]] ~swizzle_float32_t3 () = default;
@@ -733,7 +733,7 @@ class swizzle_float32_t3 final
         [[maybe_unused]] swizzle_float32_t3 ( swizzle_float32_t3 && ) = default;
         [[maybe_unused]] swizzle_float32_t3 &operator = ( swizzle_float32_t3 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_float32_t3 ( float32_t* xRef, float32_t* yRef, float32_t* zRef ) noexcept:
+        [[maybe_unused]] constexpr swizzle_float32_t3 ( float32_t *xRef, float32_t *yRef, float32_t *zRef ) noexcept:
             x ( xRef ),
             y ( yRef ),
             z ( zRef )
@@ -749,10 +749,10 @@ class swizzle_float32_t4 final
     friend class float32_t4;
 
     private:
-        float32_t*      x = nullptr;
-        float32_t*      y = nullptr;
-        float32_t*      z = nullptr;
-        float32_t*      w = nullptr;
+        float32_t       *x = nullptr;
+        float32_t       *y = nullptr;
+        float32_t       *z = nullptr;
+        float32_t       *w = nullptr;
 
     public:
         [[maybe_unused]] ~swizzle_float32_t4 () = default;
@@ -778,10 +778,10 @@ class swizzle_float32_t4 final
         [[maybe_unused]] swizzle_float32_t4 ( swizzle_float32_t4 && ) = default;
         [[maybe_unused]] swizzle_float32_t4 &operator = ( swizzle_float32_t4 && ) = default;
 
-        [[maybe_unused]] constexpr swizzle_float32_t4 ( float32_t* xRef,
-            float32_t* yRef,
-            float32_t* zRef,
-            float32_t* wRef
+        [[maybe_unused]] constexpr swizzle_float32_t4 ( float32_t *xRef,
+            float32_t *yRef,
+            float32_t *zRef,
+            float32_t *wRef
         ) noexcept:
             x ( xRef ),
             y ( yRef ),

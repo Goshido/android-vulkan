@@ -113,9 +113,9 @@ GizmoPrepassProgram::ResourceInfo GizmoPrepassProgram::ResolveResourceSize ( VkE
     };
 }
 
-VkPipelineColorBlendStateCreateInfo const* GizmoPrepassProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *GizmoPrepassProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     *attachments =
@@ -150,7 +150,7 @@ VkPipelineColorBlendStateCreateInfo const* GizmoPrepassProgram::InitColorBlendIn
     return &info;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* GizmoPrepassProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *GizmoPrepassProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -194,8 +194,8 @@ VkPipelineDepthStencilStateCreateInfo const* GizmoPrepassProgram::InitDepthStenc
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* GizmoPrepassProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* info
+VkPipelineDynamicStateCreateInfo const *GizmoPrepassProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo *info
 ) const noexcept
 {
     constexpr static VkDynamicState const states[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
@@ -212,7 +212,7 @@ VkPipelineDynamicStateCreateInfo const* GizmoPrepassProgram::InitDynamicStateInf
     return info;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* GizmoPrepassProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *GizmoPrepassProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -228,7 +228,7 @@ VkPipelineInputAssemblyStateCreateInfo const* GizmoPrepassProgram::InitInputAsse
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* GizmoPrepassProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *GizmoPrepassProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -248,7 +248,7 @@ VkPipelineMultisampleStateCreateInfo const* GizmoPrepassProgram::InitMultisample
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* GizmoPrepassProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *GizmoPrepassProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -272,11 +272,11 @@ VkPipelineRasterizationStateCreateInfo const* GizmoPrepassProgram::InitRasteriza
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* GizmoPrepassProgram::InitViewportInfo (
+VkPipelineViewportStateCreateInfo const *GizmoPrepassProgram::InitViewportInfo (
     VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* /*scissorInfo*/,
-    VkViewport* /*viewportInfo*/,
-    VkExtent2D const* /*viewport*/
+    VkRect2D */*scissorInfo*/,
+    VkViewport */*viewportInfo*/,
+    VkExtent2D const */*viewport*/
 ) const noexcept
 {
     info =
@@ -293,11 +293,11 @@ VkPipelineViewportStateCreateInfo const* GizmoPrepassProgram::InitViewportInfo (
     return &info;
 }
 
-VkPipelineRenderingCreateInfo const* GizmoPrepassProgram::InitRenderingInfo ( VkFormat /*nativeColor*/,
+VkPipelineRenderingCreateInfo const *GizmoPrepassProgram::InitRenderingInfo ( VkFormat /*nativeColor*/,
     VkFormat nativeDepth,
     VkFormat /*nativeStencil*/,
     VkFormat /*nativeDepthStencil*/,
-    VkFormat* colorAttachments,
+    VkFormat *colorAttachments,
     VkPipelineRenderingCreateInfo &info
 ) const noexcept
 {
@@ -315,12 +315,12 @@ VkPipelineRenderingCreateInfo const* GizmoPrepassProgram::InitRenderingInfo ( Vk
     return &info;
 }
 
-VkPipelineShaderStageCreateInfo const* GizmoPrepassProgram::InitShaderInfo ( std::vector<uint8_t> &vs,
+VkPipelineShaderStageCreateInfo const *GizmoPrepassProgram::InitShaderInfo ( std::vector<uint8_t> &vs,
     std::vector<uint8_t> &fs,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkShaderModuleCreateInfo* moduleInfo,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkShaderModuleCreateInfo *moduleInfo,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) const noexcept
 {
     android_vulkan::File vsFile ( VERTEX_SHADER );
@@ -332,16 +332,16 @@ VkPipelineShaderStageCreateInfo const* GizmoPrepassProgram::InitShaderInfo ( std
     vs = std::move ( vsFile.GetContent () );
     fs = std::move ( fsFile.GetContent () );
 
-    moduleInfo[ 0U ] =
+    moduleInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = vs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( vs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( vs.data () )
     };
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = moduleInfo,
@@ -352,19 +352,19 @@ VkPipelineShaderStageCreateInfo const* GizmoPrepassProgram::InitShaderInfo ( std
         .pSpecializationInfo = nullptr
     };
 
-    moduleInfo[ 1U ] =
+    moduleInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = fs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( fs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( fs.data () )
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
-        .pNext = moduleInfo + 1U,
+        .pNext = moduleInfo + 1UZ,
         .flags = 0U,
         .stage = VK_SHADER_STAGE_FRAGMENT_BIT,
         .module = VK_NULL_HANDLE,

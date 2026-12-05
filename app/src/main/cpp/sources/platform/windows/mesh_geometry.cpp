@@ -163,7 +163,7 @@ MeshGeometry::LoadResult MeshGeometry::LoadMesh ( Renderer& renderer, std::strin
             UploadJob
             {
                 ._data = data.data (),
-                ._dstOffset = 0U,
+                ._dstOffset = 0UZ,
                 ._size = _gpuAllocation._range
             }
         }
@@ -182,12 +182,12 @@ MeshGeometry::LoadResult MeshGeometry::LoadMesh ( Renderer& renderer, std::strin
 
             ._stream0
             {
-                ._offset = 0U,
+                ._offset = 0UZ,
                 ._range = static_cast<size_t> ( _gpuAllocation._range )
             },
 
             ._stream1 = std::nullopt,
-            ._jobs { jobs[ 0U ] },
+            ._jobs { jobs[ 0UZ ] },
             ._jobCount = static_cast<uint8_t> ( jobs.size () )
         }
     );
@@ -209,9 +209,9 @@ MeshGeometry::LoadResult MeshGeometry::LoadMesh ( Renderer& renderer, std::strin
     _bounds = bounds;
 
     return Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
         VK_INDEX_TYPE_UINT16,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         {},
         static_cast<uint32_t> ( positionCount )
     );
@@ -233,9 +233,9 @@ MeshGeometry::LoadResult MeshGeometry::LoadMesh ( Renderer& renderer, std::strin
     _bounds = bounds;
 
     return Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
         VK_INDEX_TYPE_UINT32,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         {},
         static_cast<uint32_t> ( positionCount )
     );
@@ -261,9 +261,9 @@ MeshGeometry::LoadResult MeshGeometry::LoadMesh ( Renderer& renderer, std::strin
     _bounds = bounds;
 
     return Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint16_t ) },
         VK_INDEX_TYPE_UINT16,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         { vertices.data (), vertexCount },
         static_cast<uint32_t> ( positionCount )
     );
@@ -289,9 +289,9 @@ MeshGeometry::LoadResult MeshGeometry::LoadMesh ( Renderer& renderer, std::strin
     _bounds = bounds;
 
     return Upload ( renderer,
-        { reinterpret_cast<uint8_t const*> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
+        { reinterpret_cast<uint8_t const *> ( indices.data () ), indexCount * sizeof ( uint32_t ) },
         VK_INDEX_TYPE_UINT32,
-        { reinterpret_cast<uint8_t const*> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
+        { reinterpret_cast<uint8_t const *> ( positions.data () ), positionCount * sizeof ( GXVec3 ) },
         { vertices.data (), vertexCount },
         static_cast<uint32_t> ( positionCount )
     );
@@ -355,10 +355,10 @@ void MeshGeometry::CommitMeshInfo ( VkDevice device,
         range = static_cast<VkDeviceSize> ( stream._range );
     };
 
-    assign ( _meshBufferInfo._vertexDataOffsets[ 0U ], _meshBufferInfo._vertexDataRanges[ 0U ], stream0 );
+    assign ( _meshBufferInfo._vertexDataOffsets[ 0UZ ], _meshBufferInfo._vertexDataRanges[ 0UZ ], stream0 );
 
     if ( hasStream1 )
-        assign ( _meshBufferInfo._vertexDataOffsets[ 1U ], _meshBufferInfo._vertexDataRanges[ 1U ], *stream1 );
+        assign ( _meshBufferInfo._vertexDataOffsets[ 1UZ ], _meshBufferInfo._vertexDataRanges[ 1UZ ], *stream1 );
 
     GX_DISABLE_WARNING ( 4061 )
 
@@ -423,12 +423,12 @@ bool MeshGeometry::GPUTransfer ( Renderer &renderer,
     }
 
     // Note most extreme case is 3 upload jobs: index buffer, position buffer and 'rest data' buffer.
-    VkBufferCopy bufferCopy[ 3U ];
+    VkBufferCopy bufferCopy[ 3UZ ];
     size_t const jobCount = jobs.size ();
     AV_ASSERT ( jobCount <= std::size ( bufferCopy ) )
-    VkDeviceSize offset = 0U;
+    VkDeviceSize offset = 0UZ;
 
-    for ( size_t i = 0U; i < jobCount; ++i )
+    for ( size_t i = 0UZ; i < jobCount; ++i )
     {
         UploadJob const &job = jobs[ i ];
         VkDeviceSize const size = job._size;
@@ -458,7 +458,7 @@ bool MeshGeometry::GPUTransfer ( Renderer &renderer,
         .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
         .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
         .buffer = buffer,
-        .offset = 0U,
+        .offset = 0UZ,
         .size = last._dstOffset + last._size
     };
 
@@ -517,8 +517,8 @@ MeshGeometry::LoadResult MeshGeometry::LoadFromMesh2 ( Renderer &renderer, std::
         return std::nullopt;
 
     std::vector<uint8_t> const &content = file.GetContent ();
-    uint8_t const* rawData = content.data ();
-    auto const &header = *reinterpret_cast<Mesh2Header const*> ( rawData );
+    uint8_t const *rawData = content.data ();
+    auto const &header = *reinterpret_cast<Mesh2Header const *> ( rawData );
 
     auto const selector = static_cast<size_t> ( header._indexCount >= INDEX16_LIMIT );
     constexpr VkIndexType const cases[] = { VK_INDEX_TYPE_UINT16, VK_INDEX_TYPE_UINT32 };
@@ -526,8 +526,8 @@ MeshGeometry::LoadResult MeshGeometry::LoadFromMesh2 ( Renderer &renderer, std::
     Vec3 const &mins = header._bounds._min;
     Vec3 const &maxs = header._bounds._max;
     _bounds.Empty ();
-    _bounds.AddVertex ( mins[ 0U ], mins[ 1U ], mins[ 2U ] );
-    _bounds.AddVertex ( maxs[ 0U ], maxs[ 1U ], maxs[ 2U ] );
+    _bounds.AddVertex ( mins[ 0UZ ], mins[ 1UZ ], mins[ 2UZ ] );
+    _bounds.AddVertex ( maxs[ 0UZ ], maxs[ 1UZ ], maxs[ 2UZ ] );
 
     _vertexCount = static_cast<uint32_t> ( header._indexCount );
     _vertexBufferVertexCount = header._vertexCount;
@@ -547,7 +547,7 @@ MeshGeometry::LoadResult MeshGeometry::LoadFromMesh2 ( Renderer &renderer, std::
         },
 
         {
-            reinterpret_cast<VertexInfo const*> ( rawData + static_cast<size_t> ( header._vertexDataOffset ) ),
+            reinterpret_cast<VertexInfo const *> ( rawData + static_cast<size_t> ( header._vertexDataOffset ) ),
             static_cast<size_t> ( header._vertexCount )
         },
 
@@ -570,15 +570,12 @@ MeshGeometry::LoadResult MeshGeometry::Upload ( Renderer &renderer,
     size_t const posSize = vertexStream0.size ();
     auto const restSize = static_cast<size_t> ( vertexCount * sizeof ( VertexInfo ) );
 
-    size_t const vertexAlignment = std::max ( static_cast<size_t> ( 4U ),
-        renderer.GetMinStorageBufferOffsetAlignment ()
-    );
-
+    size_t const vertexAlignment = std::max ( 4UZ, renderer.GetMinStorageBufferOffsetAlignment () );
     size_t sizeLeft = vertexAlignment + posSize + vertexAlignment + restSize;
-    auto* ptr = reinterpret_cast<void*> ( indSize );
+    auto *ptr = reinterpret_cast<void *> ( indSize );
 
     auto const posOffset = reinterpret_cast<size_t> ( std::align ( vertexAlignment, posSize, ptr, sizeLeft ) );
-    ptr = static_cast<uint8_t*> ( ptr ) + posSize;
+    ptr = static_cast<uint8_t *> ( ptr ) + posSize;
     sizeLeft -= posSize;
 
     auto const restOffset = reinterpret_cast<size_t> ( std::align ( vertexAlignment, restSize, ptr, sizeLeft ) );
@@ -613,7 +610,7 @@ MeshGeometry::LoadResult MeshGeometry::Upload ( Renderer &renderer,
                 UploadJob
                 {
                     ._data = indices.data (),
-                    ._dstOffset = 0U,
+                    ._dstOffset = 0UZ,
                     ._size = static_cast<VkDeviceSize> ( indSize )
                 },
                 UploadJob
@@ -640,7 +637,7 @@ MeshGeometry::LoadResult MeshGeometry::Upload ( Renderer &renderer,
                 },
 
                 ._stream1 = std::nullopt,
-                ._jobs { jobs[ 0U ], jobs[ 1U ] },
+                ._jobs { jobs[ 0UZ ], jobs[ 1UZ ] },
                 ._jobCount = static_cast<uint8_t> ( jobs.size () )
             }
         };
@@ -651,7 +648,7 @@ MeshGeometry::LoadResult MeshGeometry::Upload ( Renderer &renderer,
             UploadJob
             {
                 ._data = indices.data (),
-                ._dstOffset = 0U,
+                ._dstOffset = 0UZ,
                 ._size = static_cast<VkDeviceSize> ( indSize )
             },
             UploadJob
@@ -698,8 +695,8 @@ MeshGeometry::LoadResult MeshGeometry::Upload ( Renderer &renderer,
 
 bool MeshGeometry::CreateStagingBuffer ( Renderer &renderer, UploadJobs jobs ) noexcept
 {
-    size_t const dataSize = [ &jobs ] () -> size_t {
-        size_t size = 0U;
+    size_t const dataSize = [ &jobs ] () noexcept -> size_t {
+        size_t size = 0UZ;
 
         for ( UploadJob const &job : jobs )
             size += job._size;
@@ -732,7 +729,7 @@ bool MeshGeometry::CreateStagingBuffer ( Renderer &renderer, UploadJobs jobs ) n
     if ( !result ) [[unlikely]]
         return false;
 
-    void* transferData = nullptr;
+    void *transferData = nullptr;
 
     result = renderer.MapMemory ( transferData,
         _transferAllocation._memory,
@@ -744,7 +741,7 @@ bool MeshGeometry::CreateStagingBuffer ( Renderer &renderer, UploadJobs jobs ) n
     if ( !result ) [[unlikely]]
         return false;
 
-    auto* writePtr = static_cast<uint8_t*> ( transferData );
+    auto *writePtr = static_cast<uint8_t *> ( transferData );
 
     for ( UploadJob const &job : jobs )
     {

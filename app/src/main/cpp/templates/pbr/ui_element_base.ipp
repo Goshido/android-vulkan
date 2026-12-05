@@ -43,7 +43,7 @@ CSSComputedValues const& UIElementBase<F, P, S>::GetCSS () const noexcept
 template<typename F, typename P, typename S>
 std::string_view UIElementBase<F, P, S>::ResolveFont () const noexcept
 {
-    for ( UIElementBase<F, P, S> const* p = this; p; p = p->_parent )
+    for ( UIElementBase<F, P, S> const *p = this; p; p = p->_parent )
     {
         if ( std::string const &fontFile = p->GetCSS ()._fontFile; !fontFile.empty () )
         {
@@ -64,11 +64,11 @@ std::string_view UIElementBase<F, P, S>::GetName () const noexcept
 template<typename F, typename P, typename S>
 float UIElementBase<F, P, S>::ResolveFontSize () const noexcept
 {
-    LengthValue const* target = nullptr;
+    LengthValue const *target = nullptr;
     float relativeScale = 1.0F;
     LengthValue::eType type = LengthValue::eType::Auto;
 
-    for ( UIElementBase<F, P, S> const* p = this; ( p != nullptr ) & ( target == nullptr ); p = p->_parent )
+    for ( UIElementBase<F, P, S> const *p = this; ( p != nullptr ) & ( target == nullptr ); p = p->_parent )
     {
         LengthValue const &size = p->_css._fontSize;
 
@@ -146,7 +146,7 @@ float UIElementBase<F, P, S>::ResolveLineHeight ( F::Font font ) const noexcept
     CSSUnitToDevicePixel const &cssUnits = CSSUnitToDevicePixel::GetInstance ();
     float const rootValue = _css._lineHeight.GetValue ();
 
-    for ( UIElementBase<F, P, S> const* p = this; p; p = p->_parent )
+    for ( UIElementBase<F, P, S> const *p = this; p; p = p->_parent )
     {
         switch ( LengthValue const &lineHeight = p->_css._lineHeight; lineHeight.GetType () )
         {
@@ -182,7 +182,7 @@ float UIElementBase<F, P, S>::ResolveLineHeight ( F::Font font ) const noexcept
 }
 
 template<typename F, typename P, typename S>
-UIElementBase<F, P, S>::UIElementBase ( bool visible, UIElementBase<F, P, S> const* parent ) noexcept:
+UIElementBase<F, P, S>::UIElementBase ( bool visible, UIElementBase<F, P, S> const *parent ) noexcept:
     _visible ( visible ),
     _parent ( parent )
 {
@@ -191,7 +191,7 @@ UIElementBase<F, P, S>::UIElementBase ( bool visible, UIElementBase<F, P, S> con
 
 template<typename F, typename P, typename S>
 UIElementBase<F, P, S>::UIElementBase ( bool visible,
-    UIElementBase<F, P, S> const* parent,
+    UIElementBase<F, P, S> const *parent,
     std::string &&name
 ) noexcept:
     _name ( std::move ( name ) ),
@@ -203,7 +203,7 @@ UIElementBase<F, P, S>::UIElementBase ( bool visible,
 
 template<typename F, typename P, typename S>
 UIElementBase<F, P, S>::UIElementBase ( bool visible,
-    UIElementBase<F, P, S> const* parent,
+    UIElementBase<F, P, S> const *parent,
     CSSComputedValues &&css
 ) noexcept:
     _css ( std::move ( css ) ),
@@ -215,7 +215,7 @@ UIElementBase<F, P, S>::UIElementBase ( bool visible,
 
 template<typename F, typename P, typename S>
 UIElementBase<F, P, S>::UIElementBase ( bool visible,
-    UIElementBase<F, P, S> const* parent,
+    UIElementBase<F, P, S> const *parent,
     CSSComputedValues &&css,
     std::string &&name
 ) noexcept:
@@ -247,7 +247,7 @@ UIElementBase<F, P, S>::AlignHandler UIElementBase<F, P, S>::ResolveTextAlignmen
     UIElementBase<F, P, S> const &parent
 ) noexcept
 {
-    for ( UIElementBase<F, P, S> const* p = &parent; p; )
+    for ( UIElementBase<F, P, S> const *p = &parent; p; )
     {
         switch ( p->_css._textAlign )
         {
@@ -280,7 +280,7 @@ UIElementBase<F, P, S>::AlignHandler UIElementBase<F, P, S>::ResolveVerticalAlig
     UIElementBase<F, P, S> const &parent
 ) noexcept
 {
-    for ( UIElementBase<F, P, S> const* p = &parent; p; )
+    for ( UIElementBase<F, P, S> const *p = &parent; p; )
     {
         switch ( p->_css._verticalAlign )
         {
@@ -354,7 +354,7 @@ float UIElementBase<F, P, S>::ComputePixelLength ( CSSUnitToDevicePixel const &u
             {
                 UIElementBase<F, P, S> const &div = *_parent;
 
-                LengthValue const* cases[] = { &div._css._width, &div._css._height };
+                LengthValue const *cases[] = { &div._css._width, &div._css._height };
                 bool const isAuto = cases[ static_cast<size_t> ( isHeight ) ]->GetType () == LengthValue::eType::Auto;
 
                 if ( isAuto & isHeight )

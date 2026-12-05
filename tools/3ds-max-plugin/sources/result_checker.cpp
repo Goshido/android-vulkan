@@ -4,7 +4,7 @@
 
 namespace avp {
 
-bool CheckResult ( bool result, HWND parent, char const* message, UINT icon ) noexcept
+bool CheckResult ( bool result, HWND parent, char const *message, UINT icon ) noexcept
 {
     if ( result )
         return true;

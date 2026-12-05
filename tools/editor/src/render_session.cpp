@@ -19,26 +19,26 @@ namespace {
 constexpr float DEFAULT_BRIGHTNESS_BALANCE = 0.0F;
 
 constexpr VkFormat ALBEDO_RENDER_TARGET_FORMAT = VK_FORMAT_R8G8B8A8_SRGB;
-constexpr size_t ALBEDO_ATTACHMENT_INDEX = 0U;
-constexpr size_t ALBEDO_BARRIER_INDEX = 0U;
+constexpr size_t ALBEDO_ATTACHMENT_INDEX = 0UZ;
+constexpr size_t ALBEDO_BARRIER_INDEX = 0UZ;
 
 constexpr VkFormat HDR_RENDER_TARGET_FORMAT = VK_FORMAT_R16G16B16A16_SFLOAT;
-constexpr size_t HDR_ATTACHMENT_INDEX = 1U;
-constexpr size_t HDR_BARRIER_INDEX = 1U;
+constexpr size_t HDR_ATTACHMENT_INDEX = 1UZ;
+constexpr size_t HDR_BARRIER_INDEX = 1UZ;
 
 constexpr VkFormat NORMAL_RENDER_TARGET_FORMAT = VK_FORMAT_A2R10G10B10_UNORM_PACK32;
-constexpr size_t NORMAL_ATTACHMENT_INDEX = 2U;
-constexpr size_t NORMAL_BARRIER_INDEX = 2U;
+constexpr size_t NORMAL_ATTACHMENT_INDEX = 2UZ;
+constexpr size_t NORMAL_BARRIER_INDEX = 2UZ;
 
 constexpr VkFormat PARAM_RENDER_TARGET_FORMAT = VK_FORMAT_R8G8B8A8_UNORM;
-constexpr size_t PARAM_ATTACHMENT_INDEX = 3U;
-constexpr size_t PARAM_BARRIER_INDEX = 3U;
+constexpr size_t PARAM_ATTACHMENT_INDEX = 3UZ;
+constexpr size_t PARAM_BARRIER_INDEX = 3UZ;
 
 constexpr VkFormat ID_RENDER_TARGET_FORMAT = VK_FORMAT_R32G32_UINT;
-constexpr size_t ID_ATTACHMENT_INDEX = 4U;
-constexpr size_t ID_BARRIER_INDEX = 5U;
+constexpr size_t ID_ATTACHMENT_INDEX = 4UZ;
+constexpr size_t ID_BARRIER_INDEX = 5UZ;
 
-constexpr size_t DEPTH_BARRIER_INDEX = 4U;
+constexpr size_t DEPTH_BARRIER_INDEX = 4UZ;
 
 } // end of anonymous namespace
 
@@ -107,7 +107,7 @@ bool RenderSession::AllocateCommandBuffers ( VkDevice device ) noexcept
         .commandBufferCount = 1U
     };
 
-    for ( size_t i = 0U; i < pbr::FIF_COUNT; ++i )
+    for ( size_t i = 0UZ; i < pbr::FIF_COUNT; ++i )
     {
         CommandInfo &info = _commandInfo[ i ];
         info._inUse = false;
@@ -272,7 +272,7 @@ bool RenderSession::CreateRenderTargetImages ( VkExtent2D const &resolution ) no
         VkImageMemoryBarrier2 &barrierFinish,
         std::optional<uint32_t> &renderTargetIndex,
         bool storageImage,
-        [[maybe_unused]] char const* name
+        [[maybe_unused]] char const *name
     ) noexcept -> bool {
         VkImage image = renderTarget.GetImage ();
         barrierStart.image = image;
@@ -477,7 +477,7 @@ bool RenderSession::InitModules () noexcept
     if ( !AllocateCommandBuffers ( device ) ) [[unlikely]]
         return false;
 
-    VkCommandPool pool = _commandInfo[ 0U ]._pool;
+    VkCommandPool pool = _commandInfo[ 0UZ ]._pool;
 
     VkCommandBufferAllocateInfo const allocateInfo
     {
@@ -616,7 +616,7 @@ void RenderSession::FreeMeshTransferQueue ( MessageQueue &messageQueue, size_t f
     {
         messageQueue.EnqueueBack (
             Message ( eMessageType::InvokeIO,
-                [ &renderer, mesh = mesh ] () noexcept -> void* {
+                [ &renderer, mesh = mesh ] () noexcept -> void * {
                     android_vulkan::MeshGeometry &m = *mesh;
                     AV_TRACE ( "Free transfer resource (%s)", m.GetName ().c_str () );
                     m.FreeTransferResources ( renderer );
@@ -643,7 +643,7 @@ void RenderSession::FreeTexture2DTransferQueue ( MessageQueue &messageQueue, siz
     {
         messageQueue.EnqueueBack (
             Message ( eMessageType::InvokeIO,
-                [ &renderer, texture2D = texture2D ] () noexcept -> void* {
+                [ &renderer, texture2D = texture2D ] () noexcept -> void * {
                     android_vulkan::Texture2D &t = texture2D->_resource;
                     AV_TRACE ( "Free texture 2D resource (%s)", t.GetName ().c_str () );
                     t.FreeTransferResources ( renderer );
@@ -662,7 +662,7 @@ void RenderSession::DestroyGPUBuffers ( MessageQueue &messageQueue, size_t fif )
     auto &toDestroy = _gpuBufferStorage._toDestroy;
 
     // Destroy on next frame.
-    auto &scheduleToDestroy = _gpuBufferStorage._destroyQueue[ ( fif + 1U ) % pbr::FIF_COUNT ];
+    auto &scheduleToDestroy = _gpuBufferStorage._destroyQueue[ ( fif + 1UZ ) % pbr::FIF_COUNT ];
 
     for ( auto &item : toDestroy )
         scheduleToDestroy.push_back ( std::move ( item ) );
@@ -684,7 +684,7 @@ void RenderSession::DestroyGPUBuffers ( MessageQueue &messageQueue, size_t fif )
         // Calling method by pointer C++ syntax
         ( messageQueue.*_enqueueHandle ) (
             Message ( eMessageType::InvokeIO,
-                [ this, &messageQueue, &renderer, &heap, buffer = std::move ( buffer ) ] () mutable noexcept -> void* {
+                [ this, &messageQueue, &renderer, &heap, buffer = std::move ( buffer ) ] () mutable noexcept -> void * {
                     AV_TRACE ( "Destroy GPU buffer" );
 
                     if ( buffer.IsConnectedToResourceHeap () )
@@ -695,7 +695,7 @@ void RenderSession::DestroyGPUBuffers ( MessageQueue &messageQueue, size_t fif )
                     // Calling method by pointer C++ syntax
                     ( messageQueue.*_enqueueHandle ) (
                         Message ( eMessageType::InvokeRenderSession,
-                            [ this ] () noexcept -> void* {
+                            [ this ] () noexcept -> void * {
                                 AV_TRACE ( "GPU buffer destroy complete" );
                                 --_gpuBufferStorage._count;
                                 return nullptr;
@@ -717,7 +717,7 @@ void RenderSession::DestroyPrograms ( MessageQueue &messageQueue, size_t fif ) n
     auto &toDestroy = _programStorage._toDestroy;
 
     // Destroy on next frame.
-    auto &scheduleToDestroy = _programStorage._destroyQueue[ ( fif + 1U ) % pbr::FIF_COUNT ];
+    auto &scheduleToDestroy = _programStorage._destroyQueue[ ( fif + 1UZ ) % pbr::FIF_COUNT ];
 
     for ( auto &item : toDestroy )
         scheduleToDestroy.push_back ( std::move ( item ) );
@@ -738,14 +738,14 @@ void RenderSession::DestroyPrograms ( MessageQueue &messageQueue, size_t fif ) n
         // Calling method by pointer C++ syntax
         ( messageQueue.*_enqueueHandle ) (
             Message ( eMessageType::InvokeIO,
-                [ this, &messageQueue, device, program = std::move ( program ) ] () noexcept -> void* {
+                [ this, &messageQueue, device, program = std::move ( program ) ] () noexcept -> void * {
                     AV_TRACE ( "Destroy program" );
                     program->Destroy ( device );
 
                     // Calling method by pointer C++ syntax
                     ( messageQueue.*_enqueueHandle ) (
                         Message ( eMessageType::InvokeRenderSession,
-                            [ this ] () noexcept -> void* {
+                            [ this ] () noexcept -> void * {
                                 AV_TRACE ( "Program destroy complete" );
                                 --_programStorage._count;
                                 return nullptr;
@@ -767,7 +767,7 @@ void RenderSession::DestroyMeshes ( MessageQueue &messageQueue, size_t fif ) noe
     auto &toDestroy = _meshStorage._toDestroy;
 
     // Destroy on next frame.
-    auto &scheduleToDestroy = _meshStorage._destroyQueue[ ( fif + 1U ) % pbr::FIF_COUNT ];
+    auto &scheduleToDestroy = _meshStorage._destroyQueue[ ( fif + 1UZ ) % pbr::FIF_COUNT ];
 
     for ( auto &item : toDestroy )
         scheduleToDestroy.push_back ( std::move ( item ) );
@@ -788,7 +788,7 @@ void RenderSession::DestroyMeshes ( MessageQueue &messageQueue, size_t fif ) noe
         // Calling method by pointer C++ syntax
         ( messageQueue.*_enqueueHandle ) (
             Message ( eMessageType::InvokeIO,
-                [ this, &messageQueue, &renderer, mesh = std::move ( mesh ) ] () noexcept -> void* {
+                [ this, &messageQueue, &renderer, mesh = std::move ( mesh ) ] () noexcept -> void * {
                     android_vulkan::MeshGeometry &m = *mesh;
                     AV_TRACE ( "Destroy mesh (%s)", m.GetName ().c_str () );
                     m.FreeResources ( renderer );
@@ -796,7 +796,7 @@ void RenderSession::DestroyMeshes ( MessageQueue &messageQueue, size_t fif ) noe
                     // Calling method by pointer C++ syntax
                     ( messageQueue.*_enqueueHandle ) (
                         Message ( eMessageType::InvokeRenderSession,
-                            [ this ] () noexcept -> void* {
+                            [ this ] () noexcept -> void * {
                                 AV_TRACE ( "Mesh destroy complete" );
                                 --_meshStorage._count;
                                 return nullptr;
@@ -818,7 +818,7 @@ void RenderSession::DestroyStreamBuffers ( MessageQueue &messageQueue, size_t fi
     auto &toDestroy = _streamBufferStorage._toDestroy;
 
     // Destroy on next frame.
-    auto &scheduleToDestroy = _streamBufferStorage._destroyQueue[ ( fif + 1U ) % pbr::FIF_COUNT ];
+    auto &scheduleToDestroy = _streamBufferStorage._destroyQueue[ ( fif + 1UZ ) % pbr::FIF_COUNT ];
 
     for ( auto &item : toDestroy )
         scheduleToDestroy.push_back ( std::move ( item ) );
@@ -839,7 +839,7 @@ void RenderSession::DestroyStreamBuffers ( MessageQueue &messageQueue, size_t fi
         // Calling method by pointer C++ syntax
         ( messageQueue.*_enqueueHandle ) (
             Message ( eMessageType::InvokeIO,
-                [ this, &messageQueue, &renderer, buffer = std::move ( buffer ) ] () noexcept -> void* {
+                [ this, &messageQueue, &renderer, buffer = std::move ( buffer ) ] () noexcept -> void * {
                     pbr::StreamBuffer &b = *buffer;
                     AV_TRACE ( "Destroy stream buffer" );
                     b.Destroy ( renderer );
@@ -847,7 +847,7 @@ void RenderSession::DestroyStreamBuffers ( MessageQueue &messageQueue, size_t fi
                     // Calling method by pointer C++ syntax
                     ( messageQueue.*_enqueueHandle ) (
                         Message ( eMessageType::InvokeRenderSession,
-                            [ this ] () noexcept -> void* {
+                            [ this ] () noexcept -> void * {
                                 AV_TRACE ( "Stream buffer destroy complete" );
                                 --_streamBufferStorage._count;
                                 return nullptr;
@@ -869,7 +869,7 @@ void RenderSession::DestroyTexture2DInstances ( MessageQueue &messageQueue, size
     auto &toDestroy = _texture2DStorage._toDestroy;
 
     // Destroy on next frame.
-    auto &scheduleToDestroy = _texture2DStorage._destroyQueue[ ( fif + 1U ) % pbr::FIF_COUNT ];
+    auto &scheduleToDestroy = _texture2DStorage._destroyQueue[ ( fif + 1UZ ) % pbr::FIF_COUNT ];
 
     for ( auto &item : toDestroy )
         scheduleToDestroy.push_back ( std::move ( item ) );
@@ -897,7 +897,7 @@ void RenderSession::DestroyTexture2DInstances ( MessageQueue &messageQueue, size
                     &renderer,
                     texture2D = std::move ( texture2D ),
                     &resourceHeap
-                ] () noexcept -> void* {
+                ] () noexcept -> void * {
                     android_vulkan::Texture2D &t = texture2D->_resource;
                     AV_TRACE ( "Destroy 2D texture (%s)", t.GetName ().c_str () );
 
@@ -912,7 +912,7 @@ void RenderSession::DestroyTexture2DInstances ( MessageQueue &messageQueue, size
                     // Calling method by pointer C++ syntax
                     ( messageQueue.*_enqueueHandle ) (
                         Message ( eMessageType::InvokeRenderSession,
-                            [ this ] () noexcept -> void* {
+                            [ this ] () noexcept -> void * {
                                 AV_TRACE ( "Mesh destroy complete" );
                                 --_texture2DStorage._count;
                                 return nullptr;
@@ -1010,11 +1010,11 @@ void RenderSession::UploadTexture2DInstances ( VkCommandBuffer commandBuffer, si
 
 void RenderSession::RenderScene ( VkCommandBuffer commandBuffer ) noexcept
 {
-    _depInfo.imageMemoryBarrierCount = static_cast<uint32_t> ( DEPTH_BARRIER_INDEX + 1U );
+    _depInfo.imageMemoryBarrierCount = static_cast<uint32_t> ( DEPTH_BARRIER_INDEX + 1UZ );
     _depInfo.pImageMemoryBarriers = _barrierStart;
     vkCmdPipelineBarrier2 ( commandBuffer, &_depInfo );
 
-    _renderingInfo.colorAttachmentCount = static_cast<uint32_t> ( std::size ( _colorAttachments ) - 1U );
+    _renderingInfo.colorAttachmentCount = static_cast<uint32_t> ( std::size ( _colorAttachments ) - 1UZ );
     vkCmdBeginRendering ( commandBuffer, &_renderingInfo );
     vkCmdSetViewport ( commandBuffer, 0U, 1U, &_viewport );
     vkCmdSetScissor ( commandBuffer, 0U, 1U, &_renderingInfo.renderArea );
@@ -1048,14 +1048,14 @@ void RenderSession::OnDestroyGPUBuffer ( MessageQueue &messageQueue, Message &&m
 {
     AV_TRACE ( "Destroy GPU buffer" )
     messageQueue.DequeueEnd ();
-    _gpuBufferStorage._toDestroy.push_back ( std::move ( *static_cast<pbr::GPUBuffer*> ( message._action () ) ) );
+    _gpuBufferStorage._toDestroy.push_back ( std::move ( *static_cast<pbr::GPUBuffer *> ( message._action () ) ) );
 }
 
 void RenderSession::OnDestroyMesh ( MessageQueue &messageQueue, Message &&message ) noexcept
 {
     AV_TRACE ( "Destroy mesh" )
     messageQueue.DequeueEnd ();
-    _meshStorage._toDestroy.push_back ( std::move ( *static_cast<MeshGeometryRef*> ( message._action () ) ) );
+    _meshStorage._toDestroy.push_back ( std::move ( *static_cast<MeshGeometryRef *> ( message._action () ) ) );
 }
 
 void RenderSession::OnDestroyProgram ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -1064,7 +1064,7 @@ void RenderSession::OnDestroyProgram ( MessageQueue &messageQueue, Message &&mes
     messageQueue.DequeueEnd ();
 
     _programStorage._toDestroy.push_back (
-        std::move ( *static_cast<ProgramRef*> ( message._action () ) )
+        std::move ( *static_cast<ProgramRef *> ( message._action () ) )
     );
 }
 
@@ -1072,14 +1072,14 @@ void RenderSession::OnDestroyStreamBuffer ( MessageQueue &messageQueue, Message 
 {
     AV_TRACE ( "Destroy stream buffer" )
     messageQueue.DequeueEnd ();
-    _streamBufferStorage._toDestroy.push_back ( std::move ( *static_cast<StreamBufferRef*> ( message._action () ) ) );
+    _streamBufferStorage._toDestroy.push_back ( std::move ( *static_cast<StreamBufferRef *> ( message._action () ) ) );
 }
 
 void RenderSession::OnDestroyTexture2D ( MessageQueue &messageQueue, Message &&message ) noexcept
 {
     AV_TRACE ( "Destroy mesh" )
     messageQueue.DequeueEnd ();
-    _texture2DStorage._toDestroy.push_back ( std::move ( *static_cast<Texture2DRef*> ( message._action () ) ) );
+    _texture2DStorage._toDestroy.push_back ( std::move ( *static_cast<Texture2DRef *> ( message._action () ) ) );
 }
 
 void RenderSession::OnInvokeRenderSession ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -1101,7 +1101,7 @@ void RenderSession::OnNewProgram ( MessageQueue &messageQueue, Message &&message
     AV_TRACE ( "New program" )
     messageQueue.DequeueEnd ();
     ++_programStorage._count;
-    auto &info = *static_cast<ProgramInfo*> ( message._action () );
+    auto &info = *static_cast<ProgramInfo *> ( message._action () );
     info._notify ( std::move ( info._program ) );
 }
 
@@ -1110,7 +1110,7 @@ void RenderSession::OnNewStreamBuffer ( MessageQueue &messageQueue, Message &&me
     AV_TRACE ( "New stream buffer" )
     messageQueue.DequeueEnd ();
     ++_streamBufferStorage._count;
-    auto &info = *static_cast<StreamBufferInfo*> ( message._action () );
+    auto &info = *static_cast<StreamBufferInfo *> ( message._action () );
     info._notify ( std::move ( info._buffer ) );
 }
 
@@ -1336,7 +1336,7 @@ void RenderSession::OnShutdown ( MessageQueue &messageQueue, Message &&refund ) 
                 DestroyStreamBuffers ( messageQueue, _writingCommandInfo );
 
                 DestroyTexture2DInstances ( messageQueue,
-                    std::exchange ( _writingCommandInfo, ( _writingCommandInfo + 1U ) % pbr::FIF_COUNT )
+                    std::exchange ( _writingCommandInfo, ( _writingCommandInfo + 1UZ ) % pbr::FIF_COUNT )
                 );
             break;
 
@@ -1572,7 +1572,7 @@ void RenderSession::OnUploadMesh ( MessageQueue &messageQueue, Message &&message
 {
     AV_TRACE ( "Upload mesh" )
     messageQueue.DequeueEnd ();
-    _meshStorage._uploadQueue.push_back ( std::move ( *static_cast<MeshUploadInfo*> ( message._action () ) ) );
+    _meshStorage._uploadQueue.push_back ( std::move ( *static_cast<MeshUploadInfo *> ( message._action () ) ) );
 }
 
 void RenderSession::OnUploadTexture2D ( MessageQueue &messageQueue, Message &&message ) noexcept
@@ -1581,7 +1581,7 @@ void RenderSession::OnUploadTexture2D ( MessageQueue &messageQueue, Message &&me
     messageQueue.DequeueEnd ();
 
     _texture2DStorage._uploadQueue.push_back (
-        std::move ( *static_cast<Texture2DUploadInfo*> ( message._action () ) )
+        std::move ( *static_cast<Texture2DUploadInfo *> ( message._action () ) )
     );
 }
 

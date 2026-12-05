@@ -10,7 +10,7 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* SHADER = "shaders/windows/outline_border.cs.spv";
+constexpr char const *SHADER = "shaders/windows/outline_border.cs.spv";
 
 } // end of anonymous namespace
 
@@ -69,7 +69,7 @@ VkExtent3D OutlineBorderProgram::DispatchParams ( VkExtent2D const &resolution )
 VkPipelineShaderStageCreateInfo OutlineBorderProgram::InitShaderInfo ( std::vector<uint8_t> &cs,
     VkShaderModuleCreateInfo &moduleInfo,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/
+    VkSpecializationInfo */*specializationInfo*/
 ) noexcept
 {
     android_vulkan::File csFile ( SHADER );
@@ -85,7 +85,7 @@ VkPipelineShaderStageCreateInfo OutlineBorderProgram::InitShaderInfo ( std::vect
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = cs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( cs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( cs.data () )
     };
 
     return

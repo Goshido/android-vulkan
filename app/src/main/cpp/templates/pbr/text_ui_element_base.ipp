@@ -15,7 +15,7 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayoutCache::Clear () noexc
 {
     _isTextChanged = true;
     _lineHeights.clear ();
-    _vertices = 0U;
+    _vertices = 0UZ;
 }
 
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
@@ -119,7 +119,7 @@ bool TextUIElementBase<E, G, GI, S0, S1, U, F>::SubmitCache::Run ( E::UpdateInfo
 
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
 TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
-    E const* parent,
+    E const *parent,
     std::u32string &&text
 ) noexcept:
     E ( visible, parent ),
@@ -131,7 +131,7 @@ TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
 
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
 TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
-    E const* parent,
+    E const *parent,
     std::u32string &&text,
     std::string &&name
 ) noexcept:
@@ -144,7 +144,7 @@ TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
 
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
 TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
-    E const* parent,
+    E const *parent,
     std::string_view text
 ) noexcept:
     E ( visible, parent )
@@ -159,7 +159,7 @@ TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
 
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
 TextUIElementBase<E, G, GI, S0, S1, U, F>::TextUIElementBase ( bool visible,
-    E const* parent,
+    E const *parent,
     std::string_view text,
     std::string &&name
 ) noexcept:
@@ -188,7 +188,7 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::SetColor ( GXColorUNORM color ) 
 }
 
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
-void TextUIElementBase<E, G, GI, S0, S1, U, F>::SetText ( char const* text ) noexcept
+void TextUIElementBase<E, G, GI, S0, S1, U, F>::SetText ( char const *text ) noexcept
 {
     SetText ( std::string_view ( text ) );
 }
@@ -289,10 +289,10 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayout ( E::ApplyInfo &info
         return;
 
     typename F::Font const font = fontProbe->_font;
-    constexpr size_t firstLineHeightIdx = 1U;
+    constexpr size_t firstLineHeightIdx = 1UZ;
 
     std::vector<float> &divLineHeights = *info._lineHeights;
-    size_t const startLine = divLineHeights.size () - 1U;
+    size_t const startLine = divLineHeights.size () - 1UZ;
     size_t parentLine = startLine;
 
     float const currentLineHeight = divLineHeights.back ();
@@ -311,17 +311,17 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayout ( E::ApplyInfo &info
     GXVec2 &pen = info._pen;
     _applyLayoutCache._penIn = pen;
 
-    float const canvasWidth = info._canvasSize._data[ 0U ];
+    float const canvasWidth = info._canvasSize._data[ 0UZ ];
     auto const w = static_cast<int32_t> ( canvasWidth );
 
-    auto x = static_cast<int32_t> ( pen._data[ 0U ] );
+    auto x = static_cast<int32_t> ( pen._data[ 0UZ ] );
     int32_t start = x;
 
-    size_t glyphsPerLine = 0U;
+    size_t glyphsPerLine = 0UZ;
 
     float dummy;
     float const fraction = std::modf ( pen._data[ 1U ], &dummy );
-    auto y = static_cast<int32_t> ( pen._data[ 1U ] );
+    auto y = static_cast<int32_t> ( pen._data[ 1UZ ] );
 
     std::u32string_view text = _text;
 
@@ -347,13 +347,13 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayout ( E::ApplyInfo &info
         );
     };
 
-    GI const* gi;
+    GI const *gi;
     int32_t previousX;
 
     {
         // Unroll first iteration of traverse loop to reduce amount of branching.
-        char32_t const rightCharacter = text[ 0U ];
-        text = text.substr ( 1U );
+        char32_t const rightCharacter = text[ 0UZ ];
+        text = text.substr ( 1UZ );
 
         gi = &fontStorage.GetGlyphInfo ( renderer, font, rightCharacter );
         previousX = x;
@@ -385,7 +385,7 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayout ( E::ApplyInfo &info
         }
     }
 
-    G* glyph = _glyphs.data ();
+    G *glyph = _glyphs.data ();
 
     for ( char32_t const rightCharacter : text )
     {
@@ -415,13 +415,13 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayout ( E::ApplyInfo &info
         _lines.emplace_back (
             Line
             {
-                ._glyphs = glyphsPerLine - 1U,
+                ._glyphs = glyphsPerLine - 1UZ,
                 ._length = x - ( advance + start )
             }
         );
 
         start = 0;
-        glyphsPerLine = 1U;
+        glyphsPerLine = 1UZ;
         ++glyph;
 
         x = gi->_advance;
@@ -445,8 +445,8 @@ void TextUIElementBase<E, G, GI, S0, S1, U, F>::ApplyLayout ( E::ApplyInfo &info
         }
     );
 
-    pen._data[ 0U ] = static_cast<float> ( x );
-    pen._data[ 1U ] = static_cast<float> ( y ) + fraction;
+    pen._data[ 0UZ ] = static_cast<float> ( x );
+    pen._data[ 1UZ ] = static_cast<float> ( y ) + fraction;
     _applyLayoutCache._penOut = pen;
 
     size_t const vertices = _text.size () * U::GetVerticesPerRectangle ();
@@ -487,7 +487,7 @@ bool TextUIElementBase<E, G, GI, S0, S1, U, F>::UpdateCache ( E::UpdateInfo &inf
     if ( _submitCache.Run ( info, GetTextAlignment (), GetVerticalAlignment (), _applyLayoutCache._lineHeights ) )
         return needRefill;
 
-    G* glyphs = _glyphs.data ();
+    G *glyphs = _glyphs.data ();
     OnCacheUpdated ( { glyphs, glyphCount } );
 
     _submitCache._parenSize = info._parentSize;
@@ -501,21 +501,21 @@ bool TextUIElementBase<E, G, GI, S0, S1, U, F>::UpdateCache ( E::UpdateInfo &inf
     s0.resize ( vertexCount );
     s1.resize ( vertexCount );
 
-    S0* v0 = s0.data ();
-    S1* v1 = s1.data ();
+    S0 *v0 = s0.data ();
+    S1 *v1 = s1.data ();
     GXColorUNORM const color = ResolveColor ();
 
-    size_t limit = 0U;
-    size_t i = 0U;
+    size_t limit = 0UZ;
+    size_t i = 0UZ;
     GXVec2 pen = info._pen;
 
     size_t const firstLineIdx = _glyphs.front ()._parentLine;
-    float const* height = info._parentLineHeights + firstLineIdx;
+    float const *height = info._parentLineHeights + firstLineIdx;
 
     if ( info._line != firstLineIdx )
     {
-        pen._data[ 0U ] = info._parentTopLeft._data[ 0U ];
-        pen._data[ 1U ] += *height;
+        pen._data[ 0UZ ] = info._parentTopLeft._data[ 0UZ ];
+        pen._data[ 1UZ ] += *height;
         ++height;
     }
 
@@ -523,18 +523,18 @@ bool TextUIElementBase<E, G, GI, S0, S1, U, F>::UpdateCache ( E::UpdateInfo &inf
     AlignIntegerHandler const verticalAlignment = GetIntegerVerticalAlignment ();
 
     // [2025/01/26] Mimicking for Google Chrome v131.0.6778.265.
-    auto x = static_cast<int32_t> ( std::lround ( pen._data[ 0U ] ) );
-    auto y = static_cast<int32_t> ( std::lround ( pen._data[ 1U ] ) );
+    auto x = static_cast<int32_t> ( std::lround ( pen._data[ 0UZ ] ) );
+    auto y = static_cast<int32_t> ( std::lround ( pen._data[ 1UZ ] ) );
 
     // Defined by CSS 2 spec:
     // See https://drafts.csswg.org/css2/#leading
     int32_t const halfLeading = ( static_cast<int32_t> ( info._lineHeight ) - _contentAreaHeight ) >> 1U;
 
-    auto const parentLeft = static_cast<int32_t> ( info._parentTopLeft._data[ 0U ] );
-    auto const parentWidth =  static_cast<int32_t> ( info._parentSize._data[ 0U ] );
+    auto const parentLeft = static_cast<int32_t> ( info._parentTopLeft._data[ 0UZ ] );
+    auto const parentWidth =  static_cast<int32_t> ( info._parentSize._data[ 0UZ ] );
 
-    constexpr size_t firstSymbolOffsetX = 1U;
-    constexpr size_t notFirstSymbolOffsetX = 0U;
+    constexpr size_t firstSymbolOffsetX = 1UZ;
+    constexpr size_t notFirstSymbolOffsetX = 0UZ;
 
     for ( Line const &line : _lines )
     {
@@ -569,14 +569,14 @@ bool TextUIElementBase<E, G, GI, S0, S1, U, F>::UpdateCache ( E::UpdateInfo &inf
             v1 += verticesPerGlyph;
         }
 
-        pen._data[ 1U ] += *height;
+        pen._data[ 1UZ ] += *height;
         ++height;
 
         x = parentLeft;
-        y = static_cast<int32_t> ( pen._data[ 1U ] );
+        y = static_cast<int32_t> ( pen._data[ 1UZ ] );
     }
 
-    GXVec2 const penOut = GXVec2 ( static_cast<float> ( x ), pen._data[ 1U ] );
+    GXVec2 const penOut = GXVec2 ( static_cast<float> ( x ), pen._data[ 1UZ ] );
     _submitCache._penOut = penOut;
     info._pen = penOut;
 
@@ -586,7 +586,7 @@ bool TextUIElementBase<E, G, GI, S0, S1, U, F>::UpdateCache ( E::UpdateInfo &inf
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
 TextAlignProperty::eValue TextUIElementBase<E, G, GI, S0, S1, U, F>::GetTextAlignment () const noexcept
 {
-    for ( E const* p = E::_parent; p; )
+    for ( E const *p = E::_parent; p; )
     {
         switch ( TextAlignProperty::eValue const align = p->GetCSS ()._textAlign; align )
         {
@@ -610,7 +610,7 @@ TextAlignProperty::eValue TextUIElementBase<E, G, GI, S0, S1, U, F>::GetTextAlig
 template<typename E, typename G, typename GI, typename S0, typename S1, typename U, typename F>
 VerticalAlignProperty::eValue TextUIElementBase<E, G, GI, S0, S1, U, F>::GetVerticalAlignment () const noexcept
 {
-    for ( E const* p = E::_parent; p; )
+    for ( E const *p = E::_parent; p; )
     {
         switch ( VerticalAlignProperty::eValue const align = p->GetCSS ()._verticalAlign; align )
         {
@@ -635,7 +635,7 @@ template<typename E, typename G, typename GI, typename S0, typename S1, typename
 TextUIElementBase<E, G, GI, S0, S1, U, F>::AlignIntegerHandler
 TextUIElementBase<E, G, GI, S0, S1, U, F>::GetIntegerTextAlignment () const noexcept
 {
-    for ( E const* p = E::_parent; p; )
+    for ( E const *p = E::_parent; p; )
     {
         switch ( p->GetCSS ()._textAlign )
         {
@@ -662,7 +662,7 @@ template<typename E, typename G, typename GI, typename S0, typename S1, typename
 TextUIElementBase<E, G, GI, S0, S1, U, F>::AlignIntegerHandler
 TextUIElementBase<E, G, GI, S0, S1, U, F>::GetIntegerVerticalAlignment () const noexcept
 {
-    for ( E const* p = E::_parent; p; )
+    for ( E const *p = E::_parent; p; )
     {
         switch ( p->GetCSS ()._verticalAlign )
         {
@@ -691,7 +691,7 @@ GXColorUNORM TextUIElementBase<E, G, GI, S0, S1, U, F>::ResolveColor () const no
     if ( _color )
         return _color.value ();
 
-    for ( E const* p = E::_parent; p; p = p->E::_parent )
+    for ( E const *p = E::_parent; p; p = p->E::_parent )
     {
         if ( ColorValue const &color = p->GetCSS ()._color; !color.IsInherit () )
         {

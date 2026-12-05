@@ -23,7 +23,7 @@ class Plugin final
 
         ~Plugin () = default;
 
-        [[nodiscard]] ClassDesc* GetClassDesc ( int idx ) noexcept;
+        [[nodiscard]] ClassDesc *GetClassDesc ( int idx ) noexcept;
         void Init ( HINSTANCE instance ) noexcept;
 
         [[nodiscard]] constexpr static ULONG CouldAutoDefer () noexcept
@@ -31,7 +31,7 @@ class Plugin final
             return 1U;
         }
 
-        [[nodiscard]] constexpr static TCHAR const* GetDescription () noexcept
+        [[nodiscard]] constexpr static TCHAR const *GetDescription () noexcept
         {
             return _T ( "android-vulkan" );
         }

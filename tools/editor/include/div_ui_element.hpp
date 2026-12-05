@@ -14,7 +14,7 @@ class TextUIElement;
 class DIVUIElement final : public UIElement
 {
     private:
-        pbr::DIVUIElement*     _div = nullptr;
+        pbr::DIVUIElement       *_div = nullptr;
 
     public:
         DIVUIElement () = delete;

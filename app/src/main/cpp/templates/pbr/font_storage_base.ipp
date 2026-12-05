@@ -92,14 +92,14 @@ void FontStorageBase<G, S>::GetStringMetrics ( StringMetrics &result,
     if ( !fontInfo ) [[unlikely]]
         return;
 
-    result.reserve ( string.size () + 1U );
+    result.reserve ( string.size () + 1UZ );
 
     Font const f = fontInfo->_font;
     int32_t p = 0U;
     char32_t prevSymbol = 0;
 
-    constexpr size_t firstSymbolOffsetX = 1U;
-    constexpr size_t notFirstSymbolOffsetX = 0U;
+    constexpr size_t firstSymbolOffsetX = 1UZ;
+    constexpr size_t notFirstSymbolOffsetX = 0UZ;
     int32_t offsetX[] = { 0, 0 };
     size_t isFirst = firstSymbolOffsetX;
 
@@ -109,7 +109,7 @@ void FontStorageBase<G, S>::GetStringMetrics ( StringMetrics &result,
     GlyphStorage<G> const &glyphs = fontData._glyphs;
     auto const end = glyphs.cend ();
 
-    for ( ; !string.empty (); string = string.substr ( 1U ) )
+    for ( ; !string.empty (); string = string.substr ( 1UZ ) )
     {
         char32_t const symbol = string.front ();
         p += GetKerning ( f, std::exchange ( prevSymbol, symbol ), symbol );
@@ -218,7 +218,7 @@ void FontStorageBase<G, S>::DestroyBase ( android_vulkan::Renderer &renderer ) n
 }
 
 template <typename G, typename S>
-std::optional<S*> FontStorageBase<G, S>::GetStagingBuffer ( android_vulkan::Renderer &renderer ) noexcept
+std::optional<S *> FontStorageBase<G, S>::GetStagingBuffer ( android_vulkan::Renderer &renderer ) noexcept
 {
     if ( !_activeStagingBuffer.empty () )
         return &_activeStagingBuffer.front ();
@@ -296,7 +296,7 @@ G const &FontStorageBase<G, S>::EmbedGlyph ( android_vulkan::Renderer &renderer,
     if ( !query ) [[unlikely]]
         return nullGlyph;
 
-    S* stagingBuffer = query.value ();
+    S *stagingBuffer = query.value ();
 
     bool const result = CheckFTResult ( FT_Load_Char ( face, static_cast<FT_ULong> ( character ), FT_LOAD_RENDER ),
         "pbr::FontStorageBase::EmbedGlyph",
@@ -344,13 +344,15 @@ G const &FontStorageBase<G, S>::EmbedGlyph ( android_vulkan::Renderer &renderer,
         return nullGlyph;
     }
 
-    auto const toRight = static_cast<uint16_t> ( width - 1U );
-    uint16_t const toBottom = rows - 1U;
+    auto const toRight = static_cast<uint16_t> ( width - UINT16_C ( 1 ) );
+    uint16_t const toBottom = rows - UINT16_C ( 1 );
 
     uint16_t lineHeight = stagingBuffer->_endLine._height;
 
     // Move position on one pixel right to not overwrite previously rendered glyph last column.
-    auto left = static_cast<uint16_t> ( stagingBuffer->_endLine._x + static_cast<uint16_t> ( lineHeight > 0U ) );
+    auto left =
+        static_cast<uint16_t> ( stagingBuffer->_endLine._x + static_cast<uint16_t> ( lineHeight > UINT16_C ( 0 ) ) );
+
     uint16_t top = stagingBuffer->_endLine._y;
 
     auto const goToNewLine = [ & ] () noexcept {
@@ -358,10 +360,10 @@ G const &FontStorageBase<G, S>::EmbedGlyph ( android_vulkan::Renderer &renderer,
             stagingBuffer->_startLine._height = stagingBuffer->_endLine._height;
 
         stagingBuffer->_state = S::eState::FullLinePresent;
-        lineHeight = 0U;
+        lineHeight = UINT16_C ( 0 );
 
         top += stagingBuffer->_endLine._height;
-        left = 0U;
+        left = UINT16_C ( 0 );
     };
 
     if ( left >= FONT_ATLAS_RESOLUTION ) [[unlikely]]
@@ -385,9 +387,9 @@ G const &FontStorageBase<G, S>::EmbedGlyph ( android_vulkan::Renderer &renderer,
             stagingBuffer = query.value ();
         }
 
-        lineHeight = 0U;
-        top = 0U;
-        left = 0U;
+        lineHeight = UINT16_C ( 0 );
+        top = UINT16_C ( 0 );
+        left = UINT16_C ( 0 );
         return true;
     };
 
@@ -423,16 +425,16 @@ G const &FontStorageBase<G, S>::EmbedGlyph ( android_vulkan::Renderer &renderer,
     stagingBuffer->_hasNewGlyphs = true;
 
     constexpr auto res = static_cast<size_t> ( FONT_ATLAS_RESOLUTION );
-    uint8_t* data = stagingBuffer->_data + static_cast<size_t> ( left ) + res * static_cast<size_t> ( top );
+    uint8_t *data = stagingBuffer->_data + static_cast<size_t> ( left ) + res * static_cast<size_t> ( top );
 
-    auto const* raster = static_cast<uint8_t const*> ( bm.buffer );
+    auto const *raster = static_cast<uint8_t const *> ( bm.buffer );
     auto const pitch = static_cast<ptrdiff_t> ( bm.pitch );
 
     // 'pitch' is positive when glyph image is stored from top to bottom line flow.
     // 'pitch' is negative when glyph image is stored from bottom to top line flow.
     // It's needed to add 'pitch' signed value to 'buffer' to go to the next line in normal top to bottom line flow.
 
-    for ( uint16_t row = 0U; row < rows; ++row )
+    for ( uint16_t row = UINT16_C ( 0 ); row < rows; ++row )
     {
         std::memcpy ( data, raster, width );
         raster += pitch;
@@ -448,7 +450,7 @@ G const &FontStorageBase<G, S>::EmbedGlyph ( android_vulkan::Renderer &renderer,
         static_cast<int32_t> ( width ),
         static_cast<int32_t> ( rows ),
         PixToUV ( left, top ),
-        PixToUV ( right + 1U, bottom + 1U )
+        PixToUV ( right + UINT16_C ( 1 ), bottom + UINT16_C ( 1 ) )
     );
 }
 
@@ -457,7 +459,7 @@ FontStorageBase<G, S>::MakeFontResult FontStorageBase<G, S>::MakeFontInternal ( 
     uint32_t size
 ) noexcept
 {
-    FontResource* fontResource;
+    FontResource *fontResource;
 
     if ( auto const findResult = _fontResources.find ( font ); findResult != _fontResources.cend () ) [[likely]]
     {
@@ -525,7 +527,7 @@ FontStorageBase<G, S>::MakeFontResult FontStorageBase<G, S>::MakeFontInternal ( 
 }
 
 template <typename G, typename S>
-bool FontStorageBase<G, S>::CheckFTResult ( FT_Error result, char const* from, char const* message ) noexcept
+bool FontStorageBase<G, S>::CheckFTResult ( FT_Error result, char const *from, char const *message ) noexcept
 {
     if ( result == FT_Err_Ok ) [[likely]]
         return true;
@@ -544,7 +546,7 @@ FontStorageBase<G, S>::FontHash FontStorageBase<G, S>::MakeFontHash ( std::strin
     static std::hash<uint32_t> const hashInteger {};
     static std::hash<std::string_view> const hashString {};
 
-    FontHash hash = 0U;
+    FontHash hash = 0UZ;
     hash ^= hashString ( font ) + magic + ( hash << 6U ) + ( hash >> 2U );
     return hash ^ hashInteger ( size ) + magic + ( hash << 6U ) + ( hash >> 2U );
 }
@@ -569,7 +571,7 @@ std::optional<typename FontStorageBase<G, S>::EMFontMetrics> FontStorageBase<G, 
         ._contentAreaHeight = invEM * static_cast<double> ( face->ascender - face->descender )
     };
 
-    if ( auto const* os2 = static_cast<TT_OS2 const*> ( FT_Get_Sfnt_Table ( face, ft_sfnt_os2 ) ); os2 )
+    if ( auto const *os2 = static_cast<TT_OS2 const *> ( FT_Get_Sfnt_Table ( face, ft_sfnt_os2 ) ); os2 )
     {
         if ( FT_Short const xHeight = os2->sxHeight; xHeight != 0 )
         {

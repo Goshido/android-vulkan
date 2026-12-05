@@ -7,8 +7,8 @@ namespace rotating_mesh {
 
 namespace {
 
-constexpr char const* FRAGMENT_SHADER = "shaders/blinn_phong_analytic.ps.spv";
-constexpr size_t TEXTURE_COMMAND_BUFFERS = 6U;
+constexpr char const *FRAGMENT_SHADER = "shaders/blinn_phong_analytic.ps.spv";
+constexpr size_t TEXTURE_COMMAND_BUFFERS = 6UZ;
 
 } // end of anonymous namespace
 
@@ -71,7 +71,7 @@ bool GameAnalytic::CreateMaterialDescriptorSetLayout ( android_vulkan::Renderer 
 
 bool GameAnalytic::CreateDescriptorSet ( android_vulkan::Renderer &renderer ) noexcept
 {
-    size_t const materialEntries = MATERIAL_COUNT * 2U;
+    size_t const materialEntries = MATERIAL_COUNT * 2UZ;
 
     VkDescriptorPoolSize const poolSizes[] = {
         {
@@ -198,7 +198,7 @@ bool GameAnalytic::CreateDescriptorSet ( android_vulkan::Renderer &renderer ) no
 
     std::vector<VkWriteDescriptorSet> writes ( materialEntries, writeTemplate );
 
-    for ( size_t i = 0U; i < MATERIAL_COUNT; ++i )
+    for ( size_t i = 0UZ; i < MATERIAL_COUNT; ++i )
     {
         Drawcall &drawcall = _drawcalls[ i ];
 

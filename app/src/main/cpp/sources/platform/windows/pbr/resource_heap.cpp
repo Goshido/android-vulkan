@@ -12,7 +12,7 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t RESOURCE_CAPACITY = 1'000'000U;
+constexpr size_t RESOURCE_CAPACITY = 1'000'000UZ;
 constexpr auto UI_SLOTS = static_cast<uint32_t> ( 1U << UI_IMAGE_BITS );
 
 } // end of anonymous namespace
@@ -23,7 +23,7 @@ bool ResourceHeap::Buffer::Init ( android_vulkan::Renderer &renderer,
     size_t size,
     VkBufferUsageFlags usage,
     VkMemoryPropertyFlags memProps,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
     VkBufferCreateInfo const bufferInfo
@@ -155,7 +155,7 @@ bool ResourceHeap::Write::Init ( android_vulkan::Renderer &renderer,
             "Descriptor buffer (staging)"
         ) &&
 
-        renderer.MapMemory ( reinterpret_cast<void* &> ( _stagingMemory ),
+        renderer.MapMemory ( reinterpret_cast<void *&> ( _stagingMemory ),
             _stagingBuffer._memory,
             _stagingBuffer._offset,
             "pbr::ResourceHeap::Write::Init",
@@ -181,7 +181,7 @@ size_t ResourceHeap::Write::GetStagingBufferSize () const noexcept
     return _stagingBufferSize;
 }
 
-uint8_t* ResourceHeap::Write::GetStagingMemory () const noexcept
+uint8_t *ResourceHeap::Write::GetStagingMemory () const noexcept
 {
     return _stagingMemory;
 }
@@ -195,15 +195,15 @@ void ResourceHeap::Write::Upload ( VkCommandBuffer commandBuffer ) noexcept
 
     size_t const count = _copy.size ();
     size_t const idx = _readIndex + _written;
-    size_t const cases[] = { 0U, idx - count };
+    size_t const cases[] = { 0UZ, idx - count };
     size_t const more = cases[ static_cast<size_t> ( idx > count ) ];
 
-    VkBufferMemoryBarrier2 const* barriers = _barriers.data ();
-    VkBufferCopy const* copy = _copy.data ();
+    VkBufferMemoryBarrier2 const *barriers = _barriers.data ();
+    VkBufferCopy const *copy = _copy.data ();
 
     VkBuffer buffer = _stagingBuffer._buffer;
     VkBuffer descriptorBuffer = barriers->buffer;
-    uint32_t const writeCount = static_cast<uint32_t> ( std::exchange ( _written, 0U ) - more );
+    uint32_t const writeCount = static_cast<uint32_t> ( std::exchange ( _written, 0UZ ) - more );
     size_t const offset = std::exchange ( _readIndex, _writeIndex );
 
     vkCmdCopyBuffer ( commandBuffer, buffer, descriptorBuffer, writeCount, copy + offset );
@@ -212,7 +212,7 @@ void ResourceHeap::Write::Upload ( VkCommandBuffer commandBuffer ) noexcept
     _dependency.pBufferMemoryBarriers = barriers + offset;
     vkCmdPipelineBarrier2 ( commandBuffer, &_dependency );
 
-    if ( more < 1U ) [[likely]]
+    if ( more < 1UZ ) [[likely]]
         return;
 
     auto const left = static_cast<uint32_t> ( more );
@@ -223,12 +223,12 @@ void ResourceHeap::Write::Upload ( VkCommandBuffer commandBuffer ) noexcept
     vkCmdPipelineBarrier2 ( commandBuffer, &_dependency );
 }
 
-void* ResourceHeap::Write::Push ( uint32_t resourceIndex, size_t descriptorSize ) noexcept
+void *ResourceHeap::Write::Push ( uint32_t resourceIndex, size_t descriptorSize ) noexcept
 {
     VkDeviceSize const srcOffset = _resourceSize * static_cast<VkDeviceSize> ( _writeIndex );
     VkDeviceSize const dstOffset = _gpuResourceOffset + _resourceSize * static_cast<VkDeviceSize> ( resourceIndex );
     auto const size = static_cast<VkDeviceSize> ( descriptorSize );
-    size_t const idx = std::exchange ( _writeIndex, ( _writeIndex + 1U ) % _copy.size () );
+    size_t const idx = std::exchange ( _writeIndex, ( _writeIndex + 1UZ ) % _copy.size () );
 
     _copy[ idx ] =
     {
@@ -271,7 +271,7 @@ bool ResourceHeap::Init ( android_vulkan::Renderer &renderer, VkCommandBuffer co
         return false;
 
     VkDescriptorSetLayout layout = UniversalPipelineLayout::GetDescriptorSetLayout ();
-    VkDeviceSize layoutSize = 0U;
+    VkDeviceSize layoutSize = 0UZ;
     vkGetDescriptorSetLayoutSizeEXT ( device, layout, &layoutSize );
 
     VkDeviceSize resourceOffset;
@@ -644,7 +644,7 @@ bool ResourceHeap::InitSamplers ( android_vulkan::Renderer &renderer,
         .size = static_cast<VkDeviceSize> ( blobSize )
     };
 
-    uint8_t* stagingMemory = _write.GetStagingMemory () + static_cast<size_t> ( copy.srcOffset );
+    uint8_t *stagingMemory = _write.GetStagingMemory () + static_cast<size_t> ( copy.srcOffset );
     vkGetDescriptorEXT ( device, &getInfo, samplerSize, stagingMemory + samplerSize * CLAMP_TO_EDGE_SAMPLER );
 
     VkDescriptorDataEXT &data = getInfo.data;
@@ -699,7 +699,7 @@ bool ResourceHeap::InitSamplers ( android_vulkan::Renderer &renderer,
 }
 
 std::optional<uint32_t> ResourceHeap::RegisterImage ( Slots &slots,
-    char const* heap,
+    char const *heap,
     VkDevice device,
     VkDescriptorType type,
     VkImageView view,

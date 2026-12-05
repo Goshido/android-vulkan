@@ -30,7 +30,7 @@ class MessageQueue final
         std::deque<Message>         _queue {};
         Message::SerialNumber       _serialNumber = 0U;
 
-        static MessageQueue*        _instance;
+        static MessageQueue         *_instance;
 
     public:
         explicit MessageQueue () noexcept;

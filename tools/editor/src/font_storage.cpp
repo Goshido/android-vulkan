@@ -4,7 +4,7 @@
 
 namespace editor {
 
-FontStorage* FontStorage::_instance = nullptr;
+FontStorage *FontStorage::_instance = nullptr;
 
 FontStorage::FontStorage ( pbr::FontStorage &fontStorage ) noexcept:
     _fontStorage ( fontStorage )

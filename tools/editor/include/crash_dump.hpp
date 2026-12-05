@@ -29,7 +29,7 @@ class CrashDump final
         [[nodiscard]] static bool Install () noexcept;
 
     private:
-        [[nodiscard]] static LONG CALLBACK CrashHandler ( EXCEPTION_POINTERS* exceptionPointers );
+        [[nodiscard]] static LONG CALLBACK CrashHandler ( EXCEPTION_POINTERS *exceptionPointers );
 };
 
 } // namespace editor

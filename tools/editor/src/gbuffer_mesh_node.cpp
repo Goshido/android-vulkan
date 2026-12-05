@@ -101,15 +101,15 @@ void GBufferMeshNode::Commit ( uint32_t defaultAlbedo,
 
     GXMat4 local {};
     local.FromFast ( _rotation, _location );
-    auto &x = *reinterpret_cast<GXVec3*> ( local._data[ 0U ] );
+    auto &x = *reinterpret_cast<GXVec3 *> ( local._data[ 0UZ ] );
     GXVec3 const &s = _scale;
 
-    auto &y = *reinterpret_cast<GXVec3*> ( local._data[ 1U ] );
-    x.Multiply ( x, s._data[ 0U ] );
+    auto &y = *reinterpret_cast<GXVec3 *> ( local._data[ 1UZ ] );
+    x.Multiply ( x, s._data[ 0UZ ] );
 
-    auto &z = *reinterpret_cast<GXVec3*> ( local._data[ 2U ] );
-    y.Multiply ( y, s._data[ 1U ] );
-    z.Multiply ( z, s._data[ 2U ] );
+    auto &z = *reinterpret_cast<GXVec3 *> ( local._data[ 2UZ ] );
+    y.Multiply ( y, s._data[ 1UZ ] );
+    z.Multiply ( z, s._data[ 2UZ ] );
 
     _boundLocal.Transform ( meshInfo._boundWorld, local );
 
@@ -141,13 +141,13 @@ void GBufferMeshNode::SetColor ( GXColorUNORM color0,
 
     ColorData const c
     {
-        ._emiR = emission._data[ 0U ],
+        ._emiR = emission._data[ 0UZ ],
         ._0rgb = std::bit_cast<uint32_t> ( color0._data ) >> 8U,
-        ._emiB = static_cast<uint32_t> ( emission._data[ 1U ] ),
+        ._emiB = static_cast<uint32_t> ( emission._data[ 1UZ ] ),
         ._1rgb = std::bit_cast<uint32_t> ( color1 ) >> 8U,
-        ._emiG = static_cast<uint32_t> ( emission._data[ 2U ] ),
+        ._emiG = static_cast<uint32_t> ( emission._data[ 2UZ ] ),
         ._2rgb = std::bit_cast<uint32_t> ( color2 ) >> 8U,
-        ._0A = static_cast<uint32_t> ( color0._data[ 3U ] ),
+        ._0A = static_cast<uint32_t> ( color0._data[ 3UZ ] ),
 
         ._emiIntensity = static_cast<uint32_t> (
             convertFactor * std::clamp ( static_cast<double> ( emissionIntensity ), 0.0, maxIntensity )
@@ -264,7 +264,7 @@ void GBufferMeshNode::SetMaterial ( PBRMaterial const &material ) noexcept
     Unlock ();
 }
 
-void GBufferMeshNode::SetID ( void const* id ) noexcept
+void GBufferMeshNode::SetID ( void const *id ) noexcept
 {
     if ( !TryLock () ) [[unlikely]]
         return;

@@ -13,7 +13,7 @@ namespace {
 class SetEditAction final : public Action
 {
     private:
-        bool*       _property = nullptr;
+        bool        *_property = nullptr;
         bool        _before = false;
         bool        _after = false;
 
@@ -332,11 +332,11 @@ void UIComponentHeader::UpdatedRect () noexcept
     float const resizeArea = theme::RESIZE_THICKNESS.GetValue () * pbr::CSSUnitToDevicePixel::GetInstance ()._fromMM;
 
     pbr::DIVUIElement::Rect rect = _root.GetAbsoluteRect ();
-    GXVec2 adjust ( rect._topLeft._data[ 0U ], rect._bottomRight._data[ 0U ] );
+    GXVec2 adjust ( rect._topLeft._data[ 0UZ ], rect._bottomRight._data[ 0UZ ] );
     adjust.Sum ( adjust, GXVec2 ( resizeArea, -resizeArea ) );
 
-    rect._topLeft._data[ 0U ] = adjust._data[ 0U ];
-    rect._bottomRight._data[ 0U ] = adjust._data[ 1U ];
+    rect._topLeft._data[ 0UZ ] = adjust._data[ 0UZ ];
+    rect._bottomRight._data[ 0UZ ] = adjust._data[ 1UZ ];
 
     _rect.From ( rect );
 }

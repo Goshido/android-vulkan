@@ -20,7 +20,7 @@ bool MemoryAllocator::Chunk::Allocate ( VkDevice device,
         .deviceMask = 0U
     };
 
-    constexpr void const* const cases[] = { nullptr, &bda };
+    constexpr void const *const cases[] = { nullptr, &bda };
 
     VkMemoryAllocateInfo const allocateInfo
     {

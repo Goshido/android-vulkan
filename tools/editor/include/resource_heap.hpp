@@ -11,7 +11,7 @@ class ResourceHeap final
 {
     private:
         pbr::ResourceHeap       _resourceHeap {};
-        static ResourceHeap*    _instance;
+        static ResourceHeap     *_instance;
 
     public:
         explicit ResourceHeap () noexcept;

@@ -15,10 +15,10 @@ class UIEditBox final : public Widget
         using ValueHandler = std::move_only_function<void ( std::string const &value )>;
 
     private:
-        using MouseButtonHandler = void ( UIEditBox::* ) ( MouseButtonEvent const &event ) noexcept;
-        using MouseLeaveHandler  = void ( UIEditBox::* ) () noexcept;
-        using MouseMoveHandler = void ( UIEditBox::* ) ( MouseMoveEvent const &event ) noexcept;
-        using UpdateRectHandler = void ( UIEditBox::* ) () noexcept;
+        using MouseButtonHandler = void ( UIEditBox:: * ) ( MouseButtonEvent const &event ) noexcept;
+        using MouseLeaveHandler  = void ( UIEditBox:: * ) () noexcept;
+        using MouseMoveHandler = void ( UIEditBox:: * ) ( MouseMoveEvent const &event ) noexcept;
+        using UpdateRectHandler = void ( UIEditBox:: * ) () noexcept;
 
         enum class eLetterType : uint8_t
         {
@@ -49,7 +49,6 @@ class UIEditBox final : public Widget
         // rule: index before symbol
         int32_t                             _cursor = 0;
         int32_t                             _selection = 0;
-        bool                                _leftMouseButtonPressed = false;
 
         size_t                              _eventID = 0U;
         MouseButtonHandler                  _onDoubleClick = &UIEditBox::OnDoubleClickNormal;
@@ -64,6 +63,8 @@ class UIEditBox final : public Widget
         ValueHandler                        _onChange = nullptr;
         ValueHandler                        _onNewValue = nullptr;
         ValueHandler                        _onNext = nullptr;
+
+        bool                                _leftMouseButtonPressed = false;
 
     public:
         UIEditBox () = delete;

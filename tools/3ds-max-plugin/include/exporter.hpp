@@ -54,7 +54,7 @@ class Exporter
         class AutoReleaseIGameScene final
         {
             private:
-                IGameScene*                         _scene = nullptr;
+                IGameScene                          *_scene = nullptr;
 
             public:
                 AutoReleaseIGameScene () = default;
@@ -74,8 +74,8 @@ class Exporter
         class AutoReleaseIGameNode final
         {
             private:
-                IGameObject*                        _object = nullptr;
-                IGameNode*                          _node = nullptr;
+                IGameObject                         *_object = nullptr;
+                IGameNode                           *_node = nullptr;
 
             public:
                 AutoReleaseIGameNode () = default;

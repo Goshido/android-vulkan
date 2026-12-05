@@ -13,8 +13,8 @@ namespace {
 constexpr char const VERTEX_SHADER[] = "shaders/windows/outline_mask.vs.spv";
 constexpr char const FRAGMENT_SHADER[] = "shaders/windows/outline_mask.ps.spv";
 
-constexpr size_t COLOR_RENDER_TARGET_COUNT = 1U;
-constexpr size_t STAGE_COUNT = 2U;
+constexpr size_t COLOR_RENDER_TARGET_COUNT = 1UZ;
+constexpr size_t STAGE_COUNT = 2UZ;
 
 } // end of anonymous namespace
 
@@ -94,7 +94,7 @@ bool OutlineMaskProgram::Init ( VkDevice device, VkFormat depthStencilFormat ) n
     return true;
 }
 
-VkPipelineDepthStencilStateCreateInfo const* OutlineMaskProgram::InitDepthStencilInfo (
+VkPipelineDepthStencilStateCreateInfo const *OutlineMaskProgram::InitDepthStencilInfo (
     VkPipelineDepthStencilStateCreateInfo &info
 ) const noexcept
 {
@@ -138,8 +138,8 @@ VkPipelineDepthStencilStateCreateInfo const* OutlineMaskProgram::InitDepthStenci
     return &info;
 }
 
-VkPipelineDynamicStateCreateInfo const* OutlineMaskProgram::InitDynamicStateInfo (
-    VkPipelineDynamicStateCreateInfo* info
+VkPipelineDynamicStateCreateInfo const *OutlineMaskProgram::InitDynamicStateInfo (
+    VkPipelineDynamicStateCreateInfo *info
 ) const noexcept
 {
     constexpr static VkDynamicState const states[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR };
@@ -156,7 +156,7 @@ VkPipelineDynamicStateCreateInfo const* OutlineMaskProgram::InitDynamicStateInfo
     return info;
 }
 
-VkPipelineInputAssemblyStateCreateInfo const* OutlineMaskProgram::InitInputAssemblyInfo (
+VkPipelineInputAssemblyStateCreateInfo const *OutlineMaskProgram::InitInputAssemblyInfo (
     VkPipelineInputAssemblyStateCreateInfo &info
 ) const noexcept
 {
@@ -172,7 +172,7 @@ VkPipelineInputAssemblyStateCreateInfo const* OutlineMaskProgram::InitInputAssem
     return &info;
 }
 
-VkPipelineMultisampleStateCreateInfo const* OutlineMaskProgram::InitMultisampleInfo (
+VkPipelineMultisampleStateCreateInfo const *OutlineMaskProgram::InitMultisampleInfo (
     VkPipelineMultisampleStateCreateInfo &info
 ) const noexcept
 {
@@ -192,7 +192,7 @@ VkPipelineMultisampleStateCreateInfo const* OutlineMaskProgram::InitMultisampleI
     return &info;
 }
 
-VkPipelineRasterizationStateCreateInfo const* OutlineMaskProgram::InitRasterizationInfo (
+VkPipelineRasterizationStateCreateInfo const *OutlineMaskProgram::InitRasterizationInfo (
     VkPipelineRasterizationStateCreateInfo &info
 ) const noexcept
 {
@@ -216,10 +216,10 @@ VkPipelineRasterizationStateCreateInfo const* OutlineMaskProgram::InitRasterizat
     return &info;
 }
 
-VkPipelineViewportStateCreateInfo const* OutlineMaskProgram::InitViewportInfo ( VkPipelineViewportStateCreateInfo &info,
-    VkRect2D* /*scissorInfo*/,
-    VkViewport* /*viewportInfo*/,
-    VkExtent2D const* /*viewport*/
+VkPipelineViewportStateCreateInfo const *OutlineMaskProgram::InitViewportInfo ( VkPipelineViewportStateCreateInfo &info,
+    VkRect2D */*scissorInfo*/,
+    VkViewport */*viewportInfo*/,
+    VkExtent2D const */*viewport*/
 ) const noexcept
 {
     info =
@@ -236,12 +236,12 @@ VkPipelineViewportStateCreateInfo const* OutlineMaskProgram::InitViewportInfo ( 
     return &info;
 }
 
-VkPipelineShaderStageCreateInfo const* OutlineMaskProgram::InitShaderInfo ( std::vector<uint8_t> &vs,
+VkPipelineShaderStageCreateInfo const *OutlineMaskProgram::InitShaderInfo ( std::vector<uint8_t> &vs,
     std::vector<uint8_t> &fs,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/,
-    VkShaderModuleCreateInfo* moduleInfo,
-    VkPipelineShaderStageCreateInfo* sourceInfo
+    VkSpecializationInfo */*specializationInfo*/,
+    VkShaderModuleCreateInfo *moduleInfo,
+    VkPipelineShaderStageCreateInfo *sourceInfo
 ) const noexcept
 {
     android_vulkan::File vsFile ( VERTEX_SHADER );
@@ -253,16 +253,16 @@ VkPipelineShaderStageCreateInfo const* OutlineMaskProgram::InitShaderInfo ( std:
     vs = std::move ( vsFile.GetContent () );
     fs = std::move ( fsFile.GetContent () );
 
-    moduleInfo[ 0U ] =
+    moduleInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = vs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( vs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( vs.data () )
     };
 
-    sourceInfo[ 0U ] =
+    sourceInfo[ 0UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
         .pNext = moduleInfo,
@@ -273,19 +273,19 @@ VkPipelineShaderStageCreateInfo const* OutlineMaskProgram::InitShaderInfo ( std:
         .pSpecializationInfo = nullptr
     };
 
-    moduleInfo[ 1U ] =
+    moduleInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = fs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( fs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( fs.data () )
     };
 
-    sourceInfo[ 1U ] =
+    sourceInfo[ 1UZ ] =
     {
         .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,
-        .pNext = moduleInfo + 1U,
+        .pNext = moduleInfo + 1UZ,
         .flags = 0U,
         .stage = VK_SHADER_STAGE_FRAGMENT_BIT,
         .module = VK_NULL_HANDLE,
@@ -296,9 +296,9 @@ VkPipelineShaderStageCreateInfo const* OutlineMaskProgram::InitShaderInfo ( std:
     return sourceInfo;
 }
 
-VkPipelineColorBlendStateCreateInfo const* OutlineMaskProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *OutlineMaskProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     attachments[ OUT_MASK ] =
@@ -328,11 +328,11 @@ VkPipelineColorBlendStateCreateInfo const* OutlineMaskProgram::InitColorBlendInf
     return &info;
 }
 
-VkPipelineRenderingCreateInfo const* OutlineMaskProgram::InitRenderingInfo ( VkFormat /*nativeColor*/,
+VkPipelineRenderingCreateInfo const *OutlineMaskProgram::InitRenderingInfo ( VkFormat /*nativeColor*/,
     VkFormat /*nativeDepth*/,
     VkFormat /*nativeStencil*/,
     VkFormat nativeDepthStencil,
-    VkFormat* colorAttachments,
+    VkFormat *colorAttachments,
     VkPipelineRenderingCreateInfo &info
 ) const noexcept
 {

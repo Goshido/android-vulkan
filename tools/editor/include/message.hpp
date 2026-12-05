@@ -85,7 +85,7 @@ struct Message final
 {
     public:
         using SerialNumber = uint32_t;
-        using Action = std::move_only_function<void* ()>;
+        using Action = std::move_only_function<void * ()>;
 
     public:
         eMessageType    _type;

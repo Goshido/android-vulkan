@@ -4,7 +4,7 @@
 
 namespace editor {
 
-NativeRenderer* NativeRenderer::_instance = nullptr;
+NativeRenderer *NativeRenderer::_instance = nullptr;
 
 NativeRenderer::NativeRenderer () noexcept
 {

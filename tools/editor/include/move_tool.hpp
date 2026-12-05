@@ -221,7 +221,7 @@ class MoveTool final : public CrossLikeTool
         // Note method will return std::nullopt in case of unknown box.
         [[nodiscard]] std::optional<ColorSet> AcquirePlaneColorSet ( SDF &plane ) noexcept;
 
-        void ActivateSDF ( SDF &sdf, SDF* cap ) noexcept;
+        void ActivateSDF ( SDF &sdf, SDF *cap ) noexcept;
         void DeactivateSDF () noexcept;
 
         void HandleAxisMove ( GXVec3 const &rayOrigin, GXVec3 const &rayDirection ) noexcept;

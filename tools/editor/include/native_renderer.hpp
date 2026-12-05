@@ -12,7 +12,7 @@ class NativeRenderer final
     private:
         android_vulkan::Renderer    _renderer {};
 
-        static NativeRenderer*      _instance;
+        static NativeRenderer       *_instance;
 
     public:
         explicit NativeRenderer () noexcept;

@@ -17,7 +17,7 @@ File::File ( std::string_view filePath ) noexcept:
     // NOTHING
 }
 
-File::File ( char const* filePath ) noexcept:
+File::File ( char const *filePath ) noexcept:
     _filePath ( filePath )
 {
     // NOTHING

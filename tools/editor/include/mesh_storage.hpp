@@ -20,14 +20,14 @@ class MeshStorage final
         struct Item final
         {
             MeshGeometryRef                                             _mesh {};
-            size_t                                                      _references = 0U;
+            size_t                                                      _references = 0UZ;
         };
 
     private:
         std::unordered_map<std::string, Item>                           _storage {};
         std::unordered_map<std::string, std::deque<MeshLoadResult>>     _tasks {};
 
-        static MeshStorage*                                             _instance;
+        static MeshStorage                                              *_instance;
 
     public:
         explicit MeshStorage () noexcept;

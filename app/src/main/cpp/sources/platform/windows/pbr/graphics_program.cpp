@@ -17,7 +17,7 @@ GraphicsProgram::GraphicsProgram ( size_t pushConstantSize ) noexcept:
     // NOTHING
 }
 
-void GraphicsProgram::SetPushConstants ( VkCommandBuffer commandBuffer, void const* constants ) const noexcept
+void GraphicsProgram::SetPushConstants ( VkCommandBuffer commandBuffer, void const *constants ) const noexcept
 {
     vkCmdPushConstants ( commandBuffer,
         UniversalPipelineLayout::GetPipelineLayout (),
@@ -28,7 +28,7 @@ void GraphicsProgram::SetPushConstants ( VkCommandBuffer commandBuffer, void con
     );
 }
 
-VkPipelineVertexInputStateCreateInfo const* GraphicsProgram::InitVertexInputInfo () noexcept
+VkPipelineVertexInputStateCreateInfo const *GraphicsProgram::InitVertexInputInfo () noexcept
 {
     constexpr static VkPipelineVertexInputStateCreateInfo info
     {

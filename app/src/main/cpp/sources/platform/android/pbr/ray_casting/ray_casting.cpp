@@ -198,9 +198,9 @@ bool RayCasting::LoadResources ( android_vulkan::Renderer &renderer ) noexcept
     _camera.SetMovingSpeed ( 1.67F );
     _camera.Update ( 0.0F );
 
-    constexpr size_t cubeCommandBuffers = 5U;
-    constexpr size_t normalMaterialCommandBuffers = 1U;
-    constexpr size_t rayCommandBuffers = 2U;
+    constexpr size_t cubeCommandBuffers = 5UZ;
+    constexpr size_t normalMaterialCommandBuffers = 1UZ;
+    constexpr size_t rayCommandBuffers = 2UZ;
     constexpr size_t comBuffs = cubeCommandBuffers + normalMaterialCommandBuffers + rayCommandBuffers;
 
     VkCommandBufferAllocateInfo const allocateInfo
@@ -213,7 +213,7 @@ bool RayCasting::LoadResources ( android_vulkan::Renderer &renderer ) noexcept
     };
 
     std::array<VkCommandBuffer, comBuffs> commandBuffers {};
-    VkCommandBuffer* cb = commandBuffers.data ();
+    VkCommandBuffer *cb = commandBuffers.data ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
         vkAllocateCommandBuffers ( renderer.GetDevice (), &allocateInfo, cb ),
@@ -278,14 +278,29 @@ bool RayCasting::LoadResources ( android_vulkan::Renderer &renderer ) noexcept
         return false;
     }
 
-    if ( !CreateTexture ( renderer, _rayTextureHit, cb, 115U, 185U, 0U, "rayHit" ) ) [[unlikely]]
+    if ( !CreateTexture ( renderer, _rayTextureHit, cb, UINT8_C ( 115 ), UINT8_C ( 185 ), UINT8_C ( 0 ), "rayHit" ) )
+    {
+        [[unlikely]]
+        return false;
+    }
+
+    bool const status = CreateTexture ( renderer,
+        _rayTextureNoHit,
+        cb,
+        UINT8_C ( 70 ),
+        UINT8_C ( 185 ),
+        UINT8_C ( 225 ),
+        "rayNoHit"
+    );
+
+    if ( !status ) [[unlikely]]
         return false;
 
-    if ( !CreateTexture ( renderer, _rayTextureNoHit, cb, 70U, 185U, 225U, "rayNoHit" ) ) [[unlikely]]
+    if ( !CreateTexture ( renderer, _normalTexture, cb, UINT8_C ( 220 ), UINT8_C ( 70 ), UINT8_C ( 225) , "normal" ) )
+    {
+        [[unlikely]]
         return false;
-
-    if ( !CreateTexture ( renderer, _normalTexture, cb, 220U, 70U, 225U, "normal" ) ) [[unlikely]]
-        return false;
+    }
 
     _rayMaterial = std::make_shared<OpaqueMaterial> ();
     _normalMaterial = std::make_shared<OpaqueMaterial> ();
@@ -456,14 +471,14 @@ void RayCasting::Raycast () noexcept
 
 bool RayCasting::CreateTexture ( android_vulkan::Renderer &renderer,
     Texture2DRef &texture,
-    VkCommandBuffer* &commandBuffers,
+    VkCommandBuffer *&commandBuffers,
     uint8_t red,
     uint8_t green,
     uint8_t blue,
     std::string &&name
 ) noexcept
 {
-    uint8_t const color[ 4U ] = { red, green, blue, 255U };
+    uint8_t const color[ 4UZ ] = { red, green, blue, UINT8_C ( 255 ) };
     texture = std::make_shared<android_vulkan::Texture2D> ();
 
     bool const result =

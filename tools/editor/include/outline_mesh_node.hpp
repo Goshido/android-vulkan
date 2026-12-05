@@ -15,7 +15,7 @@ class OutlineMeshNode final : public WorkspaceNode
     friend class Workspace;
 
     private:
-        OutlineMeshInfo*    _meshInfo = nullptr;
+        OutlineMeshInfo     *_meshInfo = nullptr;
         GXQuat              _rotation {};
         GXVec3              _location {};
         GXVec3              _scale {};

@@ -12,7 +12,7 @@ constexpr auto RETRY_TIMEOUT = std::chrono::seconds ( 2U );
 
 //----------------------------------------------------------------------------------------------------------------------
 
-[[nodiscard]] int main ( int argc, char* argv[] )
+[[nodiscard]] int main ( int argc, char *argv[] )
 {
     if ( argc < 2 ) [[unlikely]]
     {
@@ -21,7 +21,7 @@ constexpr auto RETRY_TIMEOUT = std::chrono::seconds ( 2U );
         return EXIT_FAILURE;
     }
 
-    char const* html = argv[ 1U ];
+    char const *html = argv[ 1UZ ];
     auto const assetRoot = std::filesystem::absolute ( html ).parent_path ();
 
     for ( ; ; )
@@ -35,7 +35,7 @@ constexpr auto RETRY_TIMEOUT = std::chrono::seconds ( 2U );
         std::vector<uint8_t> &data = htmlFile.GetContent ();
 
         bool const result = pbr::HTML5Parser ().Parse ( html,
-            pbr::Stream ( pbr::Stream::Data ( data.data (), data.size () ), 1U ),
+            pbr::Stream ( pbr::Stream::Data ( data.data (), data.size () ), 1UZ ),
             assetRoot.string ().c_str ()
         );
 

@@ -9,7 +9,7 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* SHADER = "shaders/windows/outline_blur_x.cs.spv";
+constexpr char const *SHADER = "shaders/windows/outline_blur_x.cs.spv";
 
 } // end of anonymous namespace
 
@@ -58,7 +58,7 @@ void OutlineBlurXProgram::Destroy ( VkDevice device ) noexcept
 VkPipelineShaderStageCreateInfo OutlineBlurXProgram::InitShaderInfo ( std::vector<uint8_t> &cs,
     VkShaderModuleCreateInfo &moduleInfo,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/
+    VkSpecializationInfo */*specializationInfo*/
 ) noexcept
 {
     android_vulkan::File csFile ( SHADER );
@@ -74,7 +74,7 @@ VkPipelineShaderStageCreateInfo OutlineBlurXProgram::InitShaderInfo ( std::vecto
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = cs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( cs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( cs.data () )
     };
 
     return

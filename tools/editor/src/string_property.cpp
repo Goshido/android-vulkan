@@ -4,7 +4,7 @@
 
 namespace editor {
 
-std::string operator + ( char const* left, StringProperty const &right ) noexcept
+std::string operator + ( char const *left, StringProperty const &right ) noexcept
 {
     return left + right._value;
 }
@@ -50,7 +50,7 @@ StringProperty::operator std::string_view () const noexcept
     return std::string_view ( _value );
 }
 
-std::string StringProperty::operator + ( char const* other ) const noexcept
+std::string StringProperty::operator + ( char const *other ) const noexcept
 {
     return _value + other;
 }

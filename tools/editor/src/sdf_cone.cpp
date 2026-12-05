@@ -35,12 +35,12 @@ void SDFCone::Show ( GXVec3 const &locationParent, GXQuat const &rotationParent 
             s.Multiply ( _scale, pixelSize );
 
             float const r = _radius * pixelSize;
-            float const offset = r - s._data[ 0U ];
+            float const offset = r - s._data[ 0UZ ];
             float const nR = -r;
-            float const side = std::min ( s._data[ 1U ], s._data[ 2U ] );
+            float const side = std::min ( s._data[ 1UZ ], s._data[ 2UZ ] );
 
             GXVec4 &sdfParams = pixel._sdfParams;
-            GXVec2 &q = *reinterpret_cast<GXVec2*> ( &sdfParams );
+            GXVec2 &q = *reinterpret_cast<GXVec2 *> ( &sdfParams );
             q.Sum ( GXVec2 ( nR, r ), GXVec2 ( side, offset ) );
 
             Model &toWorld = vertex._toWorld;
@@ -51,19 +51,19 @@ void SDFCone::Show ( GXVec3 const &locationParent, GXQuat const &rotationParent 
             GXQuat &sdfOrientation = vertex._sdfOrientation;
             sdfOrientation.InverseFast ( _rotationWorld );
 
-            reinterpret_cast<GXMat3*> ( &toWorld )->FromFast ( _rotationWorld );
+            reinterpret_cast<GXMat3 *> ( &toWorld )->FromFast ( _rotationWorld );
             alpha.Sum ( p, -offset, toWorld._x );
             alpha.Reverse ();
 
             GXVec3 &sdfOffset = vertex._sdfOffset;
             sdfOrientation.TransformFast ( sdfOffset, alpha );
 
-            toWorld._x.Multiply ( toWorld._x, s._data[ 0U ] );
+            toWorld._x.Multiply ( toWorld._x, s._data[ 0UZ ] );
             toWorld._y.Multiply ( toWorld._y, side );
             toWorld._z.Multiply ( toWorld._z, side );
 
-            sdfParams._data[ 2U ] = 1.0F / q.DotProduct ( q );
-            sdfParams._data[ 3U ] = nR;
+            sdfParams._data[ 2UZ ] = 1.0F / q.DotProduct ( q );
+            sdfParams._data[ 3UZ ] = nR;
 
             GXVec3 &cameraLocationSDF = pixel._cameraLocationSDF;
             sdfOrientation.TransformFast ( cameraLocationSDF, cameraLocation );

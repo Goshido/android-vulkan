@@ -29,7 +29,7 @@ class ScaleActorAction final : public Action
     public:
         struct Item final
         {
-            Actor*      _actor = nullptr;
+            Actor       *_actor = nullptr;
             GXVec3      _before {};
             GXVec3      _after {};
         };
@@ -290,14 +290,14 @@ void TransformTool::UpdateUI () noexcept
     auto i = _updated.cbegin ();
 
     GXVec3 const &firstLocation = i->_location;
-    _x._value = Float { firstLocation._data[ 0U ] };
-    _y._value = Float { firstLocation._data[ 1U ] };
-    _z._value = Float { firstLocation._data[ 2U ] };
+    _x._value = Float { firstLocation._data[ 0UZ ] };
+    _y._value = Float { firstLocation._data[ 1UZ ] };
+    _z._value = Float { firstLocation._data[ 2UZ ] };
 
     GXVec3 const &firstScale = ( i++ )->_scale;
-    _scaleX._value = Float { firstScale._data[ 0U ] };
-    _scaleY._value = Float { firstScale._data[ 1U ] };
-    _scaleZ._value = Float { firstScale._data[ 2U ] };
+    _scaleX._value = Float { firstScale._data[ 0UZ ] };
+    _scaleY._value = Float { firstScale._data[ 1UZ ] };
+    _scaleZ._value = Float { firstScale._data[ 2UZ ] };
 
     constexpr auto check = [] ( Float &&current, float other ) noexcept -> Float {
         Float cases[] = { std::move ( current ), std::nullopt };
@@ -307,14 +307,14 @@ void TransformTool::UpdateUI () noexcept
     for ( auto const end = _updated.cend (); i != end; ++i )
     {
         GXVec3 const &location = i->_location;
-        _x._value = check ( std::move ( _x._value ), location._data[ 0U ] );
-        _y._value = check ( std::move ( _y._value ), location._data[ 1U ] );
-        _z._value = check ( std::move ( _z._value ), location._data[ 2U ] );
+        _x._value = check ( std::move ( _x._value ), location._data[ 0UZ ] );
+        _y._value = check ( std::move ( _y._value ), location._data[ 1UZ ] );
+        _z._value = check ( std::move ( _z._value ), location._data[ 2UZ ] );
 
         GXVec3 const &scale = i->_scale;
-        _scaleX._value = check ( std::move ( _scaleX._value ), scale._data[ 0U ] );
-        _scaleY._value = check ( std::move ( _scaleY._value ), scale._data[ 1U ] );
-        _scaleZ._value = check ( std::move ( _scaleZ._value ), scale._data[ 2U ] );
+        _scaleX._value = check ( std::move ( _scaleX._value ), scale._data[ 0UZ ] );
+        _scaleY._value = check ( std::move ( _scaleY._value ), scale._data[ 1UZ ] );
+        _scaleZ._value = check ( std::move ( _scaleZ._value ), scale._data[ 2UZ ] );
     }
 
     constexpr auto resolve = [] ( Float const &value ) noexcept -> std::string {
@@ -367,7 +367,7 @@ void TransformTool::ChangeLocation ( std::string const &value, Control &control 
 
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         if ( auto const after = ResolveLocation ( actor->GetLocation () ); after ) [[likely]]
         {
@@ -386,7 +386,7 @@ void TransformTool::CommitLocation () noexcept
     MoveActorAction::Items moveItems {};
     moveItems.reserve ( _items.size () );
 
-    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
     {
         GXVec3 &before = ( item++ )->_location;
         auto const after = ResolveLocation ( before );
@@ -439,7 +439,7 @@ void TransformTool::RevertLocation () const noexcept
     auto item = _items.cbegin ();
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
         actor->SetLocation ( ( item++ )->_location );
 
     workspace.OnContentUpdated ();
@@ -463,7 +463,7 @@ void TransformTool::ChangeScale ( std::string const &value, Control &control ) c
         ._ignoreUpdate = true
     };
 
-    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
     {
         if ( auto const after = ResolveScale ( actor->GetScale () ); after ) [[likely]]
         {
@@ -484,15 +484,15 @@ void TransformTool::CommitScale () noexcept
     auto const resolve = [ &x = _scaleX, &y = _scaleY, &z = _scaleZ ] (
         GXVec3 before
     ) noexcept -> std::optional<GXVec3> {
-        bool const change = CheckAxis ( before._data[ 0U ], x._value ) |
-            CheckAxis ( before._data[ 1U ], y._value ) |
-            CheckAxis ( before._data[ 2U ], z._value );
+        bool const change = CheckAxis ( before._data[ 0UZ ], x._value ) |
+            CheckAxis ( before._data[ 1UZ ], y._value ) |
+            CheckAxis ( before._data[ 2UZ ], z._value );
 
         std::optional<GXVec3> cases[] = { std::nullopt, std::optional<GXVec3> { std::move ( before ) } };
         return cases[ static_cast<uint32_t> ( change ) ];
     };
 
-    for ( Actor* actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
     {
         GXVec3 &before = ( item++ )->_scale;
         auto const after = resolve ( before );
@@ -545,7 +545,7 @@ void TransformTool::RevertScale () const noexcept
     auto item = _items.cbegin ();
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
         actor->SetScale ( ( item++ )->_scale );
 
     workspace.OnContentUpdated ();
@@ -553,9 +553,9 @@ void TransformTool::RevertScale () const noexcept
 
 std::optional<GXVec3> TransformTool::ResolveLocation ( GXVec3 before ) const noexcept
 {
-    bool const change = CheckAxis ( before._data[ 0U ], _x._value ) |
-        CheckAxis ( before._data[ 1U ], _y._value ) |
-        CheckAxis ( before._data[ 2U ], _z._value );
+    bool const change = CheckAxis ( before._data[ 0UZ ], _x._value ) |
+        CheckAxis ( before._data[ 1UZ ], _y._value ) |
+        CheckAxis ( before._data[ 2UZ ], _z._value );
 
     std::optional<GXVec3> cases[] = { std::nullopt, std::optional<GXVec3> { std::move ( before ) } };
     return cases[ static_cast<uint32_t> ( change ) ];
@@ -563,9 +563,9 @@ std::optional<GXVec3> TransformTool::ResolveLocation ( GXVec3 before ) const noe
 
 std::optional<GXVec3> TransformTool::ResolveScale ( GXVec3 before ) const noexcept
 {
-    bool const change = CheckAxis ( before._data[ 0U ], _scaleX._value ) |
-        CheckAxis ( before._data[ 1U ], _scaleY._value ) |
-        CheckAxis ( before._data[ 2U ], _scaleZ._value );
+    bool const change = CheckAxis ( before._data[ 0UZ ], _scaleX._value ) |
+        CheckAxis ( before._data[ 1UZ ], _scaleY._value ) |
+        CheckAxis ( before._data[ 2UZ ], _scaleZ._value );
 
     std::optional<GXVec3> cases[] = { std::nullopt, std::optional<GXVec3> { std::move ( before ) } };
     return cases[ static_cast<uint32_t> ( change ) ];
@@ -588,7 +588,7 @@ TransformTool::Float TransformTool::ToFloat ( std::string const &string ) noexce
     Float cases[] = { std::nullopt, Float { 42.0F } };
     char const *begin = string.data ();
     char const *end = begin + string.size ();
-    auto const [ptr, status] = std::from_chars ( begin, end, *cases[ 1U ], std::chars_format::general );
+    auto const [ptr, status] = std::from_chars ( begin, end, *cases[ 1UZ ], std::chars_format::general );
     constexpr std::errc ok {};
     return cases[ static_cast<uint32_t> ( ( status == ok ) & ( ptr == end ) ) ];
 }

@@ -20,14 +20,14 @@ class Texture2DStorage final
         struct Item final
         {
             Texture2DRef                                                    _texture {};
-            size_t                                                          _references = 0U;
+            size_t                                                          _references = 0UZ;
         };
 
     private:
         std::unordered_map<std::string, Item>                               _storage {};
         std::unordered_map<std::string, std::deque<Texture2DLoadResult>>    _tasks {};
 
-        static Texture2DStorage*                                            _instance;
+        static Texture2DStorage                                             *_instance;
 
     public:
         explicit Texture2DStorage () noexcept;

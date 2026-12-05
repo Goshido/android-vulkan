@@ -84,7 +84,7 @@ std::optional<android_vulkan::SkinVertex> SkinBuilder::Compute ( HWND parent ) n
     android_vulkan::SkinVertex result {};
     size_t const weightCount = _influences.size ();
 
-    for ( size_t i = 0U; i < weightCount; ++i )
+    for ( size_t i = 0UZ; i < weightCount; ++i )
         result._influences[ i ] = _influences[ i ];
 
     uint32_t const whateverBone = _influences.front ()._boneIndex;
@@ -126,7 +126,7 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
         return;
 
     IGameObject &object = autoRelease1.GetGameObject ();
-    IGameSkin* skin = object.GetIGameSkin ();
+    IGameSkin *skin = object.GetIGameSkin ();
 
     if ( !CheckResult ( skin != nullptr, parent, "Please add skin modifier.", MB_ICONINFORMATION ) )
         return;
@@ -141,7 +141,7 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
     int const uvChannel = mapper[ 0 ];
     int const faceCount = mesh.GetNumberOfFaces ();
     auto const indexCount = static_cast<size_t> ( faceCount * FACE_CORNERS );
-    bool const needComputeBounds = bounds._vertices < 2U;
+    bool const needComputeBounds = bounds._vertices < UINT8_C ( 2 );
 
     SkinBuilder skinBuilder {};
 
@@ -149,7 +149,7 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
     std::vector<android_vulkan::SkinVertex> skinVertices {};
     skinVertices.reserve ( indexCount );
 
-    std::unordered_map<IGameNode*, uint32_t> boneMap {};
+    std::unordered_map<IGameNode *, uint32_t> boneMap {};
     std::unordered_set<Attributes, Attributes::Hasher> uniqueMapper {};
 
     for ( int faceIdx = 0; faceIdx < faceCount; ++faceIdx )
@@ -178,7 +178,7 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
 
             for ( int boneIdx = 0; boneIdx < boneCount; ++boneIdx )
             {
-                IGameNode* bone = skin->GetIGameBone ( positionIndex, boneIdx );
+                IGameNode *bone = skin->GetIGameBone ( positionIndex, boneIdx );
                 uint32_t targetBoneIndex;
 
                 if ( auto const findResult = boneMap.find ( bone ); findResult != boneMap.cend () )
@@ -222,8 +222,8 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
         return;
 
     std::ofstream &file = *f;
-    float* bMin = bounds._min._data;
-    float* bMax = bounds._max._data;
+    float *bMin = bounds._min._data;
+    float *bMax = bounds._max._data;
 
     if ( !needComputeBounds )
     {
@@ -232,31 +232,31 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
         // y -> z
         // z -> y
         // In other words it's needed to swap y and z coordinates in user provided AABB.
-        std::swap ( bMin[ 1U ], bMin[ 2U ] );
-        std::swap ( bMax[ 1U ], bMax[ 2U ] );
+        std::swap ( bMin[ 1UZ ], bMin[ 2UZ ] );
+        std::swap ( bMax[ 1UZ ], bMax[ 2UZ ] );
     }
     else
     {
         // Find the biggest deviation from zero by length metric.
         // Make AABB with length, height and depth equal deviation and center in zero.
         // Enlarge the AABB by factor of AUTO_BOUNDS_SCALER.
-        float d = std::abs ( bMin[ 0U ] );
-        d = std::max ( d, std::abs ( bMin[ 1U ] ) );
-        d = std::max ( d, std::abs ( bMin[ 2U ] ) );
-        d = std::max ( d, std::abs ( bMax[ 0U ] ) );
-        d = std::max ( d, std::abs ( bMax[ 1U ] ) );
-        d = std::max ( d, std::abs ( bMax[ 2U ] ) );
+        float d = std::abs ( bMin[ 0UZ ] );
+        d = std::max ( d, std::abs ( bMin[ 1UZ ] ) );
+        d = std::max ( d, std::abs ( bMin[ 2UZ ] ) );
+        d = std::max ( d, std::abs ( bMax[ 0UZ ] ) );
+        d = std::max ( d, std::abs ( bMax[ 1UZ ] ) );
+        d = std::max ( d, std::abs ( bMax[ 2UZ ] ) );
 
         d *= AUTO_BOUNDS_SCALER;
 
-        bMax[ 0U ] = d;
-        bMax[ 1U ] = d;
-        bMax[ 2U ] = d;
+        bMax[ 0UZ ] = d;
+        bMax[ 1UZ ] = d;
+        bMax[ 2UZ ] = d;
 
         d = -d;
-        bMin[ 0U ] = d;
-        bMin[ 1U ] = d;
-        bMin[ 2U ] = d;
+        bMin[ 0UZ ] = d;
+        bMin[ 1UZ ] = d;
+        bMin[ 2UZ ] = d;
     }
 
     size_t const skinVertexCount = skinVertices.size ();
@@ -266,8 +266,8 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
     {
         ._bounds =
         {
-            ._min = { bMin[ 0U ], bMin[ 1U ], bMin[ 2U ] },
-            ._max = { bMax[ 0U ], bMax[ 1U ], bMax[ 2U ] }
+            ._min = { bMin[ 0UZ ], bMin[ 1UZ ], bMin[ 2UZ ] },
+            ._max = { bMax[ 0UZ ], bMax[ 1UZ ], bMax[ 2UZ ] }
         },
 
         ._skinVertexCount = static_cast<uint32_t> ( skinVertexCount ),
@@ -276,16 +276,16 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
         ._boneDataOffset = static_cast<uint64_t> ( sizeof ( android_vulkan::SkinHeader ) + skinVertexSize )
     };
 
-    file.write ( reinterpret_cast<char const*> ( &header ), sizeof ( header ) );
+    file.write ( reinterpret_cast<char const *> ( &header ), sizeof ( header ) );
 
-    file.write ( reinterpret_cast<char const*> ( skinVertices.data () ),
+    file.write ( reinterpret_cast<char const *> ( skinVertices.data () ),
         static_cast<std::streamsize> ( skinVertexSize )
     );
 
     uint64_t offset = header._boneDataOffset + header._boneCount * sizeof ( android_vulkan::SkinBone );
     std::unordered_set<std::string> uniqueNames {};
 
-    constexpr size_t NULL_TERMINATOR_CHARACTER = 1U;
+    constexpr size_t NULL_TERMINATOR_CHARACTER = 1UZ;
 
     for ( auto const &bone : boneMap )
     {
@@ -295,8 +295,8 @@ void SkinExporter::Run ( HWND parent, MSTR const &path, GXAABB bounds ) noexcept
             ._name = offset
         };
 
-        file.write ( reinterpret_cast<char const*> ( &skinBone ), sizeof ( skinBone ) );
-        IGameNode* b = bone.first;
+        file.write ( reinterpret_cast<char const *> ( &skinBone ), sizeof ( skinBone ) );
+        IGameNode *b = bone.first;
         MSTR const name = b->GetName ();
 
         if ( !CheckResult ( !name.isNull (), parent, "Bone name must not be empty.", MB_ICONINFORMATION ) )

@@ -12,7 +12,7 @@ namespace {
 class SetStringPropertyAction final : public Action
 {
     private:
-        StringProperty*     _property = nullptr;
+        StringProperty      *_property = nullptr;
         std::string         _before {};
         std::string         _after {};
 

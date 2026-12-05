@@ -8,13 +8,13 @@ namespace rotating_mesh {
 
 namespace {
 
-constexpr char const* FRAGMENT_SHADER = "shaders/blinn_phong_lut.ps.spv";
+constexpr char const *FRAGMENT_SHADER = "shaders/blinn_phong_lut.ps.spv";
 
-constexpr size_t SPECULAR_ANGLE_SAMPLES = 512U;
-constexpr size_t SPECULAR_EXPONENT_SAMPLES = 150U;
-constexpr size_t SPECULAR_GENERATOR_THREADS = 4U;
+constexpr size_t SPECULAR_ANGLE_SAMPLES = 512UZ;
+constexpr size_t SPECULAR_EXPONENT_SAMPLES = 150UZ;
+constexpr size_t SPECULAR_GENERATOR_THREADS = 4UZ;
 
-constexpr size_t TEXTURE_COMMAND_BUFFERS = 7U;
+constexpr size_t TEXTURE_COMMAND_BUFFERS = 7UZ;
 
 } // end of anonymous namespace
 
@@ -82,7 +82,7 @@ bool GameLUT::CreateMaterialDescriptorSetLayout ( android_vulkan::Renderer &rend
 
 bool GameLUT::CreateDescriptorSet ( android_vulkan::Renderer &renderer ) noexcept
 {
-    size_t const materialEntries = MATERIAL_COUNT * 3U;
+    size_t const materialEntries = MATERIAL_COUNT * 3UZ;
 
     VkDescriptorPoolSize poolSizes[] = {
         {
@@ -205,14 +205,14 @@ bool GameLUT::CreateDescriptorSet ( android_vulkan::Renderer &renderer ) noexcep
 
     std::vector<VkWriteDescriptorSet> writes ( materialEntries, writeTemplate );
 
-    for ( size_t i = 0U; i < MATERIAL_COUNT; ++i )
+    for ( size_t i = 0UZ; i < MATERIAL_COUNT; ++i )
     {
         Drawcall& drawcall = _drawcalls[ i ];
 
         VkDescriptorSet ds = _materialDS[ i ];
         drawcall._descriptorSet = ds;
 
-        size_t idx = i * 3U;
+        size_t idx = i * 3UZ;
         VkDescriptorImageInfo &diffuseImage = imageInfo[ idx ];
         diffuseImage.imageView = drawcall._diffuse.GetImageView ();
 
@@ -311,7 +311,7 @@ bool GameLUT::CreateSpecularLUTTexture ( android_vulkan::Renderer &renderer, VkC
     constexpr const size_t totalSamples = SPECULAR_ANGLE_SAMPLES * SPECULAR_EXPONENT_SAMPLES;
 
     std::vector<uint8_t> lutData ( totalSamples * sizeof ( android_vulkan::Half ) );
-    auto* samples = reinterpret_cast<android_vulkan::Half*> ( lutData.data () );
+    auto *samples = reinterpret_cast<android_vulkan::Half *> ( lutData.data () );
 
     auto jobThread = [ samples ] ( size_t startIndex, size_t shininess ) {
         do
@@ -320,7 +320,7 @@ bool GameLUT::CreateSpecularLUTTexture ( android_vulkan::Renderer &renderer, VkC
             constexpr auto convert = 1.0F / static_cast<const float> ( SPECULAR_ANGLE_SAMPLES );
             auto const s = static_cast<float> ( shininess );
 
-            for ( size_t i = 0U; i < SPECULAR_ANGLE_SAMPLES; ++i )
+            for ( size_t i = 0UZ; i < SPECULAR_ANGLE_SAMPLES; ++i )
                 samples[ startIndex + i ] = std::pow ( static_cast<float> ( i ) * convert, s );
 
             shininess += static_cast<int> ( SPECULAR_GENERATOR_THREADS );
@@ -331,10 +331,10 @@ bool GameLUT::CreateSpecularLUTTexture ( android_vulkan::Renderer &renderer, VkC
 
     std::array<std::thread, SPECULAR_GENERATOR_THREADS> jobPool;
 
-    for ( size_t i = 0U; i < SPECULAR_GENERATOR_THREADS; ++i )
+    for ( size_t i = 0UZ; i < SPECULAR_GENERATOR_THREADS; ++i )
         jobPool[ i ] = std::thread ( jobThread, i * SPECULAR_ANGLE_SAMPLES, i );
 
-    for ( size_t i = 0U; i < SPECULAR_GENERATOR_THREADS; ++i )
+    for ( size_t i = 0UZ; i < SPECULAR_GENERATOR_THREADS; ++i )
         jobPool[ i ].join ();
 
     return

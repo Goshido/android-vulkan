@@ -20,8 +20,8 @@ class UISlider final : public Widget
         using Callback = std::move_only_function<void ( double )>;
 
     private:
-        using MouseButtonHandler = void ( UISlider::* ) ( MouseButtonEvent const &event ) noexcept;
-        using MouseMoveHandler = void ( UISlider::* ) ( MouseMoveEvent const &event ) noexcept;
+        using MouseButtonHandler = void ( UISlider:: * ) ( MouseButtonEvent const &event ) noexcept;
+        using MouseMoveHandler = void ( UISlider:: * ) ( MouseMoveEvent const &event ) noexcept;
 
     private:
         DIVUIElement            _lineDIV;
@@ -37,7 +37,7 @@ class UISlider final : public Widget
         TextUIElement           _number;
 
         Callback                _callback {};
-        size_t                  _eventID = 0U;
+        size_t                  _eventID = 0UZ;
 
         double                  _minValue = 0.0;
         double                  _maxValue = 1.0;

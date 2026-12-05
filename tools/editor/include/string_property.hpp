@@ -15,12 +15,12 @@ GX_RESTORE_WARNING_STATE
 namespace editor {
 
 class StringProperty;
-[[nodiscard]] std::string operator + ( char const* left, StringProperty const &right ) noexcept;
+[[nodiscard]] std::string operator + ( char const *left, StringProperty const &right ) noexcept;
 [[nodiscard]] std::string operator + ( std::string &&left, StringProperty const &right ) noexcept;
 
 class StringProperty final : public Property
 {
-    friend std::string operator + ( char const* left, StringProperty const &right ) noexcept;
+    friend std::string operator + ( char const *left, StringProperty const &right ) noexcept;
     friend std::string operator + ( std::string &&left, StringProperty const &right ) noexcept;
 
     private:
@@ -44,7 +44,7 @@ class StringProperty final : public Property
         [[nodiscard]] operator std::string const &() const noexcept;
         [[nodiscard]] operator std::string_view () const noexcept;
 
-        [[nodiscard]] std::string operator + ( char const* other ) const noexcept;
+        [[nodiscard]] std::string operator + ( char const *other ) const noexcept;
 };
 
 } // namespace editor

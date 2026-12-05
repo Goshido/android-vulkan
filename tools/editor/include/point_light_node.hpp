@@ -13,7 +13,7 @@ class Workspace;
 class PointLightNode final : public WorkspaceNode
 {
     private:
-        PointLightInfo*     _internal = nullptr;
+        PointLightInfo      *_internal = nullptr;
         PointLightInfo      _info {};
 
     public:

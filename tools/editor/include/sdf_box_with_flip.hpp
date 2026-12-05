@@ -13,10 +13,10 @@ class SDFBoxWithFlip final : public SDF
         GXQuat const    _rotation {};
         float const     _radius = 0.0F;
         float const     _flipOffset;
-        GXQuat const*   _aFlipRotation = nullptr;
-        GXVec3 const*   _aFlipLocation = nullptr;
-        GXQuat const*   _bFlipRotation = nullptr;
-        GXVec3 const*   _bFlipLocation = nullptr;
+        GXQuat const    *_aFlipRotation = nullptr;
+        GXVec3 const    *_aFlipLocation = nullptr;
+        GXQuat const    *_bFlipRotation = nullptr;
+        GXVec3 const    *_bFlipLocation = nullptr;
 
         bool            _lockSensors = false;
         bool            _aSensorResult = false;

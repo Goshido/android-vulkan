@@ -197,9 +197,9 @@ bool SweepTesting::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     _light.SetBoundDimensions ( lightBounds, lightBounds, lightBounds );
     _light.SetIntensity ( 16.0F );
 
-    constexpr size_t actorMeshCommandBuffers = 2U;
-    constexpr size_t materialCommandBuffers = 2U;
-    constexpr size_t overlayTextureCommandBuffers = 1U;
+    constexpr size_t actorMeshCommandBuffers = 2UZ;
+    constexpr size_t materialCommandBuffers = 2UZ;
+    constexpr size_t overlayTextureCommandBuffers = 1UZ;
     constexpr size_t comBuffs = actorMeshCommandBuffers + materialCommandBuffers + overlayTextureCommandBuffers;
 
     VkCommandBufferAllocateInfo const allocateInfo
@@ -212,7 +212,7 @@ bool SweepTesting::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     };
 
     std::array<VkCommandBuffer, comBuffs> commandBuffers {};
-    VkCommandBuffer* cb = commandBuffers.data ();
+    VkCommandBuffer *cb = commandBuffers.data ();
     VkDevice device = renderer.GetDevice ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
@@ -235,7 +235,7 @@ bool SweepTesting::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
 
     _overlay = std::make_shared<android_vulkan::Texture2D> ();
     android_vulkan::Texture2D &t = *_overlay;
-    constexpr uint8_t const color[ 4U ] = { 255U, 255U, 255U, 255U };
+    constexpr uint8_t const color[ 4U ] = { UINT8_C ( 255 ), UINT8_C ( 255 ), UINT8_C ( 255 ), UINT8_C ( 255 ) };
 
     result =
         t.UploadToStagingBuffer ( renderer,
@@ -273,32 +273,32 @@ bool SweepTesting::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     constexpr float gapSize = 0.3F;
 
     constexpr GXVec2 blocks ( static_cast<float> ( GRID_X ), static_cast<float> ( GRID_Z ) );
-    constexpr GXVec2 gaps ( static_cast<float> ( GRID_X - 1U ), static_cast<float> ( GRID_Z - 1U ) );
-    constexpr GXVec2 offset ( blockSize._data[ 0U ] + gapSize, blockSize._data[ 2U ] + gapSize );
+    constexpr GXVec2 gaps ( static_cast<float> ( GRID_X - 1UZ ), static_cast<float> ( GRID_Z - 1UZ ) );
+    constexpr GXVec2 offset ( blockSize._data[ 0UZ ] + gapSize, blockSize._data[ 2UZ ] + gapSize );
 
-    constexpr GXVec2 bounds ( blocks._data[ 0U ] * blockSize._data[ 0U ] + gapSize * gaps._data[ 0U ],
-        blocks._data[ 1U ] * blockSize._data[ 2U ] + gapSize * gaps._data[ 1U ]
+    constexpr GXVec2 bounds ( blocks._data[ 0UZ ] * blockSize._data[ 0UZ ] + gapSize * gaps._data[ 0UZ ],
+        blocks._data[ 1UZ ] * blockSize._data[ 2UZ ] + gapSize * gaps._data[ 1UZ ]
     );
 
-    constexpr GXVec2 alpha ( blockSize._data[ 0U ] - bounds._data[ 0U ],
-        blockSize._data[ 2U ] - bounds._data[ 1U ]
+    constexpr GXVec2 alpha ( blockSize._data[ 0UZ ] - bounds._data[ 0UZ ],
+        blockSize._data[ 2UZ ] - bounds._data[ 1UZ ]
     );
 
-    constexpr GXVec2 anchor ( lightLocation._data[ 0U ] + 0.5F * alpha._data[ 0U ],
-        lightLocation._data[ 2U ] + 0.5F * alpha._data[ 1U ]
+    constexpr GXVec2 anchor ( lightLocation._data[ 0UZ ] + 0.5F * alpha._data[ 0UZ ],
+        lightLocation._data[ 2UZ ] + 0.5F * alpha._data[ 1UZ ]
     );
 
     GXVec3 location ( 0.0F, 0.0F, 0.0F );
     size_t consumed;
-    VkFence const* fncs = fences.data ();
+    VkFence const *fncs = fences.data ();
 
-    for ( size_t x = 0U, ind = 0U; x < GRID_X; ++x, ind += GRID_Z )
+    for ( size_t x = 0UZ, ind = 0UZ; x < GRID_X; ++x, ind += GRID_Z )
     {
-        location._data[ 0U ] = anchor._data[ 0U ] + static_cast<float> ( x ) * offset._data[ 0U ];
+        location._data[ 0UZ ] = anchor._data[ 0UZ ] + static_cast<float> ( x ) * offset._data[ 0UZ ];
 
-        for ( size_t z = 0U; z < GRID_Z; ++z )
+        for ( size_t z = 0UZ; z < GRID_Z; ++z )
         {
-            location._data[ 2U ] = anchor._data[ 1U ] + static_cast<float> ( z ) * offset._data[ 1U ];
+            location._data[ 2UZ ] = anchor._data[ 1UZ ] + static_cast<float> ( z ) * offset._data[ 1UZ ];
 
             if ( !_bodies[ ind + z ].Init ( renderer, _physics, consumed, cb, fncs, location, blockSize ) ) [[unlikely]]
                 return false;
@@ -346,14 +346,14 @@ void SweepTesting::DoSweepTest () noexcept
 
     for ( auto const &s : _sweepResult )
     {
-        auto &actorBody = *static_cast<ActorBody*> ( s->GetContext () );
+        auto &actorBody = *static_cast<ActorBody *> ( s->GetContext () );
         actorBody.EnableOverlay ();
     }
 }
 
-void SweepTesting::OnSwitchControls ( void* context ) noexcept
+void SweepTesting::OnSwitchControls ( void *context ) noexcept
 {
-    auto &s = *static_cast<SweepTesting*> ( context );
+    auto &s = *static_cast<SweepTesting *> ( context );
 
     s.UnbindControls ();
     s._controlType = s._controlType == eControlType::Camera ? eControlType::SweepObject : eControlType::Camera;

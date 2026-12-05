@@ -55,7 +55,7 @@ bool ToneMapperPass::RecreateProgram ( android_vulkan::Renderer const &renderer 
     resolution = GXVec2 ( static_cast<float> ( r.width ), static_cast<float> ( r.height ) );
 
     GXVec2 &halfPixelMove = _pushConstants._halfPixelMove;
-    halfPixelMove = GXVec2 ( 1.0F / resolution._data[ 0U ], 1.0F / resolution._data[ 1U ] );
+    halfPixelMove = GXVec2 ( 1.0F / resolution._data[ 0UZ ], 1.0F / resolution._data[ 1UZ ] );
     halfPixelMove.Multiply ( halfPixelMove, 0.5F );
 
     return _program.Init ( device, renderer.GetSurfaceFormat (), _brightnessInfo, r );
@@ -64,8 +64,8 @@ bool ToneMapperPass::RecreateProgram ( android_vulkan::Renderer const &renderer 
 void ToneMapperPass::UpdateTransform ( android_vulkan::Renderer const &renderer ) noexcept
 {
     GXMat4 const &orientation = renderer.GetPresentationEngineTransform ();
-    _pushConstants._transformRow0 = *reinterpret_cast<GXVec2 const*> ( orientation._data[ 0U ] );
-    _pushConstants._transformRow1 = *reinterpret_cast<GXVec2 const*> ( orientation._data[ 1U ] );
+    _pushConstants._transformRow0 = *reinterpret_cast<GXVec2 const *> ( orientation._data[ 0UZ ] );
+    _pushConstants._transformRow1 = *reinterpret_cast<GXVec2 const *> ( orientation._data[ 1UZ ] );
 }
 
 } // namespace pbr

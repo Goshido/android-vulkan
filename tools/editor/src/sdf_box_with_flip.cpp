@@ -41,11 +41,11 @@ void SDFBoxWithFlip::Show ( GXVec3 const &locationParent, GXQuat const &rotation
             GXVec3 s {};
             s.Multiply ( _scale, pixelSize );
             float const r = _radius * pixelSize;
-            reinterpret_cast<GXVec3*> ( &pixel._sdfParams )->Subtract ( GXVec3 ( r, r, r ), s );
-            pixel._sdfParams._data[ 3U ] = -r;
+            reinterpret_cast<GXVec3 *> ( &pixel._sdfParams )->Subtract ( GXVec3 ( r, r, r ), s );
+            pixel._sdfParams._data[ 3UZ ] = -r;
 
             Model &toWorld = vertex._toWorld;
-            reinterpret_cast<GXMat3*> ( &toWorld )->FromFast ( _rotationWorld );
+            reinterpret_cast<GXMat3 *> ( &toWorld )->FromFast ( _rotationWorld );
             GXVec3 &p = toWorld._w;
             p = _locationWorld;
 
@@ -62,9 +62,9 @@ void SDFBoxWithFlip::Show ( GXVec3 const &locationParent, GXQuat const &rotation
 
             GXQuat &sdfOrientation = vertex._sdfOrientation;
             sdfOrientation.InverseFast ( _rotationWorld );
-            toWorld._x.Multiply ( toWorld._x, s._data[ 0U ] );
-            toWorld._y.Multiply ( toWorld._y, s._data[ 1U ] );
-            toWorld._z.Multiply ( toWorld._z, s._data[ 2U ] );
+            toWorld._x.Multiply ( toWorld._x, s._data[ 0UZ ] );
+            toWorld._y.Multiply ( toWorld._y, s._data[ 1UZ ] );
+            toWorld._z.Multiply ( toWorld._z, s._data[ 2UZ ] );
 
             GXVec3 &sdfOffset = vertex._sdfOffset;
             sdfOrientation.TransformFast ( sdfOffset, p );

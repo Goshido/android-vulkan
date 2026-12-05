@@ -16,7 +16,7 @@ class GBufferMeshNode final : public WorkspaceNode
     friend class Workspace;
 
     private:
-        GBufferMeshInfo*    _meshInfo = nullptr;
+        GBufferMeshInfo     *_meshInfo = nullptr;
         PBRMaterial         _material {};
         ColorData           _colors {};
         GXQuat              _rotation {};
@@ -65,7 +65,7 @@ class GBufferMeshNode final : public WorkspaceNode
         void SetBounds ( GXAABB const &boundLocal ) noexcept;
         void SetMaterial ( PBRMaterial const &material ) noexcept;
 
-        void SetID ( void const* id ) noexcept;
+        void SetID ( void const *id ) noexcept;
 
     private:
         void Disconnect () noexcept;

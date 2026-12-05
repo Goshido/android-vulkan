@@ -1,4 +1,4 @@
-// version 1.12
+// version 1.13
 
 #include <precompiled_headers.hpp>
 #include <GXCommon/GXMath.hpp>
@@ -13,27 +13,27 @@
 
     auto &m = _data;
 
-    m[ 0U ][ 0U ] = cot / aspectRatio;
-    m[ 1U ][ 1U ] = -cot;
+    m[ 0UZ ][ 0UZ ] = cot / aspectRatio;
+    m[ 1UZ ][ 1UZ ] = -cot;
 
-    m[ 2U ][ 2U ] = 0.0F;
-    m[ 2U ][ 3U ] = 1.0F;
-    m[ 3U ][ 2U ] = zNear;
-    m[ 3U ][ 3U ] = 0.0F;
+    m[ 2UZ ][ 2UZ ] = 0.0F;
+    m[ 2UZ ][ 3UZ ] = 1.0F;
+    m[ 3UZ ][ 2UZ ] = zNear;
+    m[ 3UZ ][ 3UZ ] = 0.0F;
 
-    m[ 0U ][ 1U ] = 0.0F;
-    m[ 0U ][ 2U ] = 0.0F;
-    m[ 0U ][ 3U ] = 0.0F;
+    m[ 0UZ ][ 1UZ ] = 0.0F;
+    m[ 0UZ ][ 2UZ ] = 0.0F;
+    m[ 0UZ ][ 3UZ ] = 0.0F;
 
-    m[ 1U ][ 0U ] = 0.0F;
-    m[ 1U ][ 2U ] = 0.0F;
-    m[ 1U ][ 3U ] = 0.0F;
+    m[ 1UZ ][ 0UZ ] = 0.0F;
+    m[ 1UZ ][ 2UZ ] = 0.0F;
+    m[ 1UZ ][ 3UZ ] = 0.0F;
 
-    m[ 2U ][ 0U ] = 0.0F;
-    m[ 2U ][ 1U ] = 0.0F;
+    m[ 2UZ ][ 0UZ ] = 0.0F;
+    m[ 2UZ ][ 1UZ ] = 0.0F;
 
-    m[ 3U ][ 0U ] = 0.0F;
-    m[ 3U ][ 1U ] = 0.0F;
+    m[ 3UZ ][ 0UZ ] = 0.0F;
+    m[ 3UZ ][ 1UZ ] = 0.0F;
 }
 
 [[maybe_unused]] void GXMat4::Ortho ( float width, float height, float zNear, float zFar ) noexcept
@@ -41,21 +41,21 @@
     float const invRange = 1.0f / ( zFar - zNear );
     auto &m = _data;
 
-    m[ 0U ][ 0U ] = 2.0F / width;
-    m[ 1U ][ 1U ] = -2.0F / height;
-    m[ 2U ][ 2U ] = invRange;
-    m[ 3U ][ 2U ] = -invRange * zNear;
-    m[ 3U ][ 3U ] = 1.0F;
+    m[ 0UZ ][ 0UZ ] = 2.0F / width;
+    m[ 1UZ ][ 1UZ ] = -2.0F / height;
+    m[ 2UZ ][ 2UZ ] = invRange;
+    m[ 3UZ ][ 2UZ ] = -invRange * zNear;
+    m[ 3UZ ][ 3UZ ] = 1.0F;
 
-    m[ 0U ][ 1U ] = 0.0F;
-    m[ 0U ][ 2U ] = 0.0F;
-    m[ 0U ][ 3U ] = 0.0F;
-    m[ 1U ][ 0U ] = 0.0F;
-    m[ 1U ][ 2U ] = 0.0F;
-    m[ 1U ][ 3U ] = 0.0F;
-    m[ 2U ][ 0U ] = 0.0F;
-    m[ 2U ][ 1U ] = 0.0F;
-    m[ 2U ][ 3U ] = 0.0F;
-    m[ 3U ][ 0U ] = 0.0F;
-    m[ 3U ][ 1U ] = 0.0F;
+    m[ 0UZ ][ 1UZ ] = 0.0F;
+    m[ 0UZ ][ 2UZ ] = 0.0F;
+    m[ 0UZ ][ 3UZ ] = 0.0F;
+    m[ 1UZ ][ 0UZ ] = 0.0F;
+    m[ 1UZ ][ 2UZ ] = 0.0F;
+    m[ 1UZ ][ 3UZ ] = 0.0F;
+    m[ 2UZ ][ 0UZ ] = 0.0F;
+    m[ 2UZ ][ 1UZ ] = 0.0F;
+    m[ 2UZ ][ 3UZ ] = 0.0F;
+    m[ 3UZ ][ 0UZ ] = 0.0F;
+    m[ 3UZ ][ 1UZ ] = 0.0F;
 }

@@ -39,13 +39,13 @@ bool BoneDataExporter::BoneCollector::AddBone ( IGameNode &bone ) noexcept
 android_vulkan::UTF8Offset BoneDataExporter::BoneCollector::GetLastNameSize () const noexcept
 {
     // Strings must be null terminated.
-    constexpr android_vulkan::UTF8Offset NULL_TERMINATOR_CHARACTER = 1U;
+    constexpr android_vulkan::UTF8Offset NULL_TERMINATOR_CHARACTER = 1UZ;
     return static_cast<android_vulkan::UTF8Offset> ( _names.back ().size () + NULL_TERMINATOR_CHARACTER );
 }
 
 //----------------------------------------------------------------------------------------------------------------------
 
-std::optional<GXMat4 const*> BoneDataExporter::ExtractTransform ( HWND parentWindow, GMatrix const &scratch ) noexcept
+std::optional<GXMat4 const *> BoneDataExporter::ExtractTransform ( HWND parentWindow, GMatrix const &scratch ) noexcept
 {
     Point3 const scaling = scratch.Scaling ();
 
@@ -56,13 +56,13 @@ std::optional<GXMat4 const*> BoneDataExporter::ExtractTransform ( HWND parentWin
     if ( !CheckResult ( c0 & c1 & c2, parentWindow, "Bone scaling has been detected.", MB_ICONINFORMATION ) )
         return std::nullopt;
 
-    return reinterpret_cast<GXMat4 const*> ( &scratch );
+    return reinterpret_cast<GXMat4 const *> ( &scratch );
 };
 
 void BoneDataExporter::WriteBoneJoint ( android_vulkan::BoneJoint &joint, GXMat4 const &transform ) noexcept
 {
-    auto &orientation = *reinterpret_cast<GXQuat*> ( &joint._orientation );
-    auto &location = *reinterpret_cast<GXVec3*> ( &joint._location );
+    auto &orientation = *reinterpret_cast<GXQuat *> ( &joint._orientation );
+    auto &location = *reinterpret_cast<GXVec3 *> ( &joint._location );
     orientation.From ( transform );
     orientation.Normalize ();
     transform.GetW ( location );

@@ -9,8 +9,8 @@ namespace pbr {
 
 namespace {
 
-constexpr size_t COLOR_RENDER_TARGET_COUNT = 4U;
-constexpr size_t STAGE_COUNT = 2U;
+constexpr size_t COLOR_RENDER_TARGET_COUNT = 4UZ;
+constexpr size_t STAGE_COUNT = 2UZ;
 
 } // end of anonymous namespace
 
@@ -93,9 +93,9 @@ bool OpaqueProgram::Init ( VkDevice device, VkFormat depthStencilFormat ) noexce
     return true;
 }
 
-VkPipelineColorBlendStateCreateInfo const* OpaqueProgram::InitColorBlendInfo (
+VkPipelineColorBlendStateCreateInfo const *OpaqueProgram::InitColorBlendInfo (
     VkPipelineColorBlendStateCreateInfo &info,
-    VkPipelineColorBlendAttachmentState* attachments
+    VkPipelineColorBlendAttachmentState *attachments
 ) const noexcept
 {
     constexpr VkPipelineColorBlendAttachmentState state
@@ -135,11 +135,11 @@ VkPipelineColorBlendStateCreateInfo const* OpaqueProgram::InitColorBlendInfo (
     return &info;
 }
 
-VkPipelineRenderingCreateInfo const* OpaqueProgram::InitRenderingInfo ( VkFormat /*nativeColor*/,
+VkPipelineRenderingCreateInfo const *OpaqueProgram::InitRenderingInfo ( VkFormat /*nativeColor*/,
     VkFormat /*nativeDepth*/,
     VkFormat /*nativeStencil*/,
     VkFormat nativeDepthStencil,
-    VkFormat* colorAttachments,
+    VkFormat *colorAttachments,
     VkPipelineRenderingCreateInfo &info
 ) const noexcept
 {

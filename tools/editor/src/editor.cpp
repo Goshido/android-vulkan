@@ -63,7 +63,7 @@ bool Editor::InitModules () noexcept
         {
             AV_THREAD_NAME ( "Init Vulkan" )
 
-            auto* value = reinterpret_cast<void*> (
+            auto *value = reinterpret_cast<void *> (
                 static_cast<uintptr_t> ( renderer.OnCreateDevice ( config._gpu, IsProvideVulkanInitLogs () ) )
             );
 
@@ -269,7 +269,7 @@ void Editor::ShutdownIO ( std::optional<Message::SerialNumber> &lastRefund ) noe
 {
     _messageQueue.EnqueueBack ( Message ( eMessageType::StopIO ) );
 
-    while ( _runningModules > 0U )
+    while ( _runningModules > UINT16_C ( 0 ) )
     {
         std::this_thread::sleep_for ( IDLE );
         Message message = _messageQueue.DequeueBegin ( lastRefund );
@@ -571,7 +571,7 @@ void Editor::OnWriteClipboard ( Message &&message ) noexcept
 {
     AV_TRACE ( "Write clipboard" )
     _messageQueue.DequeueEnd ();
-    _mainWindow.WriteClipboard ( *static_cast<std::u32string const*> ( message._action () ) );
+    _mainWindow.WriteClipboard ( *static_cast<std::u32string const *> ( message._action () ) );
 }
 
 void Editor::ScheduleEventLoop () noexcept
@@ -583,11 +583,11 @@ std::string_view Editor::GetUserGPU () const noexcept
 {
     size_t const count = _commandLine.size ();
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         if ( _commandLine[ i ] == CLI_USER_GPU )
         {
-            return { _commandLine[ i + 1U ] };
+            return { _commandLine[ i + 1UZ ] };
         }
     }
 

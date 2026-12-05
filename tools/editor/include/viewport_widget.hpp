@@ -39,7 +39,7 @@ class ViewportWidget final : public Widget
             uint8_t                         _toolHit: 1 = UINT8_C ( 0 );
         };
 
-        using Handler = void ( ViewportWidget::* ) () noexcept;
+        using Handler = void ( ViewportWidget:: * ) () noexcept;
 
         struct StateHandlers final
         {
@@ -72,7 +72,7 @@ class ViewportWidget final : public Widget
 
         Hotkey                              _toggleCoordinates {};
 
-        Tool*                               _activeTool = &_moveTool;
+        Tool                                *_activeTool = &_moveTool;
 
         GXMat4                              _local = GXMat4::IDENTITY;
         GXMat4                              _projection = GXMat4::IDENTITY;

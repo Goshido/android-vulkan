@@ -37,10 +37,10 @@ bool Collision::OnFrame ( android_vulkan::Renderer &renderer, double deltaTime )
     _manipulator.Update ( cameraLocal, dt );
 
     _contactManager.Reset ();
-    _contactDetector.Check ( _contactManager, _cubes[ 0U ]._body, _cubes[ 1U ]._body );
+    _contactDetector.Check ( _contactManager, _cubes[ 0UZ ]._body, _cubes[ 1UZ ]._body );
 
     // NOLINTNEXTLINE - downcast.
-    auto &light = *static_cast<PointLightComponent*> ( _cameraLight.get () );
+    auto &light = *static_cast<PointLightComponent *> ( _cameraLight.get () );
 
     GXVec3 lightLocation {};
     cameraLocal.GetW ( lightLocation );
@@ -84,10 +84,10 @@ bool Collision::OnFrame ( android_vulkan::Renderer &renderer, double deltaTime )
 
     for ( auto const &manifold : _contactManager.GetContactManifolds () )
     {
-        android_vulkan::Contact const* contacts = manifold._contacts;
+        android_vulkan::Contact const *contacts = manifold._contacts;
         size_t const count = manifold._contactCount;
 
-        for ( size_t i = 0U; i < count; ++i )
+        for ( size_t i = 0UZ; i < count; ++i )
         {
             android_vulkan::Contact const &contact = contacts[ i ];
             submit ( contact._pointA, _aColor );
@@ -134,7 +134,7 @@ bool Collision::OnSwapchainCreated ( android_vulkan::Renderer &renderer ) noexce
         return false;
 
     _camera.CaptureInput ();
-    _manipulator.Capture ( _cubes[ 1U ]._body );
+    _manipulator.Capture ( _cubes[ 1UZ ]._body );
     return true;
 }
 
@@ -187,8 +187,8 @@ bool Collision::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     _camera.SetLocation ( GXVec3 ( 0.77F, 20.8F, -55.4F ) );
     _camera.Update ( 0.0F );
 
-    constexpr size_t defaultMaterialBuffers = 5U;
-    constexpr size_t unlitMaterialBuffers = 5U;
+    constexpr size_t defaultMaterialBuffers = 5UZ;
+    constexpr size_t unlitMaterialBuffers = 5UZ;
     constexpr size_t totalBuffers = defaultMaterialBuffers + unlitMaterialBuffers;
 
     VkCommandBufferAllocateInfo const allocateInfo
@@ -201,7 +201,7 @@ bool Collision::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     };
 
     _commandBuffers.resize ( totalBuffers );
-    VkCommandBuffer* commandBuffers = _commandBuffers.data ();
+    VkCommandBuffer *commandBuffers = _commandBuffers.data ();
 
     bool result = android_vulkan::Renderer::CheckVkResult (
         vkAllocateCommandBuffers ( renderer.GetDevice (), &allocateInfo, commandBuffers ),
@@ -222,10 +222,10 @@ bool Collision::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
 #endif // AV_ENABLE_VVL || AV_ENABLE_RENDERDOC
 
     std::vector<VkFence> const fences ( totalBuffers, VK_NULL_HANDLE );
-    VkFence const* fncs = fences.data ();
+    VkFence const *fncs = fences.data ();
 
-    size_t consumed = 0U;
-    _cubes.resize ( 2U );
+    size_t consumed = 0UZ;
+    _cubes.resize ( 2UZ );
 
     result = AppendCuboid ( renderer,
         commandBuffers,
@@ -257,7 +257,7 @@ bool Collision::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
         _cubes[ 1U ]._component,
         MaterialManager::DEFAULT_MATERIAL,
         GXColorUNORM ( 99U, 211U, 222U, 255U ),
-        _cubes[ 1U ]._body,
+        _cubes[ 1UZ ]._body,
         0.0F,
         0.15F,
         0.0F,
@@ -286,7 +286,7 @@ bool Collision::CreateScene ( android_vulkan::Renderer &renderer ) noexcept
     _cameraLight = std::make_shared<PointLightComponent> ();
 
     // NOLINTNEXTLINE
-    auto &light = *static_cast<PointLightComponent*> ( _cameraLight.get () );
+    auto &light = *static_cast<PointLightComponent *> ( _cameraLight.get () );
     light.SetIntensity ( 16.0F );
     light.SetBoundDimensions ( 1600.0F, 1600.0F, 1600.0F );
 
@@ -339,12 +339,12 @@ void Collision::DestroyScene ( android_vulkan::Renderer &renderer ) noexcept
 }
 
 bool Collision::AppendCuboid ( android_vulkan::Renderer &renderer,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences,
     size_t &commandBufferConsumed,
     std::string &&tag,
     ComponentRef &visual,
-    char const* material,
+    char const *material,
     GXColorUNORM color,
     android_vulkan::RigidBodyRef &physical,
     float x,
@@ -374,7 +374,7 @@ bool Collision::AppendCuboid ( android_vulkan::Renderer &renderer,
     }
 
     // NOLINTNEXTLINE
-    auto &v = *static_cast<StaticMeshComponent*> ( visual.get () );
+    auto &v = *static_cast<StaticMeshComponent *> ( visual.get () );
     v.SetColor0 ( color );
 
     physical = std::make_shared<android_vulkan::RigidBody> ();
@@ -392,7 +392,7 @@ bool Collision::AppendCuboid ( android_vulkan::Renderer &renderer,
 void Collision::UpdateCuboid ( CubeInfo &cube ) noexcept
 {
     // NOLINTNEXTLINE
-    auto &c = *static_cast<StaticMeshComponent*> ( cube._component.get () );
+    auto &c = *static_cast<StaticMeshComponent *> ( cube._component.get () );
 
     // NOLINTNEXTLINE
     auto &s = static_cast<android_vulkan::ShapeBox &> ( cube._body->GetShape () );
@@ -402,7 +402,7 @@ void Collision::UpdateCuboid ( CubeInfo &cube ) noexcept
     dims.Multiply ( dims, UNITS_IN_METER );
 
     GXMat4 scale {};
-    scale.Scale ( dims._data[ 0U ], dims._data[ 1U ], dims._data[ 2U ] );
+    scale.Scale ( dims._data[ 0UZ ], dims._data[ 1UZ ], dims._data[ 2UZ ] );
 
     GXVec3 location {};
     transform.GetW ( location );

@@ -73,12 +73,12 @@ float GizmoRingCollider::Raycast ( GXVec3 const &rayDirection,
 
     for ( ; steps < MAX_STEPS; ++steps )
     {
-        tmp.Sum ( ro, beta._data[ 1U ], rd );
-        alpha._data[ 0U ] = SDF ( tmp, sinCosAngle, rt, thickness );
-        beta._data[ 1U ] += alpha._data[ 0U ];
-        beta._data[ 0U ] = beta._data[ 1U ] * dynamicThresholdFactor;
-        bool const isHit = alpha._data[ 0U ] < beta._data[ 0U ];
-        isMiss = alpha._data[ 1U ] < beta._data[ 1U ];
+        tmp.Sum ( ro, beta._data[ 1UZ ], rd );
+        alpha._data[ 0UZ ] = SDF ( tmp, sinCosAngle, rt, thickness );
+        beta._data[ 1UZ ] += alpha._data[ 0UZ ];
+        beta._data[ 0UZ ] = beta._data[ 1UZ ] * dynamicThresholdFactor;
+        bool const isHit = alpha._data[ 0UZ ] < beta._data[ 0UZ ];
+        isMiss = alpha._data[ 1UZ ] < beta._data[ 1UZ ];
 
         if ( isHit | isMiss )
         {
@@ -86,7 +86,7 @@ float GizmoRingCollider::Raycast ( GXVec3 const &rayDirection,
         }
     }
 
-    float const cases[] = { beta._data[ 1U ], MISS };
+    float const cases[] = { beta._data[ 1UZ ], MISS };
     return cases[ static_cast<size_t> ( isMiss | ( steps >= MAX_STEPS ) ) ];
 }
 
@@ -103,21 +103,21 @@ float GizmoRingCollider::GetRadius () const noexcept
 // The grow point is located on Y axis, positive direction: (0, radius, 0)
 float GizmoRingCollider::SDF ( GXVec3 p, GXVec2 const &sinCosAngle, float radius, float thickness ) noexcept
 {
-    p._data[ 0U ] = std::abs ( p._data[ 0U ] );
+    p._data[ 0UZ ] = std::abs ( p._data[ 0UZ ] );
 
     GXVec2 a ( radius, radius );
     a.Multiply ( a, GXVec2 ( radius, -2.0F ) );
 
     GXVec2 b = sinCosAngle;
-    b.Multiply ( b, GXVec2 ( p._data[ 1U ], p._data[ 0U ] ) );
+    b.Multiply ( b, GXVec2 ( p._data[ 1UZ ], p._data[ 0UZ ] ) );
 
     float const c = p.DotProduct ( p );
 
-    auto const &p2D = *reinterpret_cast<GXVec2 const*> ( &p );
+    auto const &p2D = *reinterpret_cast<GXVec2 const *> ( &p );
     float const cases[] = { p2D.Length (), p2D.DotProduct ( sinCosAngle ) };
-    float const d = cases[ static_cast<size_t> ( b._data[ 0U ] < b._data[ 1U ] ) ];
+    float const d = cases[ static_cast<size_t> ( b._data[ 0UZ ] < b._data[ 1UZ ] ) ];
 
-    return thickness + std::sqrt ( c + d * a._data[ 1U ] + a._data[ 0U ] );
+    return thickness + std::sqrt ( c + d * a._data[ 1UZ ] + a._data[ 0UZ ] );
 }
 
 } // namespace editor

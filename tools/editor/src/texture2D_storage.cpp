@@ -9,7 +9,7 @@
 
 namespace editor {
 
-Texture2DStorage* Texture2DStorage::_instance = nullptr;
+Texture2DStorage *Texture2DStorage::_instance = nullptr;
 
 Texture2DStorage::Texture2DStorage () noexcept
 {
@@ -28,7 +28,7 @@ void Texture2DStorage::Load ( std::string_view asset, Texture2DLoadResult &&resu
         &messageQueue,
         asset = std::string ( asset ),
         result = std::move ( result )
-    ] () mutable noexcept -> void* {
+    ] () mutable noexcept -> void * {
         AV_TRACE ( "Loading %s", asset.c_str () )
 
         std::string path = android_vulkan::File::ResolvePath ( std::move ( asset ) );
@@ -81,7 +81,7 @@ void Texture2DStorage::Load ( std::string_view asset, Texture2DLoadResult &&resu
             auto finishUpload = [ this,
                 path = std::move ( path ),
                 texture = std::move ( texture )
-            ] () mutable noexcept -> void* {
+            ] () mutable noexcept -> void * {
                 AV_TRACE ( "Upload done %s", path.c_str () )
                 auto findResult = _tasks.find ( path );
 
@@ -124,7 +124,7 @@ void Texture2DStorage::Load ( std::string_view asset, Texture2DLoadResult &&resu
 
                 [
                     info = Texture2DUploadInfo ( std::move ( texture ), std::move ( uploadResult ) )
-                ] () mutable noexcept -> void* {
+                ] () mutable noexcept -> void * {
                     return &info;
                 }
             )
@@ -148,7 +148,7 @@ void Texture2DStorage::Unload ( Texture2DRef &&texture ) noexcept
 {
     MessageQueue &messageQueue = MessageQueue::Instance ();
 
-    auto unload = [ this, &messageQueue, texture = std::move ( texture ) ] mutable noexcept -> void* {
+    auto unload = [ this, &messageQueue, texture = std::move ( texture ) ] mutable noexcept -> void * {
         AV_TRACE ( "Unload %s", texture->_resource.GetName ().c_str () )
         auto findResult = _storage.find ( texture->_resource.GetName () );
 
@@ -158,7 +158,7 @@ void Texture2DStorage::Unload ( Texture2DRef &&texture ) noexcept
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyTexture2D,
 
-                [ texture = std::move ( texture ) ] () mutable noexcept -> void* {
+                [ texture = std::move ( texture ) ] () mutable noexcept -> void * {
                     return &texture;
                 }
             )

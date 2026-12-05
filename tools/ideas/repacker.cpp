@@ -19,7 +19,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace {
 
-constexpr size_t IND16_VS_IND32 = 1U << 16U;
+constexpr size_t IND16_VS_IND32 = 1UZ << 16U;
 
 constexpr size_t const IND_CASES[] =
 {
@@ -33,7 +33,7 @@ constexpr size_t INDEX_DATA_OFFSET = sizeof ( android_vulkan::Mesh2Header );
 
 struct Mesh2VertexOld final
 {
-    float       _uv[ 2U ];
+    float       _uv[ 2UZ ];
     uint32_t    _tbn;
 };
 
@@ -51,7 +51,7 @@ void RepackVertices ( std::span<android_vulkan::VertexInfo> dstVertices,
         android_vulkan::VertexInfo &dst = dstVertices[ i ];
 
         dst._tbn = src._tbn;
-        dst._uv = android_vulkan::Half2 ( src._uv[ 0U ], src._uv[ 1U ] );
+        dst._uv = android_vulkan::Half2 ( src._uv[ 0UZ ], src._uv[ 1UZ ] );
     }
 }
 
@@ -63,8 +63,8 @@ void RepackMesh2 ( std::string const &path )
         return;
 
     std::vector<uint8_t> const &content = srcFile.GetContent ();
-    uint8_t const* srcPtr = content.data ();
-    auto const &srcHeader = *reinterpret_cast<android_vulkan::Mesh2Header const*> ( srcPtr );
+    uint8_t const *srcPtr = content.data ();
+    auto const &srcHeader = *reinterpret_cast<android_vulkan::Mesh2Header const *> ( srcPtr );
 
     auto const indCount = static_cast<size_t> ( srcHeader._indexCount );
     auto const vertexCount = static_cast<size_t> ( srcHeader._vertexCount );
@@ -75,8 +75,8 @@ void RepackMesh2 ( std::string const &path )
         vertexCount * ( sizeof ( android_vulkan::Mesh2Position ) + sizeof ( android_vulkan::VertexInfo ) );
 
     std::unique_ptr<uint8_t[]> dstContent ( new uint8_t[ dstFileSize ] );
-    uint8_t* dstPtr = dstContent.get ();
-    auto &dstHeader = *reinterpret_cast<android_vulkan::Mesh2Header*> ( dstPtr );
+    uint8_t *dstPtr = dstContent.get ();
+    auto &dstHeader = *reinterpret_cast<android_vulkan::Mesh2Header *> ( dstPtr );
 
     dstHeader._indexCount = static_cast<uint32_t> ( indCount );
     dstHeader._indexDataOffset = static_cast<uint64_t> ( INDEX_DATA_OFFSET );
@@ -93,12 +93,12 @@ void RepackMesh2 ( std::string const &path )
     std::memcpy ( dstPtr + dstHeader._indexDataOffset, srcPtr + srcHeader._indexDataOffset, indSize );
     std::memcpy ( dstPtr + dstHeader._positionDataOffset, srcPtr + srcHeader._positionDataOffset, positionDataSize );
 
-    RepackVertices ( { reinterpret_cast<android_vulkan::VertexInfo*> ( dstPtr + vertexDataOffset ), vertexCount },
-        { reinterpret_cast<Mesh2VertexOld const*> ( srcPtr + vertexDataOffset ), vertexCount }
+    RepackVertices ( { reinterpret_cast<android_vulkan::VertexInfo *> ( dstPtr + vertexDataOffset ), vertexCount },
+        { reinterpret_cast<Mesh2VertexOld const *> ( srcPtr + vertexDataOffset ), vertexCount }
     );
 
     std::ofstream dstFile ( path, std::ios::binary );
-    dstFile.write ( reinterpret_cast<char*> ( dstPtr ), static_cast<std::streamsize> ( dstFileSize ) );
+    dstFile.write ( reinterpret_cast<char *> ( dstPtr ), static_cast<std::streamsize> ( dstFileSize ) );
 }
 
 void Repack () noexcept

@@ -47,8 +47,8 @@ void ActorBody::Destroy () noexcept
 bool ActorBody::Init ( android_vulkan::Renderer &renderer,
     android_vulkan::Physics &physics,
     size_t &commandBufferConsumed,
-    VkCommandBuffer const* commandBuffers,
-    VkFence const* fences,
+    VkCommandBuffer const *commandBuffers,
+    VkFence const *fences,
     GXVec3 const &location,
     GXVec3 const &size
 ) noexcept
@@ -123,25 +123,25 @@ void ActorBody::Submit ( RenderSession &renderSession ) noexcept
     GXMat4 transform {};
     auto &m = transform._data;
 
-    auto &x = *reinterpret_cast<GXVec3*> ( m[ 0U ] );
-    x.Multiply ( *reinterpret_cast<GXVec3 const*> ( orientation._data[ 0U ] ), scale._data[ 0U ] );
+    auto &x = *reinterpret_cast<GXVec3 *> ( m[ 0UZ ] );
+    x.Multiply ( *reinterpret_cast<GXVec3 const *> ( orientation._data[ 0UZ ] ), scale._data[ 0UZ ] );
 
-    auto &y = *reinterpret_cast<GXVec3*> ( m[ 1U ] );
-    y.Multiply ( *reinterpret_cast<GXVec3 const*> ( orientation._data[ 1U ] ), scale._data[ 1U ] );
+    auto &y = *reinterpret_cast<GXVec3 *> ( m[ 1UZ ] );
+    y.Multiply ( *reinterpret_cast<GXVec3 const *> ( orientation._data[ 1UZ ] ), scale._data[ 1UZ ] );
 
-    auto &z = *reinterpret_cast<GXVec3*> ( m[ 2U ] );
-    z.Multiply ( *reinterpret_cast<GXVec3 const*> ( orientation._data[ 2U ] ), scale._data[ 2U ] );
+    auto &z = *reinterpret_cast<GXVec3 *> ( m[ 2UZ ] );
+    z.Multiply ( *reinterpret_cast<GXVec3 const *> ( orientation._data[ 2UZ ] ), scale._data[ 2UZ ] );
 
-    auto &location = *reinterpret_cast<GXVec3*> ( m[ 3U ] );
+    auto &location = *reinterpret_cast<GXVec3 *> ( m[ 3UZ ] );
     location.Multiply ( ph.GetLocation (), UNITS_IN_METER );
 
-    m[ 0U ][ 3U ] = 0.0F;
-    m[ 1U ][ 3U ] = 0.0F;
-    m[ 2U ][ 3U ] = 0.0F;
-    m[ 3U ][ 3U ] = 1.0F;
+    m[ 0UZ ][ 3UZ ] = 0.0F;
+    m[ 1UZ ][ 3UZ ] = 0.0F;
+    m[ 2UZ ][ 3UZ ] = 0.0F;
+    m[ 3UZ ][ 3UZ ] = 1.0F;
 
     // NOLINTNEXTLINE - downcast.
-    auto &mesh = *static_cast<StaticMeshComponent*> ( _mesh.get () );
+    auto &mesh = *static_cast<StaticMeshComponent *> ( _mesh.get () );
     mesh.SetTransform ( transform );
     mesh.Submit ( renderSession );
 }

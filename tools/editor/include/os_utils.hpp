@@ -27,7 +27,7 @@ class OSUtils final
 
         ~OSUtils () = delete;
 
-        static void PrintLastError ( char const* prefix ) noexcept;
+        static void PrintLastError ( char const *prefix ) noexcept;
         [[nodiscard]] static std::filesystem::path ResolvePath ( std::string_view file ) noexcept;
 };
 

@@ -44,7 +44,7 @@ class ScaleActorAction final : public Action
 
         struct Item final
         {
-            Actor*      _actor = nullptr;
+            Actor       *_actor = nullptr;
             State       _before {};
             State       _after {};
         };
@@ -223,7 +223,7 @@ void ScaleTool::End () noexcept
     scaleItems.reserve ( actors.size () );
     auto items = _items.cbegin ();
 
-    for ( Actor* actor : actors )
+    for ( Actor *actor : actors )
     {
         Item const &backup = *items++;
 
@@ -259,7 +259,7 @@ void ScaleTool::Cancel () noexcept
     auto items = _items.cbegin ();
     Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         Item const &backup = *items++;
         actor->SetLocal ( backup._location, backup._scale );
@@ -343,10 +343,10 @@ bool ScaleTool::Update ( GXVec3 const &rayDirection,
 
     GXVec4 p {};
     auto const &xyz = _location._data;
-    cameraViewProjection.MultiplyVectorMatrix ( p, GXVec4 ( xyz[ 0U ], xyz[ 1U ], xyz[ 2U ], 1.0F ) );
+    cameraViewProjection.MultiplyVectorMatrix ( p, GXVec4 ( xyz[ 0UZ ], xyz[ 1UZ ], xyz[ 2UZ ], 1.0F ) );
 
     GXVec2 projectionOrigin {};
-    projectionOrigin.Sum ( GXVec2 ( 0.5F, 0.5F ), 0.5F / p._data[ 3U ], *reinterpret_cast<GXVec2 const*> ( &p ) );
+    projectionOrigin.Sum ( GXVec2 ( 0.5F, 0.5F ), 0.5F / p._data[ 3UZ ], *reinterpret_cast<GXVec2 const *> ( &p ) );
 
     _projectionOrigin.Multiply ( projectionOrigin,
         GXVec2 ( static_cast<float> ( resolution.width ), static_cast<float> ( resolution.height ) )
@@ -499,7 +499,7 @@ std::optional<ScaleTool::ColorSet> ScaleTool::AcquirePlaneColorSet ( SDF &plane 
     return std::nullopt;
 }
 
-void ScaleTool::ActivateSDF ( SDF &sdf, SDF* cap ) noexcept
+void ScaleTool::ActivateSDF ( SDF &sdf, SDF *cap ) noexcept
 {
     if ( &sdf == _control )
         return;
@@ -536,7 +536,7 @@ void ScaleTool::DeactivateSDF () noexcept
     if ( !_control )
         return;
 
-    SDF* c = std::exchange ( _control, nullptr );
+    SDF *c = std::exchange ( _control, nullptr );
     constexpr GXVec3 cubeSize ( BOX_STANDBY_SIZE, BOX_STANDBY_SIZE, BOX_STANDBY_SIZE );
 
     if ( c == &_origin )
@@ -661,7 +661,7 @@ void ScaleTool::UpdateChildren ( GXVec3 const &scale ) noexcept
     GXVec3 alpha {};
     GXVec3 beta {};
 
-    for ( Actor* actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : workspace.GetSelection ().GetActors () )
     {
         Item const &item = *items++;
         alpha.Multiply ( item._offset, scale );

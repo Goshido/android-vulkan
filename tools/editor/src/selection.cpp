@@ -16,7 +16,7 @@ namespace {
 class SelectAction final : public Action
 {
     private:
-        Selection::Actors*      _target = nullptr;
+        Selection::Actors       *_target = nullptr;
         Selection::Actors       _before {};
         Selection::Actors       _after {};
 
@@ -64,7 +64,7 @@ void SelectAction::Update ( Selection::Actors const &goal ) noexcept
 {
     Selection::Actors t ( *_target );
 
-    for ( Actor* actor : t )
+    for ( Actor *actor : t )
     {
         if ( !goal.contains ( actor ) )
         {
@@ -73,7 +73,7 @@ void SelectAction::Update ( Selection::Actors const &goal ) noexcept
         }
     }
 
-    for ( Actor* actor : goal )
+    for ( Actor *actor : goal )
     {
         if ( !_target->contains ( actor ) )
         {
@@ -93,7 +93,7 @@ bool Selection::Buffer::Init ( android_vulkan::Renderer &renderer,
     size_t size,
     VkBufferUsageFlags usage,
     bool map,
-    [[maybe_unused]] char const* name
+    [[maybe_unused]] char const *name
 ) noexcept
 {
     VkBufferCreateInfo const bufferInfo
@@ -152,7 +152,7 @@ bool Selection::Buffer::Init ( android_vulkan::Renderer &renderer,
         return static_cast<bool> ( _resourceIdx );
     }
 
-    return renderer.MapMemory ( reinterpret_cast<void* &> ( _data ),
+    return renderer.MapMemory ( reinterpret_cast<void *&> ( _data ),
         _memory,
         _offset,
         "Selection::Buffer::Init",
@@ -190,7 +190,7 @@ bool Selection::Init ( MessageQueue &messageQueue, android_vulkan::Renderer &ren
     auto idCollectProgramReady = [ this ] ( ProgramRef program ) noexcept {
         // NOLINTNEXTLINE - downcast
         _idCollectProgram = std::unique_ptr<pbr::IDCollectProgram> (
-            static_cast<pbr::IDCollectProgram*> ( program.release () )
+            static_cast<pbr::IDCollectProgram *> ( program.release () )
         );
     };
 
@@ -200,7 +200,7 @@ bool Selection::Init ( MessageQueue &messageQueue, android_vulkan::Renderer &ren
                 info = ProgramInfo ( std::unique_ptr<pbr::Program> ( idCollectProgram.release () ),
                     std::move ( idCollectProgramReady )
                 )
-            ] () mutable noexcept -> void* {
+            ] () mutable noexcept -> void * {
                 return &info;
             }
         )
@@ -214,7 +214,7 @@ bool Selection::Init ( MessageQueue &messageQueue, android_vulkan::Renderer &ren
     auto idCompressProgramReady = [ this ] ( ProgramRef program ) noexcept {
         // NOLINTNEXTLINE - downcast
         _idCompressProgram = std::unique_ptr<pbr::IDCompressProgram> (
-            static_cast<pbr::IDCompressProgram*> ( program.release () )
+            static_cast<pbr::IDCompressProgram *> ( program.release () )
         );
     };
 
@@ -224,7 +224,7 @@ bool Selection::Init ( MessageQueue &messageQueue, android_vulkan::Renderer &ren
                 info = ProgramInfo ( std::unique_ptr<pbr::Program> ( idCompressProgram.release () ),
                     std::move ( idCompressProgramReady )
                 )
-            ] () mutable noexcept -> void* {
+            ] () mutable noexcept -> void * {
                 return &info;
             }
         )
@@ -245,7 +245,7 @@ void Selection::Destroy ( MessageQueue &messageQueue, android_vulkan::Renderer &
     {
         messageQueue.EnqueueBack (
             Message ( eMessageType::DestroyProgram,
-                [ program = ProgramRef ( _idCollectProgram.release () ) ] () mutable noexcept -> void* {
+                [ program = ProgramRef ( _idCollectProgram.release () ) ] () mutable noexcept -> void * {
                     return &program;
                 }
             )
@@ -257,7 +257,7 @@ void Selection::Destroy ( MessageQueue &messageQueue, android_vulkan::Renderer &
 
     messageQueue.EnqueueBack (
         Message ( eMessageType::DestroyProgram,
-            [ program = ProgramRef ( _idCompressProgram.release () ) ] () mutable noexcept -> void* {
+            [ program = ProgramRef ( _idCompressProgram.release () ) ] () mutable noexcept -> void * {
                 return &program;
             }
         )
@@ -281,8 +281,8 @@ Selection::Actors &Selection::GetActors () noexcept
 
 void Selection::PrepareIDBuffer ( VkCommandBuffer commandBuffer ) noexcept
 {
-    Buffer* &counting = _counting;
-    Buffer* &ready = _ready;
+    Buffer *&counting = _counting;
+    Buffer *&ready = _ready;
 
     if ( !_area & !counting & !ready ) [[likely]]
         return;
@@ -296,7 +296,7 @@ void Selection::PrepareIDBuffer ( VkCommandBuffer commandBuffer ) noexcept
 
     if ( ready )
     {
-        uint64_t const* data = ready->_data;
+        uint64_t const *data = ready->_data;
         auto &lastSelection = _lastSelection;
 
         std::memcpy ( lastSelection.data () + ID_PREFETCH_ADDRESSES,
@@ -312,13 +312,13 @@ void Selection::PrepareIDBuffer ( VkCommandBuffer commandBuffer ) noexcept
 
     if ( counting )
     {
-        uint64_t const* data = counting->_data;
+        uint64_t const *data = counting->_data;
         uint64_t const items = data[ counterIdx ];
 
         auto &lastSelection = _lastSelection;
         lastSelection.resize ( static_cast<size_t> ( items ) );
 
-        if ( items > 0ULL )
+        if ( items > UINT64_C ( 0 ) )
         {
             std::memcpy ( lastSelection.data (),
                 data + counterOffset,
@@ -349,7 +349,7 @@ void Selection::PrepareIDBuffer ( VkCommandBuffer commandBuffer ) noexcept
 
             vkCmdCopyBuffer ( commandBuffer, _idDevice._buffer, idHostBuffer, 1U, &copy );
 
-            VkBufferMemoryBarrier2 &idHostBarrier = _barriers0[ 2U ];
+            VkBufferMemoryBarrier2 &idHostBarrier = _barriers0[ 2UZ ];
             idHostBarrier.size = copy.size;
 
             if ( !_area )
@@ -374,7 +374,7 @@ void Selection::PrepareIDBuffer ( VkCommandBuffer commandBuffer ) noexcept
 
     counting = std::exchange ( free[ 0UZ ], std::exchange ( free[ 1UZ ], nullptr ) );
 
-    VkBufferMemoryBarrier2 &idHostBarrier = _barriers1[ 2U ];
+    VkBufferMemoryBarrier2 &idHostBarrier = _barriers1[ 2UZ ];
     idHostBarrier.buffer = counting->_buffer;
 
     _depInfo.bufferMemoryBarrierCount = static_cast<uint32_t> ( std::size ( _barriers1 ) );
@@ -464,7 +464,7 @@ void Selection::Begin ( VkOffset2D const &mouse, eMode mode ) noexcept
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeRenderSession,
-            [ this, mouse, mode ] () noexcept -> void* {
+            [ this, mouse, mode ] () noexcept -> void * {
                 CommitArea ( Rect ( mouse.x, mouse.x, mouse.y, mouse.y ), mode );
                 return nullptr;
             }
@@ -479,7 +479,7 @@ std::optional<Rect> Selection::Update ( VkOffset2D const &mouse, eMode mode ) no
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeRenderSession,
-            [ this, area, mode ] () mutable noexcept -> void* {
+            [ this, area, mode ] () mutable noexcept -> void * {
                 CommitArea ( std::move ( area ), mode );
                 return nullptr;
             }
@@ -499,7 +499,7 @@ void Selection::End ( bool cancel ) noexcept
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeRenderSession,
-            [ this ]() mutable noexcept -> void* {
+            [ this ]() mutable noexcept -> void * {
                 _mode = eMode::Standby;
                 History &history = History::Instance ();
                 history.Begin ();
@@ -577,7 +577,7 @@ void Selection::NotifySelectionChanged () noexcept
 {
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeUI,
-            [] () noexcept -> void* {
+            [] () noexcept -> void * {
                 AV_TRACE ( "Selection changed" )
                 Workspace::Instance ().OnSelectionChanged ();
                 return nullptr;
@@ -591,7 +591,7 @@ void Selection::Cancel () noexcept
     _mode = eMode::Standby;
     bool hasChanges = false;
 
-    for ( Actor* actor : _lastActors )
+    for ( Actor *actor : _lastActors )
     {
         if ( !_actors.contains ( actor ) )
         {
@@ -600,7 +600,7 @@ void Selection::Cancel () noexcept
         }
     }
 
-    for ( Actor* actor : _actors )
+    for ( Actor *actor : _actors )
     {
         if ( !_lastActors.contains ( actor ) )
         {
@@ -619,7 +619,7 @@ void Selection::CommitSelect () noexcept
 {
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeIO,
-            [ this, mode = _mode, s = std::move ( _lastSelection ) ] () mutable noexcept -> void* {
+            [ this, mode = _mode, s = std::move ( _lastSelection ) ] () mutable noexcept -> void * {
                 AV_TRACE ( "Process selection" )
 
                 switch ( mode )
@@ -668,10 +668,10 @@ void Selection::CommitArea ( Rect &&canvasArea, eMode mode ) noexcept
     a.Multiply ( a, _areaConv );
 
     Rect area (
-        static_cast<int32_t> ( a._data[ 0U ] ),
-        static_cast<int32_t> ( a._data[ 2U ] ),
-        static_cast<int32_t> ( a._data[ 1U ] ),
-        static_cast<int32_t> ( a._data[ 3U ] )
+        static_cast<int32_t> ( a._data[ 0UZ ] ),
+        static_cast<int32_t> ( a._data[ 2UZ ] ),
+        static_cast<int32_t> ( a._data[ 1UZ ] ),
+        static_cast<int32_t> ( a._data[ 3UZ ] )
     );
 
     _collectPushConstants._offset =
@@ -700,7 +700,7 @@ void Selection::ProcessAdd ( Actors &&selected ) noexcept
     Actors d ( _lastActors );
     bool hasChanges = false;
 
-    for ( Actor* actor : selected )
+    for ( Actor *actor : selected )
     {
         if ( _lastActors.contains ( actor ) )
         {
@@ -713,7 +713,7 @@ void Selection::ProcessAdd ( Actors &&selected ) noexcept
         hasChanges = true;
     }
 
-    for ( Actor* actor : d )
+    for ( Actor *actor : d )
     {
         if ( !_actors.contains ( actor ) )
         {
@@ -723,7 +723,7 @@ void Selection::ProcessAdd ( Actors &&selected ) noexcept
         }
     }
 
-    for ( Actor* actor : _actors )
+    for ( Actor *actor : _actors )
     {
         if ( !_lastActors.contains ( actor ) )
         {
@@ -745,7 +745,7 @@ void Selection::ProcessNew ( Actors &&selected ) noexcept
     Actors s ( selected );
     bool hasChanges = false;
 
-    for ( Actor* actor : _lastActors )
+    for ( Actor *actor : _lastActors )
     {
         if ( s.contains ( actor ) )
         {
@@ -757,7 +757,7 @@ void Selection::ProcessNew ( Actors &&selected ) noexcept
         hasChanges = true;
     }
 
-    for ( Actor* actor : s )
+    for ( Actor *actor : s )
         actor->Select ();
 
     _lastActors = std::move ( selected );
@@ -774,12 +774,12 @@ void Selection::ProcessRemove ( Actors &&selected ) noexcept
     Actors s ( _actors );
     bool hasChanges = false;
 
-    for ( Actor* actor : selected )
+    for ( Actor *actor : selected )
         s.erase ( actor );
 
     Actors left {};
 
-    for ( Actor* actor : _lastActors )
+    for ( Actor *actor : _lastActors )
     {
         if ( s.contains ( actor ) )
         {
@@ -791,7 +791,7 @@ void Selection::ProcessRemove ( Actors &&selected ) noexcept
         hasChanges = true;
     }
 
-    for ( Actor* actor : s )
+    for ( Actor *actor : s )
     {
         if ( !left.contains ( actor ) )
         {
@@ -809,14 +809,14 @@ void Selection::ProcessRemove ( Actors &&selected ) noexcept
     }
 }
 
-void Selection::ProcessToggle ( std::vector<Actor*> const &selected ) noexcept
+void Selection::ProcessToggle ( std::vector<Actor *> const &selected ) noexcept
 {
     AV_TRACE ( "Toggle" )
 
     if ( selected.empty () )
         return;
 
-    Actor* s = selected.front ();
+    Actor *s = selected.front ();
 
     if ( _lastActors.contains ( s ) )
     {

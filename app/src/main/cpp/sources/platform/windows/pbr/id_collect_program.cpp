@@ -10,7 +10,7 @@ namespace pbr {
 
 namespace {
 
-constexpr char const* SHADER = "shaders/windows/id_collect.cs.spv";
+constexpr char const *SHADER = "shaders/windows/id_collect.cs.spv";
 
 } // end of anonymous namespace
 
@@ -73,7 +73,7 @@ VkExtent3D IDCollectProgram::DispatchParams ( int32_t left,
 VkPipelineShaderStageCreateInfo IDCollectProgram::InitShaderInfo ( std::vector<uint8_t> &cs,
     VkShaderModuleCreateInfo &moduleInfo,
     SpecializationData /*specializationData*/,
-    VkSpecializationInfo* /*specializationInfo*/
+    VkSpecializationInfo */*specializationInfo*/
 ) noexcept
 {
     android_vulkan::File csFile ( SHADER );
@@ -89,7 +89,7 @@ VkPipelineShaderStageCreateInfo IDCollectProgram::InitShaderInfo ( std::vector<u
         .pNext = nullptr,
         .flags = 0U,
         .codeSize = cs.size (),
-        .pCode = reinterpret_cast<uint32_t const*> ( cs.data () )
+        .pCode = reinterpret_cast<uint32_t const *> ( cs.data () )
     };
 
     return

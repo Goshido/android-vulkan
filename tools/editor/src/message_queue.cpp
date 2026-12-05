@@ -5,7 +5,7 @@
 
 namespace editor {
 
-MessageQueue* MessageQueue::_instance = nullptr;
+MessageQueue *MessageQueue::_instance = nullptr;
 
 MessageQueue::MessageQueue () noexcept
 {

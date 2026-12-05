@@ -14,6 +14,8 @@ constexpr char const VULKAN_LIBRARY[] = "vulkan-1.dll";
 
 } // end of anonymous namespace
 
+//----------------------------------------------------------------------------------------------------------------------
+
 bool VulkanLoader::OpenLibrary () noexcept
 {
     if ( _vulkan ) [[unlikely]]
@@ -23,7 +25,7 @@ bool VulkanLoader::OpenLibrary () noexcept
     }
 
     HMODULE const loader = LoadLibraryA ( VULKAN_LIBRARY );
-    _vulkan = static_cast<void*> ( loader );
+    _vulkan = static_cast<void *> ( loader );
 
     if ( !_vulkan ) [[unlikely]]
     {
@@ -35,7 +37,7 @@ bool VulkanLoader::OpenLibrary () noexcept
     }
 
     vkGetInstanceProcAddr = static_cast<PFN_vkGetInstanceProcAddr> (
-        static_cast<void*> ( GetProcAddress ( loader, "vkGetInstanceProcAddr" ) )
+        static_cast<void *> ( GetProcAddress ( loader, "vkGetInstanceProcAddr" ) )
     );
 
     if ( vkGetInstanceProcAddr ) [[likely]]

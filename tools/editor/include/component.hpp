@@ -30,7 +30,7 @@ class Component
         using Spawners = std::unordered_map<std::string_view, Spawner>;
 
     protected:
-        Actor*              _actor = nullptr;
+        Actor               *_actor = nullptr;
         StringProperty      _name {};
 
         GXQuat              _rotation = GXQuat::IDENTITY;

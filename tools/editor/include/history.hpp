@@ -41,7 +41,7 @@ class History final
         Pointer                                         _redo = _transactions.end ();
         Pointer                                         _undo = _redo;
 
-        static History*                                 _instance;
+        static History                                  *_instance;
 
     public:
         explicit History () noexcept;

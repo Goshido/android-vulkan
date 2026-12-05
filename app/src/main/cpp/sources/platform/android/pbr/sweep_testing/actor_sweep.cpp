@@ -20,7 +20,7 @@ constexpr float STICK_DEAD_ZONE = 0.2F;
 
 void ActorSweep::CaptureInput ( GXMat4 const &cameraLocal ) noexcept
 {
-    _cameraLeft = *reinterpret_cast<GXVec3 const*> ( cameraLocal._data[ 0U ] );
+    _cameraLeft = *reinterpret_cast<GXVec3 const *> ( cameraLocal._data[ 0UZ ] );
 
     android_vulkan::Gamepad &gamepad = android_vulkan::Gamepad::GetInstance ();
     gamepad.BindLeftStick ( this, &ActorSweep::OnLeftStick );
@@ -112,22 +112,22 @@ void ActorSweep::Submit ( RenderSession &renderSession ) noexcept
     GXMat4 transform {};
     auto &m = transform._data;
 
-    auto &x = *reinterpret_cast<GXVec3*> ( m[ 0U ] );
-    x.Multiply ( *reinterpret_cast<GXVec3 const*> ( shapeTransform._data[ 0U ] ), scale._data[ 0U ] );
+    auto &x = *reinterpret_cast<GXVec3 *> ( m[ 0UZ ] );
+    x.Multiply ( *reinterpret_cast<GXVec3 const *> ( shapeTransform._data[ 0UZ ] ), scale._data[ 0UZ ] );
 
-    auto &y = *reinterpret_cast<GXVec3*> ( m[ 1U ] );
-    y.Multiply ( *reinterpret_cast<GXVec3 const*> ( shapeTransform._data[ 1U ] ), scale._data[ 1U ] );
+    auto &y = *reinterpret_cast<GXVec3 *> ( m[ 1UZ ] );
+    y.Multiply ( *reinterpret_cast<GXVec3 const *> ( shapeTransform._data[ 1UZ ] ), scale._data[ 1UZ ] );
 
-    auto &z = *reinterpret_cast<GXVec3*> ( m[ 2U ] );
-    z.Multiply ( *reinterpret_cast<GXVec3 const*> ( shapeTransform._data[ 2U ] ), scale._data[ 2U ] );
+    auto &z = *reinterpret_cast<GXVec3 *> ( m[ 2UZ ] );
+    z.Multiply ( *reinterpret_cast<GXVec3 const *> ( shapeTransform._data[ 2UZ ] ), scale._data[ 2UZ ] );
 
-    auto &location = *reinterpret_cast<GXVec3*> ( m[ 3U ] );
-    location.Multiply ( *reinterpret_cast<GXVec3 const*> ( shapeTransform._data[ 3U ] ), UNITS_IN_METER );
+    auto &location = *reinterpret_cast<GXVec3 *> ( m[ 3UZ ] );
+    location.Multiply ( *reinterpret_cast<GXVec3 const *> ( shapeTransform._data[ 3UZ ] ), UNITS_IN_METER );
 
-    m[ 0U ][ 3U ] = 0.0F;
-    m[ 1U ][ 3U ] = 0.0F;
-    m[ 2U ][ 3U ] = 0.0F;
-    m[ 3U ][ 3U ] = 1.0F;
+    m[ 0UZ ][ 3UZ ] = 0.0F;
+    m[ 1UZ ][ 3UZ ] = 0.0F;
+    m[ 2UZ ][ 3UZ ] = 0.0F;
+    m[ 3UZ ][ 3UZ ] = 1.0F;
 
     // NOLINTNEXTLINE - downcast.
     auto &mesh = static_cast<StaticMeshComponent &> ( *_mesh );
@@ -137,10 +137,10 @@ void ActorSweep::Submit ( RenderSession &renderSession ) noexcept
 
 void ActorSweep::Update ( float deltaTime ) noexcept
 {
-    if ( !_mesh )
-        return;
-
-    UpdateLocation ( deltaTime );
+    if ( _mesh )
+    {
+        UpdateLocation ( deltaTime );
+    }
 }
 
 void ActorSweep::UpdateLocation ( float deltaTime ) noexcept
@@ -156,16 +156,16 @@ void ActorSweep::UpdateLocation ( float deltaTime ) noexcept
         return scale * ( value + threshold );
     };
 
-    move._data[ 0U ] = deadZoneHandler ( move._data[ 0U ] );
-    move._data[ 1U ] = deadZoneHandler ( move._data[ 1U ] );
-    move._data[ 2U ] = deadZoneHandler ( move._data[ 2U ] );
+    move._data[ 0UZ ] = deadZoneHandler ( move._data[ 0UZ ] );
+    move._data[ 1UZ ] = deadZoneHandler ( move._data[ 1UZ ] );
+    move._data[ 2UZ ] = deadZoneHandler ( move._data[ 2UZ ] );
 
     constexpr GXVec3 up ( 0.0F, 1.0F, 0.0F );
 
     GXMat3 basis {};
-    auto &x = *reinterpret_cast<GXVec3*> ( basis._data[ 0U ] );
-    auto &y = *reinterpret_cast<GXVec3*> ( basis._data[ 1U ] );
-    auto &z = *reinterpret_cast<GXVec3*> ( basis._data[ 2U ] );
+    auto &x = *reinterpret_cast<GXVec3 *> ( basis._data[ 0UZ ] );
+    auto &y = *reinterpret_cast<GXVec3 *> ( basis._data[ 1UZ ] );
+    auto &z = *reinterpret_cast<GXVec3 *> ( basis._data[ 2UZ ] );
 
     x = _cameraLeft;
     y = up;
@@ -177,23 +177,23 @@ void ActorSweep::UpdateLocation ( float deltaTime ) noexcept
     // NOLINTNEXTLINE - downcast.
     auto &shape = static_cast<android_vulkan::ShapeBox &> ( *_shape );
     GXMat4 transform = shape.GetTransformWorld ();
-    auto &location = *reinterpret_cast<GXVec3*> ( transform._data[ 3U ] );
+    auto &location = *reinterpret_cast<GXVec3 *> ( transform._data[ 3UZ ] );
     location.Sum ( location, MOVING_SPEED * deltaTime, offset );
     shape.UpdateCacheData ( transform );
 }
 
-void ActorSweep::OnLeftStick ( void* context, float horizontal, float vertical ) noexcept
+void ActorSweep::OnLeftStick ( void *context, float horizontal, float vertical ) noexcept
 {
-    auto &actor = *static_cast<ActorSweep*> ( context );
+    auto &actor = *static_cast<ActorSweep *> ( context );
     GXVec3 &moveSpeed = actor._moveSpeed;
-    moveSpeed._data[ 0U ] = horizontal;
-    moveSpeed._data[ 2U ] = vertical;
+    moveSpeed._data[ 0UZ ] = horizontal;
+    moveSpeed._data[ 2UZ ] = vertical;
 }
 
-void ActorSweep::OnRightStick ( void* context, float /*horizontal*/, float vertical ) noexcept
+void ActorSweep::OnRightStick ( void *context, float /*horizontal*/, float vertical ) noexcept
 {
-    auto &actor = *static_cast<ActorSweep*> ( context );
-    actor._moveSpeed._data[ 1U ] = vertical;
+    auto &actor = *static_cast<ActorSweep *> ( context );
+    actor._moveSpeed._data[ 1UZ ] = vertical;
 }
 
 } // namespace pbr::sweep_testing

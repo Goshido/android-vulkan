@@ -1,4 +1,4 @@
-// version 1.111
+// version 1.112
 
 #include <precompiled_headers.hpp>
 #include <GXCommon/GXMath.hpp>
@@ -133,40 +133,40 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 
 [[maybe_unused]] void GXVec3::SetX ( float x ) noexcept
 {
-    _data[ 0U ] = x;
+    _data[ 0UZ ] = x;
 }
 
 [[maybe_unused]] float GXVec3::GetX () const noexcept
 {
-    return _data[ 0U ];
+    return _data[ 0UZ ];
 }
 
 [[maybe_unused]] void GXVec3::SetY ( float y ) noexcept
 {
-    _data[ 1U ] = y;
+    _data[ 1UZ ] = y;
 }
 
 [[maybe_unused]] float GXVec3::GetY () const noexcept
 {
-    return _data[ 1U ];
+    return _data[ 1UZ ];
 }
 
 [[maybe_unused]] void GXVec3::SetZ ( float z ) noexcept
 {
-    _data[ 2U ] = z;
+    _data[ 2UZ ] = z;
 }
 
 [[maybe_unused]] float GXVec3::GetZ () const noexcept
 {
-    return _data[ 2U ];
+    return _data[ 2UZ ];
 }
 
 [[maybe_unused]] void GXVec3::Init ( float x, float y, float z ) noexcept
 {
     auto &d = _data;
-    d[ 0U ] = x;
-    d[ 1U ] = y;
-    d[ 2U ] = z;
+    d[ 0UZ ] = x;
+    d[ 1UZ ] = y;
+    d[ 2UZ ] = z;
 }
 
 [[maybe_unused]] void GXVec3::Normalize () noexcept
@@ -210,7 +210,7 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 {
     auto const &d = _data;
     auto const &otherData = other._data;
-    return ( d[ 0U ] == otherData[ 0U ] ) & ( d[ 1U ] == otherData[ 1U ] ) & ( d[ 2U ] == otherData[ 2U ] );
+    return ( d[ 0UZ ] == otherData[ 0UZ ] ) & ( d[ 1UZ ] == otherData[ 1UZ ] ) & ( d[ 2UZ ] == otherData[ 2UZ ] );
 }
 
 [[maybe_unused]] void GXVec3::MakeOrthonormalBasis ( GXVec3 &baseX, GXVec3 &adjustedY, GXVec3 &adjustedZ ) noexcept
@@ -255,7 +255,7 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
     if ( t > length )
         return false;
 
-    GXVec3 const triangle[ 3U ] = { a, b, c };
+    GXVec3 const triangle[ 3UZ ] = { a, b, c };
 
     GXVec3 point {};
     point.Sum ( origin, t, direction );
@@ -267,9 +267,9 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
     float const yotta = std::abs ( plane._c );
 
     if ( gamma > omega )
-        selector = gamma > yotta ? static_cast<uint8_t> ( 0U ) : static_cast<uint8_t> ( 2U );
+        selector = gamma > yotta ? UINT8_C ( 0 ) : UINT8_C ( 2 );
     else
-        selector = omega > yotta ? static_cast<uint8_t> ( 1U ) : static_cast<uint8_t> ( 2U );
+        selector = omega > yotta ? UINT8_C ( 1 ) : UINT8_C ( 2 );
 
     uint8_t i1 = UINT8_C ( 0xFF );
     uint8_t i2 = UINT8_C ( 0xFF );
@@ -277,18 +277,18 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
     switch ( selector )
     {
         case UINT8_C ( 0 ):
-            i1 = 1u;
-            i2 = 2u;
+            i1 = UINT8_C ( 1 );
+            i2 = UINT8_C ( 2 );
         break;
 
         case UINT8_C ( 1 ):
-            i1 = 2u;
-            i2 = 0u;
+            i1 = UINT8_C ( 2 );
+            i2 = UINT8_C ( 0 );
         break;
 
         case UINT8_C ( 2 ):
-            i1 = 0u;
-            i2 = 1u;
+            i1 = UINT8_C ( 0 );
+            i2 = UINT8_C ( 1 );
         break;
 
         default:
@@ -296,14 +296,14 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
         break;
     }
 
-    float const u0 = point._data[ i1 ] - triangle[ 0U ]._data[ i1 ];
-    float const v0 = point._data[ i2 ] - triangle[ 0U ]._data[ i2 ];
+    float const u0 = point._data[ i1 ] - triangle[ 0UZ ]._data[ i1 ];
+    float const v0 = point._data[ i2 ] - triangle[ 0UZ ]._data[ i2 ];
 
-    float const u1 = triangle[ 1U ]._data[ i1 ] - triangle[ 0U ]._data[ i1 ];
-    float const v1 = triangle[ 1U ]._data[ i2 ] - triangle[ 0U ]._data[ i2 ];
+    float const u1 = triangle[ 1UZ ]._data[ i1 ] - triangle[ 0UZ ]._data[ i1 ];
+    float const v1 = triangle[ 1UZ ]._data[ i2 ] - triangle[ 0UZ ]._data[ i2 ];
 
-    float const u2 = triangle[ 2U ]._data[ i1 ] - triangle[ 0U ]._data[ i1 ];
-    float const v2 = triangle[ 2U ]._data[ i2 ] - triangle[ 0U ]._data[ i2 ];
+    float const u2 = triangle[ 2UZ ]._data[ i1 ] - triangle[ 0UZ ]._data[ i1 ];
+    float const v2 = triangle[ 2UZ ]._data[ i2 ] - triangle[ 0UZ ]._data[ i2 ];
 
     gamma = 1.0F / ( u1 * v2 - v1 * u2 );
     float const alpha = ( u0 * v2 - v0 * u2 ) * gamma;
@@ -325,50 +325,50 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 [[maybe_unused]] void GXVec4::Init ( float x, float y, float z, float w ) noexcept
 {
     auto &d = _data;
-    d[ 0U ] = x;
-    d[ 1U ] = y;
-    d[ 2U ] = z;
-    d[ 3U ] = w;
+    d[ 0UZ ] = x;
+    d[ 1UZ ] = y;
+    d[ 2UZ ] = z;
+    d[ 3UZ ] = w;
 }
 
 [[maybe_unused]] void GXVec4::SetX ( float x ) noexcept
 {
-    _data[ 0U ] = x;
+    _data[ 0UZ ] = x;
 }
 
 [[maybe_unused]] float GXVec4::GetX () const noexcept
 {
-    return _data[ 0U ];
+    return _data[ 0UZ ];
 }
 
 [[maybe_unused]] void GXVec4::SetY ( float y ) noexcept
 {
-    _data[ 1U ] = y;
+    _data[ 1UZ ] = y;
 }
 
 [[maybe_unused]] float GXVec4::GetY () const noexcept
 {
-    return _data[ 1U ];
+    return _data[ 1UZ ];
 }
 
 [[maybe_unused]] void GXVec4::SetZ ( float z ) noexcept
 {
-    _data[ 2U ] = z;
+    _data[ 2UZ ] = z;
 }
 
 [[maybe_unused]] float GXVec4::GetZ () const noexcept
 {
-    return _data[ 2U ];
+    return _data[ 2UZ ];
 }
 
 [[maybe_unused]] void GXVec4::SetW ( float w ) noexcept
 {
-    _data[ 3U ] = w;
+    _data[ 3UZ ] = w;
 }
 
 [[maybe_unused]] float GXVec4::GetW () const noexcept
 {
-    return _data[ 3U ];
+    return _data[ 3UZ ];
 }
 
 [[maybe_unused]] float GXVec4::Length () const noexcept
@@ -386,19 +386,19 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 [[maybe_unused]] void GXVec6::Init ( float a1, float a2, float a3, float a4, float a5, float a6 ) noexcept
 {
     auto &d = _data;
-    d[ 0U ] = a1;
-    d[ 1U ] = a2;
-    d[ 2U ] = a3;
-    d[ 3U ] = a4;
-    d[ 4U ] = a5;
-    d[ 5U ] = a6;
+    d[ 0UZ ] = a1;
+    d[ 1UZ ] = a2;
+    d[ 2UZ ] = a3;
+    d[ 3UZ ] = a4;
+    d[ 4UZ ] = a5;
+    d[ 5UZ ] = a6;
 }
 
 [[maybe_unused]] void GXVec6::From ( GXVec3 const &v1, GXVec3 const &v2 ) noexcept
 {
     auto &d = _data;
     std::memcpy ( d, &v1, sizeof ( GXVec3 ) );
-    std::memcpy ( d + 3U, &v2, sizeof ( GXVec3 ) );
+    std::memcpy ( d + 3UZ, &v2, sizeof ( GXVec3 ) );
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -418,50 +418,50 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 [[maybe_unused]] void GXColorRGB::Init ( float red, float green, float blue, float alpha ) noexcept
 {
     auto &d = _data;
-    d[ 0U ] = red;
-    d[ 1U ] = green;
-    d[ 2U ] = blue;
-    d[ 3U ] = alpha;
+    d[ 0UZ ] = red;
+    d[ 1UZ ] = green;
+    d[ 2UZ ] = blue;
+    d[ 3UZ ] = alpha;
 }
 
 [[maybe_unused]] void GXColorRGB::SetRed ( float red ) noexcept
 {
-    _data[ 0U ] = red;
+    _data[ 0UZ ] = red;
 }
 
 [[maybe_unused]] float GXColorRGB::GetRed () const noexcept
 {
-    return _data[ 0U ];
+    return _data[ 0UZ ];
 }
 
 [[maybe_unused]] void GXColorRGB::SetGreen ( float green ) noexcept
 {
-    _data[ 1U ] = green;
+    _data[ 1UZ ] = green;
 }
 
 [[maybe_unused]] float GXColorRGB::GetGreen () const noexcept
 {
-    return _data[ 1U ];
+    return _data[ 1UZ ];
 }
 
 [[maybe_unused]] void GXColorRGB::SetBlue ( float blue ) noexcept
 {
-    _data[ 2U ] = blue;
+    _data[ 2UZ ] = blue;
 }
 
 [[maybe_unused]] float GXColorRGB::GetBlue () const noexcept
 {
-    return _data[ 2U ];
+    return _data[ 2UZ ];
 }
 
 [[maybe_unused]] void GXColorRGB::SetAlpha ( float alpha ) noexcept
 {
-    _data[ 3U ] = alpha;
+    _data[ 3UZ ] = alpha;
 }
 
 [[maybe_unused]] float GXColorRGB::GetAlpha () const noexcept
 {
-    return _data[ 3U ];
+    return _data[ 3UZ ];
 }
 
 [[maybe_unused]] void GXColorRGB::From ( GXColorHSV const &color ) noexcept
@@ -491,39 +491,39 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
     switch ( selector )
     {
         case UINT8_C ( 0 ):
-            d[ 0U ] = value * HSVA_TO_RGBA_FLOAT;
-            d[ 1U ] = increment * HSVA_TO_RGBA_FLOAT;
-            d[ 2U ] = minValue * HSVA_TO_RGBA_FLOAT;
+            d[ 0UZ ] = value * HSVA_TO_RGBA_FLOAT;
+            d[ 1UZ ] = increment * HSVA_TO_RGBA_FLOAT;
+            d[ 2UZ ] = minValue * HSVA_TO_RGBA_FLOAT;
         break;
 
         case UINT8_C ( 1 ):
-            d[ 0U ] = decrement * HSVA_TO_RGBA_FLOAT;
-            d[ 1U ] = value * HSVA_TO_RGBA_FLOAT;
-            d[ 2U ] = minValue * HSVA_TO_RGBA_FLOAT;
+            d[ 0UZ ] = decrement * HSVA_TO_RGBA_FLOAT;
+            d[ 1UZ ] = value * HSVA_TO_RGBA_FLOAT;
+            d[ 2UZ ] = minValue * HSVA_TO_RGBA_FLOAT;
         break;
 
         case UINT8_C ( 2 ):
-            d[ 0U ] = minValue * HSVA_TO_RGBA_FLOAT;
-            d[ 1U ] = value * HSVA_TO_RGBA_FLOAT;
-            d[ 2U ] = increment * HSVA_TO_RGBA_FLOAT;
+            d[ 0UZ ] = minValue * HSVA_TO_RGBA_FLOAT;
+            d[ 1UZ ] = value * HSVA_TO_RGBA_FLOAT;
+            d[ 2UZ ] = increment * HSVA_TO_RGBA_FLOAT;
         break;
 
         case UINT8_C ( 3 ):
-            d[ 0U ] = minValue * HSVA_TO_RGBA_FLOAT;
-            d[ 1U ] = decrement * HSVA_TO_RGBA_FLOAT;
-            d[ 2U ] = value * HSVA_TO_RGBA_FLOAT;
+            d[ 0UZ ] = minValue * HSVA_TO_RGBA_FLOAT;
+            d[ 1UZ ] = decrement * HSVA_TO_RGBA_FLOAT;
+            d[ 2UZ ] = value * HSVA_TO_RGBA_FLOAT;
         break;
 
         case UINT8_C ( 4 ):
-            d[ 0U ] = increment * HSVA_TO_RGBA_FLOAT;
-            d[ 1U ] = minValue * HSVA_TO_RGBA_FLOAT;
-            d[ 2U ] = value * HSVA_TO_RGBA_FLOAT;
+            d[ 0UZ ] = increment * HSVA_TO_RGBA_FLOAT;
+            d[ 1UZ ] = minValue * HSVA_TO_RGBA_FLOAT;
+            d[ 2UZ ] = value * HSVA_TO_RGBA_FLOAT;
         break;
 
         case UINT8_C ( 5 ):
-            d[ 0U ] = value * HSVA_TO_RGBA_FLOAT;
-            d[ 1U ] = minValue * HSVA_TO_RGBA_FLOAT;
-            d[ 2U ] = decrement * HSVA_TO_RGBA_FLOAT;
+            d[ 0UZ ] = value * HSVA_TO_RGBA_FLOAT;
+            d[ 1UZ ] = minValue * HSVA_TO_RGBA_FLOAT;
+            d[ 2UZ ] = decrement * HSVA_TO_RGBA_FLOAT;
         break;
 
         default:
@@ -570,7 +570,7 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
         return 1.055F * std::pow ( l, 4.1667e-1F ) - 5.5e-2F;
     };
 
-    return { conv ( _data[ 0U ] ), conv ( _data[ 1U ] ), conv ( _data[ 2U ] ), _data[ 3U ] };
+    return { conv ( _data[ 0UZ ] ), conv ( _data[ 1UZ ] ), conv ( _data[ 2UZ ] ), _data[ 3UZ ] };
 }
 
 [[maybe_unused]] void GXColorRGB::ConvertToUByte ( uint8_t &red,
@@ -580,10 +580,10 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 ) const noexcept
 {
     auto const &d = _data;
-    red = static_cast<uint8_t> ( std::lround ( d[ 0U ] * RGBA_TO_UBYTE_FACTOR ) );
-    green = static_cast<uint8_t> ( std::lround ( d[ 1U ] * RGBA_TO_UBYTE_FACTOR ) );
-    blue = static_cast<uint8_t> ( std::lround ( d[ 2U ] * RGBA_TO_UBYTE_FACTOR ) );
-    alpha = static_cast<uint8_t> ( std::lround ( d[ 3U ] * RGBA_TO_UBYTE_FACTOR ) );
+    red = static_cast<uint8_t> ( std::lround ( d[ 0UZ ] * RGBA_TO_UBYTE_FACTOR ) );
+    green = static_cast<uint8_t> ( std::lround ( d[ 1UZ ] * RGBA_TO_UBYTE_FACTOR ) );
+    blue = static_cast<uint8_t> ( std::lround ( d[ 2UZ ] * RGBA_TO_UBYTE_FACTOR ) );
+    alpha = static_cast<uint8_t> ( std::lround ( d[ 3UZ ] * RGBA_TO_UBYTE_FACTOR ) );
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -596,42 +596,42 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 
 [[maybe_unused]] void GXColorHSV::SetHue ( float hue ) noexcept
 {
-    _data[ 0U ] = hue;
+    _data[ 0UZ ] = hue;
 }
 
 [[maybe_unused]] float GXColorHSV::GetHue () const noexcept
 {
-    return _data[ 0U ];
+    return _data[ 0UZ ];
 }
 
 [[maybe_unused]] void GXColorHSV::SetSaturation ( float saturation ) noexcept
 {
-    _data[ 1U ] = saturation;
+    _data[ 1UZ ] = saturation;
 }
 
 [[maybe_unused]] float GXColorHSV::GetSaturation () const noexcept
 {
-    return _data[ 1U ];
+    return _data[ 1UZ ];
 }
 
 [[maybe_unused]] void GXColorHSV::SetValue ( float value ) noexcept
 {
-    _data[ 2U ] = value;
+    _data[ 2UZ ] = value;
 }
 
 [[maybe_unused]] float GXColorHSV::GetValue () const noexcept
 {
-    return _data[ 2U ];
+    return _data[ 2UZ ];
 }
 
 [[maybe_unused]] void GXColorHSV::SetAlpha ( float alpha ) noexcept
 {
-    _data[ 3U ] = alpha;
+    _data[ 3UZ ] = alpha;
 }
 
 [[maybe_unused]] float GXColorHSV::GetAlpha () const noexcept
 {
-    return _data[ 3U ];
+    return _data[ 3UZ ];
 }
 
 [[maybe_unused]] void GXColorHSV::From ( GXColorRGB const &color ) noexcept
@@ -642,23 +642,23 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
 
     if ( maxValue == minValue )
     {
-        d[ 0U ] = 0.0F;
+        d[ 0UZ ] = 0.0F;
     }
     else if ( maxValue == color.GetRed () && color.GetGreen () >= color.GetBlue () )
     {
-        d[ 0U ] = 60.0F * ( ( color.GetGreen () - color.GetBlue () ) / ( maxValue - minValue ) );
+        d[ 0UZ ] = 60.0F * ( ( color.GetGreen () - color.GetBlue () ) / ( maxValue - minValue ) );
     }
     else if ( maxValue == color.GetRed () && color.GetGreen () < color.GetBlue () )
     {
-        d[ 0U ] = 60.0F * ( ( color.GetGreen () - color.GetBlue () ) / ( maxValue - minValue ) ) + 360.0F;
+        d[ 0UZ ] = 60.0F * ( ( color.GetGreen () - color.GetBlue () ) / ( maxValue - minValue ) ) + 360.0F;
     }
     else if ( maxValue == color.GetGreen () )
     {
-        d[ 0U ] = 60.0F * ( ( color.GetBlue () - color.GetRed () ) / ( maxValue - minValue ) ) + 120.0F;
+        d[ 0UZ ] = 60.0F * ( ( color.GetBlue () - color.GetRed () ) / ( maxValue - minValue ) ) + 120.0F;
     }
     else if ( maxValue == color.GetBlue () )
     {
-        d[ 0U ] = 60.0F * ( ( color.GetRed () - color.GetGreen () ) / ( maxValue - minValue ) ) + 240.0F;
+        d[ 0UZ ] = 60.0F * ( ( color.GetRed () - color.GetGreen () ) / ( maxValue - minValue ) ) + 240.0F;
     }
     else
     {
@@ -666,12 +666,12 @@ GXVec3 const GXVec3::FORWARD ( 0.0F, 0.0F, 1.0F );
     }
 
     if ( maxValue == 0.0F )
-        d[ 1U ] = 0.0F;
+        d[ 1UZ ] = 0.0F;
     else
-        d[ 1U ] = 100.0F * ( 1.0F - minValue / maxValue );
+        d[ 1UZ ] = 100.0F * ( 1.0F - minValue / maxValue );
 
-    d[ 2U ] = 100.0F * maxValue;
-    d[ 3U ] = 100.0F * color.GetAlpha ();
+    d[ 2UZ ] = 100.0F * maxValue;
+    d[ 3UZ ] = 100.0F * color.GetAlpha ();
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -791,7 +791,7 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 
     // Shader code expects only positive real value for reconstruction.
     // Using quaternion duality property to satisfy that convention.
-    if ( _data[ 0U ] < 0.0F )
+    if ( _data[ 0UZ ] < 0.0F )
         imaginary.Reverse ();
 
     constexpr uint32_t fixedPoint = 1U << 10U;
@@ -801,9 +801,9 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     constexpr GXVec3 snormOffsetV3 ( snormOffset, snormOffset, snormOffset );
     imaginary.Sum ( snormOffsetV3, snormScale, imaginary );
 
-    auto const aSnorm = static_cast<uint32_t> ( imaginary._data[ 0U ] );
-    auto const bSnorm = static_cast<uint32_t> ( imaginary._data[ 1U ] );
-    auto const cSnorm = static_cast<uint32_t> ( imaginary._data[ 2U ] );
+    auto const aSnorm = static_cast<uint32_t> ( imaginary._data[ 0UZ ] );
+    auto const bSnorm = static_cast<uint32_t> ( imaginary._data[ 1UZ ] );
+    auto const cSnorm = static_cast<uint32_t> ( imaginary._data[ 2UZ ] );
 
     constexpr uint32_t const mirroring[] = { 0b11U << 30U, 0U };
     uint32_t const mirror = mirroring[ static_cast<size_t> ( reflectBitangent ) ];
@@ -817,7 +817,7 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 
     // Shader code expects only positive real value for reconstruction.
     // Using quaternion duality property to satisfy that convention.
-    if ( _data[ 0U ] < 0.0F )
+    if ( _data[ 0UZ ] < 0.0F )
         imaginaryABC.Reverse ();
 
     constexpr auto conv = [] ( uint32_t bits ) consteval -> std::pair<float, GXVec2>
@@ -833,9 +833,9 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto &imaginaryAB = *reinterpret_cast<GXVec2 *> ( imaginaryABC._data );
     imaginaryAB.Sum ( offset21, scale21, imaginaryAB );
 
-    auto const aSnorm = static_cast<uint64_t> ( imaginaryAB._data[ 0U ] );
-    auto const bSnorm = static_cast<uint64_t> ( imaginaryAB._data[ 1U ] );
-    auto const cSnorm = static_cast<uint64_t> ( imaginaryABC._data[ 2U ] * scale22 + offset22._data[ 0U ] );
+    auto const aSnorm = static_cast<uint64_t> ( imaginaryAB._data[ 0UZ ] );
+    auto const bSnorm = static_cast<uint64_t> ( imaginaryAB._data[ 1UZ ] );
+    auto const cSnorm = static_cast<uint64_t> ( imaginaryABC._data[ 2UZ ] * scale22 + offset22._data[ 0UZ ] );
     return ( cSnorm << 42U ) | ( bSnorm << 21U ) | aSnorm;
 }
 
@@ -869,56 +869,56 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 
 [[maybe_unused]] void GXQuat::SetR ( float r ) noexcept
 {
-    _data[ 0U ] = r;
+    _data[ 0UZ ] = r;
 }
 
 [[maybe_unused]] float GXQuat::GetR () const noexcept
 {
-    return _data[ 0U ];
+    return _data[ 0UZ ];
 }
 
 [[maybe_unused]] void GXQuat::SetA ( float a ) noexcept
 {
-    _data[ 1U ] = a;
+    _data[ 1UZ ] = a;
 }
 
 [[maybe_unused]] float GXQuat::GetA () const noexcept
 {
-    return _data[ 1U ];
+    return _data[ 1UZ ];
 }
 
 [[maybe_unused]] void GXQuat::SetB ( float b ) noexcept
 {
-    _data[ 2U ] = b;
+    _data[ 2UZ ] = b;
 }
 
 [[maybe_unused]] float GXQuat::GetB () const noexcept
 {
-    return _data[ 2U ];
+    return _data[ 2UZ ];
 }
 
 [[maybe_unused]] void GXQuat::SetC ( float c ) noexcept
 {
-    _data[ 3U ] = c;
+    _data[ 3UZ ] = c;
 }
 
 [[maybe_unused]] float GXQuat::GetC () const noexcept
 {
-    return _data[ 3U ];
+    return _data[ 3UZ ];
 }
 
 [[maybe_unused]] void GXQuat::Identity () noexcept
 {
     auto &d = _data;
-    d[ 0U ] = 1.0F;
-    d[ 1U ] = 0.0F;
-    d[ 2U ] = 0.0F;
-    d[ 3U ] = 0.0F;
+    d[ 0UZ ] = 1.0F;
+    d[ 1UZ ] = 0.0F;
+    d[ 2UZ ] = 0.0F;
+    d[ 3UZ ] = 0.0F;
 }
 
 [[maybe_unused]] void GXQuat::FromAxisAngle ( const GXVec3 &axis, float angle ) noexcept
 {
-    FromAxisAngle ( axis._data[ 0U ], axis._data[ 1U ], axis._data[ 2U ], angle );
+    FromAxisAngle ( axis._data[ 0UZ ], axis._data[ 1UZ ], axis._data[ 2UZ ], angle );
 }
 
 [[maybe_unused]] void GXQuat::InverseFast ( GXQuat const &unitQuaternion ) noexcept
@@ -927,10 +927,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto const &unitData = unitQuaternion._data;
 
     // See https://www.3dgep.com/understanding-quaternions/#Quaternion_Inverse
-    d[ 0U ] = unitData[ 0U ];
-    d[ 1U ] = -unitData[ 1U ];
-    d[ 2U ] = -unitData[ 2U ];
-    d[ 3U ] = -unitData[ 3U ];
+    d[ 0UZ ] = unitData[ 0UZ ];
+    d[ 1UZ ] = -unitData[ 1UZ ];
+    d[ 2UZ ] = -unitData[ 2UZ ];
+    d[ 3UZ ] = -unitData[ 3UZ ];
 }
 
 [[maybe_unused]] void GXQuat::From ( GXMat3 const &rotationMatrix ) noexcept
@@ -961,10 +961,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 
     auto const &m = pureRotationMatrix._data;
 
-    float const solutionFactorAlpha = m[ 0U ][ 0U ] + m[ 1U ][ 1U ] + m[ 2U ][ 2U ] + 1.0F;
-    float const solutionFactorBetta = m[ 0U ][ 0U ] - m[ 1U ][ 1U ] - m[ 2U ][ 2U ] + 1.0F;
-    float const solutionFactorGamma = -m[ 0U ][ 0U ] + m[ 1U ][ 1U ] - m[ 2U ][ 2U ] + 1.0F;
-    float const solutionFactorYotta = -m[ 0U ][ 0U ] - m[ 1U ][ 1U ] + m[ 2U ][ 2U ] + 1.0F;
+    float const solutionFactorAlpha = m[ 0UZ ][ 0UZ ] + m[ 1UZ ][ 1UZ ] + m[ 2UZ ][ 2UZ ] + 1.0F;
+    float const solutionFactorBetta = m[ 0UZ ][ 0UZ ] - m[ 1UZ ][ 1UZ ] - m[ 2UZ ][ 2UZ ] + 1.0F;
+    float const solutionFactorGamma = -m[ 0UZ ][ 0UZ ] + m[ 1UZ ][ 1UZ ] - m[ 2UZ ][ 2UZ ] + 1.0F;
+    float const solutionFactorYotta = -m[ 0UZ ][ 0UZ ] - m[ 1UZ ][ 1UZ ] + m[ 2UZ ][ 2UZ ] + 1.0F;
 
     uint8_t solution;
 
@@ -1001,10 +1001,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorAlpha );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = phi;
-            d[ 1U ] = omega * ( m[ 1U ][ 2U ] - m[ 2U ][ 1U ] );
-            d[ 2U ] = omega * ( m[ 2U ][ 0U ] - m[ 0U ][ 2U ] );
-            d[ 3U ] = omega * ( m[ 0U ][ 1U ] - m[ 1U ][ 0U ] );
+            d[ 0UZ ] = phi;
+            d[ 1UZ ] = omega * ( m[ 1UZ ][ 2UZ ] - m[ 2UZ ][ 1UZ ] );
+            d[ 2UZ ] = omega * ( m[ 2UZ ][ 0UZ ] - m[ 0UZ ][ 2UZ ] );
+            d[ 3UZ ] = omega * ( m[ 0UZ ][ 1UZ ] - m[ 1UZ ][ 0UZ ] );
         }
         break;
 
@@ -1013,10 +1013,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorBetta );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = omega * ( m[ 1U ][ 2U ] - m[ 2U ][ 1U ] );
-            d[ 1U ] = phi;
-            d[ 2U ] = omega * ( m[ 0U ][ 1U ] + m[ 1U ][ 0U ] );
-            d[ 3U ] = omega * ( m[ 0U ][ 2U ] + m[ 2U ][ 0U ] );
+            d[ 0UZ ] = omega * ( m[ 1UZ ][ 2UZ ] - m[ 2UZ ][ 1UZ ] );
+            d[ 1UZ ] = phi;
+            d[ 2UZ ] = omega * ( m[ 0UZ ][ 1UZ ] + m[ 1UZ ][ 0UZ ] );
+            d[ 3UZ ] = omega * ( m[ 0UZ ][ 2UZ ] + m[ 2UZ ][ 0UZ ] );
         }
         break;
 
@@ -1025,10 +1025,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorGamma );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = omega * ( m[ 2U ][ 0U ] - m[ 0U ][ 2U ] );
-            d[ 1U ] = omega * ( m[ 0U ][ 1U ] + m[ 1U ][ 0U ] );
-            d[ 2U ] = phi;
-            d[ 3U ] = omega * ( m[ 1U ][ 2U ] + m[ 2U ][ 1U ] );
+            d[ 0UZ ] = omega * ( m[ 2UZ ][ 0UZ ] - m[ 0UZ ][ 2UZ ] );
+            d[ 1UZ ] = omega * ( m[ 0UZ ][ 1UZ ] + m[ 1UZ ][ 0UZ ] );
+            d[ 2UZ ] = phi;
+            d[ 3UZ ] = omega * ( m[ 1UZ ][ 2UZ ] + m[ 2UZ ][ 1UZ ] );
         }
         break;
 
@@ -1037,10 +1037,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorYotta );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = omega * ( m[ 0U ][ 1U ] - m[ 1U ][ 0U ] );
-            d[ 1U ] = omega * ( m[ 0U ][ 2U ] + m[ 2U ][ 0U ] );
-            d[ 2U ] = omega * ( m[ 1U ][ 2U ] + m[ 2U ][ 1U ] );
-            d[ 3U ] = phi;
+            d[ 0UZ ] = omega * ( m[ 0UZ ][ 1UZ ] - m[ 1UZ ][ 0UZ ] );
+            d[ 1UZ ] = omega * ( m[ 0UZ ][ 2UZ ] + m[ 2UZ ][ 0UZ ] );
+            d[ 2UZ ] = omega * ( m[ 1UZ ][ 2UZ ] + m[ 2UZ ][ 1UZ ] );
+            d[ 3UZ ] = phi;
         }
         break;
 
@@ -1057,10 +1057,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 
     auto const &m = pureRotationMatrix._data;
 
-    float const solutionFactorAlpha = m[ 0U ][ 0U ] + m[ 1U ][ 1U ] + m[ 2U ][ 2U ] + 1.0F;
-    float const solutionFactorBetta = m[ 0U ][ 0U ] - m[ 1U ][ 1U ] - m[ 2U ][ 2U ] + 1.0F;
-    float const solutionFactorGamma = -m[ 0U ][ 0U ] + m[ 1U ][ 1U ] - m[ 2U ][ 2U ] + 1.0F;
-    float const solutionFactorYotta = -m[ 0U ][ 0U ] - m[ 1U ][ 1U ] + m[ 2U ][ 2U ] + 1.0F;
+    float const solutionFactorAlpha = m[ 0UZ ][ 0UZ ] + m[ 1UZ ][ 1UZ ] + m[ 2UZ ][ 2UZ ] + 1.0F;
+    float const solutionFactorBetta = m[ 0UZ ][ 0UZ ] - m[ 1UZ ][ 1UZ ] - m[ 2UZ ][ 2UZ ] + 1.0F;
+    float const solutionFactorGamma = -m[ 0UZ ][ 0UZ ] + m[ 1UZ ][ 1UZ ] - m[ 2UZ ][ 2UZ ] + 1.0F;
+    float const solutionFactorYotta = -m[ 0UZ ][ 0UZ ] - m[ 1UZ ][ 1UZ ] + m[ 2UZ ][ 2UZ ] + 1.0F;
 
     uint8_t solution;
 
@@ -1097,10 +1097,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorAlpha );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = phi;
-            d[ 1U ] = omega * ( m[ 1U ][ 2U ] - m[ 2U ][ 1U ] );
-            d[ 2U ] = omega * ( m[ 2U ][ 0U ] - m[ 0U ][ 2U ] );
-            d[ 3U ] = omega * ( m[ 0U ][ 1U ] - m[ 1U ][ 0U ] );
+            d[ 0UZ ] = phi;
+            d[ 1UZ ] = omega * ( m[ 1UZ ][ 2UZ ] - m[ 2UZ ][ 1UZ ] );
+            d[ 2UZ ] = omega * ( m[ 2UZ ][ 0UZ ] - m[ 0UZ ][ 2UZ ] );
+            d[ 3UZ ] = omega * ( m[ 0UZ ][ 1UZ ] - m[ 1UZ ][ 0UZ ] );
         }
         break;
 
@@ -1109,10 +1109,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorBetta );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = omega * ( m[ 1U ][ 2U ] - m[ 2U ][ 1U ] );
-            d[ 1U ] = phi;
-            d[ 2U ] = omega * ( m[ 0U ][ 1U ] + m[ 1U ][ 0U ] );
-            d[ 3U ] = omega * ( m[ 0U ][ 2U ] + m[ 2U ][ 0U ] );
+            d[ 0UZ ] = omega * ( m[ 1UZ ][ 2UZ ] - m[ 2UZ ][ 1UZ ] );
+            d[ 1UZ ] = phi;
+            d[ 2UZ ] = omega * ( m[ 0UZ ][ 1UZ ] + m[ 1UZ ][ 0UZ ] );
+            d[ 3UZ ] = omega * ( m[ 0UZ ][ 2UZ ] + m[ 2UZ ][ 0UZ ] );
         }
         break;
 
@@ -1121,10 +1121,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorGamma );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = omega * ( m[ 2U ][ 0U ] - m[ 0U ][ 2U ] );
-            d[ 1U ] = omega * ( m[ 0U ][ 1U ] + m[ 1U ][ 0U ] );
-            d[ 2U ] = phi;
-            d[ 3U ] = omega * ( m[ 1U ][ 2U ] + m[ 2U ][ 1U ] );
+            d[ 0UZ ] = omega * ( m[ 2UZ ][ 0UZ ] - m[ 0UZ ][ 2UZ ] );
+            d[ 1UZ ] = omega * ( m[ 0UZ ][ 1UZ ] + m[ 1UZ ][ 0UZ ] );
+            d[ 2UZ ] = phi;
+            d[ 3UZ ] = omega * ( m[ 1UZ ][ 2UZ ] + m[ 2UZ ][ 1UZ ] );
         }
         break;
 
@@ -1133,10 +1133,10 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
             float const phi = 0.5F * std::sqrt ( solutionFactorYotta );
             float const omega = 0.25F / phi;
 
-            d[ 0U ] = omega * ( m[ 0U ][ 1U ] - m[ 1U ][ 0U ] );
-            d[ 1U ] = omega * ( m[ 0U ][ 2U ] + m[ 2U ][ 0U ] );
-            d[ 2U ] = omega * ( m[ 1U ][ 2U ] + m[ 2U ][ 1U ] );
-            d[ 3U ] = phi;
+            d[ 0UZ ] = omega * ( m[ 0UZ ][ 1UZ ] - m[ 1UZ ][ 0UZ ] );
+            d[ 1UZ ] = omega * ( m[ 0UZ ][ 2UZ ] + m[ 2UZ ][ 0UZ ] );
+            d[ 2UZ ] = omega * ( m[ 1UZ ][ 2UZ ] + m[ 2UZ ][ 1UZ ] );
+            d[ 3UZ ] = phi;
         }
         break;
 
@@ -1150,17 +1150,17 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 {
     GXQuat q ( *this );
 
-    if ( std::abs ( q._data[ 0U ] ) > 1.0F )
+    if ( std::abs ( q._data[ 0UZ ] ) > 1.0F )
         q.Normalize ();
 
-    angle = 2.0F * std::acos ( q._data[ 0U ] );
+    angle = 2.0F * std::acos ( q._data[ 0UZ ] );
 
     auto &axisData = axis._data;
-    axisData[ 0U ] = q._data[ 1U ];
-    axisData[ 1U ] = q._data[ 2U ];
-    axisData[ 2U ] = q._data[ 3U ];
+    axisData[ 0UZ ] = q._data[ 1UZ ];
+    axisData[ 1UZ ] = q._data[ 2UZ ];
+    axisData[ 2UZ ] = q._data[ 3UZ ];
 
-    float const s = std::sqrt ( 1.0F - q._data[ 0U ] * q._data[ 0U ] );
+    float const s = std::sqrt ( 1.0F - q._data[ 0UZ ] * q._data[ 0UZ ] );
 
     if ( s < GX_MATH_FLOAT_EPSILON )
         return;
@@ -1172,98 +1172,98 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 {
     auto const &d = _data;
 
-    float const rr = d[ 0U ] * d[ 0U ];
-    float const ra2 = d[ 0U ] * d[ 1U ] * 2.0F;
-    float const rb2 = d[ 0U ] * d[ 2U ] * 2.0F;
-    float const rc2 = d[ 0U ] * d[ 3U ] * 2.0F;
+    float const rr = d[ 0UZ ] * d[ 0UZ ];
+    float const ra2 = d[ 0UZ ] * d[ 1UZ ] * 2.0F;
+    float const rb2 = d[ 0UZ ] * d[ 2UZ ] * 2.0F;
+    float const rc2 = d[ 0UZ ] * d[ 3UZ ] * 2.0F;
 
-    float const aa = d[ 1U ] * d[ 1U ];
-    float const ab2 = d[ 1U ] * d[ 2U ] * 2.0F;
-    float const ac2 = d[ 1U ] * d[ 3U ] * 2.0F;
+    float const aa = d[ 1UZ ] * d[ 1UZ ];
+    float const ab2 = d[ 1UZ ] * d[ 2UZ ] * 2.0F;
+    float const ac2 = d[ 1UZ ] * d[ 3UZ ] * 2.0F;
 
-    float const bb = d[ 2U ] * d[ 2U ];
-    float const bc2 = d[ 2U ] * d[ 3U ] * 2.0F;
+    float const bb = d[ 2UZ ] * d[ 2UZ ];
+    float const bc2 = d[ 2UZ ] * d[ 3UZ ] * 2.0F;
 
-    float const cc = d[ 3U ] * d[ 3U ];
+    float const cc = d[ 3UZ ] * d[ 3UZ ];
 
     float const inverseSquaredLength = 1.0F / ( rr + aa + bb + cc );
 
     auto const &vData = v._data;
     auto &result = out._data;
 
-    result[ 0U ] = inverseSquaredLength *
-        ( vData[ 0U ] * ( rr + aa - bb - cc ) + vData[ 1U ] * ( ab2 - rc2 ) + vData[ 2U ] * ( rb2 + ac2 ) );
+    result[ 0UZ ] = inverseSquaredLength *
+        ( vData[ 0UZ ] * ( rr + aa - bb - cc ) + vData[ 1UZ ] * ( ab2 - rc2 ) + vData[ 2UZ ] * ( rb2 + ac2 ) );
 
-    result[ 1U ] = inverseSquaredLength *
-        ( vData[ 0U ] * ( rc2 + ab2 ) + vData[ 1U ] * ( rr - aa + bb - cc ) + vData[ 2U ] * ( bc2 - ra2 ) );
+    result[ 1UZ ] = inverseSquaredLength *
+        ( vData[ 0UZ ] * ( rc2 + ab2 ) + vData[ 1UZ ] * ( rr - aa + bb - cc ) + vData[ 2UZ ] * ( bc2 - ra2 ) );
 
-    result[ 2U ] = inverseSquaredLength *
-        ( vData[ 0U ] * ( ac2 - rb2 ) + vData[ 1U ] * ( ra2 + bc2 ) + vData[ 2U ] * ( rr - aa - bb + cc ) );
+    result[ 2UZ ] = inverseSquaredLength *
+        ( vData[ 0UZ ] * ( ac2 - rb2 ) + vData[ 1UZ ] * ( ra2 + bc2 ) + vData[ 2UZ ] * ( rr - aa - bb + cc ) );
 }
 
 [[maybe_unused]] void GXQuat::GetRight ( GXVec3 &out ) const noexcept
 {
     auto const &qData = _data;
 
-    float const rr = qData[ 0U ] * qData[ 0U ];
-    float const rb2 = qData[ 0U ] * qData[ 2U ] * 2.0F;
-    float const rc2 = qData[ 0U ] * qData[ 3U ] * 2.0F;
+    float const rr = qData[ 0UZ ] * qData[ 0UZ ];
+    float const rb2 = qData[ 0UZ ] * qData[ 2UZ ] * 2.0F;
+    float const rc2 = qData[ 0UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const aa = qData[ 1U ] * qData[ 1U ];
-    float const ab2 = qData[ 1U ] * qData[ 2U ] * 2.0F;
-    float const ac2 = qData[ 1U ] * qData[ 3U ] * 2.0F;
+    float const aa = qData[ 1UZ ] * qData[ 1UZ ];
+    float const ab2 = qData[ 1UZ ] * qData[ 2UZ ] * 2.0F;
+    float const ac2 = qData[ 1UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const bb = qData[ 2U ] * qData[ 2U ];
-    float const cc = qData[ 3U ] * qData[ 3U ];
+    float const bb = qData[ 2UZ ] * qData[ 2UZ ];
+    float const cc = qData[ 3UZ ] * qData[ 3UZ ];
 
     auto &d = out._data;
-    d[ 0U ] = rr + aa - bb - cc;
-    d[ 1U ] = rc2 + ab2;
-    d[ 2U ] = ac2 - rb2;
+    d[ 0UZ ] = rr + aa - bb - cc;
+    d[ 1UZ ] = rc2 + ab2;
+    d[ 2UZ ] = ac2 - rb2;
 }
 
 [[maybe_unused]] void GXQuat::GetUp ( GXVec3 &out ) const noexcept
 {
     auto const &qData = _data;
 
-    float const rr = qData[ 0U ] * qData[ 0U ];
-    float const ra2 = qData[ 0U ] * qData[ 1U ] * 2.0F;
-    float const rc2 = qData[ 0U ] * qData[ 3U ] * 2.0F;
+    float const rr = qData[ 0UZ ] * qData[ 0UZ ];
+    float const ra2 = qData[ 0UZ ] * qData[ 1UZ ] * 2.0F;
+    float const rc2 = qData[ 0UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const aa = qData[ 1U ] * qData[ 1U ];
-    float const ab2 = qData[ 1U ] * qData[ 2U ] * 2.0F;
+    float const aa = qData[ 1UZ ] * qData[ 1UZ ];
+    float const ab2 = qData[ 1UZ ] * qData[ 2UZ ] * 2.0F;
 
-    float const bb = qData[ 2U ] * qData[ 2U ];
-    float const bc2 = qData[ 2U ] * qData[ 3U ] * 2.0F;
+    float const bb = qData[ 2UZ ] * qData[ 2UZ ];
+    float const bc2 = qData[ 2UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const cc = qData[ 3U ] * qData[ 3U ];
+    float const cc = qData[ 3UZ ] * qData[ 3UZ ];
 
     auto &d = out._data;
-    d[ 0U ] = ab2 - rc2;
-    d[ 1U ] = rr - aa + bb - cc;
-    d[ 2U ] = ra2 + bc2;
+    d[ 0UZ ] = ab2 - rc2;
+    d[ 1UZ ] = rr - aa + bb - cc;
+    d[ 2UZ ] = ra2 + bc2;
 }
 
 [[maybe_unused]] void GXQuat::GetForward ( GXVec3 &out ) const noexcept
 {
     auto const &qData = _data;
 
-    float const rr = qData[ 0U ] * qData[ 0U ];
-    float const ra2 = qData[ 0U ] * qData[ 1U ] * 2.0F;
-    float const rb2 = qData[ 0U ] * qData[ 2U ] * 2.0F;
+    float const rr = qData[ 0UZ ] * qData[ 0UZ ];
+    float const ra2 = qData[ 0UZ ] * qData[ 1UZ ] * 2.0F;
+    float const rb2 = qData[ 0UZ ] * qData[ 2UZ ] * 2.0F;
 
-    float const aa = qData[ 1U ] * qData[ 1U ];
-    float const ac2 = qData[ 1U ] * qData[ 3U ] * 2.0F;
+    float const aa = qData[ 1UZ ] * qData[ 1UZ ];
+    float const ac2 = qData[ 1UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const bb = qData[ 2U ] * qData[ 2U ];
-    float const bc2 = qData[ 2U ] * qData[ 3U ] * 2.0F;
+    float const bb = qData[ 2UZ ] * qData[ 2UZ ];
+    float const bc2 = qData[ 2UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const cc = qData[ 3U ] * qData[ 3U ];
+    float const cc = qData[ 3UZ ] * qData[ 3UZ ];
 
     auto &d = out._data;
-    d[ 0U ] = rb2 + ac2;
-    d[ 1U ] = bc2 - ra2;
-    d[ 2U ] = rr - aa - bb + cc;
+    d[ 0UZ ] = rb2 + ac2;
+    d[ 1UZ ] = bc2 - ra2;
+    d[ 2UZ ] = rr - aa - bb + cc;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -1278,46 +1278,46 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 {
     auto const &qData = quaternion._data;
 
-    float const rr = qData[ 0U ] * qData[ 0U ];
-    float const ra2 = qData[ 0U ] * qData[ 1U ] * 2.0F;
-    float const rb2 = qData[ 0U ] * qData[ 2U ] * 2.0F;
-    float const rc2 = qData[ 0U ] * qData[ 3u ] * 2.0F;
+    float const rr = qData[ 0UZ ] * qData[ 0UZ ];
+    float const ra2 = qData[ 0UZ ] * qData[ 1UZ ] * 2.0F;
+    float const rb2 = qData[ 0UZ ] * qData[ 2UZ ] * 2.0F;
+    float const rc2 = qData[ 0UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const aa = qData[ 1U ] * qData[ 1U ];
-    float const ab2 = qData[ 1U ] * qData[ 2U ] * 2.0F;
-    float const ac2 = qData[ 1U ] * qData[ 3u ] * 2.0F;
+    float const aa = qData[ 1UZ ] * qData[ 1UZ ];
+    float const ab2 = qData[ 1UZ ] * qData[ 2UZ ] * 2.0F;
+    float const ac2 = qData[ 1UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const bb = qData[ 2U ] * qData[ 2U ];
-    float const bc2 = qData[ 2U ] * qData[ 3u ] * 2.0F;
+    float const bb = qData[ 2UZ ] * qData[ 2UZ ];
+    float const bc2 = qData[ 2UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const cc = qData[ 3U ] * qData[ 3U ];
+    float const cc = qData[ 3UZ ] * qData[ 3UZ ];
 
     float const inverseSquaredLength = 1.0F / ( rr + aa + bb + cc );
 
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = inverseSquaredLength * ( rr + aa - bb - cc );
-    d[ 0U ][ 1U ] = inverseSquaredLength * ( rc2 + ab2 );
-    d[ 0U ][ 2U ] = inverseSquaredLength * ( ac2 - rb2 );
+    d[ 0UZ ][ 0UZ ] = inverseSquaredLength * ( rr + aa - bb - cc );
+    d[ 0UZ ][ 1UZ ] = inverseSquaredLength * ( rc2 + ab2 );
+    d[ 0UZ ][ 2UZ ] = inverseSquaredLength * ( ac2 - rb2 );
 
-    d[ 1U ][ 0U ] = inverseSquaredLength * ( ab2 - rc2 );
-    d[ 1U ][ 1U ] = inverseSquaredLength * ( rr - aa + bb - cc );
-    d[ 1U ][ 2U ] = inverseSquaredLength * ( ra2 + bc2 );
+    d[ 1UZ ][ 0UZ ] = inverseSquaredLength * ( ab2 - rc2 );
+    d[ 1UZ ][ 1UZ ] = inverseSquaredLength * ( rr - aa + bb - cc );
+    d[ 1UZ ][ 2UZ ] = inverseSquaredLength * ( ra2 + bc2 );
 
-    d[ 2U ][ 0U ] = inverseSquaredLength * ( rb2 + ac2 );
-    d[ 2U ][ 1U ] = inverseSquaredLength * ( bc2 - ra2 );
-    d[ 2U ][ 2U ] = inverseSquaredLength * ( rr - aa - bb + cc );
+    d[ 2UZ ][ 0UZ ] = inverseSquaredLength * ( rb2 + ac2 );
+    d[ 2UZ ][ 1UZ ] = inverseSquaredLength * ( bc2 - ra2 );
+    d[ 2UZ ][ 2UZ ] = inverseSquaredLength * ( rr - aa - bb + cc );
 }
 
 [[maybe_unused]] void GXMat3::From ( GXMat4 const &matrix ) noexcept
 {
-    constexpr size_t lineSize = 3U * sizeof ( float );
+    constexpr size_t lineSize = 3UZ * sizeof ( float );
     auto &d = _data;
     auto const &m = matrix._data;
 
     std::memcpy ( d, m, lineSize );
-    std::memcpy ( d + 1U, m + 1U, lineSize );
-    std::memcpy ( d + 2U, m + 2U, lineSize );
+    std::memcpy ( d + 1UZ, m + 1UZ, lineSize );
+    std::memcpy ( d + 2UZ, m + 2UZ, lineSize );
 }
 
 [[maybe_unused]] void GXMat3::From ( const GXVec3 &zDirection ) noexcept
@@ -1471,31 +1471,31 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
 
 [[maybe_unused]] void GXMat3::Zeros () noexcept
 {
-    memset ( _data, 0, sizeof ( _data ) );
+    std::memset ( _data, 0, sizeof ( _data ) );
 }
 
 [[maybe_unused]] void GXMat3::Inverse ( GXMat3 const &sourceMatrix ) noexcept
 {
     auto const &m = sourceMatrix._data;
 
-    float determinant = m[ 0U ][ 0U ] * ( m[ 1U ][ 1U ] * m[ 2U ][ 2U ] - m[ 2U ][ 1U ] * m[ 1U ][ 2U ] );
-    determinant -= m[ 0U ][ 1U ] * ( m[ 1U ][ 0U ] * m[ 2U ][ 2U ] - m[ 2U ][ 0U ] * m[ 1U ][ 2U ] );
-    determinant += m[ 0U ][ 2U ] * ( m[ 1U ][ 0U ] * m[ 2U ][ 1U ] - m[ 2U ][ 0U ] * m[ 1U ][ 1U ] );
+    float determinant = m[ 0UZ ][ 0UZ ] * ( m[ 1UZ ][ 1UZ ] * m[ 2UZ ][ 2UZ ] - m[ 2UZ ][ 1UZ ] * m[ 1UZ ][ 2UZ ] );
+    determinant -= m[ 0UZ ][ 1UZ ] * ( m[ 1UZ ][ 0UZ ] * m[ 2UZ ][ 2UZ ] - m[ 2UZ ][ 0UZ ] * m[ 1UZ ][ 2UZ ] );
+    determinant += m[ 0UZ ][ 2UZ ] * ( m[ 1UZ ][ 0UZ ] * m[ 2UZ ][ 1UZ ] - m[ 2UZ ][ 0UZ ] * m[ 1UZ ][ 1UZ ] );
 
     float const invDeterminant = 1.0F / determinant;
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = invDeterminant * ( m[ 1U ][ 1U ] * m[ 2U ][ 2U ] - m[ 2U ][ 1U ] * m[ 1U ][ 2U ] );
-    d[ 0U ][ 1U ] = invDeterminant * ( m[ 0U ][ 2U ] * m[ 2U ][ 1U ] - m[ 2U ][ 2U ] * m[ 0U ][ 1U ] );
-    d[ 0U ][ 2U ] = invDeterminant * ( m[ 0U ][ 1U ] * m[ 1U ][ 2U ] - m[ 1U ][ 1U ] * m[ 0U ][ 2U ] );
+    d[ 0UZ ][ 0UZ ] = invDeterminant * ( m[ 1UZ ][ 1UZ ] * m[ 2UZ ][ 2UZ ] - m[ 2UZ ][ 1UZ ] * m[ 1UZ ][ 2UZ ] );
+    d[ 0UZ ][ 1UZ ] = invDeterminant * ( m[ 0UZ ][ 2UZ ] * m[ 2UZ ][ 1UZ ] - m[ 2UZ ][ 2UZ ] * m[ 0UZ ][ 1UZ ] );
+    d[ 0UZ ][ 2UZ ] = invDeterminant * ( m[ 0UZ ][ 1UZ ] * m[ 1UZ ][ 2UZ ] - m[ 1UZ ][ 1UZ ] * m[ 0UZ ][ 2UZ ] );
 
-    d[ 1U ][ 0U ] = invDeterminant * ( m[ 1U ][ 2U ] * m[ 2U ][ 0U ] - m[ 2U ][ 2U ] * m[ 1U ][ 0U ] );
-    d[ 1U ][ 1U ] = invDeterminant * ( m[ 0U ][ 0U ] * m[ 2U ][ 2U ] - m[ 2U ][ 0U ] * m[ 0U ][ 2U ] );
-    d[ 1U ][ 2U ] = invDeterminant * ( m[ 0U ][ 2U ] * m[ 1U ][ 0U ] - m[ 1U ][ 2U ] * m[ 0U ][ 0U ] );
+    d[ 1UZ ][ 0UZ ] = invDeterminant * ( m[ 1UZ ][ 2UZ ] * m[ 2UZ ][ 0UZ ] - m[ 2UZ ][ 2UZ ] * m[ 1UZ ][ 0UZ ] );
+    d[ 1UZ ][ 1UZ ] = invDeterminant * ( m[ 0UZ ][ 0UZ ] * m[ 2UZ ][ 2UZ ] - m[ 2UZ ][ 0UZ ] * m[ 0UZ ][ 2UZ ] );
+    d[ 1UZ ][ 2UZ ] = invDeterminant * ( m[ 0UZ ][ 2UZ ] * m[ 1UZ ][ 0UZ ] - m[ 1UZ ][ 2UZ ] * m[ 0UZ ][ 0UZ ] );
 
-    d[ 2U ][ 0U ] = invDeterminant * ( m[ 1U ][ 0U ] * m[ 2U ][ 1U ] - m[ 2U ][ 0U ] * m[ 1U ][ 1U ] );
-    d[ 2U ][ 1U ] = invDeterminant * ( m[ 0U ][ 1U ] * m[ 2U ][ 0U ] - m[ 2U ][ 1U ] * m[ 0U ][ 0U ] );
-    d[ 2U ][ 2U ] = invDeterminant * ( m[ 0U ][ 0U ] * m[ 1U ][ 1U ] - m[ 1U ][ 0U ] * m[ 0U ][ 1U ] );
+    d[ 2UZ ][ 0UZ ] = invDeterminant * ( m[ 1UZ ][ 0UZ ] * m[ 2UZ ][ 1UZ ] - m[ 2UZ ][ 0UZ ] * m[ 1UZ ][ 1UZ ] );
+    d[ 2UZ ][ 1UZ ] = invDeterminant * ( m[ 0UZ ][ 1UZ ] * m[ 2UZ ][ 0UZ ] - m[ 2UZ ][ 1UZ ] * m[ 0UZ ][ 0UZ ] );
+    d[ 2UZ ][ 2UZ ] = invDeterminant * ( m[ 0UZ ][ 0UZ ] * m[ 1UZ ][ 1UZ ] - m[ 1UZ ][ 0UZ ] * m[ 0UZ ][ 1UZ ] );
 }
 
 [[maybe_unused]] void GXMat3::Transpose ( GXMat3 const &sourceMatrix ) noexcept
@@ -1503,17 +1503,17 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto const &m = sourceMatrix._data;
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = m[ 0U ][ 0U ];
-    d[ 0U ][ 1U ] = m[ 1U ][ 0U ];
-    d[ 0U ][ 2U ] = m[ 2U ][ 0U ];
+    d[ 0UZ ][ 0UZ ] = m[ 0UZ ][ 0UZ ];
+    d[ 0UZ ][ 1UZ ] = m[ 1UZ ][ 0UZ ];
+    d[ 0UZ ][ 2UZ ] = m[ 2UZ ][ 0UZ ];
 
-    d[ 1U ][ 0U ] = m[ 0U ][ 1U ];
-    d[ 1U ][ 1U ] = m[ 1U ][ 1U ];
-    d[ 1U ][ 2U ] = m[ 2U ][ 1U ];
+    d[ 1UZ ][ 0UZ ] = m[ 0UZ ][ 1UZ ];
+    d[ 1UZ ][ 1UZ ] = m[ 1UZ ][ 1UZ ];
+    d[ 1UZ ][ 2UZ ] = m[ 2UZ ][ 1UZ ];
 
-    d[ 2U ][ 0U ] = m[ 0U ][ 2U ];
-    d[ 2U ][ 1U ] = m[ 1U ][ 2U ];
-    d[ 2U ][ 2U ] = m[ 2U ][ 2U ];
+    d[ 2UZ ][ 0UZ ] = m[ 0UZ ][ 2UZ ];
+    d[ 2UZ ][ 1UZ ] = m[ 1UZ ][ 2UZ ];
+    d[ 2UZ ][ 2UZ ] = m[ 2UZ ][ 2UZ ];
 }
 
 [[maybe_unused]] void GXMat3::ClearRotation ( GXMat3 const &sourceMatrix ) noexcept
@@ -1563,18 +1563,18 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto const &bData = base._data;
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = 0.0F;
-    d[ 1U ][ 1U ] = 0.0F;
-    d[ 2U ][ 2U ] = 0.0F;
+    d[ 0UZ ][ 0UZ ] = 0.0F;
+    d[ 1UZ ][ 1UZ ] = 0.0F;
+    d[ 2UZ ][ 2UZ ] = 0.0F;
 
-    d[ 0U ][ 1U ] = -bData[ 2U ];
-    d[ 0U ][ 2U ] = bData[ 1U ];
+    d[ 0UZ ][ 1UZ ] = -bData[ 2UZ ];
+    d[ 0UZ ][ 2UZ ] = bData[ 1UZ ];
 
-    d[ 1U ][ 0U ] = bData[ 2U ];
-    d[ 1U ][ 2U ] = -bData[ 0U ];
+    d[ 1UZ ][ 0UZ ] = bData[ 2UZ ];
+    d[ 1UZ ][ 2UZ ] = -bData[ 0UZ ];
 
-    d[ 2U ][ 0U ] = -bData[ 1U ];
-    d[ 2U ][ 1U ] = bData[ 0U ];
+    d[ 2UZ ][ 0UZ ] = -bData[ 1UZ ];
+    d[ 2UZ ][ 1UZ ] = bData[ 0UZ ];
 }
 
 [[maybe_unused]] void GXMat3::Sum ( GXMat3 const &a, GXMat3 const &b ) noexcept
@@ -1583,17 +1583,17 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto const &bData = b._data;
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = aData[ 0U ][ 0U ] + bData[ 0U ][ 0U ];
-    d[ 0U ][ 1U ] = aData[ 0U ][ 1U ] + bData[ 0U ][ 1U ];
-    d[ 0U ][ 2U ] = aData[ 0U ][ 2U ] + bData[ 0U ][ 2U ];
+    d[ 0UZ ][ 0UZ ] = aData[ 0UZ ][ 0UZ ] + bData[ 0UZ ][ 0UZ ];
+    d[ 0UZ ][ 1UZ ] = aData[ 0UZ ][ 1UZ ] + bData[ 0UZ ][ 1UZ ];
+    d[ 0UZ ][ 2UZ ] = aData[ 0UZ ][ 2UZ ] + bData[ 0UZ ][ 2UZ ];
 
-    d[ 1U ][ 0U ] = aData[ 1U ][ 0U ] + bData[ 1U ][ 0U ];
-    d[ 1U ][ 1U ] = aData[ 1U ][ 1U ] + bData[ 1U ][ 1U ];
-    d[ 1U ][ 2U ] = aData[ 1U ][ 2U ] + bData[ 1U ][ 2U ];
+    d[ 1UZ ][ 0UZ ] = aData[ 1UZ ][ 0UZ ] + bData[ 1UZ ][ 0UZ ];
+    d[ 1UZ ][ 1UZ ] = aData[ 1UZ ][ 1UZ ] + bData[ 1UZ ][ 1UZ ];
+    d[ 1UZ ][ 2UZ ] = aData[ 1UZ ][ 2UZ ] + bData[ 1UZ ][ 2UZ ];
 
-    d[ 2U ][ 0U ] = aData[ 2U ][ 0U ] + bData[ 2U ][ 0U ];
-    d[ 2U ][ 1U ] = aData[ 2U ][ 1U ] + bData[ 2U ][ 1U ];
-    d[ 2U ][ 2U ] = aData[ 2U ][ 2U ] + bData[ 2U ][ 2U ];
+    d[ 2UZ ][ 0UZ ] = aData[ 2UZ ][ 0UZ ] + bData[ 2UZ ][ 0UZ ];
+    d[ 2UZ ][ 1UZ ] = aData[ 2UZ ][ 1UZ ] + bData[ 2UZ ][ 1UZ ];
+    d[ 2UZ ][ 2UZ ] = aData[ 2UZ ][ 2UZ ] + bData[ 2UZ ][ 2UZ ];
 }
 
 [[maybe_unused]] void GXMat3::Subtract ( GXMat3 const &a, GXMat3 const &b ) noexcept
@@ -1602,17 +1602,17 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto const &bData = b._data;
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = aData[ 0U ][ 0U ] - bData[ 0U ][ 0U ];
-    d[ 0U ][ 1U ] = aData[ 0U ][ 1U ] - bData[ 0U ][ 1U ];
-    d[ 0U ][ 2U ] = aData[ 0U ][ 2U ] - bData[ 0U ][ 2U ];
+    d[ 0UZ ][ 0UZ ] = aData[ 0UZ ][ 0UZ ] - bData[ 0UZ ][ 0UZ ];
+    d[ 0UZ ][ 1UZ ] = aData[ 0UZ ][ 1UZ ] - bData[ 0UZ ][ 1UZ ];
+    d[ 0UZ ][ 2UZ ] = aData[ 0UZ ][ 2UZ ] - bData[ 0UZ ][ 2UZ ];
 
-    d[ 1U ][ 0U ] = aData[ 1U ][ 0U ] - bData[ 1U ][ 0U ];
-    d[ 1U ][ 1U ] = aData[ 1U ][ 1U ] - bData[ 1U ][ 1U ];
-    d[ 1U ][ 2U ] = aData[ 1U ][ 2U ] - bData[ 1U ][ 2U ];
+    d[ 1UZ ][ 0UZ ] = aData[ 1UZ ][ 0UZ ] - bData[ 1UZ ][ 0UZ ];
+    d[ 1UZ ][ 1UZ ] = aData[ 1UZ ][ 1UZ ] - bData[ 1UZ ][ 1UZ ];
+    d[ 1UZ ][ 2UZ ] = aData[ 1UZ ][ 2UZ ] - bData[ 1UZ ][ 2UZ ];
 
-    d[ 2U ][ 0U ] = aData[ 2U ][ 0U ] - bData[ 2U ][ 0U ];
-    d[ 2U ][ 1U ] = aData[ 2U ][ 1U ] - bData[ 2U ][ 1U ];
-    d[ 2U ][ 2U ] = aData[ 2U ][ 2U ] - bData[ 2U ][ 2U ];
+    d[ 2UZ ][ 0UZ ] = aData[ 2UZ ][ 0UZ ] - bData[ 2UZ ][ 0UZ ];
+    d[ 2UZ ][ 1UZ ] = aData[ 2UZ ][ 1UZ ] - bData[ 2UZ ][ 1UZ ];
+    d[ 2UZ ][ 2UZ ] = aData[ 2UZ ][ 2UZ ] - bData[ 2UZ ][ 2UZ ];
 }
 
 [[maybe_unused]] void GXMat3::Multiply ( GXMat3 const &a, float factor ) noexcept
@@ -1620,17 +1620,17 @@ GXQuat const GXQuat::IDENTITY ( 1.0F, 0.0F, 0.0F, 0.0F );
     auto const &aData = a._data;
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = aData[ 0U ][ 0U ] * factor;
-    d[ 0U ][ 1U ] = aData[ 0U ][ 1U ] * factor;
-    d[ 0U ][ 2U ] = aData[ 0U ][ 2U ] * factor;
+    d[ 0UZ ][ 0UZ ] = aData[ 0UZ ][ 0UZ ] * factor;
+    d[ 0UZ ][ 1UZ ] = aData[ 0UZ ][ 1UZ ] * factor;
+    d[ 0UZ ][ 2UZ ] = aData[ 0UZ ][ 2UZ ] * factor;
 
-    d[ 1U ][ 0U ] = aData[ 1U ][ 0U ] * factor;
-    d[ 1U ][ 1U ] = aData[ 1U ][ 1U ] * factor;
-    d[ 1U ][ 2U ] = aData[ 1U ][ 2U ] * factor;
+    d[ 1UZ ][ 0UZ ] = aData[ 1UZ ][ 0UZ ] * factor;
+    d[ 1UZ ][ 1UZ ] = aData[ 1UZ ][ 1UZ ] * factor;
+    d[ 1UZ ][ 2UZ ] = aData[ 1UZ ][ 2UZ ] * factor;
 
-    d[ 2U ][ 0U ] = aData[ 2U ][ 0U ] * factor;
-    d[ 2U ][ 1U ] = aData[ 2U ][ 1U ] * factor;
-    d[ 2U ][ 2U ] = aData[ 2U ][ 2U ] * factor;
+    d[ 2UZ ][ 0UZ ] = aData[ 2UZ ][ 0UZ ] * factor;
+    d[ 2UZ ][ 1UZ ] = aData[ 2UZ ][ 1UZ ] * factor;
+    d[ 2UZ ][ 2UZ ] = aData[ 2UZ ][ 2UZ ] * factor;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -1646,67 +1646,67 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 {
     auto const &qData = quaternion._data;
 
-    float const rr = qData[ 0U ] * qData[ 0U ];
-    float const ra2 = qData[ 0U ] * qData[ 1U ] * 2.0F;
-    float const rb2 = qData[ 0U ] * qData[ 2U ] * 2.0F;
-    float const rc2 = qData[ 0U ] * qData[ 3U ] * 2.0F;
+    float const rr = qData[ 0UZ ] * qData[ 0UZ ];
+    float const ra2 = qData[ 0UZ ] * qData[ 1UZ ] * 2.0F;
+    float const rb2 = qData[ 0UZ ] * qData[ 2UZ ] * 2.0F;
+    float const rc2 = qData[ 0UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const aa = qData[ 1U ] * qData[ 1U ];
-    float const ab2 = qData[ 1U ] * qData[ 2U ] * 2.0F;
-    float const ac2 = qData[ 1U ] * qData[ 3U ] * 2.0F;
+    float const aa = qData[ 1UZ ] * qData[ 1UZ ];
+    float const ab2 = qData[ 1UZ ] * qData[ 2UZ ] * 2.0F;
+    float const ac2 = qData[ 1UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const bb = qData[ 2U ] * qData[ 2U ];
-    float const bc2 = qData[ 2U ] * qData[ 3U ] * 2.0F;
+    float const bb = qData[ 2UZ ] * qData[ 2UZ ];
+    float const bc2 = qData[ 2UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const cc = qData[ 3U ] * qData[ 3U ];
+    float const cc = qData[ 3UZ ] * qData[ 3UZ ];
 
     float const inverseSquaredLength = 1.0F / ( rr + aa + bb + cc );
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = inverseSquaredLength * ( rr + aa - bb - cc );
-    d[ 0U ][ 1U ] = inverseSquaredLength * ( rc2 + ab2 );
-    d[ 0U ][ 2U ] = inverseSquaredLength * ( ac2 - rb2 );
+    d[ 0UZ ][ 0UZ ] = inverseSquaredLength * ( rr + aa - bb - cc );
+    d[ 0UZ ][ 1UZ ] = inverseSquaredLength * ( rc2 + ab2 );
+    d[ 0UZ ][ 2UZ ] = inverseSquaredLength * ( ac2 - rb2 );
 
-    d[ 1U ][ 0U ] = inverseSquaredLength * ( ab2 - rc2 );
-    d[ 1U ][ 1U ] = inverseSquaredLength * ( rr - aa + bb - cc );
-    d[ 1U ][ 2U ] = inverseSquaredLength * ( ra2 + bc2 );
+    d[ 1UZ ][ 0UZ ] = inverseSquaredLength * ( ab2 - rc2 );
+    d[ 1UZ ][ 1UZ ] = inverseSquaredLength * ( rr - aa + bb - cc );
+    d[ 1UZ ][ 2UZ ] = inverseSquaredLength * ( ra2 + bc2 );
 
-    d[ 2U ][ 0U ] = inverseSquaredLength * ( rb2 + ac2 );
-    d[ 2U ][ 1U ] = inverseSquaredLength * ( bc2 - ra2 );
-    d[ 2U ][ 2U ] = inverseSquaredLength * ( rr - aa - bb + cc );
+    d[ 2UZ ][ 0UZ ] = inverseSquaredLength * ( rb2 + ac2 );
+    d[ 2UZ ][ 1UZ ] = inverseSquaredLength * ( bc2 - ra2 );
+    d[ 2UZ ][ 2UZ ] = inverseSquaredLength * ( rr - aa - bb + cc );
 }
 
 [[maybe_unused]] void GXMat4::SetRotationFast ( GXQuat const &quaternion ) noexcept
 {
     auto const &qData = quaternion._data;
 
-    float const rr = qData[ 0U ] * qData[ 0U ];
-    float const ra2 = qData[ 0U ] * qData[ 1U ] * 2.0F;
-    float const rb2 = qData[ 0U ] * qData[ 2U ] * 2.0F;
-    float const rc2 = qData[ 0U ] * qData[ 3U ] * 2.0F;
+    float const rr = qData[ 0UZ ] * qData[ 0UZ ];
+    float const ra2 = qData[ 0UZ ] * qData[ 1UZ ] * 2.0F;
+    float const rb2 = qData[ 0UZ ] * qData[ 2UZ ] * 2.0F;
+    float const rc2 = qData[ 0UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const aa = qData[ 1U ] * qData[ 1U ];
-    float const ab2 = qData[ 1U ] * qData[ 2U ] * 2.0F;
-    float const ac2 = qData[ 1U ] * qData[ 3U ] * 2.0F;
+    float const aa = qData[ 1UZ ] * qData[ 1UZ ];
+    float const ab2 = qData[ 1UZ ] * qData[ 2UZ ] * 2.0F;
+    float const ac2 = qData[ 1UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const bb = qData[ 2U ] * qData[ 2U ];
-    float const bc2 = qData[ 2U ] * qData[ 3U ] * 2.0F;
+    float const bb = qData[ 2UZ ] * qData[ 2UZ ];
+    float const bc2 = qData[ 2UZ ] * qData[ 3UZ ] * 2.0F;
 
-    float const cc = qData[ 3U ] * qData[ 3U ];
+    float const cc = qData[ 3UZ ] * qData[ 3UZ ];
 
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = rr + aa - bb - cc;
-    d[ 0U ][ 1U ] = rc2 + ab2;
-    d[ 0U ][ 2U ] = ac2 - rb2;
+    d[ 0UZ ][ 0UZ ] = rr + aa - bb - cc;
+    d[ 0UZ ][ 1UZ ] = rc2 + ab2;
+    d[ 0UZ ][ 2UZ ] = ac2 - rb2;
 
-    d[ 1U ][ 0U ] = ab2 - rc2;
-    d[ 1U ][ 1U ] = rr - aa + bb - cc;
-    d[ 1U ][ 2U ] = ra2 + bc2;
+    d[ 1UZ ][ 0UZ ] = ab2 - rc2;
+    d[ 1UZ ][ 1UZ ] = rr - aa + bb - cc;
+    d[ 1UZ ][ 2UZ ] = ra2 + bc2;
 
-    d[ 2U ][ 0U ] = rb2 + ac2;
-    d[ 2U ][ 1U ] = bc2 - ra2;
-    d[ 2U ][ 2U ] = rr - aa - bb + cc;
+    d[ 2UZ ][ 0UZ ] = rb2 + ac2;
+    d[ 2UZ ][ 1UZ ] = bc2 - ra2;
+    d[ 2UZ ][ 2UZ ] = rr - aa - bb + cc;
 }
 
 [[maybe_unused]] void GXMat4::SetOrigin ( GXVec3 const &origin ) noexcept
@@ -1721,10 +1721,10 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &d = _data;
 
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 }
 
 [[maybe_unused]] void GXMat4::From ( GXMat3 const &rotation, GXVec3 const &origin ) noexcept
@@ -1743,10 +1743,10 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &d = _data;
 
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 }
 
 [[maybe_unused]] void GXMat4::From ( GXVec3 const &zDirection, GXVec3 const &origin ) noexcept
@@ -1778,10 +1778,10 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &d = _data;
 
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 }
 
 [[maybe_unused]] void GXMat4::FromFast ( GXQuat const &quaternion, GXVec3 const &origin ) noexcept
@@ -1791,10 +1791,10 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &d = _data;
 
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 }
 
 [[maybe_unused]] void GXMat4::SetX ( GXVec3 const &x ) noexcept
@@ -1809,32 +1809,32 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
 [[maybe_unused]] void GXMat4::SetY ( GXVec3 const &y ) noexcept
 {
-    std::memcpy ( _data + 1U, &y, sizeof ( GXVec3 ) );
+    std::memcpy ( _data + 1UZ, &y, sizeof ( GXVec3 ) );
 }
 
 [[maybe_unused]] void GXMat4::GetY ( GXVec3 &y ) const noexcept
 {
-    std::memcpy ( &y, _data + 1U, sizeof ( GXVec3 ) );
+    std::memcpy ( &y, _data + 1UZ, sizeof ( GXVec3 ) );
 }
 
 [[maybe_unused]] void GXMat4::SetZ ( GXVec3 const &z ) noexcept
 {
-    std::memcpy ( _data + 2U, &z, sizeof ( GXVec3 ) );
+    std::memcpy ( _data + 2UZ, &z, sizeof ( GXVec3 ) );
 }
 
 [[maybe_unused]] void GXMat4::GetZ ( GXVec3 &z ) const noexcept
 {
-    std::memcpy ( &z, _data + 2U, sizeof ( GXVec3 ) );
+    std::memcpy ( &z, _data + 2UZ, sizeof ( GXVec3 ) );
 }
 
 [[maybe_unused]] void GXMat4::SetW ( GXVec3 const &w ) noexcept
 {
-    std::memcpy ( _data + 3U, &w, sizeof ( GXVec3 ) );
+    std::memcpy ( _data + 3UZ, &w, sizeof ( GXVec3 ) );
 }
 
 [[maybe_unused]] void GXMat4::GetW ( GXVec3 &w ) const noexcept
 {
-    std::memcpy ( &w, _data + 3U, sizeof ( GXVec3 ) );
+    std::memcpy ( &w, _data + 3UZ, sizeof ( GXVec3 ) );
 }
 
 [[maybe_unused]] GXVec3 const &GXMat4::Right () const noexcept
@@ -1961,84 +1961,84 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 {
     auto &d = _data;
 
-    d[ 0U ][ 1U ] = 0.0F;
-    d[ 0U ][ 2U ] = 0.0F;
-    d[ 1U ][ 0U ] = 0.0F;
-    d[ 2U ][ 0U ] = 0.0F;
+    d[ 0UZ ][ 1UZ ] = 0.0F;
+    d[ 0UZ ][ 2UZ ] = 0.0F;
+    d[ 1UZ ][ 0UZ ] = 0.0F;
+    d[ 2UZ ][ 0UZ ] = 0.0F;
 
     float const c = std::cos ( angle );
     float const s = std::sin ( angle );
 
-    d[ 1U ][ 1U ] = c;
-    d[ 1U ][ 2U ] = s;
-    d[ 2U ][ 1U ] = -s;
-    d[ 2U ][ 2U ] = c;
+    d[ 1UZ ][ 1UZ ] = c;
+    d[ 1UZ ][ 2UZ ] = s;
+    d[ 2UZ ][ 1UZ ] = -s;
+    d[ 2UZ ][ 2UZ ] = c;
 
-    d[ 0U ][ 0U ] = 1.0F;
+    d[ 0UZ ][ 0UZ ] = 1.0F;
 
-    d[ 3U ][ 3U ] = 1.0F;
-    d[ 3U ][ 0U ] = 0.0F;
-    d[ 3U ][ 1U ] = 0.0F;
-    d[ 3U ][ 2U ] = 0.0F;
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
+    d[ 3UZ ][ 0UZ ] = 0.0F;
+    d[ 3UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 2UZ ] = 0.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
 }
 
 [[maybe_unused]] void GXMat4::RotationY ( float angle ) noexcept
 {
     auto &d = _data;
 
-    d[ 0U ][ 1U ] = 0.0F;
-    d[ 1U ][ 0U ] = 0.0F;
-    d[ 1U ][ 2U ] = 0.0F;
-    d[ 2U ][ 1U ] = 0.0F;
+    d[ 0UZ ][ 1UZ ] = 0.0F;
+    d[ 1UZ ][ 0UZ ] = 0.0F;
+    d[ 1UZ ][ 2UZ ] = 0.0F;
+    d[ 2UZ ][ 1UZ ] = 0.0F;
 
     float const c = std::cos ( angle );
     float const s = std::sin ( angle );
 
-    d[ 0U ][ 0U ] = c;
-    d[ 0U ][ 2U ] = -s;
-    d[ 2U ][ 0U ] = s;
-    d[ 2U ][ 2U ] = c;
+    d[ 0UZ ][ 0UZ ] = c;
+    d[ 0UZ ][ 2UZ ] = -s;
+    d[ 2UZ ][ 0UZ ] = s;
+    d[ 2UZ ][ 2UZ ] = c;
 
-    d[ 1U ][ 1U ] = 1.0F;
+    d[ 1UZ ][ 1UZ ] = 1.0F;
 
-    d[ 3U ][ 3U ] = 1.0F;
-    d[ 3U ][ 0U ] = 0.0F;
-    d[ 3U ][ 1U ] = 0.0F;
-    d[ 3U ][ 2U ] = 0.0F;
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
+    d[ 3UZ ][ 0UZ ] = 0.0F;
+    d[ 3UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 2UZ ] = 0.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
 }
 
 [[maybe_unused]] void GXMat4::RotationZ ( float angle ) noexcept
 {
     auto &d = _data;
 
-    d[ 0U ][ 2U ] = 0.0F;
-    d[ 1U ][ 2U ] = 0.0F;
-    d[ 2U ][ 0U ] = 0.0F;
-    d[ 2U ][ 1U ] = 0.0F;
+    d[ 0UZ ][ 2UZ ] = 0.0F;
+    d[ 1UZ ][ 2UZ ] = 0.0F;
+    d[ 2UZ ][ 0UZ ] = 0.0F;
+    d[ 2UZ ][ 1UZ ] = 0.0F;
 
     float const c = std::cos ( angle );
     float const s = std::sin ( angle );
 
-    d[ 0U ][ 0U ] = c;
-    d[ 0U ][ 1U ] = s;
-    d[ 1U ][ 0U ] = -s;
-    d[ 1U ][ 1U ] = c;
+    d[ 0UZ ][ 0UZ ] = c;
+    d[ 0UZ ][ 1UZ ] = s;
+    d[ 1UZ ][ 0UZ ] = -s;
+    d[ 1UZ ][ 1UZ ] = c;
 
-    d[ 2U ][ 2U ] = 1.0F;
+    d[ 2UZ ][ 2UZ ] = 1.0F;
 
-    d[ 3U ][ 3U ] = 1.0F;
-    d[ 3U ][ 0U ] = 0.0F;
-    d[ 3U ][ 1U ] = 0.0F;
-    d[ 3U ][ 2U ] = 0.0F;
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
+    d[ 3UZ ][ 0UZ ] = 0.0F;
+    d[ 3UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 2UZ ] = 0.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
 }
 
 [[maybe_unused]] void GXMat4::RotationXY ( float pitchRadians, float yawRadians ) noexcept
@@ -2091,14 +2091,14 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &d = _data;
 
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
-    d[ 3U ][ 0U ] = 0.0F;
-    d[ 3U ][ 1U ] = 0.0F;
-    d[ 3U ][ 2U ] = 0.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
+    d[ 3UZ ][ 0UZ ] = 0.0F;
+    d[ 3UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 2UZ ] = 0.0F;
 
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 }
 
 [[maybe_unused]] void GXMat4::ClearRotation ( GXMat4 const &sourceMatrix ) noexcept
@@ -2123,38 +2123,38 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &d = _data;
 
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
-    d[ 3U ][ 0U ] = 0.0F;
-    d[ 3U ][ 1U ] = 0.0F;
-    d[ 3U ][ 2U ] = 0.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
+    d[ 3UZ ][ 0UZ ] = 0.0F;
+    d[ 3UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 2UZ ] = 0.0F;
 
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 }
 
 [[maybe_unused]] void GXMat4::Scale ( float x, float y, float z ) noexcept
 {
     auto &d = _data;
 
-    d[ 0U ][ 0U ] = x;
-    d[ 1U ][ 1U ] = y;
-    d[ 2U ][ 2U ] = z;
+    d[ 0UZ ][ 0UZ ] = x;
+    d[ 1UZ ][ 1UZ ] = y;
+    d[ 2UZ ][ 2UZ ] = z;
 
-    d[ 3U ][ 3U ] = 1.0F;
+    d[ 3UZ ][ 3UZ ] = 1.0F;
 
-    d[ 0U ][ 1U ] = 0.0F;
-    d[ 0U ][ 2U ] = 0.0F;
-    d[ 1U ][ 0U ] = 0.0F;
-    d[ 1U ][ 2U ] = 0.0F;
-    d[ 2U ][ 0U ] = 0.0F;
-    d[ 2U ][ 1U ] = 0.0F;
-    d[ 3U ][ 0U ] = 0.0F;
-    d[ 3U ][ 1U ] = 0.0F;
-    d[ 3U ][ 2U ] = 0.0F;
-    d[ 0U ][ 3U ] = 0.0F;
-    d[ 1U ][ 3U ] = 0.0F;
-    d[ 2U ][ 3U ] = 0.0F;
+    d[ 0UZ ][ 1UZ ] = 0.0F;
+    d[ 0UZ ][ 2UZ ] = 0.0F;
+    d[ 1UZ ][ 0UZ ] = 0.0F;
+    d[ 1UZ ][ 2UZ ] = 0.0F;
+    d[ 2UZ ][ 0UZ ] = 0.0F;
+    d[ 2UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 0UZ ] = 0.0F;
+    d[ 3UZ ][ 1UZ ] = 0.0F;
+    d[ 3UZ ][ 2UZ ] = 0.0F;
+    d[ 0UZ ][ 3UZ ] = 0.0F;
+    d[ 1UZ ][ 3UZ ] = 0.0F;
+    d[ 2UZ ][ 3UZ ] = 0.0F;
 }
 
 [[maybe_unused]] void GXMat4::ClearScale ( GXVec3 &scale ) const noexcept
@@ -2162,13 +2162,13 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     GXVec3 alpha {};
 
     GetX ( alpha );
-    scale._data[ 0U ] = alpha.Length ();
+    scale._data[ 0UZ ] = alpha.Length ();
 
     GetY ( alpha );
-    scale._data[ 1U ] = alpha.Length ();
+    scale._data[ 1UZ ] = alpha.Length ();
 
     GetZ ( alpha );
-    scale._data[ 2U ] = alpha.Length ();
+    scale._data[ 2UZ ] = alpha.Length ();
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -2188,14 +2188,14 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     GXVec3 const verticesLocal[] =
     {
-        GXVec3 ( minData[ 0U ], minData[ 1U ], minData[ 2U ] ),
-        GXVec3 ( maxData[ 0U ], minData[ 1U ], minData[ 2U ] ),
-        GXVec3 ( maxData[ 0U ], minData[ 1U ], maxData[ 2U ] ),
-        GXVec3 ( minData[ 0U ], minData[ 1U ], maxData[ 2U ] ),
-        GXVec3 ( minData[ 0U ], maxData[ 1U ], minData[ 2U ] ),
-        GXVec3 ( maxData[ 0U ], maxData[ 1U ], minData[ 2U ] ),
-        GXVec3 ( maxData[ 0U ], maxData[ 1U ], maxData[ 2U ] ),
-        GXVec3 ( minData[ 0U ], maxData[ 1U ], maxData[ 2U ] )
+        GXVec3 ( minData[ 0UZ ], minData[ 1UZ ], minData[ 2UZ ] ),
+        GXVec3 ( maxData[ 0UZ ], minData[ 1UZ ], minData[ 2UZ ] ),
+        GXVec3 ( maxData[ 0UZ ], minData[ 1UZ ], maxData[ 2UZ ] ),
+        GXVec3 ( minData[ 0UZ ], minData[ 1UZ ], maxData[ 2UZ ] ),
+        GXVec3 ( minData[ 0UZ ], maxData[ 1UZ ], minData[ 2UZ ] ),
+        GXVec3 ( maxData[ 0UZ ], maxData[ 1UZ ], minData[ 2UZ ] ),
+        GXVec3 ( maxData[ 0UZ ], maxData[ 1UZ ], maxData[ 2UZ ] ),
+        GXVec3 ( minData[ 0UZ ], maxData[ 1UZ ], maxData[ 2UZ ] )
     };
 
     bounds.Empty ();
@@ -2211,7 +2211,7 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 [[maybe_unused]] void GXAABB::AddVertex ( GXVec3 const &vertex ) noexcept
 {
     auto const &vData = vertex._data;
-    AddVertex ( vData[ 0U ], vData[ 1U ], vData[ 2U ] );
+    AddVertex ( vData[ 0UZ ], vData[ 1UZ ], vData[ 2UZ ] );
 }
 
 [[maybe_unused]] void GXAABB::AddVertex ( float x, float y, float z ) noexcept
@@ -2219,96 +2219,96 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     auto &minData = _min._data;
     auto &maxData = _max._data;
 
-    if ( _vertices > 1U )
+    if ( _vertices > UINT8_C ( 1 ) )
     {
-        if ( minData[ 0U ] > x )
-            minData[ 0U ] = x;
-        else if ( maxData[ 0U ] < x )
-            maxData[ 0U ] = x;
+        if ( minData[ 0UZ ] > x )
+            minData[ 0UZ ] = x;
+        else if ( maxData[ 0UZ ] < x )
+            maxData[ 0UZ ] = x;
 
-        if ( minData[ 1U ] > y )
-            minData[ 1U ] = y;
-        else if ( maxData[ 1U ] < y )
-            maxData[ 1U ] = y;
+        if ( minData[ 1UZ ] > y )
+            minData[ 1UZ ] = y;
+        else if ( maxData[ 1UZ ] < y )
+            maxData[ 1UZ ] = y;
 
-        if ( minData[ 2U ] > z )
-            minData[ 2U ] = z;
-        else if ( maxData[ 2U ] < z )
-            maxData[ 2U ] = z;
+        if ( minData[ 2UZ ] > z )
+            minData[ 2UZ ] = z;
+        else if ( maxData[ 2UZ ] < z )
+            maxData[ 2UZ ] = z;
 
         return;
     }
 
-    if ( _vertices == 0U )
+    if ( _vertices == UINT8_C ( 0 ) )
     {
-        _vertices = 1U;
+        _vertices = UINT8_C ( 1 );
         _min.Init ( x, y, z );
         return;
     }
 
     _vertices += static_cast<uint8_t> ( _vertices < std::numeric_limits<uint8_t>::max () );
 
-    if ( minData[ 0U ] > x )
+    if ( minData[ 0UZ ] > x )
     {
-        maxData[ 0U ] = minData[ 0U ];
-        minData[ 0U ] = x;
+        maxData[ 0UZ ] = minData[ 0UZ ];
+        minData[ 0UZ ] = x;
     }
     else
     {
-        maxData[ 0U ] = x;
+        maxData[ 0UZ ] = x;
     }
 
-    if ( minData[ 1U ] > y )
+    if ( minData[ 1UZ ] > y )
     {
-        maxData[ 1U ] = minData[ 1U ];
-        minData[ 1U ] = y;
+        maxData[ 1UZ ] = minData[ 1UZ ];
+        minData[ 1UZ ] = y;
     }
     else
     {
-        maxData[ 1U ] = y;
+        maxData[ 1UZ ] = y;
     }
 
-    if ( minData[ 2U ] <= z )
+    if ( minData[ 2UZ ] <= z )
     {
-        maxData[ 2U ] = z;
+        maxData[ 2UZ ] = z;
         return;
     }
 
-    maxData[ 2U ] = minData[ 2U ];
-    minData[ 2U ] = z;
+    maxData[ 2UZ ] = minData[ 2UZ ];
+    minData[ 2UZ ] = z;
 }
 
 [[maybe_unused]] void GXAABB::GetCenter ( GXVec3 &center ) const noexcept
 {
     GXVec3 cases[] = { GXVec3::ZERO, _min };
-    GXVec3 &c = cases[ 0U ];
+    GXVec3 &c = cases[ 0UZ ];
     c.Sum ( _min, _max );
     c.Multiply ( c, 0.5F );
-    center = cases[ static_cast<uint32_t> ( _vertices == 1U ) ];
+    center = cases[ static_cast<uint32_t> ( _vertices == UINT8_C ( 1 ) ) ];
 }
 
 [[maybe_unused]] float GXAABB::GetWidth () const noexcept
 {
-    if ( _vertices < 2U )
+    if ( _vertices < UINT8_C ( 2 ) )
         return -1.0F;
 
-    return _max._data[ 0U ] - _min._data[ 0U ];
+    return _max._data[ 0UZ ] - _min._data[ 0UZ ];
 }
 
 [[maybe_unused]] float GXAABB::GetHeight () const noexcept
 {
-    if ( _vertices < 2U )
+    if ( _vertices < UINT8_C ( 2 ) )
         return -1.0F;
 
-    return _max._data[ 1U ] - _min._data[ 1U ];
+    return _max._data[ 1UZ ] - _min._data[ 1UZ ];
 }
 
 [[maybe_unused]] float GXAABB::GetDepth () const noexcept
 {
-    if ( _vertices < 2U )
+    if ( _vertices < UINT8_C ( 2 ) )
         return -1.0F;
 
-    return _max._data[ 2U ] - _min._data[ 2U ];
+    return _max._data[ 2UZ ] - _min._data[ 2UZ ];
 }
 
 [[maybe_unused]] float GXAABB::GetSphereRadius () const noexcept
@@ -2332,9 +2332,9 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     normal.CrossProduct ( ab, ac );
     normal.Normalize ();
 
-    _a = normal._data[ 0U ];
-    _b = normal._data[ 1U ];
-    _c = normal._data[ 2U ];
+    _a = normal._data[ 0UZ ];
+    _b = normal._data[ 1UZ ];
+    _c = normal._data[ 2UZ ];
     _d = -normal.DotProduct ( pointA );
 }
 
@@ -2355,10 +2355,10 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     GXVec3 normal {};
     normal.CrossProduct ( tempCross, startToEnd );
 
-    _a = normal._data[ 0U ];
-    _b = normal._data[ 1U ];
-    _c = normal._data[ 2U ];
-    _d = -_a * lineStart._data[ 0U ] - _b * lineStart._data[ 1U ] - _c * lineStart._data[ 2U ];
+    _a = normal._data[ 0UZ ];
+    _b = normal._data[ 1UZ ];
+    _c = normal._data[ 2UZ ];
+    _d = -_a * lineStart._data[ 0UZ ] - _b * lineStart._data[ 1UZ ] - _c * lineStart._data[ 2UZ ];
 
     if ( ClassifyVertex ( point ) == eGXPlaneClassifyVertex::Behind )
     {
@@ -2368,7 +2368,7 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
 [[maybe_unused]] void GXPlane::Normalize () noexcept
 {
-    float const inverseLength = 1.0F / sqrtf ( _a * _a + _b * _b + _c * _c );
+    float const inverseLength = 1.0F / std::sqrt ( _a * _a + _b * _b + _c * _c );
 
     _a *= inverseLength;
     _b *= inverseLength;
@@ -2386,7 +2386,7 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
 [[maybe_unused]] eGXPlaneClassifyVertex GXPlane::ClassifyVertex ( GXVec3 const &vertex ) const noexcept
 {
-    return ClassifyVertex ( vertex._data[ 0U ], vertex._data[ 1U ], vertex._data[ 2U ] );
+    return ClassifyVertex ( vertex._data[ 0UZ ], vertex._data[ 1UZ ], vertex._data[ 2UZ ] );
 }
 
 [[maybe_unused]] eGXPlaneClassifyVertex GXPlane::ClassifyVertex ( float x, float y, float z ) const noexcept
@@ -2413,46 +2413,46 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     auto &planes = _planes;
 
     // Left clipping plane
-    GXPlane &p0 = planes[ 0U ];
-    p0._a = m[ 0U ][ 3U ] + m[ 0U ][ 0U ];
-    p0._b = m[ 1U ][ 3U ] + m[ 1U ][ 0U ];
-    p0._c = m[ 2U ][ 3U ] + m[ 2U ][ 0U ];
-    p0._d = m[ 3U ][ 3U ] + m[ 3U ][ 0U ];
+    GXPlane &p0 = planes[ 0UZ ];
+    p0._a = m[ 0UZ ][ 3UZ ] + m[ 0UZ ][ 0UZ ];
+    p0._b = m[ 1UZ ][ 3UZ ] + m[ 1UZ ][ 0UZ ];
+    p0._c = m[ 2UZ ][ 3UZ ] + m[ 2UZ ][ 0UZ ];
+    p0._d = m[ 3UZ ][ 3UZ ] + m[ 3UZ ][ 0UZ ];
 
     // Right clipping plane
-    GXPlane &p1 = planes[ 1U ];
-    p1._a = m[ 0U ][ 3U ] - m[ 0U ][ 0U ];
-    p1._b = m[ 1U ][ 3U ] - m[ 1U ][ 0U ];
-    p1._c = m[ 2U ][ 3U ] - m[ 2U ][ 0U ];
-    p1._d = m[ 3U ][ 3U ] - m[ 3U ][ 0U ];
+    GXPlane &p1 = planes[ 1UZ ];
+    p1._a = m[ 0UZ ][ 3UZ ] - m[ 0UZ ][ 0UZ ];
+    p1._b = m[ 1UZ ][ 3UZ ] - m[ 1UZ ][ 0UZ ];
+    p1._c = m[ 2UZ ][ 3UZ ] - m[ 2UZ ][ 0UZ ];
+    p1._d = m[ 3UZ ][ 3UZ ] - m[ 3UZ ][ 0UZ ];
 
     // Top clipping plane
-    GXPlane &p2 = planes[ 2U ];
-    p2._a = m[ 0U ][ 3U ] - m[ 0U ][ 1U ];
-    p2._b = m[ 1U ][ 3U ] - m[ 1U ][ 1U ];
-    p2._c = m[ 2U ][ 3U ] - m[ 2U ][ 1U ];
-    p2._d = m[ 3U ][ 3U ] - m[ 3U ][ 1U ];
+    GXPlane &p2 = planes[ 2UZ ];
+    p2._a = m[ 0UZ ][ 3UZ ] - m[ 0UZ ][ 1UZ ];
+    p2._b = m[ 1UZ ][ 3UZ ] - m[ 1UZ ][ 1UZ ];
+    p2._c = m[ 2UZ ][ 3UZ ] - m[ 2UZ ][ 1UZ ];
+    p2._d = m[ 3UZ ][ 3UZ ] - m[ 3UZ ][ 1UZ ];
 
     // Bottom clipping plane
-    GXPlane &p3 = planes[ 3U ];
-    p3._a = m[ 0U ][ 3U ] + m[ 0U ][ 1U ];
-    p3._b = m[ 1U ][ 3U ] + m[ 1U ][ 1U ];
-    p3._c = m[ 2U ][ 3U ] + m[ 2U ][ 1U ];
-    p3._d = m[ 3U ][ 3U ] + m[ 3U ][ 1U ];
+    GXPlane &p3 = planes[ 3UZ ];
+    p3._a = m[ 0UZ ][ 3UZ ] + m[ 0UZ ][ 1UZ ];
+    p3._b = m[ 1UZ ][ 3UZ ] + m[ 1UZ ][ 1UZ ];
+    p3._c = m[ 2UZ ][ 3UZ ] + m[ 2UZ ][ 1UZ ];
+    p3._d = m[ 3UZ ][ 3UZ ] + m[ 3UZ ][ 1UZ ];
 
     // Near clipping plane
-    GXPlane &p4 = planes[ 4U ];
-    p4._a = m[ 0U ][ 3U ] + m[ 0U ][ 2U ];
-    p4._b = m[ 1U ][ 3U ] + m[ 1U ][ 2U ];
-    p4._c = m[ 2U ][ 3U ] + m[ 2U ][ 2U ];
-    p4._d = m[ 3U ][ 3U ] + m[ 3U ][ 2U ];
+    GXPlane &p4 = planes[ 4UZ ];
+    p4._a = m[ 0UZ ][ 3UZ ] + m[ 0UZ ][ 2UZ ];
+    p4._b = m[ 1UZ ][ 3UZ ] + m[ 1UZ ][ 2UZ ];
+    p4._c = m[ 2UZ ][ 3UZ ] + m[ 2UZ ][ 2UZ ];
+    p4._d = m[ 3UZ ][ 3UZ ] + m[ 3UZ ][ 2UZ ];
 
     // Far clipping plane
-    GXPlane &p5 = planes[ 5U ];
-    p5._a = m[ 0U ][ 3U ] - m[ 0U ][ 2U ];
-    p5._b = m[ 1U ][ 3U ] - m[ 1U ][ 2U ];
-    p5._c = m[ 2U ][ 3U ] - m[ 2U ][ 2U ];
-    p5._d = m[ 3U ][ 3U ] - m[ 3U ][ 2U ];
+    GXPlane &p5 = planes[ 5UZ ];
+    p5._a = m[ 0UZ ][ 3UZ ] - m[ 0UZ ][ 2UZ ];
+    p5._b = m[ 1UZ ][ 3UZ ] - m[ 1UZ ][ 2UZ ];
+    p5._c = m[ 2UZ ][ 3UZ ] - m[ 2UZ ][ 2UZ ];
+    p5._d = m[ 3UZ ][ 3UZ ] - m[ 3UZ ][ 2UZ ];
 }
 
 [[maybe_unused]] bool GXProjectionClipPlanes::IsVisible ( GXAABB const &bounds ) const noexcept
@@ -2460,15 +2460,15 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     auto const &minData = bounds._min._data;
     auto const &maxData = bounds._max._data;
 
-    uint8_t flags = PlaneTest ( minData[ 0U ], minData[ 1U ], minData[ 2U ] );
-    flags &= PlaneTest ( minData[ 0U ], maxData[ 1U ], minData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], maxData[ 1U ], minData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], minData[ 1U ], minData[ 2U ] );
+    uint8_t flags = PlaneTest ( minData[ 0UZ ], minData[ 1UZ ], minData[ 2UZ ] );
+    flags &= PlaneTest ( minData[ 0UZ ], maxData[ 1UZ ], minData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], maxData[ 1UZ ], minData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], minData[ 1UZ ], minData[ 2UZ ] );
 
-    flags &= PlaneTest ( minData[ 0U ], minData[ 1U ], maxData[ 2U ] );
-    flags &= PlaneTest ( minData[ 0U ], maxData[ 1U ], maxData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], maxData[ 1U ], maxData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], minData[ 1U ], maxData[ 2U ] );
+    flags &= PlaneTest ( minData[ 0UZ ], minData[ 1UZ ], maxData[ 2UZ ] );
+    flags &= PlaneTest ( minData[ 0UZ ], maxData[ 1UZ ], maxData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], maxData[ 1UZ ], maxData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], minData[ 1UZ ], maxData[ 2UZ ] );
 
     return flags == 0U;
 }
@@ -2477,19 +2477,19 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 {
     constexpr uint8_t const masks[] =
     {
-        0b0000'0001U,
-        0b0000'0010U,
-        0b0000'0100U,
-        0b0000'1000U,
-        0b0001'0000U,
-        0b0010'0000U
+        UINT8_C ( 0b0000'0001 ),
+        UINT8_C ( 0b0000'0010 ),
+        UINT8_C ( 0b0000'0100 ),
+        UINT8_C ( 0b0000'1000 ),
+        UINT8_C ( 0b0001'0000 ),
+        UINT8_C ( 0b0010'0000 )
     };
 
-    uint8_t result = 0U;
+    uint8_t result = UINT8_C ( 0 );
     auto const &planes = _planes;
     constexpr size_t count = std::size ( masks );
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         if ( planes[ i ].ClassifyVertex ( x, y, z ) == eGXPlaneClassifyVertex::Behind )
         {
@@ -2514,39 +2514,39 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     auto &planes = _planes;
 
     // Left clipping plane
-    GXPlane &p0 = planes[ 0U ];
-    p0._a = m[ 0U ][ 3U ] + m[ 0U ][ 0U ];
-    p0._b = m[ 1U ][ 3U ] + m[ 1U ][ 0U ];
-    p0._c = m[ 2U ][ 3U ] + m[ 2U ][ 0U ];
-    p0._d = m[ 3U ][ 3U ] + m[ 3U ][ 0U ];
+    GXPlane &p0 = planes[ 0UZ ];
+    p0._a = m[ 0UZ ][ 3UZ ] + m[ 0UZ ][ 0UZ ];
+    p0._b = m[ 1UZ ][ 3UZ ] + m[ 1UZ ][ 0UZ ];
+    p0._c = m[ 2UZ ][ 3UZ ] + m[ 2UZ ][ 0UZ ];
+    p0._d = m[ 3UZ ][ 3UZ ] + m[ 3UZ ][ 0UZ ];
 
     // Right clipping plane
-    GXPlane &p1 = planes[ 1U ];
-    p1._a = m[ 0U ][ 3U ] - m[ 0U ][ 0U ];
-    p1._b = m[ 1U ][ 3U ] - m[ 1U ][ 0U ];
-    p1._c = m[ 2U ][ 3U ] - m[ 2U ][ 0U ];
-    p1._d = m[ 3U ][ 3U ] - m[ 3U ][ 0U ];
+    GXPlane &p1 = planes[ 1UZ ];
+    p1._a = m[ 0UZ ][ 3UZ ] - m[ 0UZ ][ 0UZ ];
+    p1._b = m[ 1UZ ][ 3UZ ] - m[ 1UZ ][ 0UZ ];
+    p1._c = m[ 2UZ ][ 3UZ ] - m[ 2UZ ][ 0UZ ];
+    p1._d = m[ 3UZ ][ 3UZ ] - m[ 3UZ ][ 0UZ ];
 
     // Top clipping plane
-    GXPlane &p2 = planes[ 2U ];
-    p2._a = m[ 0U ][ 3U ] - m[ 0U ][ 1U ];
-    p2._b = m[ 1U ][ 3U ] - m[ 1U ][ 1U ];
-    p2._c = m[ 2U ][ 3U ] - m[ 2U ][ 1U ];
-    p2._d = m[ 3U ][ 3U ] - m[ 3U ][ 1U ];
+    GXPlane &p2 = planes[ 2UZ ];
+    p2._a = m[ 0UZ ][ 3UZ ] - m[ 0UZ ][ 1UZ ];
+    p2._b = m[ 1UZ ][ 3UZ ] - m[ 1UZ ][ 1UZ ];
+    p2._c = m[ 2UZ ][ 3UZ ] - m[ 2UZ ][ 1UZ ];
+    p2._d = m[ 3UZ ][ 3UZ ] - m[ 3UZ ][ 1UZ ];
 
     // Bottom clipping plane
-    GXPlane &p3 = planes[ 3U ];
-    p3._a = m[ 0U ][ 3U ] + m[ 0U ][ 1U ];
-    p3._b = m[ 1U ][ 3U ] + m[ 1U ][ 1U ];
-    p3._c = m[ 2U ][ 3U ] + m[ 2U ][ 1U ];
-    p3._d = m[ 3U ][ 3U ] + m[ 3U ][ 1U ];
+    GXPlane &p3 = planes[ 3UZ ];
+    p3._a = m[ 0UZ ][ 3UZ ] + m[ 0UZ ][ 1UZ ];
+    p3._b = m[ 1UZ ][ 3UZ ] + m[ 1UZ ][ 1UZ ];
+    p3._c = m[ 2UZ ][ 3UZ ] + m[ 2UZ ][ 1UZ ];
+    p3._d = m[ 3UZ ][ 3UZ ] + m[ 3UZ ][ 1UZ ];
 
     // Near clipping plane
-    GXPlane &p4 = planes[ 4U ];
-    p4._a = m[ 0U ][ 3U ] + m[ 0U ][ 2U ];
-    p4._b = m[ 1U ][ 3U ] + m[ 1U ][ 2U ];
-    p4._c = m[ 2U ][ 3U ] + m[ 2U ][ 2U ];
-    p4._d = m[ 3U ][ 3U ] + m[ 3U ][ 2U ];
+    GXPlane &p4 = planes[ 4UZ ];
+    p4._a = m[ 0UZ ][ 3UZ ] + m[ 0UZ ][ 2UZ ];
+    p4._b = m[ 1UZ ][ 3UZ ] + m[ 1UZ ][ 2UZ ];
+    p4._c = m[ 2UZ ][ 3UZ ] + m[ 2UZ ][ 2UZ ];
+    p4._d = m[ 3UZ ][ 3UZ ] + m[ 3UZ ][ 2UZ ];
 }
 
 [[maybe_unused]] bool GXProjectionInfiniteFarClipPlanes::IsVisible ( GXAABB const &bounds ) const noexcept
@@ -2554,15 +2554,15 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     auto const &minData = bounds._min._data;
     auto const &maxData = bounds._max._data;
 
-    uint8_t flags = PlaneTest ( minData[ 0U ], minData[ 1U ], minData[ 2U ] );
-    flags &= PlaneTest ( minData[ 0U ], maxData[ 1U ], minData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], maxData[ 1U ], minData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], minData[ 1U ], minData[ 2U ] );
+    uint8_t flags = PlaneTest ( minData[ 0UZ ], minData[ 1UZ ], minData[ 2UZ ] );
+    flags &= PlaneTest ( minData[ 0UZ ], maxData[ 1UZ ], minData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], maxData[ 1UZ ], minData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], minData[ 1UZ ], minData[ 2UZ ] );
 
-    flags &= PlaneTest ( minData[ 0U ], minData[ 1U ], maxData[ 2U ] );
-    flags &= PlaneTest ( minData[ 0U ], maxData[ 1U ], maxData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], maxData[ 1U ], maxData[ 2U ] );
-    flags &= PlaneTest ( maxData[ 0U ], minData[ 1U ], maxData[ 2U ] );
+    flags &= PlaneTest ( minData[ 0UZ ], minData[ 1UZ ], maxData[ 2UZ ] );
+    flags &= PlaneTest ( minData[ 0UZ ], maxData[ 1UZ ], maxData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], maxData[ 1UZ ], maxData[ 2UZ ] );
+    flags &= PlaneTest ( maxData[ 0UZ ], minData[ 1UZ ], maxData[ 2UZ ] );
 
     return flags == 0U;
 }
@@ -2571,18 +2571,18 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 {
     constexpr uint8_t const masks[] =
     {
-        0b0000'0001U,
-        0b0000'0010U,
-        0b0000'0100U,
-        0b0000'1000U,
-        0b0001'0000U
+        UINT8_C ( 0b0000'0001 ),
+        UINT8_C ( 0b0000'0010 ),
+        UINT8_C ( 0b0000'0100 ),
+        UINT8_C ( 0b0000'1000 ),
+        UINT8_C ( 0b0001'0000 )
     };
 
-    uint8_t result = 0U;
+    uint8_t result = UINT8_C ( 0 );
     auto const &planes = _planes;
     constexpr size_t count = std::size ( masks );
 
-    for ( size_t i = 0U; i < count; ++i )
+    for ( size_t i = 0UZ; i < count; ++i )
     {
         if ( planes[ i ].ClassifyVertex ( x, y, z ) != eGXPlaneClassifyVertex::Behind )
             continue;
@@ -2620,9 +2620,9 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
     auto const &tData = to._data;
     auto &result = out._data;
 
-    result[ 0U ] = GXRandomBetween ( fData[ 0U ], tData[ 0U ] );
-    result[ 1U ] = GXRandomBetween ( fData[ 1U ], tData[ 1U ] );
-    result[ 2U ] = GXRandomBetween ( fData[ 2U ], tData[ 2U ] );
+    result[ 0UZ ] = GXRandomBetween ( fData[ 0UZ ], tData[ 0UZ ] );
+    result[ 1UZ ] = GXRandomBetween ( fData[ 1UZ ], tData[ 1UZ ] );
+    result[ 2UZ ] = GXRandomBetween ( fData[ 2UZ ], tData[ 2UZ ] );
 }
 
 [[maybe_unused]] void GXGetTangentBitangent ( GXVec3 &outTangent,
@@ -2742,9 +2742,9 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     auto &result = out._data;
 
-    result[ 1U ] = ( d11 * d20 - d01 * d21 ) * denom;
-    result[ 2U ] = ( d00 * d21 - d01 * d20 ) * denom;
-    result[ 0U ] = 1.0F - result[ 1U ] - result[ 2U ];
+    result[ 1UZ ] = ( d11 * d20 - d01 * d21 ) * denom;
+    result[ 2UZ ] = ( d00 * d21 - d01 * d20 ) * denom;
+    result[ 0UZ ] = 1.0F - result[ 1UZ ] - result[ 2UZ ];
 }
 
 [[maybe_unused]] void GXGetRayFromViewer ( GXVec3 &origin,
@@ -2773,13 +2773,13 @@ constexpr GXMat4 GXMat4::IDENTITY = GXMat4 (
 
     GXVec4 pointWorld {};
     inverseViewProjectionMatrix.MultiplyVectorMatrix ( pointWorld, pointCVV );
-    float alpha = 1.0F / pointWorld._data[ 3U ];
+    float alpha = 1.0F / pointWorld._data[ 3UZ ];
 
-    pointWorld._data[ 0U ] *= alpha;
-    pointWorld._data[ 1U ] *= alpha;
-    pointWorld._data[ 2U ] *= alpha;
+    pointWorld._data[ 0UZ ] *= alpha;
+    pointWorld._data[ 1UZ ] *= alpha;
+    pointWorld._data[ 2UZ ] *= alpha;
 
-    direction.Subtract ( GXVec3 ( pointWorld._data[ 0U ], pointWorld._data[ 1U ], pointWorld._data[ 2U ] ),
+    direction.Subtract ( GXVec3 ( pointWorld._data[ 0UZ ], pointWorld._data[ 1UZ ], pointWorld._data[ 2UZ ] ),
         viewerLocation
     );
 

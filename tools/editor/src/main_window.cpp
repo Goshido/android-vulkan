@@ -19,9 +19,9 @@ namespace {
 
 enum class eWindowState : uint8_t
 {
-    Normal = 0U,
-    Minimized = 1U,
-    Maximized = 2U
+    Normal = UINT8_C ( 0 ),
+    Minimized = UINT8_C ( 1 ),
+    Maximized = UINT8_C ( 2 )
 };
 
 constexpr std::string_view CONFIG_PATH = R"__(%APPDATA%\Goshido Inc\Editor\window.cfg)__";
@@ -34,8 +34,8 @@ constexpr int32_t DEFAULT_X = 100;
 constexpr int32_t DEFAULT_Y = 100;
 
 constexpr std::string_view CONFIG_KEY_SIZE = "size";
-constexpr uint16_t DEFAULT_WIDTH = 640U;
-constexpr uint16_t DEFAULT_HEIGHT = 480U;
+constexpr uint16_t DEFAULT_WIDTH = UINT16_C ( 640 );
+constexpr uint16_t DEFAULT_HEIGHT = UINT16_C ( 480 );
 
 constexpr POINT MINIMUM_WINDOW_SIZE
 {
@@ -348,7 +348,7 @@ void MainWindow::ReadClipboard () const noexcept
         return;
 
     HGLOBAL data = GetClipboardData ( CF_UNICODETEXT );
-    std::u32string value ( pbr::UTF16Parser::ToU32String ( static_cast<char16_t const*> ( GlobalLock ( data ) ) ) );
+    std::u32string value ( pbr::UTF16Parser::ToU32String ( static_cast<char16_t const  *> ( GlobalLock ( data ) ) ) );
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::ReadClipboardResponse,
@@ -365,7 +365,7 @@ void MainWindow::ReadClipboard () const noexcept
 void MainWindow::WriteClipboard ( std::u32string const &string ) const noexcept
 {
     std::u16string const u16 = pbr::UTF16Parser::ToU16String ( string );
-    size_t const size = ( u16.size () + 1U ) * sizeof ( char16_t );
+    size_t const size = ( u16.size () + 1UZ ) * sizeof ( char16_t );
 
     HGLOBAL block = GlobalAlloc ( GMEM_MOVEABLE, static_cast<SIZE_T> ( size ) );
     auto clipData = static_cast<HANDLE> ( GlobalLock ( block ) );
@@ -383,7 +383,7 @@ void MainWindow::TriggerMouseMove () noexcept
     _messageQueue->EnqueueBack (
         Message ( eMessageType::RepeatMouseMove,
             [ eventID = ++_mouseMoveEventID ] () noexcept {
-                return std::bit_cast<void*> ( eventID );
+                return std::bit_cast<void *> ( eventID );
             }
         )
     );
@@ -425,7 +425,7 @@ void MainWindow::OnChar ( WPARAM wParam ) noexcept
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::Typing,
-            [ value = std::bit_cast<void*> ( codepoint ) ] () noexcept {
+            [ value = std::bit_cast<void  *> ( codepoint ) ] () noexcept {
                 return value;
             }
         )
@@ -479,7 +479,7 @@ void MainWindow::OnDoubleClick ( LPARAM lParam ) noexcept
 void MainWindow::OnDPIChanged ( WPARAM wParam, LPARAM lParam ) noexcept
 {
     AV_TRACE ( "Main window: DPI changed" )
-    auto* value = reinterpret_cast<void*> ( static_cast<uintptr_t> ( LOWORD ( wParam ) ) );
+    auto *value = reinterpret_cast<void *> ( static_cast<uintptr_t> ( LOWORD ( wParam ) ) );
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::DPIChanged,
@@ -489,7 +489,7 @@ void MainWindow::OnDPIChanged ( WPARAM wParam, LPARAM lParam ) noexcept
         )
     );
 
-    RECT const &rect = *reinterpret_cast<RECT const*> ( lParam );
+    RECT const &rect = *reinterpret_cast<RECT const *> ( lParam );
 
     MoveWindow ( _hwnd,
         static_cast<int> ( rect.left ),
@@ -503,7 +503,7 @@ void MainWindow::OnDPIChanged ( WPARAM wParam, LPARAM lParam ) noexcept
 void MainWindow::OnGetMinMaxInfo ( LPARAM lParam ) noexcept
 {
     AV_TRACE ( "Main window: min-max info" )
-    reinterpret_cast<MINMAXINFO*> ( lParam )->ptMinTrackSize = MINIMUM_WINDOW_SIZE;
+    reinterpret_cast<MINMAXINFO *> ( lParam )->ptMinTrackSize = MINIMUM_WINDOW_SIZE;
 }
 
 void MainWindow::OnKeyboardKey ( WPARAM wParam, eMessageType messageType) noexcept
@@ -560,7 +560,7 @@ void MainWindow::OnMouseMove ( LPARAM lParam ) noexcept
 void MainWindow::OnSize ( WPARAM wParam ) noexcept
 {
     AV_TRACE ( "Main window: size" )
-    auto* value = std::bit_cast<void*> ( static_cast<uintptr_t> ( wParam == SIZE_MINIMIZED ) );
+    auto *value = std::bit_cast<void *> ( static_cast<uintptr_t> ( wParam == SIZE_MINIMIZED ) );
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::WindowVisibilityChanged,
@@ -761,7 +761,7 @@ KeyModifier MainWindow::MakeKeyModifier () noexcept
 LRESULT CALLBACK MainWindow::WindowHandler ( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam )
 {
     AV_TRACE ( "OS window message" )
-    auto &mainWindow = *reinterpret_cast<MainWindow*> ( GetWindowLongPtrW ( hwnd, GWLP_USERDATA ) );
+    auto &mainWindow = *reinterpret_cast<MainWindow *> ( GetWindowLongPtrW ( hwnd, GWLP_USERDATA ) );
 
     switch ( msg )
     {
@@ -782,7 +782,7 @@ LRESULT CALLBACK MainWindow::WindowHandler ( HWND hwnd, UINT msg, WPARAM wParam,
         case WM_CREATE:
         {
             auto const &createInfo = *reinterpret_cast<LPCREATESTRUCT> ( lParam );
-            reinterpret_cast<MainWindow*> ( createInfo.lpCreateParams )->OnCreate ( hwnd );
+            reinterpret_cast<MainWindow *> ( createInfo.lpCreateParams )->OnCreate ( hwnd );
             break;
         }
 

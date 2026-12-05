@@ -11,7 +11,7 @@ class FontStorage final
 {
     private:
         pbr::FontStorage        &_fontStorage;
-        static FontStorage*     _instance;
+        static FontStorage      *_instance;
 
     public:
         FontStorage () = delete;

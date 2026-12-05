@@ -11,7 +11,7 @@ class OutlineMeshNode;
 
 struct OutlineMeshInfo final
 {
-    OutlineMeshNode*    _node = nullptr;
+    OutlineMeshNode     *_node = nullptr;
     Transform           _transform {};
     GXAABB              _boundWorld {};
 };

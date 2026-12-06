@@ -2,7 +2,9 @@
 #define EDITOR_UI_PROPERTY_DIALOG_HPP
 
 
+#include "bool_property.hpp"
 #include "string_property.hpp"
+#include "ui_check_box.hpp"
 #include "ui_close_button.hpp"
 #include "ui_component_header.hpp"
 #include "ui_dialog_box.hpp"
@@ -44,11 +46,39 @@ class UIPropertyDialog final : public UIDialogBox
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
         };
 
+        class CheckBoxInfo final
+        {
+            public:
+                std::unique_ptr<UICheckBox>                 _checkBox {};
+
+            private:
+                BoolProperty                                *_property = nullptr;
+
+            public:
+                CheckBoxInfo () = delete;
+
+                CheckBoxInfo ( CheckBoxInfo const & ) = delete;
+                CheckBoxInfo &operator = ( CheckBoxInfo const & ) = delete;
+
+                CheckBoxInfo ( CheckBoxInfo &&other ) noexcept;
+                CheckBoxInfo &operator = ( CheckBoxInfo &&other ) noexcept;
+
+                explicit CheckBoxInfo ( DIVUIElement &root,
+                    std::string_view caption,
+                    BoolProperty &property
+                ) noexcept;
+
+                ~CheckBoxInfo () = default;
+
+                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
+        };
+
     private:
         DIVUIElement                                        _headerLine;
         UILabel                                             _headerText;
         UICloseButton                                       _closeButton;
 
+        std::vector<CheckBoxInfo>                           _checkBoxes {};
         std::vector<EditBoxInfo>                            _editBoxes {};
         std::vector<std::unique_ptr<UIComponentHeader>>     _headers {};
         std::vector<std::unique_ptr<UILabel>>               _labels {};
@@ -74,6 +104,7 @@ class UIPropertyDialog final : public UIDialogBox
         [[nodiscard]] DIVUIElement &GetBody () noexcept;
 
         void Append ( std::string_view name, StringProperty &property ) noexcept;
+        void Append ( std::string_view name, BoolProperty &property ) noexcept;
 
         void Append ( StringProperty &componentName,
             bool &componentCollapse,

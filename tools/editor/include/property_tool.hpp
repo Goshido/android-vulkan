@@ -44,6 +44,7 @@ class PropertyTool final
         void OnContentUpdated ( Selection::Actors const &actors ) noexcept;
 
         void Append ( std::string_view name, StringProperty &property ) noexcept;
+        void Append ( std::string_view name, BoolProperty &property ) noexcept;
 
         void Append ( StringProperty &componentName,
             bool &componentCollapse,

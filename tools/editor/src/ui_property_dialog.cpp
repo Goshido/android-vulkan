@@ -3,6 +3,7 @@
 #include <message_queue.hpp>
 #include <theme.hpp>
 #include <ui_property_dialog.hpp>
+#include <workspace.hpp>
 
 
 namespace editor {
@@ -50,6 +51,53 @@ void SetStringPropertyAction::Redo () noexcept
 void SetStringPropertyAction::Undo () noexcept
 {
     *_property = _before;
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+class SetBoolPropertyAction final : public Action
+{
+    private:
+        BoolProperty    *_property = nullptr;
+        bool            _before = false;
+        bool            _after = true;
+
+    public:
+        SetBoolPropertyAction () = delete;
+
+        SetBoolPropertyAction ( SetBoolPropertyAction const & ) = delete;
+        SetBoolPropertyAction &operator = ( SetBoolPropertyAction const & ) = delete;
+
+        SetBoolPropertyAction ( SetBoolPropertyAction && ) = default;
+        SetBoolPropertyAction &operator = ( SetBoolPropertyAction && ) = default;
+
+        explicit SetBoolPropertyAction ( BoolProperty &property, bool after ) noexcept;
+
+        ~SetBoolPropertyAction () override = default;
+
+    private:
+        void Redo () noexcept override;
+        void Undo () noexcept override;
+};
+
+SetBoolPropertyAction::SetBoolPropertyAction ( BoolProperty &property, bool after ) noexcept:
+    _property ( &property ),
+    _before ( !after ),
+    _after ( after )
+{
+    // NOTHING
+}
+
+void SetBoolPropertyAction::Redo () noexcept
+{
+    *_property = _after;
+    Workspace::Instance ().OnContentCommitted ();
+}
+
+void SetBoolPropertyAction::Undo () noexcept
+{
+    *_property = _before;
+    Workspace::Instance ().OnContentCommitted ();
 }
 
 } // end of anonymous namespace
@@ -124,6 +172,59 @@ void UIPropertyDialog::EditBoxInfo::Disconnect () noexcept
 void UIPropertyDialog::EditBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
 {
     _editBox->DumpLayout ( writer );
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( CheckBoxInfo &&other ) noexcept:
+    _checkBox ( std::move ( other._checkBox ) ),
+    _property ( std::exchange ( other._property, nullptr ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::CheckBoxInfo &UIPropertyDialog::CheckBoxInfo::operator = ( UIPropertyDialog::CheckBoxInfo &&other ) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _property = std::exchange ( other._property, nullptr );
+    _checkBox = std::move ( other._checkBox );
+    return *this;
+}
+
+UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( DIVUIElement &root,
+    std::string_view caption,
+    BoolProperty &property
+) noexcept:
+    _checkBox (
+        std::make_unique<UICheckBox> ( root,
+            caption,
+            property ? UICheckBox::eState::Check : UICheckBox::eState::Uncheck,
+            "property " + std::string ( caption )
+        )
+    ),
+
+    _property ( &property )
+{
+    UICheckBox &checkBox = *_checkBox;
+
+    checkBox.Connect (
+        [ &property ]( UICheckBox::eState state ) noexcept {
+            History &history = History::Instance ();
+            history.Begin ();
+
+            // FUCK - multiselect state
+            history.Append ( std::make_unique<SetBoolPropertyAction> ( property, state == UICheckBox::eState::Check ) );
+
+            history.End ();
+        }
+    );
+}
+
+void UIPropertyDialog::CheckBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _checkBox->DumpLayout ( writer );
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -206,6 +307,11 @@ void UIPropertyDialog::Append ( std::string_view name, StringProperty &property 
     _editBoxes.push_back ( EditBoxInfo ( _div, name, property ) );
 }
 
+void UIPropertyDialog::Append ( std::string_view name, BoolProperty &property ) noexcept
+{
+    _checkBoxes.push_back ( CheckBoxInfo ( _div, name, property ) );
+}
+
 void UIPropertyDialog::Append ( StringProperty &componentName,
     bool &componentCollapse,
     bool &componentEdit,
@@ -260,6 +366,14 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
         }
     }
 
+    for ( auto const &info : _checkBoxes )
+    {
+        if ( info._checkBox.get () == &child )
+        {
+            return true;
+        }
+    }
+
     for ( auto const &header : _headers )
     {
         if ( header.get () == &child )
@@ -282,6 +396,15 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
     for ( auto const &editBox : _editBoxes )
     {
         if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonDown ( event );
+            return;
+        }
+    }
+
+    for ( auto const &checkBox : _checkBoxes )
+    {
+        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
             control.OnMouseButtonDown ( event );
             return;
@@ -311,6 +434,15 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
     for ( auto const &editBox : _editBoxes )
     {
         if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonUp ( event );
+            return;
+        }
+    }
+
+    for ( auto const &checkBox : _checkBoxes )
+    {
+        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
             control.OnMouseButtonUp ( event );
             return;
@@ -352,6 +484,15 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
+    for ( auto const &checkBox : _checkBoxes )
+    {
+        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseMove ( event );
+            return;
+        }
+    }
+
     for ( auto const &header : _headers )
     {
         if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
@@ -375,6 +516,9 @@ void UIPropertyDialog::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
     for ( auto const &editBox : _editBoxes )
         editBox.DumpLayout ( writer );
 
+    for ( auto const &checkBox : _checkBoxes )
+        checkBox.DumpLayout ( writer );
+
     for ( auto const &header : _headers )
         header->DumpLayout ( writer );
 
@@ -390,6 +534,9 @@ void UIPropertyDialog::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
 
     for ( auto const &editBox : _editBoxes )
         editBox._editBox->UpdatedRect ();
+
+    for ( auto const &checkBox : _checkBoxes )
+        checkBox._checkBox->UpdatedRect ();
 
     for ( auto const &header : _headers )
         header->UpdatedRect ();

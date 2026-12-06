@@ -79,6 +79,11 @@ ComponentRef StaticMeshComponent::Duplicate () const noexcept
 void StaticMeshComponent::ShowProperties ( PropertyTool &propertyTool ) noexcept
 {
     propertyTool.Append ( _name, _collapse, _edit, glyph::COMPONENT_STATIC_MESH );
+
+    if ( _collapse )
+        return;
+
+    propertyTool.Append ( "FUCK", _fuck );
 }
 
 void StaticMeshComponent::Register ( Actor &actor ) noexcept

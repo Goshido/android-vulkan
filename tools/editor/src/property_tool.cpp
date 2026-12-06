@@ -347,6 +347,11 @@ void PropertyTool::Append ( std::string_view name, StringProperty &property ) no
     _ui->Append ( name, property );
 }
 
+void PropertyTool::Append ( std::string_view name, BoolProperty &property ) noexcept
+{
+    _ui->Append ( name, property );
+}
+
 void PropertyTool::Append ( StringProperty &componentName,
     bool &componentCollapse,
     bool &componentEdit,

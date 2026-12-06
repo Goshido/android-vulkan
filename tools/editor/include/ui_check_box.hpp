@@ -28,7 +28,6 @@ class UICheckBox final : public Widget
 
     private:
         DIVUIElement        _lineDIV;
-        DIVUIElement        _columnDIV;
 
         DIVUIElement        _captionDIV;
         TextUIElement       _captionText;
@@ -50,7 +49,11 @@ class UICheckBox final : public Widget
         UICheckBox ( UICheckBox && ) = delete;
         UICheckBox &operator = ( UICheckBox && ) = delete;
 
-        explicit UICheckBox ( DIVUIElement &parent, std::string_view caption, std::string &&name ) noexcept;
+        explicit UICheckBox ( DIVUIElement &parent,
+            std::string_view caption,
+            eState value,
+            std::string &&name
+        ) noexcept;
 
         ~UICheckBox () override = default;
 
@@ -58,6 +61,8 @@ class UICheckBox final : public Widget
         void OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseMove ( MouseMoveEvent const &event ) noexcept override;
         void UpdatedRect () noexcept override;
+
+        void DumpLayout ( pbr::SVGWriter &writer ) const noexcept override;
 
         void Connect ( Callback &&callback ) noexcept;
 

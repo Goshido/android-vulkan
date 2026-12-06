@@ -165,9 +165,9 @@ class UIPass final
         FontStorage                                     _fontStorage {};
 
         std::vector<Job>                                _jobs {};
-        
+
         BufferStream                                    _uiVertices {};
-        
+
         UIProgram                                       _program {};
         VkDescriptorSet                                 _transformDescriptorSet = VK_NULL_HANDLE;
 

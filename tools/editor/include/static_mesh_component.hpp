@@ -2,6 +2,7 @@
 #define EDITOR_STATIC_MESH_COMPONENT_HPP
 
 
+#include "bool_property.hpp"
 #include "component.hpp"
 #include "gbuffer_mesh_node.hpp"
 #include "mesh_geometry_ref.hpp"
@@ -17,6 +18,7 @@ class StaticMeshComponent final : public Component
         GBufferMeshNode                         _gbufferNode {};
         OutlineMeshNode                         _outlineNode {};
         PBRMaterial                             _material {};
+        BoolProperty                            _fuck { true };
 
     public:
         constexpr static std::string_view       TYPE = "StaticMesh";

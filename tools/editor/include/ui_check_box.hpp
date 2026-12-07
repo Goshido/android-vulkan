@@ -32,8 +32,8 @@ class UICheckBox final : public Widget
         DIVUIElement        _captionDIV;
         TextUIElement       _captionText;
 
-        DIVUIElement        _valueDIV;
-        TextUIElement       _valueIcon;
+        DIVUIElement        _stateDIV;
+        TextUIElement       _stateIcon;
 
         Callback            _callback {};
         size_t              _eventID = 0U;
@@ -51,7 +51,7 @@ class UICheckBox final : public Widget
 
         explicit UICheckBox ( DIVUIElement &parent,
             std::string_view caption,
-            eState value,
+            eState state,
             std::string &&name
         ) noexcept;
 
@@ -65,6 +65,7 @@ class UICheckBox final : public Widget
         void DumpLayout ( pbr::SVGWriter &writer ) const noexcept override;
 
         void Connect ( Callback &&callback ) noexcept;
+        void SetValue ( eState state ) noexcept;
 
     private:
         void OnMouseLeave () noexcept override;

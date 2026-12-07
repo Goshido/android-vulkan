@@ -91,13 +91,11 @@ SetBoolPropertyAction::SetBoolPropertyAction ( BoolProperty &property, bool afte
 void SetBoolPropertyAction::Redo () noexcept
 {
     *_property = _after;
-    Workspace::Instance ().OnContentCommitted ();
 }
 
 void SetBoolPropertyAction::Undo () noexcept
 {
     *_property = _before;
-    Workspace::Instance ().OnContentCommitted ();
 }
 
 } // end of anonymous namespace
@@ -178,7 +176,8 @@ void UIPropertyDialog::EditBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const 
 
 UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( CheckBoxInfo &&other ) noexcept:
     _checkBox ( std::move ( other._checkBox ) ),
-    _property ( std::exchange ( other._property, nullptr ) )
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) )
 {
     // NOTHING
 }
@@ -190,6 +189,7 @@ UIPropertyDialog::CheckBoxInfo &UIPropertyDialog::CheckBoxInfo::operator = ( UIP
 
     _property = std::exchange ( other._property, nullptr );
     _checkBox = std::move ( other._checkBox );
+    _connection = std::exchange ( other._connection, 42U );
     return *this;
 }
 
@@ -213,13 +213,29 @@ UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( DIVUIElement &root,
         [ &property ]( UICheckBox::eState state ) noexcept {
             History &history = History::Instance ();
             history.Begin ();
-
-            // FUCK - multiselect state
             history.Append ( std::make_unique<SetBoolPropertyAction> ( property, state == UICheckBox::eState::Check ) );
-
             history.End ();
         }
     );
+
+    _connection = property.Connect (
+        [ &checkBox, &property ] () noexcept {
+            checkBox.SetValue ( property ? UICheckBox::eState::Check : UICheckBox::eState::Uncheck );
+        }
+    );
+}
+
+UIPropertyDialog::CheckBoxInfo::~CheckBoxInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::CheckBoxInfo::Disconnect () noexcept
+{
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
 }
 
 void UIPropertyDialog::CheckBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
@@ -290,6 +306,9 @@ void UIPropertyDialog::Disconnect () noexcept
 {
     for ( auto &editBox : _editBoxes )
         editBox.Disconnect ();
+
+    for ( auto &checkBox : _checkBoxes )
+        checkBox.Disconnect ();
 
     for ( auto const &header : _headers )
     {

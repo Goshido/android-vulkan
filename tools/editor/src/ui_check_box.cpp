@@ -9,7 +9,7 @@ namespace editor {
 
 UICheckBox::UICheckBox ( DIVUIElement &parent,
     std::string_view caption,
-    eState value,
+    eState state,
     std::string &&name
 ) noexcept:
     _lineDIV ( parent,
@@ -78,7 +78,7 @@ UICheckBox::UICheckBox ( DIVUIElement &parent,
 
     _captionText ( _captionDIV, caption, name + " (caption)" ),
 
-    _valueDIV ( _lineDIV,
+    _stateDIV ( _lineDIV,
 
         {
             ._backgroundColor = theme::TRANSPARENT_COLOR,
@@ -118,25 +118,25 @@ UICheckBox::UICheckBox ( DIVUIElement &parent,
             ._height = theme::WHOLE_LENGTH
         },
 
-        name + " (value)"
+        name + " (state)"
     ),
 
-    _valueIcon ( _valueDIV,
+    _stateIcon ( _stateDIV,
 
-        value == eState::Check ?
+        state == eState::Check ?
             glyph::CHECKBOX_CHECK :
-            value == eState::Uncheck ? glyph::CHECKBOX_UNCHECK : glyph::CHECKBOX_MULTI,
+            state == eState::Uncheck ? glyph::CHECKBOX_UNCHECK : glyph::CHECKBOX_MULTI,
 
         name + " (icon)"
     ),
 
-    _state ( value )
+    _state ( state )
 {
     _captionDIV.AppendChildElement ( _captionText );
     _lineDIV.AppendChildElement ( _captionDIV );
 
-    _valueDIV.AppendChildElement ( _valueIcon );
-    _lineDIV.AppendChildElement ( _valueDIV );
+    _stateDIV.AppendChildElement ( _stateIcon );
+    _lineDIV.AppendChildElement ( _stateDIV );
 
     parent.AppendChildElement ( _lineDIV );
 }
@@ -145,7 +145,7 @@ void UICheckBox::OnMouseButtonDown ( MouseButtonEvent const &event ) noexcept
 {
     if ( event._key == eKey::LeftMouseButton ) [[likely]]
     {
-        _valueIcon.SetColor ( theme::PRESS_COLOR );
+        _stateIcon.SetColor ( theme::PRESS_COLOR );
     }
 }
 
@@ -158,14 +158,14 @@ void UICheckBox::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept
     {
         case eState::Check:
             _state = eState::Uncheck;
-            _valueIcon.SetText ( glyph::CHECKBOX_UNCHECK );
+            _stateIcon.SetText ( glyph::CHECKBOX_UNCHECK );
         break;
 
         case eState::Uncheck:
             [[fallthrough]];
         case eState::Multi:
             _state = eState::Check;
-            _valueIcon.SetText ( glyph::CHECKBOX_CHECK );
+            _stateIcon.SetText ( glyph::CHECKBOX_CHECK );
         break;
 
         default:
@@ -174,7 +174,7 @@ void UICheckBox::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept
     }
 
     _callback ( _state );
-    _valueIcon.SetColor ( theme::HOVER_COLOR );
+    _stateIcon.SetColor ( theme::HOVER_COLOR );
 }
 
 void UICheckBox::OnMouseMove ( MouseMoveEvent const &event ) noexcept
@@ -184,20 +184,20 @@ void UICheckBox::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     if ( event._eventID - std::exchange ( _eventID, event._eventID ) >= 2U ) [[unlikely]]
     {
         ChangeCursor ( eCursor::Arrow );
-        _valueIcon.SetColor ( theme::HOVER_COLOR );
+        _stateIcon.SetColor ( theme::HOVER_COLOR );
     }
 }
 
 void UICheckBox::UpdatedRect () noexcept
 {
-    _rect.From ( _valueDIV.GetAbsoluteRect () );
+    _rect.From ( _stateDIV.GetAbsoluteRect () );
 }
 
 void UICheckBox::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
 {
     _lineDIV.DumpLayout ( writer );
     _captionDIV.DumpLayout ( writer );
-    _valueDIV.DumpLayout ( writer );
+    _stateDIV.DumpLayout ( writer );
 }
 
 void UICheckBox::Connect ( Callback &&callback ) noexcept
@@ -205,9 +205,33 @@ void UICheckBox::Connect ( Callback &&callback ) noexcept
     _callback = std::move ( callback );
 }
 
+void UICheckBox::SetValue ( eState state ) noexcept
+{
+    _state = state;
+
+    switch ( _state )
+    {
+        case eState::Check:
+            _stateIcon.SetText ( glyph::CHECKBOX_CHECK );
+        break;
+
+        case eState::Uncheck:
+            _stateIcon.SetText ( glyph::CHECKBOX_UNCHECK );
+        break;
+
+        case eState::Multi:
+            _stateIcon.SetText ( glyph::CHECKBOX_MULTI );
+        break;
+
+        default:
+            // IMPOSSIBLE
+        break;
+    }
+}
+
 void UICheckBox::OnMouseLeave () noexcept
 {
-    _valueIcon.SetColor ( theme::MAIN_COLOR );
+    _stateIcon.SetColor ( theme::MAIN_COLOR );
 }
 
 } // namespace editor

@@ -53,6 +53,7 @@ class UIPropertyDialog final : public UIDialogBox
 
             private:
                 BoolProperty                                *_property = nullptr;
+                Property::Connection                        _connection = 42U;
 
             public:
                 CheckBoxInfo () = delete;
@@ -68,8 +69,9 @@ class UIPropertyDialog final : public UIDialogBox
                     BoolProperty &property
                 ) noexcept;
 
-                ~CheckBoxInfo () = default;
+                ~CheckBoxInfo () noexcept;
 
+                void Disconnect () noexcept;
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
         };
 

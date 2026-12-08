@@ -352,6 +352,16 @@ void PropertyTool::Append ( std::string_view name, BoolProperty &property ) noex
     _ui->Append ( name, property );
 }
 
+void PropertyTool::Append ( std::string_view name,
+    FloatProperty &property,
+    float minimum,
+    float maximum,
+    float defaultValue
+) noexcept
+{
+    _ui->Append ( name, property, minimum, maximum, defaultValue );
+}
+
 void PropertyTool::Append ( StringProperty &componentName,
     bool &componentCollapse,
     bool &componentEdit,

@@ -3,6 +3,7 @@
 
 
 #include "bool_property.hpp"
+#include "float_property.hpp"
 #include "string_property.hpp"
 #include "ui_check_box.hpp"
 #include "ui_close_button.hpp"
@@ -10,6 +11,7 @@
 #include "ui_dialog_box.hpp"
 #include "ui_edit_box.hpp"
 #include "ui_separator.hpp"
+#include "ui_slider.hpp"
 
 
 namespace editor {
@@ -75,6 +77,38 @@ class UIPropertyDialog final : public UIDialogBox
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
         };
 
+        class SliderInfo final
+        {
+            public:
+                std::unique_ptr<UISlider>                   _slider {};
+
+            private:
+                FloatProperty                               *_property = nullptr;
+                Property::Connection                        _connection = 42U;
+
+            public:
+                SliderInfo () = delete;
+
+                SliderInfo ( SliderInfo const & ) = delete;
+                SliderInfo &operator = ( SliderInfo const & ) = delete;
+
+                SliderInfo ( SliderInfo &&other ) noexcept;
+                SliderInfo &operator = ( SliderInfo &&other ) noexcept;
+
+                explicit SliderInfo ( DIVUIElement &root,
+                    std::string_view caption,
+                    FloatProperty &property,
+                    float minimum,
+                    float maximum,
+                    float defaultValue
+                ) noexcept;
+
+                ~SliderInfo () noexcept;
+
+                void Disconnect () noexcept;
+                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
+        };
+
     private:
         DIVUIElement                                        _headerLine;
         UILabel                                             _headerText;
@@ -85,6 +119,7 @@ class UIPropertyDialog final : public UIDialogBox
         std::vector<std::unique_ptr<UIComponentHeader>>     _headers {};
         std::vector<std::unique_ptr<UILabel>>               _labels {};
         std::vector<std::unique_ptr<UISeparator>>           _separators {};
+        std::vector<SliderInfo>                             _sliders {};
 
         bool                                                _firstSubmit = true;
 
@@ -107,6 +142,13 @@ class UIPropertyDialog final : public UIDialogBox
 
         void Append ( std::string_view name, StringProperty &property ) noexcept;
         void Append ( std::string_view name, BoolProperty &property ) noexcept;
+
+        void Append ( std::string_view name,
+            FloatProperty &property,
+            float minimum,
+            float maximum,
+            float defaultValue
+        ) noexcept;
 
         void Append ( StringProperty &componentName,
             bool &componentCollapse,

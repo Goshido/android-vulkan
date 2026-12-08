@@ -4,6 +4,7 @@
 
 #include "bool_property.hpp"
 #include "component.hpp"
+#include "float_property.hpp"
 #include "gbuffer_mesh_node.hpp"
 #include "mesh_geometry_ref.hpp"
 #include "outline_mesh_node.hpp"
@@ -18,7 +19,10 @@ class StaticMeshComponent final : public Component
         GBufferMeshNode                         _gbufferNode {};
         OutlineMeshNode                         _outlineNode {};
         PBRMaterial                             _material {};
+
+        // FUCK - remove
         BoolProperty                            _fuck { true };
+        FloatProperty                           _slider { 0.5F };
 
     public:
         constexpr static std::string_view       TYPE = "StaticMesh";

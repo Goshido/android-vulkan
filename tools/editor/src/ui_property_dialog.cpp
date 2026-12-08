@@ -245,6 +245,84 @@ void UIPropertyDialog::CheckBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const
 
 //----------------------------------------------------------------------------------------------------------------------
 
+UIPropertyDialog::SliderInfo::SliderInfo ( SliderInfo &&other ) noexcept:
+    _slider ( std::move ( other._slider ) ),
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::SliderInfo &UIPropertyDialog::SliderInfo::operator = ( UIPropertyDialog::SliderInfo &&other ) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _property = std::exchange ( other._property, nullptr );
+    _slider = std::move ( other._slider );
+    _connection = std::exchange ( other._connection, 42U );
+    return *this;
+}
+
+UIPropertyDialog::SliderInfo::SliderInfo ( DIVUIElement &root,
+    std::string_view caption,
+    FloatProperty &property,
+    float minimum,
+    float maximum,
+    float defaultValue
+) noexcept:
+    _slider (
+        std::make_unique<UISlider> ( root,
+            caption,
+            property,
+            minimum,
+            maximum,
+            defaultValue,
+            "property " + std::string ( caption )
+        )
+    ),
+
+    _property ( &property )
+{
+    UISlider &slider = *_slider;
+
+    slider.Connect (
+        [ /*&property*/ ] ( double /*value*/ ) noexcept {
+            // FUCK
+            //History &history = History::Instance ();
+            //history.Begin ();
+            //history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
+            //history.End ();
+        }
+    );
+
+    _connection = property.Connect (
+        [ &slider, &property ] () noexcept {
+            slider.SetValue ( property );
+        }
+    );
+}
+
+UIPropertyDialog::SliderInfo::~SliderInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::SliderInfo::Disconnect () noexcept
+{
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
+}
+
+void UIPropertyDialog::SliderInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _slider->DumpLayout ( writer );
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
 UIPropertyDialog::UIPropertyDialog ( UICloseButton::Callback &&onClose ) noexcept:
     UIDialogBox ( "Properties" ),
 
@@ -311,8 +389,11 @@ void UIPropertyDialog::Disconnect () noexcept
         checkBox.Disconnect ();
 
     for ( auto const &header : _headers )
-    {
         header->Disconnect ();
+
+    for ( auto &slider : _sliders )
+    {
+        slider.Disconnect ();
     }
 }
 
@@ -329,6 +410,16 @@ void UIPropertyDialog::Append ( std::string_view name, StringProperty &property 
 void UIPropertyDialog::Append ( std::string_view name, BoolProperty &property ) noexcept
 {
     _checkBoxes.push_back ( CheckBoxInfo ( _div, name, property ) );
+}
+
+void UIPropertyDialog::Append ( std::string_view name,
+    FloatProperty &property,
+    float minimum,
+    float maximum,
+    float defaultValue
+) noexcept
+{
+    _sliders.push_back ( SliderInfo ( _div, name, property, minimum, maximum, defaultValue ) );
 }
 
 void UIPropertyDialog::Append ( StringProperty &componentName,
@@ -401,6 +492,14 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
         }
     }
 
+    for ( auto const &info : _sliders )
+    {
+        if ( info._slider.get () == &child )
+        {
+            return true;
+        }
+    }
+
     return false;
 }
 
@@ -424,6 +523,15 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
     for ( auto const &checkBox : _checkBoxes )
     {
         if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonDown ( event );
+            return;
+        }
+    }
+
+    for ( auto const &slider : _sliders )
+    {
+        if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
         {
             control.OnMouseButtonDown ( event );
             return;
@@ -462,6 +570,15 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
     for ( auto const &checkBox : _checkBoxes )
     {
         if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonUp ( event );
+            return;
+        }
+    }
+
+    for ( auto const &slider : _sliders )
+    {
+        if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
         {
             control.OnMouseButtonUp ( event );
             return;
@@ -512,6 +629,15 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
+    for ( auto const &slider : _sliders )
+    {
+        if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseMove ( event );
+            return;
+        }
+    }
+
     for ( auto const &header : _headers )
     {
         if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
@@ -542,8 +668,11 @@ void UIPropertyDialog::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
         header->DumpLayout ( writer );
 
     for ( auto const &separator : _separators )
-    {
         separator->DumpLayout ( writer );
+
+    for ( auto const &slider : _sliders )
+    {
+        slider.DumpLayout ( writer );
     }
 }
 
@@ -556,6 +685,9 @@ void UIPropertyDialog::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
 
     for ( auto const &checkBox : _checkBoxes )
         checkBox._checkBox->UpdatedRect ();
+
+    for ( auto const &slider : _sliders )
+        slider._slider->UpdatedRect ();
 
     for ( auto const &header : _headers )
         header->UpdatedRect ();

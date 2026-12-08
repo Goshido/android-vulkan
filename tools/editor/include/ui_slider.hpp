@@ -25,7 +25,6 @@ class UISlider final : public Widget
 
     private:
         DIVUIElement            _lineDIV;
-        DIVUIElement            _columnDIV;
 
         DIVUIElement            _captionDIV;
         TextUIElement           _captionText;
@@ -39,9 +38,10 @@ class UISlider final : public Widget
         Callback                _callback {};
         size_t                  _eventID = 0UZ;
 
-        double                  _minValue = 0.0;
-        double                  _maxValue = 1.0;
+        double                  _minimum = 0.0;
+        double                  _maximum = 1.0;
         double                  _range = 1.0;
+        double                  _invRange = 1.0;
         double                  _value = 0.0;
         double                  _defaultValue = 0.0;
 
@@ -58,12 +58,13 @@ class UISlider final : public Widget
         UISlider ( UISlider && ) = delete;
         UISlider &operator = ( UISlider && ) = delete;
 
+        // FUCK - change to float
         explicit UISlider ( DIVUIElement &parent,
             std::string_view caption,
-            double minValue,
-            double maxValue,
-            double value,
-            double defaultValue,
+            float value,
+            float minimum,
+            float maximum,
+            float defaultValue,
             std::string &&name
         ) noexcept;
 
@@ -74,7 +75,10 @@ class UISlider final : public Widget
         void OnMouseMove ( MouseMoveEvent const &event ) noexcept override;
         void UpdatedRect () noexcept override;
 
+        void DumpLayout ( pbr::SVGWriter &writer ) const noexcept override;
+
         void Connect ( Callback &&callback ) noexcept;
+        void SetValue ( float value) noexcept;
 
     private:
         void OnMouseLeave () noexcept override;

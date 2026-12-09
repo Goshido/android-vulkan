@@ -23,7 +23,13 @@ class GizmoNode final : public WorkspaceNode
 
     public:
         using UpdateHandler = std::move_only_function<
-            void ( SDFVertex &, SDFPixel &, SDFShape &, GXVec3 const &, GXMat3 const &, GXVec3 const & )
+            void ( SDFVertex &vertex,
+                SDFPixel &pixel,
+                SDFShape &shape,
+                GXVec3 const &cameraLocation,
+                GXMat3 const &cameraBasis,
+                GXVec3 const &viWorld
+            )
         >;
 
     private:

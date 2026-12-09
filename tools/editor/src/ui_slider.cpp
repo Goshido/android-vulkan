@@ -189,12 +189,12 @@ UISlider::UISlider ( DIVUIElement &parent,
     ),
 
     _number ( _numberDIV, "", name + " (number)" ),
-    _minimum ( static_cast<double> ( minimum ) ),
-    _maximum ( static_cast<double> ( maximum ) ),
-    _range ( _maximum - _minimum ),
-    _invRange ( 1.0 / _range ),
-    _value ( static_cast<double> ( value )  ),
-    _defaultValue ( static_cast<double> ( defaultValue ) )
+    _minimum ( minimum ),
+    _maximum ( maximum ),
+    _range ( maximum - minimum ),
+    _invRange ( 1.0F / _range ),
+    _value ( value ),
+    _defaultValue ( defaultValue )
 {
     AV_ASSERT ( minimum < maximum && defaultValue >= minimum && defaultValue <= maximum )
 
@@ -242,15 +242,28 @@ void UISlider::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
     _numberDIV.DumpLayout ( writer );
 }
 
-void UISlider::Connect ( Callback &&callback ) noexcept
+void UISlider::ConnectOnChange ( Handler &&callback ) noexcept
 {
-    _callback = std::move ( callback );
+    _onChange = std::move ( callback );
+}
+
+void UISlider::ConnectOnNewValue ( Handler &&callback ) noexcept
+{
+    _onNewValue = std::move ( callback );
 }
 
 void UISlider::SetValue ( float value ) noexcept
 {
-    _value = std::clamp ( static_cast<double> ( value ), _minimum, _maximum );
-    UpdateProgress ( ( _value - _minimum ) * _invRange );
+    float const before = std::exchange ( _value, std::clamp ( value, _minimum, _maximum ) );
+
+    // Prevents redundant UI rebuilds during mouse drag. Typically, a float property is bound to 'UISlider::SetValue'.
+    // On mouse move, the slider updates its visuals and triggers '_onChange', which often loops back to call
+    // UISlider::SetValue again—unnecessary since the UI is already up to date.
+
+    if ( before != _value )
+    {
+        UpdateProgress ( ( _value - _minimum ) * _invRange );
+    }
 }
 
 void UISlider::OnMouseLeave () noexcept
@@ -272,6 +285,7 @@ void UISlider::OnMouseButtonUpDrag ( MouseButtonEvent const &event ) noexcept
 
     --_eventID;
     SwitchToNormalState ();
+    _onNewValue ( _value );
 }
 
 void UISlider::OnMouseMoveDrag ( MouseMoveEvent const &event ) noexcept
@@ -285,7 +299,8 @@ void UISlider::OnMouseButtonDownNormal ( MouseButtonEvent const &event ) noexcep
     {
         _value = _defaultValue;
         UpdateProgress ( ( _defaultValue - _minimum ) * _invRange );
-        _callback ( _defaultValue );
+        _onChange ( _defaultValue );
+        _onNewValue ( _value );
         return;
     }
 
@@ -329,11 +344,9 @@ void UISlider::SwitchToNormalState () noexcept
     _onMouseMove = &UISlider::OnMouseMoveNormal;
 }
 
-void UISlider::UpdateProgress ( double progress ) noexcept
+void UISlider::UpdateProgress ( float progress ) noexcept
 {
-    _progressDIV.GetCSS ()._width = pbr::LengthValue ( pbr::LengthValue::eType::Percent,
-        100.0F * static_cast<float> ( progress )
-    );
+    _progressDIV.GetCSS ()._width = pbr::LengthValue ( pbr::LengthValue::eType::Percent, 100.0F * progress );
 
     char buf[ 128U ];
 
@@ -345,12 +358,12 @@ void UISlider::UpdateProgress ( double progress ) noexcept
 void UISlider::UpdateValue ( int32_t mouseX ) noexcept
 {
     int32_t const x = std::clamp ( mouseX, _rect._left, _rect._right );
-    auto const progress = static_cast<double> ( x - _rect._left ) / static_cast<double> ( _rect.GetWidth () );
+    float const progress = static_cast<float> ( x - _rect._left ) / static_cast<float> ( _rect.GetWidth () );
 
-    if ( double const old = std::exchange ( _value, _minimum + _range * progress ); old != _value ) [[likely]]
+    if ( float const old = std::exchange ( _value, _minimum + _range * progress ); old != _value ) [[likely]]
     {
         UpdateProgress ( progress );
-        _callback ( _value );
+        _onChange ( _value );
     }
 }
 

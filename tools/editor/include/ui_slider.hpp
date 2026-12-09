@@ -17,7 +17,7 @@ namespace editor {
 class UISlider final : public Widget
 {
     public:
-        using Callback = std::move_only_function<void ( double )>;
+        using Handler = std::move_only_function<void ( float value )>;
 
     private:
         using MouseButtonHandler = void ( UISlider:: * ) ( MouseButtonEvent const &event ) noexcept;
@@ -35,15 +35,16 @@ class UISlider final : public Widget
         DIVUIElement            _numberDIV;
         TextUIElement           _number;
 
-        Callback                _callback {};
+        Handler                 _onChange = nullptr;
+        Handler                 _onNewValue = nullptr;
         size_t                  _eventID = 0UZ;
 
-        double                  _minimum = 0.0;
-        double                  _maximum = 1.0;
-        double                  _range = 1.0;
-        double                  _invRange = 1.0;
-        double                  _value = 0.0;
-        double                  _defaultValue = 0.0;
+        float                   _minimum = 0.0F;
+        float                   _maximum = 1.0F;
+        float                   _range = 1.0F;
+        float                   _invRange = 1.0F;
+        float                   _value = 0.0F;
+        float                   _defaultValue = 0.0F;
 
         MouseButtonHandler      _onMouseKeyDown = &UISlider::OnMouseButtonDownNormal;
         MouseButtonHandler      _onMouseKeyUp = &UISlider::OnMouseButtonUpNormal;
@@ -58,7 +59,6 @@ class UISlider final : public Widget
         UISlider ( UISlider && ) = delete;
         UISlider &operator = ( UISlider && ) = delete;
 
-        // FUCK - change to float
         explicit UISlider ( DIVUIElement &parent,
             std::string_view caption,
             float value,
@@ -77,8 +77,10 @@ class UISlider final : public Widget
 
         void DumpLayout ( pbr::SVGWriter &writer ) const noexcept override;
 
-        void Connect ( Callback &&callback ) noexcept;
-        void SetValue ( float value) noexcept;
+        void ConnectOnChange ( Handler &&callback ) noexcept;
+        void ConnectOnNewValue ( Handler &&callback ) noexcept;
+
+        void SetValue ( float value ) noexcept;
 
     private:
         void OnMouseLeave () noexcept override;
@@ -94,7 +96,7 @@ class UISlider final : public Widget
         void SwitchToDragState () noexcept;
         void SwitchToNormalState () noexcept;
 
-        void UpdateProgress ( double progress ) noexcept;
+        void UpdateProgress ( float progress ) noexcept;
         void UpdateValue ( int32_t mouseX ) noexcept;
 };
 

@@ -14,7 +14,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace editor {
 
-using Texture2DLoadResult = std::move_only_function<void ( std::optional<Texture2DRef> && )>;
+using Texture2DLoadResult = std::move_only_function<void ( std::optional<Texture2DRef> &&texture )>;
 
 class Texture2DUploadInfo final
 {

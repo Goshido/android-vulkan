@@ -3,12 +3,56 @@
 #include <message_queue.hpp>
 #include <theme.hpp>
 #include <ui_property_dialog.hpp>
-#include <workspace.hpp>
 
 
 namespace editor {
 
 namespace {
+
+class SetFloatPropertyAction final : public Action
+{
+    private:
+        FloatProperty       *_property = nullptr;
+        float               _before = 0.0F;
+        float               _after = 0.0F;
+
+    public:
+        SetFloatPropertyAction () = delete;
+
+        SetFloatPropertyAction ( SetFloatPropertyAction const & ) = delete;
+        SetFloatPropertyAction &operator = ( SetFloatPropertyAction const & ) = delete;
+
+        SetFloatPropertyAction ( SetFloatPropertyAction && ) = default;
+        SetFloatPropertyAction &operator = ( SetFloatPropertyAction && ) = default;
+
+        explicit SetFloatPropertyAction ( FloatProperty &property, float before, float after ) noexcept;
+
+        ~SetFloatPropertyAction () override = default;
+
+    private:
+        void Redo () noexcept override;
+        void Undo () noexcept override;
+};
+
+SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property, float before, float after ) noexcept:
+    _property ( &property ),
+    _before ( before ),
+    _after ( after )
+{
+    // NOTHING
+}
+
+void SetFloatPropertyAction::Redo () noexcept
+{
+    *_property = _after;
+}
+
+void SetFloatPropertyAction::Undo () noexcept
+{
+    *_property = _before;
+}
+
+//----------------------------------------------------------------------------------------------------------------------
 
 class SetStringPropertyAction final : public Action
 {
@@ -110,7 +154,9 @@ UIPropertyDialog::EditBoxInfo::EditBoxInfo ( EditBoxInfo &&other ) noexcept:
     // NOTHING
 }
 
-UIPropertyDialog::EditBoxInfo &UIPropertyDialog::EditBoxInfo::operator = ( UIPropertyDialog::EditBoxInfo &&other ) noexcept
+UIPropertyDialog::EditBoxInfo &UIPropertyDialog::EditBoxInfo::operator = (
+    UIPropertyDialog::EditBoxInfo &&other
+) noexcept
 {
     if ( this == &other ) [[unlikely]]
         return *this;
@@ -182,7 +228,9 @@ UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( CheckBoxInfo &&other ) noexcept:
     // NOTHING
 }
 
-UIPropertyDialog::CheckBoxInfo &UIPropertyDialog::CheckBoxInfo::operator = ( UIPropertyDialog::CheckBoxInfo &&other ) noexcept
+UIPropertyDialog::CheckBoxInfo &UIPropertyDialog::CheckBoxInfo::operator = (
+    UIPropertyDialog::CheckBoxInfo &&other
+) noexcept
 {
     if ( this == &other ) [[unlikely]]
         return *this;
@@ -258,8 +306,8 @@ UIPropertyDialog::SliderInfo &UIPropertyDialog::SliderInfo::operator = ( UIPrope
     if ( this == &other ) [[unlikely]]
         return *this;
 
-    _property = std::exchange ( other._property, nullptr );
     _slider = std::move ( other._slider );
+    _property = std::exchange ( other._property, nullptr );
     _connection = std::exchange ( other._connection, 42U );
     return *this;
 }
@@ -286,13 +334,25 @@ UIPropertyDialog::SliderInfo::SliderInfo ( DIVUIElement &root,
 {
     UISlider &slider = *_slider;
 
-    slider.Connect (
-        [ /*&property*/ ] ( double /*value*/ ) noexcept {
-            // FUCK
-            //History &history = History::Instance ();
-            //history.Begin ();
-            //history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
-            //history.End ();
+    slider.ConnectOnChange (
+        [ &property ] ( float value ) noexcept {
+            property = value;
+        }
+    );
+
+    slider.ConnectOnNewValue (
+        [ committed = static_cast<float> ( property ), &property ] ( float value ) mutable noexcept {
+            if ( committed == value ) [[unlikely]]
+                return;
+
+            History &history = History::Instance ();
+            history.Begin ();
+
+            history.Append (
+                std::make_unique<SetFloatPropertyAction> ( property, std::exchange ( committed, value ), value )
+            );
+
+            history.End ();
         }
     );
 

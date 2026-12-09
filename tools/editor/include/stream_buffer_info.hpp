@@ -13,7 +13,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace editor {
 
-using StreamBufferAddedNotify = std::move_only_function<void ( StreamBufferRef )>;
+using StreamBufferAddedNotify = std::move_only_function<void ( StreamBufferRef buffer )>;
 
 class StreamBufferInfo final
 {

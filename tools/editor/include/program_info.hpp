@@ -13,7 +13,7 @@ GX_RESTORE_WARNING_STATE
 
 namespace editor {
 
-using ProgramAddedNotify = std::move_only_function<void ( ProgramRef )>;
+using ProgramAddedNotify = std::move_only_function<void ( ProgramRef program )>;
 
 class ProgramInfo final
 {

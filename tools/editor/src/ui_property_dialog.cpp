@@ -1,8 +1,8 @@
 #include <precompiled_headers.hpp>
-#include <history.hpp>
 #include <message_queue.hpp>
 #include <theme.hpp>
 #include <ui_property_dialog.hpp>
+#include <workspace.hpp>
 
 
 namespace editor {
@@ -186,7 +186,7 @@ UIPropertyDialog::EditBoxInfo::EditBoxInfo ( DIVUIElement &root,
 
     editBox.ConnectOnNewValue (
         [ &property ] ( std::string const &value ) noexcept {
-            History &history = History::Instance ();
+            History &history = Workspace::GetHistory ();
             history.Begin ();
             history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
             history.End ();
@@ -259,7 +259,7 @@ UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( DIVUIElement &root,
 
     checkBox.Connect (
         [ &property ]( UICheckBox::eState state ) noexcept {
-            History &history = History::Instance ();
+            History &history = Workspace::GetHistory ();
             history.Begin ();
             history.Append ( std::make_unique<SetBoolPropertyAction> ( property, state == UICheckBox::eState::Check ) );
             history.End ();
@@ -345,7 +345,7 @@ UIPropertyDialog::SliderInfo::SliderInfo ( DIVUIElement &root,
             if ( committed == value ) [[unlikely]]
                 return;
 
-            History &history = History::Instance ();
+            History &history = Workspace::GetHistory ();
             history.Begin ();
 
             history.Append (

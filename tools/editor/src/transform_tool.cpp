@@ -70,7 +70,7 @@ void ScaleActorAction::Redo () noexcept
     for ( Item &item : _items )
         item._actor->SetScale ( item._after );
 
-    Workspace::Instance ().OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 void ScaleActorAction::Undo () noexcept
@@ -80,7 +80,7 @@ void ScaleActorAction::Undo () noexcept
     for ( Item &item : _items )
         item._actor->SetScale ( item._before );
 
-    Workspace::Instance ().OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 } // end of anonymous namespace
@@ -365,9 +365,7 @@ void TransformTool::ChangeLocation ( std::string const &value, Control &control 
         ._ignoreUpdate = true
     };
 
-    Workspace &workspace = Workspace::Instance ();
-
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         if ( auto const after = ResolveLocation ( actor->GetLocation () ); after ) [[likely]]
         {
@@ -375,7 +373,7 @@ void TransformTool::ChangeLocation ( std::string const &value, Control &control 
         }
     }
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 void TransformTool::CommitLocation () noexcept
@@ -386,7 +384,7 @@ void TransformTool::CommitLocation () noexcept
     MoveActorAction::Items moveItems {};
     moveItems.reserve ( _items.size () );
 
-    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         GXVec3 &before = ( item++ )->_location;
         auto const after = ResolveLocation ( before );
@@ -410,7 +408,7 @@ void TransformTool::CommitLocation () noexcept
     if ( moveItems.empty () ) [[unlikely]]
         return;
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<MoveActorAction> ( std::move ( moveItems ) ) );
     history.End ();
@@ -437,12 +435,11 @@ void TransformTool::RevertLocation () const noexcept
 {
     AV_TRACE ( "Transform tool: revert location" )
     auto item = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
         actor->SetLocation ( ( item++ )->_location );
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 void TransformTool::ChangeScale ( std::string const &value, Control &control ) const noexcept
@@ -463,7 +460,7 @@ void TransformTool::ChangeScale ( std::string const &value, Control &control ) c
         ._ignoreUpdate = true
     };
 
-    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         if ( auto const after = ResolveScale ( actor->GetScale () ); after ) [[likely]]
         {
@@ -492,7 +489,7 @@ void TransformTool::CommitScale () noexcept
         return cases[ static_cast<uint32_t> ( change ) ];
     };
 
-    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         GXVec3 &before = ( item++ )->_scale;
         auto const after = resolve ( before );
@@ -516,7 +513,7 @@ void TransformTool::CommitScale () noexcept
     if ( scaleItems.empty () ) [[unlikely]]
         return;
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<ScaleActorAction> ( std::move ( scaleItems ) ) );
     history.End ();
@@ -543,12 +540,11 @@ void TransformTool::RevertScale () const noexcept
 {
     AV_TRACE ( "Transform tool: revert scale" )
     auto item = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
         actor->SetScale ( ( item++ )->_scale );
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 std::optional<GXVec3> TransformTool::ResolveLocation ( GXVec3 before ) const noexcept

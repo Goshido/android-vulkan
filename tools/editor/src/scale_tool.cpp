@@ -88,7 +88,7 @@ void ScaleActorAction::Redo () noexcept
         item._actor->SetLocal ( state._location, state._scale );
     }
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 void ScaleActorAction::Undo () noexcept
@@ -101,7 +101,7 @@ void ScaleActorAction::Undo () noexcept
         item._actor->SetLocal ( state._location, state._scale );
     }
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 } // end of anonymous namespace
@@ -218,7 +218,7 @@ void ScaleTool::Begin ( Selection::Actors const &actors, GXQuat const &rotation 
 void ScaleTool::End () noexcept
 {
     AV_TRACE ( "Scale tool end" )
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+    Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
     ScaleActorAction::Items scaleItems {};
     scaleItems.reserve ( actors.size () );
     auto items = _items.cbegin ();
@@ -247,7 +247,7 @@ void ScaleTool::End () noexcept
         );
     }
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<ScaleActorAction> ( std::move ( scaleItems ) ) );
     history.End ();
@@ -257,15 +257,14 @@ void ScaleTool::Cancel () noexcept
 {
     AV_TRACE ( "Scale tool cancel" )
     auto items = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         Item const &backup = *items++;
         actor->SetLocal ( backup._location, backup._scale );
     }
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 void ScaleTool::OnContentUpdated ( Selection::Actors const &actors, GXQuat const &rotation ) noexcept
@@ -657,11 +656,10 @@ void ScaleTool::ResetVisuals () noexcept
 void ScaleTool::UpdateChildren ( GXVec3 const &scale ) noexcept
 {
     auto items = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
     GXVec3 alpha {};
     GXVec3 beta {};
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         Item const &item = *items++;
         alpha.Multiply ( item._offset, scale );
@@ -670,7 +668,7 @@ void ScaleTool::UpdateChildren ( GXVec3 const &scale ) noexcept
         actor->SetLocal ( alpha, beta );
     }
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 bool ScaleTool::LockPlane () noexcept

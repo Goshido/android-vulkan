@@ -84,8 +84,8 @@ void StaticMeshComponent::ShowProperties ( PropertyTool &propertyTool ) noexcept
         return;
 
     // FUCK - remove
-    propertyTool.Append ( "FUCK", _fuck );
-    propertyTool.Append ( "Slider", _slider, 0.0F, 1.0F, 0.5F );
+    propertyTool.Append ( "Property A", _fuck );
+    propertyTool.Append ( "Property B", _slider, 0.0F, 1.0F, 0.5F );
 }
 
 void StaticMeshComponent::Register ( Actor &actor ) noexcept

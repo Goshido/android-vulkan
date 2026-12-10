@@ -899,44 +899,12 @@ void Workspace::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
     _swapchainDepth->_storageIndex = std::move ( idx );
 }
 
-void Workspace::OnContentCommitted () noexcept
-{
-    AV_TRACE ( "Content committed" )
-    Selection::Actors &actors = _selection.GetActors ();
-    _viewport->OnContentCommitted ( actors );
-    _propertyTool.Rebuild ( actors );
-    _transformTool.OnContentCommitted ( actors );
-}
-
-void Workspace::OnContentUpdated () noexcept
-{
-    AV_TRACE ( "Content updated" )
-    Selection::Actors &actors = _selection.GetActors ();
-    _viewport->OnContentUpdated ( actors );
-    _propertyTool.OnContentUpdated ( actors );
-    _transformTool.OnContentUpdated ( actors );
-}
-
-void Workspace::OnSelectionChanged () noexcept
-{
-    AV_TRACE ( "Selection changed" )
-    Selection::Actors &actors = _selection.GetActors ();
-    _viewport->OnSelectionChanged ( actors );
-    _propertyTool.Rebuild ( actors );
-    _transformTool.OnSelectionChanged ( actors );
-}
-
 void Workspace::ComputeSelect ( VkCommandBuffer commandBuffer ) noexcept
 {
     if ( IsReady () ) [[likely]]
     {
         _selection.ComputeSelect ( commandBuffer );
     }
-}
-
-Selection &Workspace::GetSelection () noexcept
-{
-    return _selection;
 }
 
 GBufferMeshNode Workspace::RegisterOpaqueMesh ( MeshGeometryRef &mesh ) noexcept
@@ -1131,6 +1099,43 @@ void Workspace::Unregister ( ReflectionProbeGlobalNode &node ) noexcept
 Workspace &Workspace::Instance () noexcept
 {
     return *_instance;
+}
+
+History &Workspace::GetHistory () noexcept
+{
+    return _instance->_history;
+}
+
+Selection &Workspace::GetSelection () noexcept
+{
+    return _instance->_selection;
+}
+
+void Workspace::OnContentCommitted () noexcept
+{
+    AV_TRACE ( "Content committed" )
+    Selection::Actors &actors = _instance->_selection.GetActors ();
+    _instance->_viewport->OnContentCommitted ( actors );
+    _instance->_propertyTool.Rebuild ( actors );
+    _instance->_transformTool.OnContentCommitted ( actors );
+}
+
+void Workspace::OnContentUpdated () noexcept
+{
+    AV_TRACE ( "Content updated" )
+    Selection::Actors &actors = _instance->_selection.GetActors ();
+    _instance->_viewport->OnContentUpdated ( actors );
+    _instance->_propertyTool.OnContentUpdated ( actors );
+    _instance->_transformTool.OnContentUpdated ( actors );
+}
+
+void Workspace::OnSelectionChanged () noexcept
+{
+    AV_TRACE ( "Selection changed" )
+    Selection::Actors &actors = _instance->_selection.GetActors ();
+    _instance->_viewport->OnSelectionChanged ( actors );
+    _instance->_propertyTool.Rebuild ( actors );
+    _instance->_transformTool.OnSelectionChanged ( actors );
 }
 
 VkDeviceAddress Workspace::AcquireFrameInstance () noexcept

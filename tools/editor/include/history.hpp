@@ -41,10 +41,8 @@ class History final
         Pointer                                         _redo = _transactions.end ();
         Pointer                                         _undo = _redo;
 
-        static History                                  *_instance;
-
     public:
-        explicit History () noexcept;
+        explicit History () = default;
 
         History ( History const & ) = delete;
         History &operator = ( History const & ) = delete;
@@ -62,8 +60,6 @@ class History final
 
         void Redo () noexcept;
         void Undo () noexcept;
-
-        [[nodiscard]] static History &Instance () noexcept;
 };
 
 } // namespace editor

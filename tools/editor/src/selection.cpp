@@ -501,7 +501,7 @@ void Selection::End ( bool cancel ) noexcept
         Message ( eMessageType::InvokeRenderSession,
             [ this ]() mutable noexcept -> void * {
                 _mode = eMode::Standby;
-                History &history = History::Instance ();
+                History &history = Workspace::GetHistory ();
                 history.Begin ();
                 history.Append ( std::make_unique<SelectAction> ( _actors, std::move ( _lastActors ) ) );
                 history.End ();
@@ -579,7 +579,7 @@ void Selection::NotifySelectionChanged () noexcept
         Message ( eMessageType::InvokeUI,
             [] () noexcept -> void * {
                 AV_TRACE ( "Selection changed" )
-                Workspace::Instance ().OnSelectionChanged ();
+                Workspace::OnSelectionChanged ();
                 return nullptr;
             }
         )

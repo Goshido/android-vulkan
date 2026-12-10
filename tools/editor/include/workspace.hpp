@@ -699,12 +699,7 @@ class Workspace final
         [[nodiscard]] std::optional<uint32_t> GetOutlineBlurX () noexcept;
 
         void OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage, uint32_t idResourceIdx ) noexcept;
-        void OnContentCommitted () noexcept;
-        void OnContentUpdated () noexcept;
-        void OnSelectionChanged () noexcept;
-
         void ComputeSelect ( VkCommandBuffer commandBuffer ) noexcept;
-        [[nodiscard]] Selection &GetSelection () noexcept;
 
         [[nodiscard]] GBufferMeshNode RegisterOpaqueMesh ( MeshGeometryRef &mesh ) noexcept;
         [[nodiscard]] GBufferMeshNode RegisterStippleMesh ( MeshGeometryRef &mesh ) noexcept;
@@ -723,6 +718,12 @@ class Workspace final
         void Unregister ( ReflectionProbeGlobalNode &node ) noexcept;
 
         [[nodiscard]] static Workspace &Instance () noexcept;
+        [[nodiscard]] static History &GetHistory () noexcept;
+        [[nodiscard]] static Selection &GetSelection () noexcept;
+
+        static void OnContentCommitted () noexcept;
+        static void OnContentUpdated () noexcept;
+        static void OnSelectionChanged () noexcept;
 
     private:
         [[nodiscard]] VkDeviceAddress AcquireFrameInstance () noexcept;

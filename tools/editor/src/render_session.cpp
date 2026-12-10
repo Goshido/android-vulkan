@@ -1213,7 +1213,7 @@ void RenderSession::OnRenderFrame ( MessageQueue &messageQueue ) noexcept
     _workspace.PrepareIDBuffer ( commandBuffer );
     _workspace.DrawOutline ( commandBuffer );
 
-    if ( _workspace.GetSelection ().IsSelectionRequested () )
+    if ( Workspace::GetSelection ().IsSelectionRequested () )
         RenderSceneWithID ( commandBuffer );
     else
         RenderScene ( commandBuffer );

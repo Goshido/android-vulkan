@@ -82,7 +82,7 @@ void RotateActorAction::Redo () noexcept
         item._actor->SetLocal ( state._rotation, state._location );
     }
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 void RotateActorAction::Undo () noexcept
@@ -95,7 +95,7 @@ void RotateActorAction::Undo () noexcept
         item._actor->SetLocal ( state._rotation, state._location );
     }
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 } // end of anonymous namespace
@@ -163,7 +163,7 @@ void RotateTool::Begin ( Selection::Actors const &actors, GXQuat const &rotation
 void RotateTool::End () noexcept
 {
     AV_TRACE ( "Rotate tool end" )
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+    Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
     RotateActorAction::Items rotateItems {};
     rotateItems.reserve ( actors.size () );
     auto items = _items.cbegin ();
@@ -192,7 +192,7 @@ void RotateTool::End () noexcept
         );
     }
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<RotateActorAction> ( std::move ( rotateItems ) ) );
     history.End ();
@@ -202,15 +202,14 @@ void RotateTool::Cancel () noexcept
 {
     AV_TRACE ( "Rotate tool cancel" )
     auto items = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         Item const &backup = *items++;
         actor->SetLocal ( backup._actorRotation, backup._actorLocation );
     }
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 void RotateTool::OnContentUpdated ( Selection::Actors const &actors, GXQuat const &/*rotation*/ ) noexcept
@@ -652,13 +651,12 @@ void RotateTool::UpdateChildren () noexcept
     _z.OnParentUpdated ( _location, _rotation );
 
     auto items = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
     GXVec3 alpha {};
     GXVec3 beta {};
     GXQuat zeta {};
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         Item const &item = *items++;
         zeta.Multiply ( _rotation, item._gizmoRotation );
@@ -667,7 +665,7 @@ void RotateTool::UpdateChildren () noexcept
         actor->SetLocal ( zeta, beta );
     }
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 RotateTool::TangentLine RotateTool::ResolveTangentLine ( GXVec3 const &ringPosition,

@@ -36,13 +36,6 @@ void History::Transaction::Undo () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-History *History::_instance = nullptr;
-
-History::History () noexcept
-{
-    _instance = this;
-}
-
 History::~History () noexcept
 {
     Clear ();
@@ -113,11 +106,6 @@ void History::Undo () noexcept
     }
 
     _undo = end;
-}
-
-History &History::Instance () noexcept
-{
-    return *_instance;
 }
 
 } // namespace editor

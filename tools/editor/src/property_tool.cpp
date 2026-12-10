@@ -70,7 +70,7 @@ void DeleteComponentAction::Redo () noexcept
     for ( Item &item : _items )
         item._componentInfo = item._actor->Detach ( *item._key );
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 void DeleteComponentAction::Undo () noexcept
@@ -81,7 +81,7 @@ void DeleteComponentAction::Undo () noexcept
     for ( auto item = _items.rbegin (); item != end; ++item )
         ( *item )._actor->Attach ( std::move ( item->_componentInfo ) );
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -127,7 +127,7 @@ void DuplicateComponentAction::Redo () noexcept
     for ( Item &duplicate : _duplicates )
         duplicate._actor->Attach ( std::move ( duplicate._componentInfo ) );
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 void DuplicateComponentAction::Undo () noexcept
@@ -140,7 +140,7 @@ void DuplicateComponentAction::Undo () noexcept
     for ( Component *donor : _donors )
         donor->StartEditing ();
 
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 } // end of anonymous namespace
@@ -166,7 +166,7 @@ void PropertyTool::Init ( SaveState::Container const &save ) noexcept
         [ this ] () noexcept {
             if ( !_ui )
             {
-                CreateUI ( Workspace::Instance ().GetSelection ().GetActors () );
+                CreateUI ( Workspace::GetSelection ().GetActors () );
                 return;
             }
 
@@ -203,7 +203,7 @@ void PropertyTool::Init ( SaveState::Container const &save ) noexcept
 
     if ( root.Read ( CONFIG_KEY_SHOW, DEFAULT_SHOW ) )
     {
-        CreateUI ( Workspace::Instance ().GetSelection ().GetActors () );
+        CreateUI ( Workspace::GetSelection ().GetActors () );
     }
 }
 
@@ -267,7 +267,7 @@ bool PropertyTool::DeleteComponents () noexcept
 
     Items items {};
 
-    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         for ( ComponentRef const &component : actor->GetComponents () )
         {
@@ -286,7 +286,7 @@ bool PropertyTool::DeleteComponents () noexcept
     if ( items.empty () ) [[likely]]
         return false;
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<DeleteComponentAction> ( std::move ( items ) ) );
     history.End ();
@@ -304,7 +304,7 @@ bool PropertyTool::DuplicateComponents () noexcept
     std::vector<Component *> donors {};
     Items duplicates {};
 
-    for ( Actor *actor : Workspace::Instance ().GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         Actor::Components &components = actor->GetComponents ();
         size_t count = components.size ();
@@ -329,7 +329,7 @@ bool PropertyTool::DuplicateComponents () noexcept
         }
     }
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<DuplicateComponentAction> ( std::move ( donors ), std::move ( duplicates ) ) );
     history.End ();

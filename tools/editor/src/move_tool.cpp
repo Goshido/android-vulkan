@@ -138,7 +138,7 @@ void MoveTool::Begin ( Selection::Actors const &actors, GXQuat const &rotation )
 void MoveTool::End () noexcept
 {
     AV_TRACE ( "Move tool end" )
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+    Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
     MoveActorAction::Items moveItems {};
     moveItems.reserve ( actors.size () );
     auto items = _items.cbegin ();
@@ -157,7 +157,7 @@ void MoveTool::End () noexcept
         );
     }
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<MoveActorAction> ( std::move ( moveItems ) ) );
     history.End ();
@@ -167,15 +167,14 @@ void MoveTool::Cancel () noexcept
 {
     AV_TRACE ( "Move tool cancel" )
     auto items = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         Item const &backup = *items++;
         actor->SetLocation ( backup._location );
     }
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 void MoveTool::OnContentUpdated ( Selection::Actors const &actors, GXQuat const &rotation ) noexcept
@@ -475,9 +474,8 @@ void MoveTool::UpdateChildren () noexcept
 {
     GXVec3 alpha {};
     auto items = _items.cbegin ();
-    Workspace &workspace = Workspace::Instance ();
 
-    for ( Actor *actor : workspace.GetSelection ().GetActors () )
+    for ( Actor *actor : Workspace::GetSelection ().GetActors () )
     {
         alpha.Sum ( _location, ( items++ )->_offset );
         actor->SetLocation ( alpha );
@@ -500,7 +498,7 @@ void MoveTool::UpdateChildren () noexcept
     _zPlaneX.OnParentUpdated ( _location, _rotation );
     _zPlaneY.OnParentUpdated ( _location, _rotation );
 
-    workspace.OnContentUpdated ();
+    Workspace::OnContentUpdated ();
 }
 
 bool MoveTool::LockAxis () noexcept

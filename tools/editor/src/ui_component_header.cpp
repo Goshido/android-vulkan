@@ -46,13 +46,13 @@ SetEditAction::SetEditAction ( bool &property ) noexcept:
 void SetEditAction::Redo () noexcept
 {
     *_property = _after;
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 void SetEditAction::Undo () noexcept
 {
     *_property = _before;
-    Workspace::Instance ().OnContentCommitted ();
+    Workspace::OnContentCommitted ();
 }
 
 } // end of anonymous namespace
@@ -295,7 +295,7 @@ void UIComponentHeader::OnMouseButtonDown ( MouseButtonEvent const &event ) noex
         return;
     }
 
-    History &history = History::Instance ();
+    History &history = Workspace::GetHistory ();
     history.Begin ();
     history.Append ( std::make_unique<SetEditAction> ( _edit ) );
     history.End ();
@@ -312,7 +312,7 @@ void UIComponentHeader::OnMouseButtonUp ( MouseButtonEvent const &event ) noexce
         return;
 
     _collapse = !_collapse;
-    PropertyTool::Instance ().Rebuild ( Workspace::Instance ().GetSelection ().GetActors () );
+    PropertyTool::Instance ().Rebuild ( Workspace::GetSelection ().GetActors () );
 }
 
 void UIComponentHeader::OnMouseMove ( MouseMoveEvent const &event ) noexcept

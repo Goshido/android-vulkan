@@ -303,7 +303,7 @@ void ViewportWidget::Init () noexcept
 
         [ this ] () noexcept {
             _coordinates = static_cast<eCoordinates> ( UINT8_C ( 1 ) - static_cast<uint8_t> ( _coordinates ) );
-            OnSelectionChanged ( Workspace::Instance ().GetSelection ().GetActors () );
+            OnSelectionChanged ( Workspace::GetSelection ().GetActors () );
         }
     );
 }
@@ -800,7 +800,7 @@ void ViewportWidget::OnIdleStateEnter () noexcept
 {
     if ( _toolVisible ) [[likely]]
     {
-        Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+        Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
         _activeTool->Begin ( actors, ResolveToolRotation ( actors ) );
     }
 }
@@ -824,7 +824,7 @@ void ViewportWidget::OnSelectionKeyDown () noexcept
 
     if ( _selectionMode != old )
     {
-        std::ignore = Workspace::Instance ().GetSelection ().Update ( _mouseNow, _selectionMode );
+        std::ignore = Workspace::GetSelection ().Update ( _mouseNow, _selectionMode );
     }
 }
 
@@ -839,7 +839,7 @@ void ViewportWidget::OnSelectionKeyUp () noexcept
     if ( _selectionMode != Selection::eMode::Standby )
     {
         UpdateSelectionMode ();
-        std::ignore = Workspace::Instance ().GetSelection ().Update ( _mouseNow, _selectionMode );
+        std::ignore = Workspace::GetSelection ().Update ( _mouseNow, _selectionMode );
     }
 }
 
@@ -851,7 +851,7 @@ void ViewportWidget::OnSelectionMouseMove () noexcept
     // [2026/07/21] Selection rectangle frame pacing degrades because keyboard input accelerates OS mouse-move
     // events. To prevent CPU spin-locking, the OS message pump utilizes minimal sleep intervals. The combination
     // of these two factors causes actual mouse coordinates to arrive at irregular intervals.
-    auto const rect = Workspace::Instance ().GetSelection ().Update ( _mouseNow, _selectionMode );
+    auto const rect = Workspace::GetSelection ().Update ( _mouseNow, _selectionMode );
 
     UpdateSelection ( rect->_left, rect->_top, rect->GetWidth (), rect->GetHeight () );
     _selectionDrag = true;
@@ -861,7 +861,7 @@ void ViewportWidget::OnSelectionStateEnter () noexcept
 {
     constexpr Selection::eMode const cases[] = { Selection::eMode::New, Selection::eMode::Toggle };
     _selectionMode = cases[ _state._ctrl | _state._shift ];
-    Workspace::Instance ().GetSelection ().Begin ( _mouseNow, _selectionMode );
+    Workspace::GetSelection ().Begin ( _mouseNow, _selectionMode );
 
     _selectionBody.Show ();
     UpdateSelection ( _mouseNow.x, _mouseNow.y, 0, 0 );
@@ -874,7 +874,7 @@ void ViewportWidget::StopSelection ( bool cancel ) noexcept
     if ( std::exchange ( _selectionMode, Selection::eMode::Standby ) != Selection::eMode::Standby )
     {
         UpdateSelectionMode ();
-        Workspace::Instance ().GetSelection ().End ( cancel );
+        Workspace::GetSelection ().End ( cancel );
     }
 
     _stateHandlers =
@@ -919,7 +919,7 @@ void ViewportWidget::OnToolStateEnter () noexcept
     CaptureMouse ();
     SetFocus ();
 
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+    Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
     _activeTool->Begin ( actors, ResolveToolRotation ( actors ) );
 }
 
@@ -937,7 +937,7 @@ void ViewportWidget::StopTool () noexcept
     };
 
     _state._lmb = UINT8_C ( 0 );
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+    Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
 
     if ( ( _activeTool == &_rotateTool ) & ( _coordinates == eCoordinates::Global ) & ( actors.size () == 1UZ ) )
         _rotateTool.Begin ( actors, GXQuat::IDENTITY );
@@ -1063,7 +1063,7 @@ void ViewportWidget::SwitchTool ( Tool &tool ) noexcept
     if ( !_toolVisible )
         return;
 
-    Selection::Actors &actors = Workspace::Instance ().GetSelection ().GetActors ();
+    Selection::Actors &actors = Workspace::GetSelection ().GetActors ();
     _activeTool->Begin ( actors, ResolveToolRotation ( actors ) );
     _activeTool->Activate ();
 }

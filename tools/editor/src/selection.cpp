@@ -1,5 +1,4 @@
 #include <precompiled_headers.hpp>
-#include <history.hpp>
 #include <native_renderer.hpp>
 #include <program_info.hpp>
 #include <resource_heap.hpp>

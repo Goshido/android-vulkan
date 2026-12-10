@@ -3,7 +3,6 @@
 
 
 #include "command_line.hpp"
-#include "history.hpp"
 #include "io.hpp"
 #include "main_window.hpp"
 #include "mesh_storage.hpp"

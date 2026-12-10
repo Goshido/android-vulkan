@@ -23,6 +23,7 @@ class StaticMeshComponent final : public Component
         // FUCK - remove
         BoolProperty                            _fuck { true };
         FloatProperty                           _slider { 0.5F };
+        FloatProperty                           _floatProperty { 42.777F };
 
     public:
         constexpr static std::string_view       TYPE = "StaticMesh";

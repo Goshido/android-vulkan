@@ -383,6 +383,84 @@ void UIPropertyDialog::SliderInfo::DumpLayout ( pbr::SVGWriter &writer ) const n
 
 //----------------------------------------------------------------------------------------------------------------------
 
+UIPropertyDialog::FloatInfo::FloatInfo ( FloatInfo &&other ) noexcept:
+    _editBox ( std::move ( other._editBox ) ),
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::FloatInfo &UIPropertyDialog::FloatInfo::operator = ( UIPropertyDialog::FloatInfo &&other ) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _editBox = std::move ( other._editBox );
+    _property = std::exchange ( other._property, nullptr );
+    _connection = std::exchange ( other._connection, 42U );
+    return *this;
+}
+
+UIPropertyDialog::FloatInfo::FloatInfo ( DIVUIElement &root,
+    std::string_view caption,
+    FloatProperty &property
+) noexcept:
+    _editBox (
+        std::make_unique<UIEditBox> ( root,
+            theme::PROPERTY_FIRST_COLUMN_WIDTH,
+            caption,
+            ToString ( property ),
+            "property " + std::string ( caption )
+        )
+    ),
+
+    _property ( &property )
+{
+    UIEditBox &editBox = *_editBox;
+
+    editBox.ConnectOnNewValue (
+        [ /*&property*/ ] ( std::string const &/*value*/ ) noexcept {
+            //History &history = Workspace::GetHistory ();
+            //history.Begin ();
+            //history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
+            //history.End ();
+        }
+    );
+
+    _connection = property.Connect (
+        [ &editBox, &property ] () noexcept {
+            editBox.SetText ( ToString ( property ) );
+        }
+    );
+}
+
+UIPropertyDialog::FloatInfo::~FloatInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::FloatInfo::Disconnect () noexcept
+{
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
+}
+
+void UIPropertyDialog::FloatInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _editBox->DumpLayout ( writer );
+}
+
+std::string const &UIPropertyDialog::FloatInfo::ToString ( float /*value*/ ) noexcept
+{
+    static std::string buffer {};
+    return buffer;
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
 UIPropertyDialog::UIPropertyDialog ( UICloseButton::Callback &&onClose ) noexcept:
     UIDialogBox ( "Properties" ),
 
@@ -442,11 +520,14 @@ void UIPropertyDialog::GetRect ( Rect &target ) const noexcept
 
 void UIPropertyDialog::Disconnect () noexcept
 {
+    for ( auto &checkBox : _checkBoxes )
+        checkBox.Disconnect ();
+
     for ( auto &editBox : _editBoxes )
         editBox.Disconnect ();
 
-    for ( auto &checkBox : _checkBoxes )
-        checkBox.Disconnect ();
+    for ( auto &value : _floats )
+        value.Disconnect ();
 
     for ( auto const &header : _headers )
         header->Disconnect ();
@@ -470,6 +551,11 @@ void UIPropertyDialog::Append ( std::string_view name, StringProperty &property 
 void UIPropertyDialog::Append ( std::string_view name, BoolProperty &property ) noexcept
 {
     _checkBoxes.push_back ( CheckBoxInfo ( _div, name, property ) );
+}
+
+void UIPropertyDialog::Append ( std::string_view name, FloatProperty &property ) noexcept
+{
+    _floats.push_back ( FloatInfo ( _div, name, property ) );
 }
 
 void UIPropertyDialog::Append ( std::string_view name,
@@ -528,17 +614,9 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
     if ( this == &child || _closeButton.HasChild ( child ) )
         return true;
 
-    for ( auto const &info : _editBoxes )
+    for ( auto const &info : _sliders )
     {
-        if ( info._editBox.get () == &child )
-        {
-            return true;
-        }
-    }
-
-    for ( auto const &info : _checkBoxes )
-    {
-        if ( info._checkBox.get () == &child )
+        if ( info._slider.get () == &child )
         {
             return true;
         }
@@ -552,9 +630,25 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
         }
     }
 
-    for ( auto const &info : _sliders )
+    for ( auto const &info : _editBoxes )
     {
-        if ( info._slider.get () == &child )
+        if ( info._editBox.get () == &child )
+        {
+            return true;
+        }
+    }
+
+    for ( auto const &info : _floats )
+    {
+        if ( info._editBox.get () == &child )
+        {
+            return true;
+        }
+    }
+
+    for ( auto const &info : _checkBoxes )
+    {
+        if ( info._checkBox.get () == &child )
         {
             return true;
         }
@@ -571,24 +665,6 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
         return;
     }
 
-    for ( auto const &editBox : _editBoxes )
-    {
-        if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
-        {
-            control.OnMouseButtonDown ( event );
-            return;
-        }
-    }
-
-    for ( auto const &checkBox : _checkBoxes )
-    {
-        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
-        {
-            control.OnMouseButtonDown ( event );
-            return;
-        }
-    }
-
     for ( auto const &slider : _sliders )
     {
         if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
@@ -601,6 +677,33 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
     for ( auto const &header : _headers )
     {
         if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonDown ( event );
+            return;
+        }
+    }
+
+    for ( auto const &value : _floats )
+    {
+        if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonDown ( event );
+            return;
+        }
+    }
+
+    for ( auto const &editBox : _editBoxes )
+    {
+        if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonDown ( event );
+            return;
+        }
+    }
+
+    for ( auto const &checkBox : _checkBoxes )
+    {
+        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
             control.OnMouseButtonDown ( event );
             return;
@@ -618,24 +721,6 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
         return;
     }
 
-    for ( auto const &editBox : _editBoxes )
-    {
-        if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
-        {
-            control.OnMouseButtonUp ( event );
-            return;
-        }
-    }
-
-    for ( auto const &checkBox : _checkBoxes )
-    {
-        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
-        {
-            control.OnMouseButtonUp ( event );
-            return;
-        }
-    }
-
     for ( auto const &slider : _sliders )
     {
         if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
@@ -648,6 +733,33 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
     for ( auto const &header : _headers )
     {
         if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonUp ( event );
+            return;
+        }
+    }
+
+    for ( auto const &value : _floats )
+    {
+        if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonUp ( event );
+            return;
+        }
+    }
+
+    for ( auto const &editBox : _editBoxes )
+    {
+        if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonUp ( event );
+            return;
+        }
+    }
+
+    for ( auto const &checkBox : _checkBoxes )
+    {
+        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
             control.OnMouseButtonUp ( event );
             return;
@@ -671,24 +783,6 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         return;
     }
 
-    for ( auto const &editBox : _editBoxes )
-    {
-        if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
-        {
-            control.OnMouseMove ( event );
-            return;
-        }
-    }
-
-    for ( auto const &checkBox : _checkBoxes )
-    {
-        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
-        {
-            control.OnMouseMove ( event );
-            return;
-        }
-    }
-
     for ( auto const &slider : _sliders )
     {
         if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
@@ -707,6 +801,33 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
+    for ( auto const &value : _floats )
+    {
+        if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseMove ( event );
+            return;
+        }
+    }
+
+    for ( auto const &editBox : _editBoxes )
+    {
+        if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseMove ( event );
+            return;
+        }
+    }
+
+    for ( auto const &checkBox : _checkBoxes )
+    {
+        if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseMove ( event );
+            return;
+        }
+    }
+
     UIDialogBox::OnMouseMove ( event );
 }
 
@@ -718,11 +839,14 @@ void UIPropertyDialog::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
     _headerText.DumpLayout ( writer );
     _closeButton.DumpLayout ( writer );
 
+    for ( auto const &checkBox : _checkBoxes )
+        checkBox.DumpLayout ( writer );
+
     for ( auto const &editBox : _editBoxes )
         editBox.DumpLayout ( writer );
 
-    for ( auto const &checkBox : _checkBoxes )
-        checkBox.DumpLayout ( writer );
+    for ( auto const &value : _floats )
+        value.DumpLayout ( writer );
 
     for ( auto const &header : _headers )
         header->DumpLayout ( writer );
@@ -740,11 +864,14 @@ void UIPropertyDialog::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
 {
     UIDialogBox::Submit ( info );
 
+    for ( auto const &checkBox : _checkBoxes )
+        checkBox._checkBox->UpdatedRect ();
+
     for ( auto const &editBox : _editBoxes )
         editBox._editBox->UpdatedRect ();
 
-    for ( auto const &checkBox : _checkBoxes )
-        checkBox._checkBox->UpdatedRect ();
+    for ( auto const &value : _floats )
+        value._editBox->UpdatedRect ();
 
     for ( auto const &slider : _sliders )
         slider._slider->UpdatedRect ();

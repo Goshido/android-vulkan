@@ -45,6 +45,7 @@ class PropertyTool final
 
         void Append ( std::string_view name, StringProperty &property ) noexcept;
         void Append ( std::string_view name, BoolProperty &property ) noexcept;
+        void Append ( std::string_view name, FloatProperty &property ) noexcept;
 
         void Append ( std::string_view name,
             FloatProperty &property,

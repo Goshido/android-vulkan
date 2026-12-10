@@ -109,6 +109,38 @@ class UIPropertyDialog final : public UIDialogBox
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
         };
 
+        class FloatInfo final
+        {
+            public:
+                std::unique_ptr<UIEditBox>                  _editBox {};
+
+            private:
+                FloatProperty                               *_property = nullptr;
+                Property::Connection                        _connection = 42U;
+
+            public:
+                FloatInfo () = delete;
+
+                FloatInfo ( FloatInfo const & ) = delete;
+                FloatInfo &operator = ( FloatInfo const & ) = delete;
+
+                FloatInfo ( FloatInfo &&other ) noexcept;
+                FloatInfo &operator = ( FloatInfo &&other ) noexcept;
+
+                explicit FloatInfo ( DIVUIElement &root,
+                    std::string_view caption,
+                    FloatProperty &property
+                ) noexcept;
+
+                ~FloatInfo () noexcept;
+
+                void Disconnect () noexcept;
+                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
+
+            private:
+                [[nodiscard]] static std::string const &ToString ( float value ) noexcept;
+        };
+
     private:
         DIVUIElement                                        _headerLine;
         UILabel                                             _headerText;
@@ -116,6 +148,7 @@ class UIPropertyDialog final : public UIDialogBox
 
         std::vector<CheckBoxInfo>                           _checkBoxes {};
         std::vector<EditBoxInfo>                            _editBoxes {};
+        std::vector<FloatInfo>                              _floats {};
         std::vector<std::unique_ptr<UIComponentHeader>>     _headers {};
         std::vector<std::unique_ptr<UILabel>>               _labels {};
         std::vector<std::unique_ptr<UISeparator>>           _separators {};
@@ -142,6 +175,7 @@ class UIPropertyDialog final : public UIDialogBox
 
         void Append ( std::string_view name, StringProperty &property ) noexcept;
         void Append ( std::string_view name, BoolProperty &property ) noexcept;
+        void Append ( std::string_view name, FloatProperty &property ) noexcept;
 
         void Append ( std::string_view name,
             FloatProperty &property,

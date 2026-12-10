@@ -259,6 +259,7 @@ Hold `Shift` | Multi-selection is in progress | Append to selection
 --- | --- | ---
 `F1` | | Show/hide tool
 `LMB` | Cursor is above component header | Collapse/expand component
+`RMB` | Cursor is above slider | Reset the slider to default value
 `Ctrl`&nbsp;+&nbsp;`LMB` | Cursor is above component header | Toggle component selection
 `Del` | At least one component is selected | Delete components
 `Ctrl`&nbsp;+&nbsp;`D` | At least one component is selected | Duplicate components

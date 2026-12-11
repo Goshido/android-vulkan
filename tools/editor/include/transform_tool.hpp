@@ -13,11 +13,9 @@ namespace editor {
 class TransformTool final
 {
     private:
-        using Float = std::optional<float>;
-
         struct Control final
         {
-            Float               _value = std::nullopt;
+            UIEditBox::Float    _value = std::nullopt;
             bool                _ignoreUpdate = false;
         };
 
@@ -80,8 +78,7 @@ class TransformTool final
         // Note - sending 'before' by value is intentional.
         [[nodiscard]] std::optional<GXVec3> ResolveScale ( GXVec3 before ) const noexcept;
 
-        [[nodiscard]] static bool CheckAxis ( float &before, Float const &after ) noexcept;
-        [[nodiscard]] static Float ToFloat ( std::string const &string ) noexcept;
+        [[nodiscard]] static bool CheckAxis ( float &before, UIEditBox::Float const &after ) noexcept;
 };
 
 } // namespace editor

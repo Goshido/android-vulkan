@@ -117,6 +117,7 @@ class UIPropertyDialog final : public UIDialogBox
             private:
                 FloatProperty                               *_property = nullptr;
                 Property::Connection                        _connection = 42U;
+                std::unique_ptr<float>                      _committed {};
 
             public:
                 FloatInfo () = delete;
@@ -138,7 +139,8 @@ class UIPropertyDialog final : public UIDialogBox
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
 
             private:
-                [[nodiscard]] static std::string const &ToString ( float value ) noexcept;
+                static void Commit ( FloatProperty &property, float &committed, std::string const &value ) noexcept;
+                [[nodiscard]] static std::string_view ToString ( float value ) noexcept;
         };
 
     private:

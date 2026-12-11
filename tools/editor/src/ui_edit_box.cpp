@@ -342,7 +342,7 @@ void UIEditBox::SelectAll () noexcept
     );
 }
 
-void UIEditBox::SetText ( std::string const &text ) noexcept
+void UIEditBox::SetText ( std::string_view text ) noexcept
 {
     SetText ( std::string ( text ) );
 }
@@ -368,6 +368,19 @@ void UIEditBox::SetText ( std::string &&text ) noexcept
             }
         )
     );
+}
+
+UIEditBox::Float UIEditBox::ToFloat ( std::string const &string ) noexcept
+{
+    if ( string.empty () ) [[unlikely]]
+        return std::nullopt;
+
+    Float cases[] = { std::nullopt, Float { 42.0F } };
+    char const *begin = string.data ();
+    char const *end = begin + string.size ();
+    auto const [ptr, status] = std::from_chars ( begin, end, *cases[ 1UZ ], std::chars_format::general );
+    constexpr std::errc ok {};
+    return cases[ static_cast<uint32_t> ( ( status == ok ) & ( ptr == end ) ) ];
 }
 
 void UIEditBox::ApplyClipboard ( std::u32string const &text ) noexcept

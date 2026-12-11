@@ -13,6 +13,7 @@ class SetFloatPropertyAction final : public Action
 {
     private:
         FloatProperty       *_property = nullptr;
+        float               *_committed = nullptr;
         float               _before = 0.0F;
         float               _after = 0.0F;
 
@@ -25,7 +26,10 @@ class SetFloatPropertyAction final : public Action
         SetFloatPropertyAction ( SetFloatPropertyAction && ) = default;
         SetFloatPropertyAction &operator = ( SetFloatPropertyAction && ) = default;
 
-        explicit SetFloatPropertyAction ( FloatProperty &property, float before, float after ) noexcept;
+        explicit SetFloatPropertyAction ( FloatProperty &property,
+            float &committed,
+            float after
+        ) noexcept;
 
         ~SetFloatPropertyAction () override = default;
 
@@ -34,9 +38,13 @@ class SetFloatPropertyAction final : public Action
         void Undo () noexcept override;
 };
 
-SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property, float before, float after ) noexcept:
+SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property,
+    float &committed,
+    float after
+) noexcept:
     _property ( &property ),
-    _before ( before ),
+    _committed ( &committed ),
+    _before ( committed ),
     _after ( after )
 {
     // NOTHING
@@ -44,10 +52,57 @@ SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property, float 
 
 void SetFloatPropertyAction::Redo () noexcept
 {
+    *_committed = _after;
     *_property = _after;
 }
 
 void SetFloatPropertyAction::Undo () noexcept
+{
+    *_committed = _before;
+    *_property = _before;
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+class SetSliderAction final : public Action
+{
+    private:
+        FloatProperty       *_property = nullptr;
+        float               _before = 0.0F;
+        float               _after = 0.0F;
+
+    public:
+        SetSliderAction () = delete;
+
+        SetSliderAction ( SetSliderAction const & ) = delete;
+        SetSliderAction &operator = ( SetSliderAction const & ) = delete;
+
+        SetSliderAction ( SetSliderAction && ) = default;
+        SetSliderAction &operator = ( SetSliderAction && ) = default;
+
+        explicit SetSliderAction ( FloatProperty &property, float before, float after ) noexcept;
+
+        ~SetSliderAction () override = default;
+
+    private:
+        void Redo () noexcept override;
+        void Undo () noexcept override;
+};
+
+SetSliderAction::SetSliderAction ( FloatProperty &property, float before, float after ) noexcept:
+    _property ( &property ),
+    _before ( before ),
+    _after ( after )
+{
+    // NOTHING
+}
+
+void SetSliderAction::Redo () noexcept
+{
+    *_property = _after;
+}
+
+void SetSliderAction::Undo () noexcept
 {
     *_property = _before;
 }
@@ -349,7 +404,7 @@ UIPropertyDialog::SliderInfo::SliderInfo ( DIVUIElement &root,
             history.Begin ();
 
             history.Append (
-                std::make_unique<SetFloatPropertyAction> ( property, std::exchange ( committed, value ), value )
+                std::make_unique<SetSliderAction> ( property, std::exchange ( committed, value ), value )
             );
 
             history.End ();
@@ -386,7 +441,8 @@ void UIPropertyDialog::SliderInfo::DumpLayout ( pbr::SVGWriter &writer ) const n
 UIPropertyDialog::FloatInfo::FloatInfo ( FloatInfo &&other ) noexcept:
     _editBox ( std::move ( other._editBox ) ),
     _property ( std::exchange ( other._property, nullptr ) ),
-    _connection ( std::exchange ( other._connection, 42U ) )
+    _connection ( std::exchange ( other._connection, 42U ) ),
+    _committed ( std::move ( other._committed ) )
 {
     // NOTHING
 }
@@ -399,6 +455,7 @@ UIPropertyDialog::FloatInfo &UIPropertyDialog::FloatInfo::operator = ( UIPropert
     _editBox = std::move ( other._editBox );
     _property = std::exchange ( other._property, nullptr );
     _connection = std::exchange ( other._connection, 42U );
+    _committed = std::move ( other._committed );
     return *this;
 }
 
@@ -415,16 +472,42 @@ UIPropertyDialog::FloatInfo::FloatInfo ( DIVUIElement &root,
         )
     ),
 
-    _property ( &property )
+    _property ( &property ),
+    _committed ( std::make_unique<float> ( property ) )
 {
     UIEditBox &editBox = *_editBox;
+    float &committed = *_committed.get ();
+
+    editBox.ConnectOnCancel (
+        [ &committed, &property ] ( std::string const &/*value*/ ) noexcept {
+            if ( property != committed ) [[likely]]
+            {
+                property = committed;
+            }
+        }
+    );
+
+    editBox.ConnectOnChange (
+        [ &property ] ( std::string const &value ) mutable noexcept {
+            if ( UIEditBox::Float const v = UIEditBox::ToFloat ( value ); v ) [[likely]]
+            {
+                // FUCK - refactor committed value system inside UIEditBox. Refactor transform tool also.
+                property = *v;
+                static size_t fuck = 0UZ;
+                android_vulkan::LogInfo ( "%zu", ++fuck );
+            }
+        }
+    );
 
     editBox.ConnectOnNewValue (
-        [ /*&property*/ ] ( std::string const &/*value*/ ) noexcept {
-            //History &history = Workspace::GetHistory ();
-            //history.Begin ();
-            //history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
-            //history.End ();
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            Commit ( property, committed, value );
+        }
+    );
+
+    editBox.ConnectOnNext (
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            Commit ( property, committed, value );
         }
     );
 
@@ -453,10 +536,35 @@ void UIPropertyDialog::FloatInfo::DumpLayout ( pbr::SVGWriter &writer ) const no
     _editBox->DumpLayout ( writer );
 }
 
-std::string const &UIPropertyDialog::FloatInfo::ToString ( float /*value*/ ) noexcept
+void UIPropertyDialog::FloatInfo::Commit ( FloatProperty &property,
+    float &committed,
+    std::string const &value
+) noexcept
 {
-    static std::string buffer {};
-    return buffer;
+    UIEditBox::Float const v = UIEditBox::ToFloat ( value );
+
+    if ( !v ) [[unlikely]]
+    {
+        property = committed;
+        return;
+    }
+
+    float const newValue = *v;
+
+    if ( committed == newValue ) [[unlikely]]
+        return;
+
+    History &history = Workspace::GetHistory ();
+    history.Begin ();
+    history.Append ( std::make_unique<SetFloatPropertyAction> ( property, committed, newValue ) );
+    history.End ();
+}
+
+std::string_view UIPropertyDialog::FloatInfo::ToString ( float value ) noexcept
+{
+    // Static buffer is safe unless all calls are originated from UI thread. This is true in 2026/12/11.
+    static char buffer[ 128UZ ];
+    return { buffer, static_cast<size_t> ( std::snprintf ( buffer, std::size ( buffer ), "%g", value ) ) };
 }
 
 //----------------------------------------------------------------------------------------------------------------------

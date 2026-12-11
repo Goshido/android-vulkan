@@ -13,6 +13,7 @@ class UIEditBox final : public Widget
 {
     public:
         using ValueHandler = std::move_only_function<void ( std::string const &value )>;
+        using Float = std::optional<float>;
 
     private:
         using MouseButtonHandler = void ( UIEditBox:: * ) ( MouseButtonEvent const &event ) noexcept;
@@ -98,8 +99,10 @@ class UIEditBox final : public Widget
 
         void Focus () noexcept;
         void SelectAll () noexcept;
-        void SetText ( std::string const &text ) noexcept;
+        void SetText ( std::string_view text ) noexcept;
         void SetText ( std::string &&text ) noexcept;
+
+        [[nodiscard]] static Float ToFloat ( std::string const &string ) noexcept;
 
     private:
         void ApplyClipboard ( std::u32string const &text ) noexcept override;

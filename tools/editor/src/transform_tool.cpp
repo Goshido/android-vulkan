@@ -290,17 +290,17 @@ void TransformTool::UpdateUI () noexcept
     auto i = _updated.cbegin ();
 
     GXVec3 const &firstLocation = i->_location;
-    _x._value = Float { firstLocation._data[ 0UZ ] };
-    _y._value = Float { firstLocation._data[ 1UZ ] };
-    _z._value = Float { firstLocation._data[ 2UZ ] };
+    _x._value = UIEditBox::Float { firstLocation._data[ 0UZ ] };
+    _y._value = UIEditBox::Float { firstLocation._data[ 1UZ ] };
+    _z._value = UIEditBox::Float { firstLocation._data[ 2UZ ] };
 
     GXVec3 const &firstScale = ( i++ )->_scale;
-    _scaleX._value = Float { firstScale._data[ 0UZ ] };
-    _scaleY._value = Float { firstScale._data[ 1UZ ] };
-    _scaleZ._value = Float { firstScale._data[ 2UZ ] };
+    _scaleX._value = UIEditBox::Float { firstScale._data[ 0UZ ] };
+    _scaleY._value = UIEditBox::Float { firstScale._data[ 1UZ ] };
+    _scaleZ._value = UIEditBox::Float { firstScale._data[ 2UZ ] };
 
-    constexpr auto check = [] ( Float &&current, float other ) noexcept -> Float {
-        Float cases[] = { std::move ( current ), std::nullopt };
+    constexpr auto check = [] ( UIEditBox::Float &&current, float other ) noexcept -> UIEditBox::Float {
+        UIEditBox::Float cases[] = { std::move ( current ), std::nullopt };
         return cases[ static_cast<uint32_t> ( !current || other != *current ) ];
     };
 
@@ -317,7 +317,7 @@ void TransformTool::UpdateUI () noexcept
         _scaleZ._value = check ( std::move ( _scaleZ._value ), scale._data[ 2UZ ] );
     }
 
-    constexpr auto resolve = [] ( Float const &value ) noexcept -> std::string {
+    constexpr auto resolve = [] ( UIEditBox::Float const &value ) noexcept -> std::string {
         if ( !value )
             return "-";
 
@@ -354,7 +354,7 @@ void TransformTool::ChangeLocation ( std::string const &value, Control &control 
     if ( _items.empty () ) [[unlikely]]
         return;
 
-    Float v = ToFloat ( value );
+    UIEditBox::Float v = UIEditBox::ToFloat ( value );
 
     if ( !v ) [[unlikely]]
         return;
@@ -421,7 +421,7 @@ void TransformTool::NewLocation ( std::string const &value, Control &control ) n
     if ( _items.empty () ) [[unlikely]]
         return;
 
-    if ( Float v = ToFloat ( value ); v ) [[likely]]
+    if ( UIEditBox::Float v = UIEditBox::ToFloat ( value ); v ) [[likely]]
     {
         control._value = std::move ( v );
         CommitLocation ();
@@ -449,7 +449,7 @@ void TransformTool::ChangeScale ( std::string const &value, Control &control ) c
     if ( _items.empty () ) [[unlikely]]
         return;
 
-    Float v = ToFloat ( value );
+    UIEditBox::Float v = UIEditBox::ToFloat ( value );
 
     if ( !v ) [[unlikely]]
         return;
@@ -526,7 +526,7 @@ void TransformTool::NewScale ( std::string const &value, Control &control ) noex
     if ( _items.empty () ) [[unlikely]]
         return;
 
-    if ( Float v = ToFloat ( value ); v ) [[likely]]
+    if ( UIEditBox::Float v = UIEditBox::ToFloat ( value ); v ) [[likely]]
     {
         control._value = std::move ( v );
         CommitScale ();
@@ -567,26 +567,13 @@ std::optional<GXVec3> TransformTool::ResolveScale ( GXVec3 before ) const noexce
     return cases[ static_cast<uint32_t> ( change ) ];
 }
 
-bool TransformTool::CheckAxis ( float &before, Float const &after ) noexcept
+bool TransformTool::CheckAxis ( float &before, UIEditBox::Float const &after ) noexcept
 {
     if ( !after )
         return false;
 
     float const a = *after;
     return a != std::exchange ( before, a );
-}
-
-TransformTool::Float TransformTool::ToFloat ( std::string const &string ) noexcept
-{
-    if ( string.empty () ) [[unlikely]]
-        return std::nullopt;
-
-    Float cases[] = { std::nullopt, Float { 42.0F } };
-    char const *begin = string.data ();
-    char const *end = begin + string.size ();
-    auto const [ptr, status] = std::from_chars ( begin, end, *cases[ 1UZ ], std::chars_format::general );
-    constexpr std::errc ok {};
-    return cases[ static_cast<uint32_t> ( ( status == ok ) & ( ptr == end ) ) ];
 }
 
 } // namespace editor

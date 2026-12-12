@@ -43,4 +43,4 @@
 /tools/editor/bin
 /tools/editor/build
 /tools/editor/editor.vcxproj.user
-
+/tools/editor/enc_temp_folder

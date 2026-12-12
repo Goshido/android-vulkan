@@ -557,7 +557,7 @@ UIPropertyDialog::NameInfo::NameInfo ( DIVUIElement &root,
     );
 
     UIComponentHeader &header = *_header;
- 
+
     editBox.ConnectOnChange (
         [ &header ] ( std::string const &value ) noexcept {
             header.SetName ( value );

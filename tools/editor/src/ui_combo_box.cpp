@@ -580,7 +580,7 @@ void UIComboBox::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     ( this->*_onMouseMove ) ( event );
 }
 
-void UIComboBox::UpdatedRect () noexcept
+void UIComboBox::UpdateRect () noexcept
 {
     ( this->*_updateRect ) ();
 }

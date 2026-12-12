@@ -188,7 +188,7 @@ void UICheckBox::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     }
 }
 
-void UICheckBox::UpdatedRect () noexcept
+void UICheckBox::UpdateRect () noexcept
 {
     _rect.From ( _stateDIV.GetAbsoluteRect () );
 }

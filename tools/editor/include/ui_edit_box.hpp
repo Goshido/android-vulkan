@@ -13,6 +13,7 @@ class UIEditBox final : public Widget
 {
     public:
         using ValueHandler = std::move_only_function<void ( std::string const &value )>;
+        using CancelHandler = std::move_only_function<void ()>;
         using Float = std::optional<float>;
 
     private:
@@ -29,7 +30,6 @@ class UIEditBox final : public Widget
         };
 
     private:
-        std::string                         _committed {};
         std::u32string                      _content {};
 
         pbr::FontStorage::StringMetrics     _metrics {};
@@ -60,7 +60,7 @@ class UIEditBox final : public Widget
         UpdateRectHandler                   _updateRect = &UIEditBox::UpdatedRectNormal;
 
         std::unique_ptr<Timer>              _blink {};
-        ValueHandler                        _onCancel = nullptr;
+        CancelHandler                       _onCancel = nullptr;
         ValueHandler                        _onChange = nullptr;
         ValueHandler                        _onNewValue = nullptr;
         ValueHandler                        _onNext = nullptr;
@@ -88,11 +88,11 @@ class UIEditBox final : public Widget
         void OnMouseButtonDown ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseMove ( MouseMoveEvent const &event ) noexcept override;
-        void UpdatedRect () noexcept override;
+        void UpdateRect () noexcept override;
 
         void DumpLayout ( pbr::SVGWriter &writer ) const noexcept override;
 
-        void ConnectOnCancel ( ValueHandler &&callback ) noexcept;
+        void ConnectOnCancel ( CancelHandler &&callback ) noexcept;
         void ConnectOnChange ( ValueHandler &&callback ) noexcept;
         void ConnectOnNewValue ( ValueHandler &&callback ) noexcept;
         void ConnectOnNext ( ValueHandler &&callback ) noexcept;

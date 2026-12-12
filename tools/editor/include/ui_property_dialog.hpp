@@ -19,35 +19,6 @@ namespace editor {
 class UIPropertyDialog final : public UIDialogBox
 {
     private:
-        class EditBoxInfo final
-        {
-            public:
-                std::unique_ptr<UIEditBox>                  _editBox {};
-
-            private:
-                StringProperty                              *_property = nullptr;
-                Property::Connection                        _connection = 42U;
-
-            public:
-                EditBoxInfo () = delete;
-
-                EditBoxInfo ( EditBoxInfo const & ) = delete;
-                EditBoxInfo &operator = ( EditBoxInfo const & ) = delete;
-
-                EditBoxInfo ( EditBoxInfo &&other ) noexcept;
-                EditBoxInfo &operator = ( EditBoxInfo &&other ) noexcept;
-
-                explicit EditBoxInfo ( DIVUIElement &root,
-                    std::string_view caption,
-                    StringProperty &property
-                ) noexcept;
-
-                ~EditBoxInfo () noexcept;
-
-                void Disconnect () noexcept;
-                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
-        };
-
         class CheckBoxInfo final
         {
             public:
@@ -77,33 +48,31 @@ class UIPropertyDialog final : public UIDialogBox
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
         };
 
-        class SliderInfo final
+        class EditBoxInfo final
         {
             public:
-                std::unique_ptr<UISlider>                   _slider {};
+                std::unique_ptr<UIEditBox>                  _editBox {};
 
             private:
-                FloatProperty                               *_property = nullptr;
+                StringProperty                              *_property = nullptr;
                 Property::Connection                        _connection = 42U;
+                std::unique_ptr<std::string>                _committed {};
 
             public:
-                SliderInfo () = delete;
+                EditBoxInfo () = delete;
 
-                SliderInfo ( SliderInfo const & ) = delete;
-                SliderInfo &operator = ( SliderInfo const & ) = delete;
+                EditBoxInfo ( EditBoxInfo const & ) = delete;
+                EditBoxInfo &operator = ( EditBoxInfo const & ) = delete;
 
-                SliderInfo ( SliderInfo &&other ) noexcept;
-                SliderInfo &operator = ( SliderInfo &&other ) noexcept;
+                EditBoxInfo ( EditBoxInfo &&other ) noexcept;
+                EditBoxInfo &operator = ( EditBoxInfo &&other ) noexcept;
 
-                explicit SliderInfo ( DIVUIElement &root,
+                explicit EditBoxInfo ( DIVUIElement &root,
                     std::string_view caption,
-                    FloatProperty &property,
-                    float minimum,
-                    float maximum,
-                    float defaultValue
+                    StringProperty &property
                 ) noexcept;
 
-                ~SliderInfo () noexcept;
+                ~EditBoxInfo () noexcept;
 
                 void Disconnect () noexcept;
                 void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
@@ -143,6 +112,77 @@ class UIPropertyDialog final : public UIDialogBox
                 [[nodiscard]] static std::string_view ToString ( float value ) noexcept;
         };
 
+        class NameInfo final
+        {
+            public:
+                std::unique_ptr<UIComponentHeader>          _header {};
+                std::unique_ptr<UIEditBox>                  _editBox {};
+
+            private:
+                StringProperty                              *_property = nullptr;
+                Property::Connection                        _connection = 42U;
+                std::unique_ptr<std::string>                _committed {};
+
+            public:
+                NameInfo () = delete;
+
+                NameInfo ( NameInfo const & ) = delete;
+                NameInfo &operator = ( NameInfo const & ) = delete;
+
+                NameInfo ( NameInfo &&other ) noexcept;
+                NameInfo &operator = ( NameInfo &&other ) noexcept;
+
+                explicit NameInfo ( DIVUIElement &root,
+                    StringProperty &componentName,
+                    bool &componentCollapse,
+                    bool &componentEdit,
+                    std::string_view componentGlyph
+                ) noexcept;
+
+                ~NameInfo () noexcept;
+
+                void Disconnect () noexcept;
+                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
+                [[nodiscard]] bool HasChild ( Widget const &child ) const noexcept;
+                void UpdateRect () const noexcept;
+
+                [[nodiscard]] bool OnMouseButtonDown ( MouseButtonEvent const &event ) const noexcept;
+                [[nodiscard]] bool OnMouseButtonUp ( MouseButtonEvent const &event ) const noexcept;
+                [[nodiscard]] bool OnMouseMove ( MouseMoveEvent const &event ) const noexcept;
+        };
+
+        class SliderInfo final
+        {
+            public:
+                std::unique_ptr<UISlider>                   _slider {};
+
+            private:
+                FloatProperty                               *_property = nullptr;
+                Property::Connection                        _connection = 42U;
+
+            public:
+                SliderInfo () = delete;
+
+                SliderInfo ( SliderInfo const & ) = delete;
+                SliderInfo &operator = ( SliderInfo const & ) = delete;
+
+                SliderInfo ( SliderInfo &&other ) noexcept;
+                SliderInfo &operator = ( SliderInfo &&other ) noexcept;
+
+                explicit SliderInfo ( DIVUIElement &root,
+                    std::string_view caption,
+                    FloatProperty &property,
+                    float minimum,
+                    float maximum,
+                    float defaultValue
+                ) noexcept;
+
+                ~SliderInfo () noexcept;
+
+                void Disconnect () noexcept;
+                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
+        };
+
     private:
         DIVUIElement                                        _headerLine;
         UILabel                                             _headerText;
@@ -151,8 +191,7 @@ class UIPropertyDialog final : public UIDialogBox
         std::vector<CheckBoxInfo>                           _checkBoxes {};
         std::vector<EditBoxInfo>                            _editBoxes {};
         std::vector<FloatInfo>                              _floats {};
-        std::vector<std::unique_ptr<UIComponentHeader>>     _headers {};
-        std::vector<std::unique_ptr<UILabel>>               _labels {};
+        std::vector<NameInfo>                               _names {};
         std::vector<std::unique_ptr<UISeparator>>           _separators {};
         std::vector<SliderInfo>                             _sliders {};
 

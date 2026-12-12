@@ -81,7 +81,7 @@ bool Widget::UpdateCache ( pbr::FontStorage &/*fontStorage*/, VkExtent2D const &
     return false;
 }
 
-void Widget::UpdatedRect () noexcept
+void Widget::UpdateRect () noexcept
 {
     // NOTHING
 }

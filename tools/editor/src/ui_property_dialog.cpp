@@ -13,7 +13,6 @@ class SetFloatPropertyAction final : public Action
 {
     private:
         FloatProperty       *_property = nullptr;
-        float               *_committed = nullptr;
         float               _before = 0.0F;
         float               _after = 0.0F;
 
@@ -27,7 +26,7 @@ class SetFloatPropertyAction final : public Action
         SetFloatPropertyAction &operator = ( SetFloatPropertyAction && ) = default;
 
         explicit SetFloatPropertyAction ( FloatProperty &property,
-            float &committed,
+            float before,
             float after
         ) noexcept;
 
@@ -38,13 +37,9 @@ class SetFloatPropertyAction final : public Action
         void Undo () noexcept override;
 };
 
-SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property,
-    float &committed,
-    float after
-) noexcept:
+SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property, float before, float after ) noexcept:
     _property ( &property ),
-    _committed ( &committed ),
-    _before ( committed ),
+    _before ( before ),
     _after ( after )
 {
     // NOTHING
@@ -52,13 +47,11 @@ SetFloatPropertyAction::SetFloatPropertyAction ( FloatProperty &property,
 
 void SetFloatPropertyAction::Redo () noexcept
 {
-    *_committed = _after;
     *_property = _after;
 }
 
 void SetFloatPropertyAction::Undo () noexcept
 {
-    *_committed = _before;
     *_property = _before;
 }
 
@@ -201,80 +194,6 @@ void SetBoolPropertyAction::Undo () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
-UIPropertyDialog::EditBoxInfo::EditBoxInfo ( EditBoxInfo &&other ) noexcept:
-    _editBox ( std::move ( other._editBox ) ),
-    _property ( std::exchange ( other._property, nullptr ) ),
-    _connection ( std::exchange ( other._connection, 42U ) )
-{
-    // NOTHING
-}
-
-UIPropertyDialog::EditBoxInfo &UIPropertyDialog::EditBoxInfo::operator = (
-    UIPropertyDialog::EditBoxInfo &&other
-) noexcept
-{
-    if ( this == &other ) [[unlikely]]
-        return *this;
-
-    _property = std::exchange ( other._property, nullptr );
-    _editBox = std::move ( other._editBox );
-    _connection = std::exchange ( other._connection, 42U );
-    return *this;
-}
-
-UIPropertyDialog::EditBoxInfo::EditBoxInfo ( DIVUIElement &root,
-    std::string_view caption,
-    StringProperty &property
-) noexcept:
-    _editBox (
-        std::make_unique<UIEditBox> ( root,
-            theme::PROPERTY_FIRST_COLUMN_WIDTH,
-            caption,
-            property,
-            "property " + std::string ( caption ) + ": " + property
-        )
-    ),
-
-    _property ( &property )
-{
-    UIEditBox &editBox = *_editBox;
-
-    editBox.ConnectOnNewValue (
-        [ &property ] ( std::string const &value ) noexcept {
-            History &history = Workspace::GetHistory ();
-            history.Begin ();
-            history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
-            history.End ();
-        }
-    );
-
-    _connection = property.Connect (
-        [ &editBox, &property ] () noexcept {
-            editBox.SetText ( property );
-        }
-    );
-}
-
-UIPropertyDialog::EditBoxInfo::~EditBoxInfo () noexcept
-{
-    if ( _property )
-    {
-        _property->Disconnect ( _connection );
-    }
-}
-
-void UIPropertyDialog::EditBoxInfo::Disconnect () noexcept
-{
-    std::exchange ( _property, nullptr )->Disconnect ( _connection );
-}
-
-void UIPropertyDialog::EditBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
-{
-    _editBox->DumpLayout ( writer );
-}
-
-//----------------------------------------------------------------------------------------------------------------------
-
 UIPropertyDialog::CheckBoxInfo::CheckBoxInfo ( CheckBoxInfo &&other ) noexcept:
     _checkBox ( std::move ( other._checkBox ) ),
     _property ( std::exchange ( other._property, nullptr ) ),
@@ -344,6 +263,399 @@ void UIPropertyDialog::CheckBoxInfo::Disconnect () noexcept
 void UIPropertyDialog::CheckBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
 {
     _checkBox->DumpLayout ( writer );
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+UIPropertyDialog::EditBoxInfo::EditBoxInfo ( EditBoxInfo &&other ) noexcept:
+    _editBox ( std::move ( other._editBox ) ),
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) ),
+    _committed ( std::move ( other._committed ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::EditBoxInfo &UIPropertyDialog::EditBoxInfo::operator = (
+    UIPropertyDialog::EditBoxInfo &&other
+) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _property = std::exchange ( other._property, nullptr );
+    _editBox = std::move ( other._editBox );
+    _connection = std::exchange ( other._connection, 42U );
+    _committed = std::move ( other._committed );
+    return *this;
+}
+
+UIPropertyDialog::EditBoxInfo::EditBoxInfo ( DIVUIElement &root,
+    std::string_view caption,
+    StringProperty &property
+) noexcept:
+    _editBox (
+        std::make_unique<UIEditBox> ( root,
+            theme::PROPERTY_FIRST_COLUMN_WIDTH,
+            caption,
+            property,
+            "property " + std::string ( caption ) + ": " + property
+        )
+    ),
+
+    _property ( &property ),
+    _committed ( std::make_unique<std::string> ( property ) )
+{
+    UIEditBox &editBox = *_editBox;
+    std::string &committed = *_committed.get ();
+
+    editBox.ConnectOnNewValue (
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            committed = value;
+
+            History &history = Workspace::GetHistory ();
+            history.Begin ();
+            history.Append ( std::make_unique<SetStringPropertyAction> ( property, value ) );
+            history.End ();
+        }
+    );
+
+    editBox.ConnectOnCancel (
+        [ &committed, &editBox, &property ] () noexcept {
+            editBox.SetText ( committed );
+            property = committed;
+        }
+    );
+
+    _connection = property.Connect (
+        [ &editBox, &property ] () noexcept {
+            editBox.SetText ( property );
+        }
+    );
+}
+
+UIPropertyDialog::EditBoxInfo::~EditBoxInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::EditBoxInfo::Disconnect () noexcept
+{
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
+}
+
+void UIPropertyDialog::EditBoxInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _editBox->DumpLayout ( writer );
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+UIPropertyDialog::FloatInfo::FloatInfo ( FloatInfo &&other ) noexcept:
+    _editBox ( std::move ( other._editBox ) ),
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) ),
+    _committed ( std::move ( other._committed ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::FloatInfo &UIPropertyDialog::FloatInfo::operator = ( UIPropertyDialog::FloatInfo &&other ) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _editBox = std::move ( other._editBox );
+    _property = std::exchange ( other._property, nullptr );
+    _connection = std::exchange ( other._connection, 42U );
+    _committed = std::move ( other._committed );
+    return *this;
+}
+
+UIPropertyDialog::FloatInfo::FloatInfo ( DIVUIElement &root,
+    std::string_view caption,
+    FloatProperty &property
+) noexcept:
+    _editBox (
+        std::make_unique<UIEditBox> ( root,
+            theme::PROPERTY_FIRST_COLUMN_WIDTH,
+            caption,
+            ToString ( property ),
+            "property " + std::string ( caption )
+        )
+    ),
+
+    _property ( &property ),
+    _committed ( std::make_unique<float> ( property ) )
+{
+    UIEditBox &editBox = *_editBox;
+    float &committed = *_committed.get ();
+
+    editBox.ConnectOnCancel (
+        [ &committed, &property ] () noexcept {
+            if ( property != committed ) [[likely]]
+            {
+                property = committed;
+            }
+        }
+    );
+
+    editBox.ConnectOnChange (
+        [ &property ] ( std::string const &value ) mutable noexcept {
+            if ( UIEditBox::Float const v = UIEditBox::ToFloat ( value ); v ) [[likely]]
+            {
+                property = *v;
+            }
+        }
+    );
+
+    editBox.ConnectOnNewValue (
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            Commit ( property, committed, value );
+        }
+    );
+
+    editBox.ConnectOnNext (
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            Commit ( property, committed, value );
+        }
+    );
+
+    _connection = property.Connect (
+        [ &editBox, &property ] () noexcept {
+            editBox.SetText ( ToString ( property ) );
+        }
+    );
+}
+
+UIPropertyDialog::FloatInfo::~FloatInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::FloatInfo::Disconnect () noexcept
+{
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
+}
+
+void UIPropertyDialog::FloatInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _editBox->DumpLayout ( writer );
+}
+
+void UIPropertyDialog::FloatInfo::Commit ( FloatProperty &property,
+    float &committed,
+    std::string const &value
+) noexcept
+{
+    UIEditBox::Float const v = UIEditBox::ToFloat ( value );
+
+    if ( !v ) [[unlikely]]
+    {
+        property = committed;
+        return;
+    }
+
+    float const newValue = *v;
+
+    if ( committed == newValue ) [[unlikely]]
+        return;
+
+    History &history = Workspace::GetHistory ();
+    history.Begin ();
+    history.Append ( std::make_unique<SetFloatPropertyAction> ( property, committed, newValue ) );
+    history.End ();
+}
+
+std::string_view UIPropertyDialog::FloatInfo::ToString ( float value ) noexcept
+{
+    // Static buffer is safe unless all calls are originated from UI thread. This is true in 2026/12/11.
+    static char buffer[ 128UZ ];
+    return { buffer, static_cast<size_t> ( std::snprintf ( buffer, std::size ( buffer ), "%g", value ) ) };
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+UIPropertyDialog::NameInfo::NameInfo ( NameInfo &&other ) noexcept:
+    _header ( std::move ( other._header ) ),
+    _editBox ( std::move ( other._editBox ) ),
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) ),
+    _committed ( std::move ( other._committed ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::NameInfo &UIPropertyDialog::NameInfo::operator = (
+    UIPropertyDialog::NameInfo &&other
+) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _header = std::move ( other._header );
+    _editBox = std::move ( other._editBox );
+    _property = std::exchange ( other._property, nullptr );
+    _connection = std::exchange ( other._connection, 42U );
+    _committed = std::move ( other._committed );
+    return *this;
+}
+
+UIPropertyDialog::NameInfo::NameInfo ( DIVUIElement &root,
+    StringProperty &name,
+    bool &collapse,
+    bool &edit,
+    std::string_view glyph
+) noexcept:
+    _header (
+        std::make_unique<UIComponentHeader> ( root,
+            name,
+            glyph,
+            collapse,
+            edit
+        )
+    ),
+
+    _property ( &name ),
+    _committed ( std::make_unique<std::string> ( name ) )
+{
+    if ( collapse )
+        return;
+
+    _editBox = std::make_unique<UIEditBox> ( root,
+        theme::PROPERTY_FIRST_COLUMN_WIDTH,
+        "Name",
+        name,
+        "property: Name"
+    );
+
+    UIEditBox &editBox = *_editBox;
+    std::string &committed = *_committed.get ();
+
+    editBox.ConnectOnNewValue (
+        [ &committed, &name ] ( std::string const &value ) noexcept {
+            committed = value;
+
+            History &history = Workspace::GetHistory ();
+            history.Begin ();
+            history.Append ( std::make_unique<SetStringPropertyAction> ( name, value ) );
+            history.End ();
+        }
+    );
+
+    editBox.ConnectOnCancel (
+        [ &committed, &editBox, &name ] () noexcept {
+            editBox.SetText ( committed );
+            name = committed;
+        }
+    );
+
+    UIComponentHeader &header = *_header;
+ 
+    editBox.ConnectOnChange (
+        [ &header ] ( std::string const &value ) noexcept {
+            header.SetName ( value );
+        }
+    );
+
+    _connection = name.Connect (
+        [ &editBox, &header, &name ] () noexcept {
+            editBox.SetText ( name );
+            header.SetName ( name );
+        }
+    );
+}
+
+UIPropertyDialog::NameInfo::~NameInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::NameInfo::Disconnect () noexcept
+{
+    _header->Disconnect ();
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
+}
+
+void UIPropertyDialog::NameInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _editBox->DumpLayout ( writer );
+    _header->DumpLayout ( writer );
+}
+
+bool UIPropertyDialog::NameInfo::HasChild ( Widget const &child ) const noexcept
+{
+    return ( _editBox.get () == &child ) | ( _header.get () == &child );
+}
+
+void UIPropertyDialog::NameInfo::UpdateRect () const noexcept
+{
+    _header->UpdateRect ();
+
+    if ( UIEditBox *editBox = _editBox.get (); editBox )
+    {
+        editBox->UpdateRect ();
+    }
+}
+
+bool UIPropertyDialog::NameInfo::OnMouseButtonDown ( MouseButtonEvent const &event ) const noexcept
+{
+    if ( UIComponentHeader &control = *_header; control.IsOverlapped ( event._x, event._y ) )
+    {
+        control.OnMouseButtonDown ( event );
+        return true;
+    }
+
+    if ( UIEditBox *editBox = _editBox.get (); editBox && editBox->IsOverlapped ( event._x, event._y ) )
+    {
+        editBox->OnMouseButtonDown ( event );
+        return true;
+    }
+
+    return false;
+}
+
+bool UIPropertyDialog::NameInfo::OnMouseButtonUp ( MouseButtonEvent const &event ) const noexcept
+{
+    if ( UIComponentHeader &control = *_header; control.IsOverlapped ( event._x, event._y ) )
+    {
+        control.OnMouseButtonUp ( event );
+        return true;
+    }
+
+    if ( UIEditBox *editBox = _editBox.get (); editBox && editBox->IsOverlapped ( event._x, event._y ) )
+    {
+        editBox->OnMouseButtonUp ( event );
+        return true;
+    }
+
+    return false;
+}
+
+bool UIPropertyDialog::NameInfo::OnMouseMove ( MouseMoveEvent const &event ) const noexcept
+{
+    if ( UIComponentHeader &control = *_header; control.IsOverlapped ( event._x, event._y ) )
+    {
+        control.OnMouseMove ( event );
+        return true;
+    }
+
+    if ( UIEditBox *editBox = _editBox.get (); editBox && editBox->IsOverlapped ( event._x, event._y ) )
+    {
+        editBox->OnMouseMove ( event );
+        return true;
+    }
+
+    return false;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -438,137 +750,6 @@ void UIPropertyDialog::SliderInfo::DumpLayout ( pbr::SVGWriter &writer ) const n
 
 //----------------------------------------------------------------------------------------------------------------------
 
-UIPropertyDialog::FloatInfo::FloatInfo ( FloatInfo &&other ) noexcept:
-    _editBox ( std::move ( other._editBox ) ),
-    _property ( std::exchange ( other._property, nullptr ) ),
-    _connection ( std::exchange ( other._connection, 42U ) ),
-    _committed ( std::move ( other._committed ) )
-{
-    // NOTHING
-}
-
-UIPropertyDialog::FloatInfo &UIPropertyDialog::FloatInfo::operator = ( UIPropertyDialog::FloatInfo &&other ) noexcept
-{
-    if ( this == &other ) [[unlikely]]
-        return *this;
-
-    _editBox = std::move ( other._editBox );
-    _property = std::exchange ( other._property, nullptr );
-    _connection = std::exchange ( other._connection, 42U );
-    _committed = std::move ( other._committed );
-    return *this;
-}
-
-UIPropertyDialog::FloatInfo::FloatInfo ( DIVUIElement &root,
-    std::string_view caption,
-    FloatProperty &property
-) noexcept:
-    _editBox (
-        std::make_unique<UIEditBox> ( root,
-            theme::PROPERTY_FIRST_COLUMN_WIDTH,
-            caption,
-            ToString ( property ),
-            "property " + std::string ( caption )
-        )
-    ),
-
-    _property ( &property ),
-    _committed ( std::make_unique<float> ( property ) )
-{
-    UIEditBox &editBox = *_editBox;
-    float &committed = *_committed.get ();
-
-    editBox.ConnectOnCancel (
-        [ &committed, &property ] ( std::string const &/*value*/ ) noexcept {
-            if ( property != committed ) [[likely]]
-            {
-                property = committed;
-            }
-        }
-    );
-
-    editBox.ConnectOnChange (
-        [ &property ] ( std::string const &value ) mutable noexcept {
-            if ( UIEditBox::Float const v = UIEditBox::ToFloat ( value ); v ) [[likely]]
-            {
-                // FUCK - refactor committed value system inside UIEditBox. Refactor transform tool also.
-                property = *v;
-                static size_t fuck = 0UZ;
-                android_vulkan::LogInfo ( "%zu", ++fuck );
-            }
-        }
-    );
-
-    editBox.ConnectOnNewValue (
-        [ &committed, &property ] ( std::string const &value ) noexcept {
-            Commit ( property, committed, value );
-        }
-    );
-
-    editBox.ConnectOnNext (
-        [ &committed, &property ] ( std::string const &value ) noexcept {
-            Commit ( property, committed, value );
-        }
-    );
-
-    _connection = property.Connect (
-        [ &editBox, &property ] () noexcept {
-            editBox.SetText ( ToString ( property ) );
-        }
-    );
-}
-
-UIPropertyDialog::FloatInfo::~FloatInfo () noexcept
-{
-    if ( _property )
-    {
-        _property->Disconnect ( _connection );
-    }
-}
-
-void UIPropertyDialog::FloatInfo::Disconnect () noexcept
-{
-    std::exchange ( _property, nullptr )->Disconnect ( _connection );
-}
-
-void UIPropertyDialog::FloatInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
-{
-    _editBox->DumpLayout ( writer );
-}
-
-void UIPropertyDialog::FloatInfo::Commit ( FloatProperty &property,
-    float &committed,
-    std::string const &value
-) noexcept
-{
-    UIEditBox::Float const v = UIEditBox::ToFloat ( value );
-
-    if ( !v ) [[unlikely]]
-    {
-        property = committed;
-        return;
-    }
-
-    float const newValue = *v;
-
-    if ( committed == newValue ) [[unlikely]]
-        return;
-
-    History &history = Workspace::GetHistory ();
-    history.Begin ();
-    history.Append ( std::make_unique<SetFloatPropertyAction> ( property, committed, newValue ) );
-    history.End ();
-}
-
-std::string_view UIPropertyDialog::FloatInfo::ToString ( float value ) noexcept
-{
-    // Static buffer is safe unless all calls are originated from UI thread. This is true in 2026/12/11.
-    static char buffer[ 128UZ ];
-    return { buffer, static_cast<size_t> ( std::snprintf ( buffer, std::size ( buffer ), "%g", value ) ) };
-}
-
-//----------------------------------------------------------------------------------------------------------------------
-
 UIPropertyDialog::UIPropertyDialog ( UICloseButton::Callback &&onClose ) noexcept:
     UIDialogBox ( "Properties" ),
 
@@ -637,8 +818,8 @@ void UIPropertyDialog::Disconnect () noexcept
     for ( auto &value : _floats )
         value.Disconnect ();
 
-    for ( auto const &header : _headers )
-        header->Disconnect ();
+    for ( auto &name : _names )
+        name.Disconnect ();
 
     for ( auto &slider : _sliders )
     {
@@ -682,34 +863,7 @@ void UIPropertyDialog::Append ( StringProperty &componentName,
     std::string_view componentGlyph
 ) noexcept
 {
-    std::unique_ptr<UIComponentHeader> header = std::make_unique<UIComponentHeader> ( _div,
-        componentName,
-        componentGlyph,
-        componentCollapse,
-        componentEdit
-    );
-
-    UIComponentHeader &h = *header;
-    _headers.push_back ( std::move ( header ) );
-
-    if ( componentCollapse )
-        return;
-
-    EditBoxInfo control ( _div, "Name", componentName );
-    UIEditBox &c = *control._editBox;
-    _editBoxes.push_back ( std::move ( control ) );
-
-    c.ConnectOnCancel (
-        [ &h ] ( std::string const &value ) noexcept {
-            h.SetName ( value );
-        }
-    );
-
-    c.ConnectOnChange (
-        [ &h ] ( std::string const &value ) noexcept {
-            h.SetName ( value );
-        }
-    );
+    _names.push_back ( NameInfo ( _div, componentName, componentCollapse, componentEdit, componentGlyph ) );
 }
 
 void UIPropertyDialog::AppendSeparator () noexcept
@@ -722,23 +876,31 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
     if ( this == &child || _closeButton.HasChild ( child ) )
         return true;
 
-    for ( auto const &info : _sliders )
+    for ( SliderInfo const &slider : _sliders )
     {
-        if ( info._slider.get () == &child )
+        if ( slider._slider.get () == &child )
         {
             return true;
         }
     }
 
-    for ( auto const &header : _headers )
+    for ( NameInfo const &name : _names )
     {
-        if ( header.get () == &child )
+        if ( name.HasChild ( child ) )
         {
             return true;
         }
     }
 
-    for ( auto const &info : _editBoxes )
+    for ( EditBoxInfo const &editBox : _editBoxes )
+    {
+        if ( editBox._editBox.get () == &child )
+        {
+            return true;
+        }
+    }
+
+    for ( FloatInfo const &info : _floats )
     {
         if ( info._editBox.get () == &child )
         {
@@ -746,17 +908,9 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
         }
     }
 
-    for ( auto const &info : _floats )
+    for ( CheckBoxInfo const &checkBox : _checkBoxes )
     {
-        if ( info._editBox.get () == &child )
-        {
-            return true;
-        }
-    }
-
-    for ( auto const &info : _checkBoxes )
-    {
-        if ( info._checkBox.get () == &child )
+        if ( checkBox._checkBox.get () == &child )
         {
             return true;
         }
@@ -773,7 +927,7 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
         return;
     }
 
-    for ( auto const &slider : _sliders )
+    for ( SliderInfo const &slider : _sliders )
     {
         if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -782,16 +936,15 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
         }
     }
 
-    for ( auto const &header : _headers )
+    for ( NameInfo const &name : _names )
     {
-        if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
+        if ( name.OnMouseButtonDown ( event ) )
         {
-            control.OnMouseButtonDown ( event );
             return;
         }
     }
 
-    for ( auto const &value : _floats )
+    for ( FloatInfo const &value : _floats )
     {
         if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -800,7 +953,7 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
         }
     }
 
-    for ( auto const &editBox : _editBoxes )
+    for ( EditBoxInfo const &editBox : _editBoxes )
     {
         if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -809,7 +962,7 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
         }
     }
 
-    for ( auto const &checkBox : _checkBoxes )
+    for ( CheckBoxInfo const &checkBox : _checkBoxes )
     {
         if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -829,7 +982,7 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
         return;
     }
 
-    for ( auto const &slider : _sliders )
+    for ( SliderInfo const &slider : _sliders )
     {
         if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -838,16 +991,15 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
         }
     }
 
-    for ( auto const &header : _headers )
+    for ( NameInfo const &name : _names )
     {
-        if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
+        if ( name.OnMouseButtonUp ( event ) )
         {
-            control.OnMouseButtonUp ( event );
             return;
         }
     }
 
-    for ( auto const &value : _floats )
+    for ( FloatInfo const &value : _floats )
     {
         if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -856,7 +1008,7 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
         }
     }
 
-    for ( auto const &editBox : _editBoxes )
+    for ( EditBoxInfo const &editBox : _editBoxes )
     {
         if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -865,7 +1017,7 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
         }
     }
 
-    for ( auto const &checkBox : _checkBoxes )
+    for ( CheckBoxInfo const &checkBox : _checkBoxes )
     {
         if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -891,7 +1043,7 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         return;
     }
 
-    for ( auto const &slider : _sliders )
+    for ( SliderInfo const &slider : _sliders )
     {
         if ( UISlider &control = *slider._slider; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -900,16 +1052,15 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
-    for ( auto const &header : _headers )
+    for ( NameInfo const &name : _names )
     {
-        if ( UIComponentHeader &control = *header; control.IsOverlapped ( event._x, event._y ) )
+        if ( name.OnMouseMove ( event ) )
         {
-            control.OnMouseMove ( event );
             return;
         }
     }
 
-    for ( auto const &value : _floats )
+    for ( FloatInfo const &value : _floats )
     {
         if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -918,7 +1069,7 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
-    for ( auto const &editBox : _editBoxes )
+    for ( EditBoxInfo const &editBox : _editBoxes )
     {
         if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -927,7 +1078,7 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
-    for ( auto const &checkBox : _checkBoxes )
+    for ( CheckBoxInfo const &checkBox : _checkBoxes )
     {
         if ( UICheckBox &control = *checkBox._checkBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -947,22 +1098,22 @@ void UIPropertyDialog::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
     _headerText.DumpLayout ( writer );
     _closeButton.DumpLayout ( writer );
 
-    for ( auto const &checkBox : _checkBoxes )
+    for ( CheckBoxInfo const &checkBox : _checkBoxes )
         checkBox.DumpLayout ( writer );
 
-    for ( auto const &editBox : _editBoxes )
+    for ( EditBoxInfo const &editBox : _editBoxes )
         editBox.DumpLayout ( writer );
 
-    for ( auto const &value : _floats )
+    for ( FloatInfo const &value : _floats )
         value.DumpLayout ( writer );
 
-    for ( auto const &header : _headers )
-        header->DumpLayout ( writer );
+    for ( NameInfo const &name : _names )
+        name.DumpLayout ( writer );
 
     for ( auto const &separator : _separators )
         separator->DumpLayout ( writer );
 
-    for ( auto const &slider : _sliders )
+    for ( SliderInfo const &slider : _sliders )
     {
         slider.DumpLayout ( writer );
     }
@@ -972,22 +1123,22 @@ void UIPropertyDialog::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
 {
     UIDialogBox::Submit ( info );
 
-    for ( auto const &checkBox : _checkBoxes )
-        checkBox._checkBox->UpdatedRect ();
+    for ( CheckBoxInfo const &checkBox : _checkBoxes )
+        checkBox._checkBox->UpdateRect ();
 
-    for ( auto const &editBox : _editBoxes )
-        editBox._editBox->UpdatedRect ();
+    for ( EditBoxInfo const &editBox : _editBoxes )
+        editBox._editBox->UpdateRect ();
 
-    for ( auto const &value : _floats )
-        value._editBox->UpdatedRect ();
+    for ( FloatInfo const &value : _floats )
+        value._editBox->UpdateRect ();
 
-    for ( auto const &slider : _sliders )
-        slider._slider->UpdatedRect ();
+    for ( SliderInfo const &slider : _sliders )
+        slider._slider->UpdateRect ();
 
-    for ( auto const &header : _headers )
-        header->UpdatedRect ();
+    for ( NameInfo const &name : _names )
+        name.UpdateRect ();
 
-    _closeButton.UpdatedRect ();
+    _closeButton.UpdateRect ();
 
     if ( std::exchange ( _firstSubmit, false ) ) [[unlikely]]
     {

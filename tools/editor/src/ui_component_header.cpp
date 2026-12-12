@@ -326,7 +326,7 @@ void UIComponentHeader::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     SetColor ( theme::HOVER_COLOR );
 }
 
-void UIComponentHeader::UpdatedRect () noexcept
+void UIComponentHeader::UpdateRect () noexcept
 {
     // Preventing overlapping with resize areas of parent dialog which is critical for UX.
     float const resizeArea = theme::RESIZE_THICKNESS.GetValue () * pbr::CSSUnitToDevicePixel::GetInstance ()._fromMM;

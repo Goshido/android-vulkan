@@ -31,8 +31,6 @@ UIEditBox::UIEditBox ( DIVUIElement &parent,
     std::string_view value,
     std::string &&name
 ) noexcept:
-    _committed ( value ),
-
     _lineDIV ( parent,
 
         {
@@ -282,7 +280,7 @@ void UIEditBox::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     ( this->*_onMouseMove ) ( event );
 }
 
-void UIEditBox::UpdatedRect () noexcept
+void UIEditBox::UpdateRect () noexcept
 {
     ( this->*_updateRect ) ();
 }
@@ -297,7 +295,7 @@ void UIEditBox::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
     _textDIV.DumpLayout ( writer );
 }
 
-void UIEditBox::ConnectOnCancel ( ValueHandler &&callback ) noexcept
+void UIEditBox::ConnectOnCancel ( CancelHandler &&callback ) noexcept
 {
     _onCancel = std::move ( callback );
 }
@@ -356,7 +354,6 @@ void UIEditBox::SetText ( std::string &&text ) noexcept
 
                 _content = std::move ( *pbr::UTF8Parser::ToU32String ( text ) );
                 _cursor = static_cast<int32_t> ( _content.size () );
-                _committed = text;
                 _text.SetText ( std::u32string_view ( _content ) );
 
                 _selectionDIV.Hide ();
@@ -711,29 +708,13 @@ void UIEditBox::Cancel () noexcept
         }
     );
 
-    if ( auto v = pbr::UTF8Parser::ToU32String ( _committed ); *v != _content ) [[unlikely]]
-        SetText ( std::string ( _committed ) );
-
-    if ( _onCancel ) [[likely]]
-    {
-        _onCancel ( _committed );
-    }
+    _onCancel ();
 }
 
 void UIEditBox::Commit () noexcept
 {
     AV_TRACE ( "Edit box: commit" )
-
-    if ( auto v = pbr::UTF8Parser::ToUTF8 ( _content ); *v != _committed ) [[likely]]
-    {
-        _committed = std::move ( *v );
-
-        if ( _onNewValue ) [[likely]]
-        {
-            _onNewValue ( _committed );
-        }
-    }
-
+    _onNewValue ( *pbr::UTF8Parser::ToUTF8 ( _content ) );
     SwitchToNormalState ();
 }
 
@@ -810,13 +791,8 @@ void UIEditBox::Erase ( int32_t offset ) noexcept
 void UIEditBox::Next () noexcept
 {
     AV_TRACE ( "Edit box: next" )
-    _committed = std::move ( *pbr::UTF8Parser::ToUTF8 ( _content ) );
     SwitchToNormalState ();
-
-    if ( _onNext ) [[likely]]
-    {
-        _onNext ( _committed );
-    }
+    _onNext ( *pbr::UTF8Parser::ToUTF8 ( _content ) );
 }
 
 void UIEditBox::Paste () noexcept
@@ -1086,10 +1062,7 @@ void UIEditBox::SwitchToNormalState () noexcept
 
 void UIEditBox::NotifyChange () noexcept
 {
-    if ( _onChange ) [[likely]]
-    {
-        _onChange ( *pbr::UTF8Parser::ToUTF8 ( _content ) );
-    }
+    _onChange ( *pbr::UTF8Parser::ToUTF8 ( _content ) );
 }
 
 void UIEditBox::UpdateCursor () noexcept

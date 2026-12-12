@@ -183,7 +183,7 @@ void UICloseButton::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     _backgroundText.SetColor ( theme::HOVER_COLOR );
 }
 
-void UICloseButton::UpdatedRect () noexcept
+void UICloseButton::UpdateRect () noexcept
 {
     _rect.From ( _base.GetAbsoluteRect () );
 }

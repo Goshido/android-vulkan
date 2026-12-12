@@ -228,7 +228,7 @@ void UISlider::OnMouseMove ( MouseMoveEvent const &event ) noexcept
     ( this->*_onMouseMove ) ( event );
 }
 
-void UISlider::UpdatedRect () noexcept
+void UISlider::UpdateRect () noexcept
 {
     _rect.From ( _valueDIV.GetAbsoluteRect () );
 }

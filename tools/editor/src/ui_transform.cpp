@@ -107,7 +107,7 @@ UITransform::UITransform ( ActionHandler &&onClose,
     _closeButton.Connect ( std::bind_front ( &UITransform::Close, this ) );
 
     _x.ConnectOnCancel (
-        [ this ] ( std::string const &/*value*/ ) noexcept {
+        [ this ] () noexcept {
             _onRevertLocation ();
         }
     );
@@ -127,7 +127,7 @@ UITransform::UITransform ( ActionHandler &&onClose,
     );
 
     _y.ConnectOnCancel (
-        [ this ] ( std::string const &/*value*/ ) noexcept {
+        [ this ] () noexcept {
             _onRevertLocation ();
         }
     );
@@ -147,7 +147,7 @@ UITransform::UITransform ( ActionHandler &&onClose,
     );
 
     _z.ConnectOnCancel (
-        [ this ] ( std::string const &/*value*/ ) noexcept {
+        [ this ] () noexcept {
             _onRevertLocation ();
         }
     );
@@ -167,7 +167,7 @@ UITransform::UITransform ( ActionHandler &&onClose,
     );
 
     _scaleX.ConnectOnCancel (
-        [ this ] ( std::string const &/*value*/ ) noexcept {
+        [ this ] () noexcept {
             _onRevertScale ();
         }
     );
@@ -187,7 +187,7 @@ UITransform::UITransform ( ActionHandler &&onClose,
     );
 
     _scaleY.ConnectOnCancel (
-        [ this ] ( std::string const &/*value*/ ) noexcept {
+        [ this ] () noexcept {
             _onRevertScale ();
         }
     );
@@ -207,7 +207,7 @@ UITransform::UITransform ( ActionHandler &&onClose,
     );
 
     _scaleZ.ConnectOnCancel (
-        [ this ] ( std::string const &/*value*/ ) noexcept {
+        [ this ] () noexcept {
             _onRevertScale ();
         }
     );
@@ -457,13 +457,13 @@ void UITransform::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
 void UITransform::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
 {
     UIDialogBox::Submit ( info );
-    _closeButton.UpdatedRect ();
-    _x.UpdatedRect ();
-    _y.UpdatedRect ();
-    _z.UpdatedRect ();
-    _scaleX.UpdatedRect ();
-    _scaleY.UpdatedRect ();
-    _scaleZ.UpdatedRect ();
+    _closeButton.UpdateRect ();
+    _x.UpdateRect ();
+    _y.UpdateRect ();
+    _z.UpdateRect ();
+    _scaleX.UpdateRect ();
+    _scaleY.UpdateRect ();
+    _scaleZ.UpdateRect ();
 }
 
 void UITransform::Next ( std::string const &value, UIEditBox& axis, UIEditBox::ValueHandler &handler ) noexcept

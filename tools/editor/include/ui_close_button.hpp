@@ -50,7 +50,7 @@ class UICloseButton final : public Widget
         void OnMouseButtonDown ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseMove ( MouseMoveEvent const &event ) noexcept override;
-        void UpdatedRect () noexcept override;
+        void UpdateRect () noexcept override;
 
         void Connect ( Callback &&callback ) noexcept;
         [[nodiscard]] pbr::CSSComputedValues &GetCSS () noexcept;

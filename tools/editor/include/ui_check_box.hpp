@@ -60,7 +60,7 @@ class UICheckBox final : public Widget
         void OnMouseButtonDown ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseButtonUp ( MouseButtonEvent const &event ) noexcept override;
         void OnMouseMove ( MouseMoveEvent const &event ) noexcept override;
-        void UpdatedRect () noexcept override;
+        void UpdateRect () noexcept override;
 
         void DumpLayout ( pbr::SVGWriter &writer ) const noexcept override;
 

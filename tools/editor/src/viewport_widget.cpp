@@ -439,6 +439,10 @@ void ViewportWidget::OnMouseMove ( MouseMoveEvent const &event ) noexcept
 {
     AV_TRACE ( "Viewport: mouse move" )
     Widget::OnMouseMove ( event );
+
+    if ( event._repeat ) [[unlikely]]
+        return;
+
     ChangeCursor ( eCursor::Arrow );
 
     _mouseNow =
@@ -807,6 +811,8 @@ void ViewportWidget::OnIdleStateEnter () noexcept
 
 void ViewportWidget::OnSelectionKeyDown () noexcept
 {
+    AV_TRACE ( "Viewport: selection key down" )
+
     if ( _state._rmb | _state._esc ) [[likely]]
     {
         StopSelection ( true );
@@ -830,6 +836,8 @@ void ViewportWidget::OnSelectionKeyDown () noexcept
 
 void ViewportWidget::OnSelectionKeyUp () noexcept
 {
+    AV_TRACE ( "Viewport: selection key up" )
+
     if ( !_state._lmb ) [[likely]]
     {
         StopSelection ( false );
@@ -845,6 +853,8 @@ void ViewportWidget::OnSelectionKeyUp () noexcept
 
 void ViewportWidget::OnSelectionMouseMove () noexcept
 {
+    AV_TRACE ( "Viewport: selection mouse move" )
+
     if ( _selectionMode == Selection::eMode::Standby )
         return;
 

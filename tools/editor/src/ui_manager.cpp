@@ -458,7 +458,8 @@ void UIManager::OnRepeatMouseMove ( MessageQueue &messageQueue, Message &&messag
         {
             ._x = _lastMouseX,
             ._y = _lastMouseY,
-            ._eventID = std::bit_cast<size_t> ( message._action () )
+            ._eventID = std::bit_cast<size_t> ( message._action () ),
+            ._repeat = true
         }
     );
 }

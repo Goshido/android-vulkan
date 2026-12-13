@@ -909,7 +909,7 @@ void Workspace::ComputeSelect ( VkCommandBuffer commandBuffer ) noexcept
 
 GBufferMeshNode Workspace::RegisterOpaqueMesh ( MeshGeometryRef &mesh ) noexcept
 {
-    AV_TRACE ( "Workspace register opaque mesh" )
+    AV_TRACE ( "Workspace register opaque" )
 
     // This will also act as search key for unregister operation.
     auto &m = *new GBufferMeshInfo;
@@ -920,7 +920,7 @@ GBufferMeshNode Workspace::RegisterOpaqueMesh ( MeshGeometryRef &mesh ) noexcept
 
 GBufferMeshNode Workspace::RegisterStippleMesh ( MeshGeometryRef &mesh ) noexcept
 {
-    AV_TRACE ( "Workspace register stipple mesh" )
+    AV_TRACE ( "Workspace register stipple" )
 
     // This will also act as search key for unregister operation.
     auto &m = *new GBufferMeshInfo;
@@ -931,7 +931,7 @@ GBufferMeshNode Workspace::RegisterStippleMesh ( MeshGeometryRef &mesh ) noexcep
 
 OutlineMeshNode Workspace::RegisterOutline ( MeshGeometryRef &mesh ) noexcept
 {
-    AV_TRACE ( "Workspace register stipple mesh" )
+    AV_TRACE ( "Workspace register outline" )
 
     // This will also act as search key for unregister operation.
     auto *node = new OutlineMeshInfo;
@@ -1007,13 +1007,13 @@ ReflectionProbeGlobalNode Workspace::RegisterReflectionProbeGlobal () noexcept
 
 void Workspace::UnregisterOpaque ( GBufferMeshNode &node ) noexcept
 {
-    AV_TRACE ( "Workspace unregister opaque mesh" )
+    AV_TRACE ( "Workspace unregister opaque" )
     UnregisterMesh ( _opaqueQueue, _opaqueMap, node );
 }
 
 void Workspace::UnregisterStipple ( GBufferMeshNode &node ) noexcept
 {
-    AV_TRACE ( "Workspace unregister stipple mesh" )
+    AV_TRACE ( "Workspace unregister stipple" )
     UnregisterMesh ( _stippleQueue, _stippleMap, node );
 }
 
@@ -1625,6 +1625,7 @@ bool Workspace::IsReady () noexcept
 
 void Workspace::InitGraphicsResources () noexcept
 {
+    AV_TRACE ( "Making Vulkan resources" )
     MessageQueue &messageQueue = MessageQueue::Instance ();
 
     messageQueue.EnqueueBack (

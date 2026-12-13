@@ -458,12 +458,14 @@ void Selection::OnGBufferResolutionChanged ( android_vulkan::Texture2D &idImage,
 
 void Selection::Begin ( VkOffset2D const &mouse, eMode mode ) noexcept
 {
+    AV_TRACE ( "Selection begin" )
     _begin = mouse;
     _lastActors = _actors;
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeRenderSession,
             [ this, mouse, mode ] () noexcept -> void * {
+                AV_TRACE ( "Selection begin" )
                 CommitArea ( Rect ( mouse.x, mouse.x, mouse.y, mouse.y ), mode );
                 return nullptr;
             }
@@ -473,12 +475,14 @@ void Selection::Begin ( VkOffset2D const &mouse, eMode mode ) noexcept
 
 std::optional<Rect> Selection::Update ( VkOffset2D const &mouse, eMode mode ) noexcept
 {
+    AV_TRACE ( "Selection update" )
     Rect area ( _begin.x, mouse.x, _begin.y, mouse.y );
     area.Normalize ();
 
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeRenderSession,
             [ this, area, mode ] () mutable noexcept -> void * {
+                AV_TRACE ( "Selection update" )
                 CommitArea ( std::move ( area ), mode );
                 return nullptr;
             }
@@ -490,6 +494,8 @@ std::optional<Rect> Selection::Update ( VkOffset2D const &mouse, eMode mode ) no
 
 void Selection::End ( bool cancel ) noexcept
 {
+    AV_TRACE ( "Selection end" )
+
     if ( cancel )
     {
         Cancel ();
@@ -499,6 +505,7 @@ void Selection::End ( bool cancel ) noexcept
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeRenderSession,
             [ this ]() mutable noexcept -> void * {
+                AV_TRACE ( "Selection end" )
                 _mode = eMode::Standby;
                 History &history = Workspace::GetHistory ();
                 history.Begin ();
@@ -574,6 +581,8 @@ void Selection::ComputeSelect ( VkCommandBuffer commandBuffer ) noexcept
 
 void Selection::NotifySelectionChanged () noexcept
 {
+    AV_TRACE ( "Selection changed" )
+
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeUI,
             [] () noexcept -> void * {
@@ -587,6 +596,7 @@ void Selection::NotifySelectionChanged () noexcept
 
 void Selection::Cancel () noexcept
 {
+    AV_TRACE ( "Selection cancel" )
     _mode = eMode::Standby;
     bool hasChanges = false;
 
@@ -616,10 +626,12 @@ void Selection::Cancel () noexcept
 
 void Selection::CommitSelect () noexcept
 {
+    AV_TRACE ( "Commit select" )
+
     MessageQueue::Instance ().EnqueueBack (
         Message ( eMessageType::InvokeIO,
             [ this, mode = _mode, s = std::move ( _lastSelection ) ] () mutable noexcept -> void * {
-                AV_TRACE ( "Process selection" )
+                AV_TRACE ( "Commit select" )
 
                 switch ( mode )
                 {

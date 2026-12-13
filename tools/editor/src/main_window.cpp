@@ -548,7 +548,8 @@ void MainWindow::OnMouseMove ( LPARAM lParam ) noexcept
                 {
                     ._x = static_cast<int32_t> ( GET_X_LPARAM ( lParam ) ),
                     ._y = static_cast<int32_t> ( GET_Y_LPARAM ( lParam ) ),
-                    ._eventID = ++_mouseMoveEventID
+                    ._eventID = ++_mouseMoveEventID,
+                    ._repeat = false
                 }
             ] () mutable noexcept {
                 return &event;

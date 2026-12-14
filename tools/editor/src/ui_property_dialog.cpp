@@ -57,6 +57,51 @@ void SetFloatPropertyAction::Undo () noexcept
 
 //----------------------------------------------------------------------------------------------------------------------
 
+class SetIntPropertyAction final : public Action
+{
+    private:
+        IntProperty     *_property = nullptr;
+        int32_t         _before = 0;
+        int32_t         _after = 0;
+
+    public:
+        SetIntPropertyAction () = delete;
+
+        SetIntPropertyAction ( SetIntPropertyAction const & ) = delete;
+        SetIntPropertyAction &operator = ( SetIntPropertyAction const & ) = delete;
+
+        SetIntPropertyAction ( SetIntPropertyAction && ) = default;
+        SetIntPropertyAction &operator = ( SetIntPropertyAction && ) = default;
+
+        explicit SetIntPropertyAction ( IntProperty &property, int32_t before, int32_t after ) noexcept;
+
+        ~SetIntPropertyAction () override = default;
+
+    private:
+        void Redo () noexcept override;
+        void Undo () noexcept override;
+};
+
+SetIntPropertyAction::SetIntPropertyAction ( IntProperty &property, int32_t before, int32_t after ) noexcept:
+    _property ( &property ),
+    _before ( before ),
+    _after ( after )
+{
+    // NOTHING
+}
+
+void SetIntPropertyAction::Redo () noexcept
+{
+    *_property = _after;
+}
+
+void SetIntPropertyAction::Undo () noexcept
+{
+    *_property = _before;
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
 class SetSliderAction final : public Action
 {
     private:
@@ -469,7 +514,11 @@ void UIPropertyDialog::FloatInfo::Commit ( FloatProperty &property,
 
     History &history = Workspace::GetHistory ();
     history.Begin ();
-    history.Append ( std::make_unique<SetFloatPropertyAction> ( property, committed, newValue ) );
+
+    history.Append (
+        std::make_unique<SetFloatPropertyAction> ( property, std::exchange ( committed, newValue ), newValue )
+    );
+
     history.End ();
 }
 
@@ -478,6 +527,135 @@ std::string_view UIPropertyDialog::FloatInfo::ToString ( float value ) noexcept
     // Static buffer is safe unless all calls are originated from UI thread. This is true in 2026/12/11.
     static char buffer[ 128UZ ];
     return { buffer, static_cast<size_t> ( std::snprintf ( buffer, std::size ( buffer ), "%g", value ) ) };
+}
+
+//----------------------------------------------------------------------------------------------------------------------
+
+UIPropertyDialog::IntInfo::IntInfo ( IntInfo &&other ) noexcept:
+    _editBox ( std::move ( other._editBox ) ),
+    _property ( std::exchange ( other._property, nullptr ) ),
+    _connection ( std::exchange ( other._connection, 42U ) ),
+    _committed ( std::move ( other._committed ) )
+{
+    // NOTHING
+}
+
+UIPropertyDialog::IntInfo &UIPropertyDialog::IntInfo::operator = ( UIPropertyDialog::IntInfo &&other ) noexcept
+{
+    if ( this == &other ) [[unlikely]]
+        return *this;
+
+    _editBox = std::move ( other._editBox );
+    _property = std::exchange ( other._property, nullptr );
+    _connection = std::exchange ( other._connection, 42U );
+    _committed = std::move ( other._committed );
+    return *this;
+}
+
+UIPropertyDialog::IntInfo::IntInfo ( DIVUIElement &root,
+    std::string_view caption,
+    IntProperty &property
+) noexcept:
+    _editBox (
+        std::make_unique<UIEditBox> ( root,
+            theme::PROPERTY_FIRST_COLUMN_WIDTH,
+            caption,
+            ToString ( property ),
+            "property " + std::string ( caption )
+        )
+    ),
+
+    _property ( &property ),
+    _committed ( std::make_unique<int32_t> ( property ) )
+{
+    UIEditBox &editBox = *_editBox;
+    int32_t &committed = *_committed.get ();
+
+    editBox.ConnectOnCancel (
+        [ &committed, &property ] () noexcept {
+            if ( property != committed ) [[likely]]
+            {
+                property = committed;
+            }
+        }
+    );
+
+    editBox.ConnectOnChange (
+        [ &property ] ( std::string const &value ) mutable noexcept {
+            if ( UIEditBox::Int const v = UIEditBox::ToInt ( value ); v ) [[likely]]
+            {
+                property = *v;
+            }
+        }
+    );
+
+    editBox.ConnectOnNewValue (
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            Commit ( property, committed, value );
+        }
+    );
+
+    editBox.ConnectOnNext (
+        [ &committed, &property ] ( std::string const &value ) noexcept {
+            Commit ( property, committed, value );
+        }
+    );
+
+    _connection = property.Connect (
+        [ &editBox, &property ] () noexcept {
+            editBox.SetText ( ToString ( property ) );
+        }
+    );
+}
+
+UIPropertyDialog::IntInfo::~IntInfo () noexcept
+{
+    if ( _property )
+    {
+        _property->Disconnect ( _connection );
+    }
+}
+
+void UIPropertyDialog::IntInfo::Disconnect () noexcept
+{
+    std::exchange ( _property, nullptr )->Disconnect ( _connection );
+}
+
+void UIPropertyDialog::IntInfo::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
+{
+    _editBox->DumpLayout ( writer );
+}
+
+void UIPropertyDialog::IntInfo::Commit ( IntProperty &property, int32_t &committed, std::string const &value ) noexcept
+{
+    UIEditBox::Int const v = UIEditBox::ToInt ( value );
+
+    if ( !v ) [[unlikely]]
+    {
+        property = committed;
+        return;
+    }
+
+    int32_t const newValue = *v;
+
+    if ( committed == newValue ) [[unlikely]]
+        return;
+
+    History &history = Workspace::GetHistory ();
+    history.Begin ();
+
+    history.Append (
+        std::make_unique<SetIntPropertyAction> ( property, std::exchange ( committed, newValue ), newValue )
+    );
+
+    history.End ();
+}
+
+std::string_view UIPropertyDialog::IntInfo::ToString ( int32_t value ) noexcept
+{
+    // Static buffer is safe unless all calls are originated from UI thread. This is true in 2026/12/14.
+    static char buffer[ 16UZ ];
+    return { buffer, static_cast<size_t> ( std::snprintf ( buffer, std::size ( buffer ), "%i", value ) ) };
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -818,6 +996,9 @@ void UIPropertyDialog::Disconnect () noexcept
     for ( auto &value : _floats )
         value.Disconnect ();
 
+    for ( auto &value : _integers )
+        value.Disconnect ();
+
     for ( auto &name : _names )
         name.Disconnect ();
 
@@ -830,6 +1011,11 @@ void UIPropertyDialog::Disconnect () noexcept
 DIVUIElement &UIPropertyDialog::GetBody () noexcept
 {
     return _div;
+}
+
+void UIPropertyDialog::AppendSeparator () noexcept
+{
+    _separators.push_back ( std::make_unique<UISeparator> ( _div, "property: separator" ) );
 }
 
 void UIPropertyDialog::Append ( std::string_view name, StringProperty &property ) noexcept
@@ -845,6 +1031,11 @@ void UIPropertyDialog::Append ( std::string_view name, BoolProperty &property ) 
 void UIPropertyDialog::Append ( std::string_view name, FloatProperty &property ) noexcept
 {
     _floats.push_back ( FloatInfo ( _div, name, property ) );
+}
+
+void UIPropertyDialog::Append ( std::string_view name, IntProperty &property ) noexcept
+{
+    _integers.push_back ( IntInfo ( _div, name, property ) );
 }
 
 void UIPropertyDialog::Append ( std::string_view name,
@@ -864,11 +1055,6 @@ void UIPropertyDialog::Append ( StringProperty &componentName,
 ) noexcept
 {
     _names.push_back ( NameInfo ( _div, componentName, componentCollapse, componentEdit, componentGlyph ) );
-}
-
-void UIPropertyDialog::AppendSeparator () noexcept
-{
-    _separators.push_back ( std::make_unique<UISeparator> ( _div, "property: separator" ) );
 }
 
 bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
@@ -900,9 +1086,17 @@ bool UIPropertyDialog::HasChild ( Widget const &child ) const noexcept
         }
     }
 
-    for ( FloatInfo const &info : _floats )
+    for ( FloatInfo const &value : _floats )
     {
-        if ( info._editBox.get () == &child )
+        if ( value._editBox.get () == &child )
+        {
+            return true;
+        }
+    }
+
+    for ( IntInfo const &value : _integers )
+    {
+        if ( value._editBox.get () == &child )
         {
             return true;
         }
@@ -945,6 +1139,15 @@ void UIPropertyDialog::OnMouseButtonDown ( MouseButtonEvent const &event ) noexc
     }
 
     for ( FloatInfo const &value : _floats )
+    {
+        if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonDown ( event );
+            return;
+        }
+    }
+
+    for ( IntInfo const &value : _integers )
     {
         if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -1000,6 +1203,15 @@ void UIPropertyDialog::OnMouseButtonUp ( MouseButtonEvent const &event ) noexcep
     }
 
     for ( FloatInfo const &value : _floats )
+    {
+        if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseButtonUp ( event );
+            return;
+        }
+    }
+
+    for ( IntInfo const &value : _integers )
     {
         if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
         {
@@ -1069,6 +1281,15 @@ void UIPropertyDialog::OnMouseMove ( MouseMoveEvent const &event ) noexcept
         }
     }
 
+    for ( IntInfo const &value : _integers )
+    {
+        if ( UIEditBox &control = *value._editBox; control.IsOverlapped ( event._x, event._y ) )
+        {
+            control.OnMouseMove ( event );
+            return;
+        }
+    }
+
     for ( EditBoxInfo const &editBox : _editBoxes )
     {
         if ( UIEditBox &control = *editBox._editBox; control.IsOverlapped ( event._x, event._y ) )
@@ -1107,6 +1328,9 @@ void UIPropertyDialog::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
     for ( FloatInfo const &value : _floats )
         value.DumpLayout ( writer );
 
+    for ( IntInfo const &value : _integers )
+        value.DumpLayout ( writer );
+
     for ( NameInfo const &name : _names )
         name.DumpLayout ( writer );
 
@@ -1130,6 +1354,9 @@ void UIPropertyDialog::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
         editBox._editBox->UpdateRect ();
 
     for ( FloatInfo const &value : _floats )
+        value._editBox->UpdateRect ();
+
+    for ( IntInfo const &value : _integers )
         value._editBox->UpdateRect ();
 
     for ( SliderInfo const &slider : _sliders )

@@ -6,6 +6,7 @@
 #include "component.hpp"
 #include "float_property.hpp"
 #include "gbuffer_mesh_node.hpp"
+#include "int_property.hpp"
 #include "mesh_geometry_ref.hpp"
 #include "outline_mesh_node.hpp"
 
@@ -21,9 +22,10 @@ class StaticMeshComponent final : public Component
         PBRMaterial                             _material {};
 
         // FUCK - remove
-        BoolProperty                            _fuck { true };
-        FloatProperty                           _slider { 0.5F };
-        FloatProperty                           _floatProperty { 42.777F };
+        BoolProperty                            _fuck = true;
+        FloatProperty                           _slider = 0.5F;
+        FloatProperty                           _floatProperty = 42.777F;
+        IntProperty                             _intProperty = 333;
 
     public:
         constexpr static std::string_view       TYPE = "StaticMesh";

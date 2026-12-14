@@ -380,6 +380,21 @@ UIEditBox::Float UIEditBox::ToFloat ( std::string const &string ) noexcept
     return cases[ static_cast<uint32_t> ( ( status == ok ) & ( ptr == end ) ) ];
 }
 
+UIEditBox::Int UIEditBox::ToInt ( std::string const &string ) noexcept
+{
+    if ( string.empty () ) [[unlikely]]
+        return std::nullopt;
+
+    int result = 42;
+    char const *begin = string.data ();
+    char const *end = begin + string.size ();
+    auto const [ptr, status] = std::from_chars ( begin, end, result, 10 );
+
+    Int cases[] = { std::nullopt, Int { static_cast<int32_t> ( result ) } };
+    constexpr std::errc ok {};
+    return cases[ static_cast<uint32_t> ( ( status == ok ) & ( ptr == end ) ) ];
+}
+
 void UIEditBox::ApplyClipboard ( std::u32string const &text ) noexcept
 {
     AV_TRACE ( "Edit box: apply clipboard" )

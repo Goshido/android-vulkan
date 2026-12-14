@@ -1176,6 +1176,7 @@
     <ClCompile Include="src\gizmo_sphere_collider.cpp" />
     <ClCompile Include="src\history.cpp" />
     <ClCompile Include="src\hotkey.cpp" />
+    <ClCompile Include="src\int_property.cpp" />
     <ClCompile Include="src\message.cpp" />
     <ClCompile Include="src\move_actor_action.cpp" />
     <ClCompile Include="src\move_tool.cpp" />
@@ -1395,6 +1396,7 @@
     <ClInclude Include="include\glyphs.hpp" />
     <ClInclude Include="include\history.hpp" />
     <ClInclude Include="include\hotkey.hpp" />
+    <ClInclude Include="include\int_property.hpp" />
     <ClInclude Include="include\model.hpp" />
     <ClInclude Include="include\move_actor_action.hpp" />
     <ClInclude Include="include\move_tool.hpp" />

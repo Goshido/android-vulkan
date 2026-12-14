@@ -342,6 +342,11 @@ void PropertyTool::OnContentUpdated ( Selection::Actors const &/*actors*/ ) noex
     // FUCK
 }
 
+void PropertyTool::AppendSeparator () noexcept
+{
+    _ui->AppendSeparator ();
+}
+
 void PropertyTool::Append ( std::string_view name, StringProperty &property ) noexcept
 {
     _ui->Append ( name, property );
@@ -353,6 +358,11 @@ void PropertyTool::Append ( std::string_view name, BoolProperty &property ) noex
 }
 
 void PropertyTool::Append ( std::string_view name, FloatProperty &property ) noexcept
+{
+    _ui->Append ( name, property );
+}
+
+void PropertyTool::Append ( std::string_view name, IntProperty &property ) noexcept
 {
     _ui->Append ( name, property );
 }
@@ -374,11 +384,6 @@ void PropertyTool::Append ( StringProperty &componentName,
 ) noexcept
 {
     _ui->Append ( componentName, componentCollapse, componentEdit, componentGlyph );
-}
-
-void PropertyTool::AppendSeparator () noexcept
-{
-    _ui->AppendSeparator ();
 }
 
 PropertyTool &PropertyTool::Instance () noexcept

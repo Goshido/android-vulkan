@@ -531,6 +531,9 @@
     <ClCompile Include="src\float_property.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\int_property.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\app\src\main\cpp\include\logger.hpp">
@@ -1164,6 +1167,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\float_property.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\int_property.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

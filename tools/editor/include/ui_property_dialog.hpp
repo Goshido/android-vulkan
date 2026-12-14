@@ -4,6 +4,7 @@
 
 #include "bool_property.hpp"
 #include "float_property.hpp"
+#include "int_property.hpp"
 #include "string_property.hpp"
 #include "ui_check_box.hpp"
 #include "ui_close_button.hpp"
@@ -112,6 +113,40 @@ class UIPropertyDialog final : public UIDialogBox
                 [[nodiscard]] static std::string_view ToString ( float value ) noexcept;
         };
 
+        class IntInfo final
+        {
+            public:
+                std::unique_ptr<UIEditBox>                  _editBox {};
+
+            private:
+                IntProperty                                 *_property = nullptr;
+                Property::Connection                        _connection = 42U;
+                std::unique_ptr<int32_t>                    _committed {};
+
+            public:
+                IntInfo () = delete;
+
+                IntInfo ( IntInfo const & ) = delete;
+                IntInfo &operator = ( IntInfo const & ) = delete;
+
+                IntInfo ( IntInfo &&other ) noexcept;
+                IntInfo &operator = ( IntInfo &&other ) noexcept;
+
+                explicit IntInfo ( DIVUIElement &root,
+                    std::string_view caption,
+                    IntProperty &property
+                ) noexcept;
+
+                ~IntInfo () noexcept;
+
+                void Disconnect () noexcept;
+                void DumpLayout ( pbr::SVGWriter &writer ) const noexcept;
+
+            private:
+                static void Commit ( IntProperty &property, int32_t &committed, std::string const &value ) noexcept;
+                [[nodiscard]] static std::string_view ToString ( int32_t value ) noexcept;
+        };
+
         class NameInfo final
         {
             public:
@@ -191,6 +226,7 @@ class UIPropertyDialog final : public UIDialogBox
         std::vector<CheckBoxInfo>                           _checkBoxes {};
         std::vector<EditBoxInfo>                            _editBoxes {};
         std::vector<FloatInfo>                              _floats {};
+        std::vector<IntInfo>                                _integers {};
         std::vector<NameInfo>                               _names {};
         std::vector<std::unique_ptr<UISeparator>>           _separators {};
         std::vector<SliderInfo>                             _sliders {};
@@ -214,9 +250,11 @@ class UIPropertyDialog final : public UIDialogBox
         void Disconnect () noexcept;
         [[nodiscard]] DIVUIElement &GetBody () noexcept;
 
+        void AppendSeparator () noexcept;
         void Append ( std::string_view name, StringProperty &property ) noexcept;
         void Append ( std::string_view name, BoolProperty &property ) noexcept;
         void Append ( std::string_view name, FloatProperty &property ) noexcept;
+        void Append ( std::string_view name, IntProperty &property ) noexcept;
 
         void Append ( std::string_view name,
             FloatProperty &property,
@@ -230,8 +268,6 @@ class UIPropertyDialog final : public UIDialogBox
             bool &componentEdit,
             std::string_view componentGlyph
         ) noexcept;
-
-        void AppendSeparator () noexcept;
 
     private:
         [[nodiscard]] bool HasChild ( Widget const &child ) const noexcept override;

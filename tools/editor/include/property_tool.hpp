@@ -43,9 +43,11 @@ class PropertyTool final
 
         void OnContentUpdated ( Selection::Actors const &actors ) noexcept;
 
+        void AppendSeparator () noexcept;
         void Append ( std::string_view name, StringProperty &property ) noexcept;
         void Append ( std::string_view name, BoolProperty &property ) noexcept;
         void Append ( std::string_view name, FloatProperty &property ) noexcept;
+        void Append ( std::string_view name, IntProperty &property ) noexcept;
 
         void Append ( std::string_view name,
             FloatProperty &property,
@@ -59,8 +61,6 @@ class PropertyTool final
             bool &componentEdit,
             std::string_view componentGlyph
         ) noexcept;
-
-        void AppendSeparator () noexcept;
 
         [[nodiscard]] static PropertyTool &Instance () noexcept;
 

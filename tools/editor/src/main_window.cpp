@@ -352,7 +352,7 @@ void MainWindow::ReadClipboard () const noexcept
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::ReadClipboardResponse,
-            [ value = std::move ( value ) ] () mutable noexcept {
+            [ value = std::move ( value ) ] () mutable noexcept -> void * {
                 return &value;
             }
         )
@@ -382,7 +382,7 @@ void MainWindow::TriggerMouseMove () noexcept
 {
     _messageQueue->EnqueueBack (
         Message ( eMessageType::RepeatMouseMove,
-            [ eventID = ++_mouseMoveEventID ] () noexcept {
+            [ eventID = ++_mouseMoveEventID ] () noexcept -> void * {
                 return std::bit_cast<void *> ( eventID );
             }
         )
@@ -425,7 +425,7 @@ void MainWindow::OnChar ( WPARAM wParam ) noexcept
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::Typing,
-            [ value = std::bit_cast<void  *> ( codepoint ) ] () noexcept {
+            [ value = std::bit_cast<void *> ( codepoint ) ] () noexcept -> void * {
                 return value;
             }
         )
@@ -469,7 +469,7 @@ void MainWindow::OnDoubleClick ( LPARAM lParam ) noexcept
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::DoubleClick,
-            [ event = std::move ( event ) ] () mutable noexcept {
+            [ event = std::move ( event ) ] () mutable noexcept -> void * {
                 return &event;
             }
         )
@@ -483,7 +483,7 @@ void MainWindow::OnDPIChanged ( WPARAM wParam, LPARAM lParam ) noexcept
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::DPIChanged,
-            [ value ] () noexcept {
+            [ value ] () noexcept -> void * {
                 return value;
             }
         )
@@ -530,7 +530,7 @@ void MainWindow::OnMouseButton ( LPARAM lParam, eKey key, eMessageType messageTy
 
     _messageQueue->EnqueueBack (
         Message ( messageType,
-            [ event = std::move ( event ) ] () mutable noexcept {
+            [ event = std::move ( event ) ] () mutable noexcept -> void * {
                 return &event;
             }
         )
@@ -551,7 +551,7 @@ void MainWindow::OnMouseMove ( LPARAM lParam ) noexcept
                     ._eventID = ++_mouseMoveEventID,
                     ._repeat = false
                 }
-            ] () mutable noexcept {
+            ] () mutable noexcept -> void * {
                 return &event;
             }
         )
@@ -565,7 +565,7 @@ void MainWindow::OnSize ( WPARAM wParam ) noexcept
 
     _messageQueue->EnqueueBack (
         Message ( eMessageType::WindowVisibilityChanged,
-            [ value ] () noexcept {
+            [ value ] () noexcept -> void * {
                 return value;
             }
         )

@@ -70,6 +70,7 @@ enum class eMessageType : uint32_t
     UIPrependChildElement,
     UIPrependWidget,
     UIRemoveWidget,
+    UIReplaceWidget,
     UISetText,
     UIShowElement,
     UIUpdateElement,

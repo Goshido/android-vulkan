@@ -223,6 +223,10 @@ void UIManager::EventLoop () noexcept
                 OnUIRemoveWidget ( messageQueue, std::move ( message ) );
             break;
 
+            case eMessageType::UIReplaceWidget:
+                OnUIReplaceWidget ( messageQueue, std::move ( message ) );
+            break;
+
             default:
                 lastRefund = message._serialNumber;
                 messageQueue.DequeueEnd ( std::move ( message ), MessageQueue::eRefundLocation::Front );
@@ -548,6 +552,37 @@ void UIManager::OnUIRemoveWidget ( MessageQueue &messageQueue, Message &&message
 
     android_vulkan::LogWarning ( "UIManager::OnUIRemoveWidget - Can't find widget!" );
     AV_ASSERT ( false );
+}
+
+void UIManager::OnUIReplaceWidget ( MessageQueue &messageQueue, Message &&message ) noexcept
+{
+    AV_TRACE ( "Replace widget" )
+    messageQueue.DequeueEnd ();
+
+    auto const &replaceInfo = *static_cast<ReplaceInfo const *> ( message._action () );
+    std::lock_guard const lock ( _mutex );
+    auto const end = _widgets.end ();
+
+    auto const findResult = std::find_if ( _widgets.begin (),
+        end,
+
+        [ target = replaceInfo._old ] ( std::unique_ptr<Widget> &w ) noexcept -> bool {
+            return w.get () == target;
+        }
+    );
+
+    if ( findResult == end ) [[unlikely]]
+    {
+        android_vulkan::LogWarning ( "UIManager::OnUIReplaceWidget - Can't find widget!" );
+        AV_ASSERT ( false );
+        return;
+    }
+
+    Widget *const cases[] = { _hoverWidget, nullptr };
+    _hoverWidget = cases[ static_cast<uint32_t> ( _hoverWidget && replaceInfo._old->HasChild ( *_hoverWidget ) ) ];
+
+    findResult->reset ( replaceInfo._new );
+    _needRefill = true;
 }
 
 void UIManager::HandleMouseMove ( MessageQueue &messageQueue, MouseMoveEvent const &event ) noexcept

@@ -18,6 +18,13 @@ namespace editor {
 
 class UIManager final
 {
+    public:
+        struct ReplaceInfo final
+        {
+            Widget                              *_old = nullptr;
+            Widget                              *_new = nullptr;
+        };
+
     private:
         size_t                                  _eventID = 0UZ;
 
@@ -78,6 +85,7 @@ class UIManager final
         void OnUIAppendWidget ( MessageQueue &messageQueue, Message &&message ) noexcept;
         void OnUIPrependWidget ( MessageQueue &messageQueue, Message &&message ) noexcept;
         void OnUIRemoveWidget ( MessageQueue &messageQueue, Message &&message ) noexcept;
+        void OnUIReplaceWidget ( MessageQueue &messageQueue, Message &&message ) noexcept;
 
         void HandleMouseMove ( MessageQueue &messageQueue, MouseMoveEvent const &event ) noexcept;
 };

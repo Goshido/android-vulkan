@@ -1,6 +1,7 @@
 #include <precompiled_headers.hpp>
 #include <property_tool.hpp>
 #include <trace.hpp>
+#include <ui_manager.hpp>
 #include <workspace.hpp>
 
 
@@ -158,23 +159,34 @@ void PropertyTool::Init ( SaveState::Container const &save ) noexcept
 {
     AV_TRACE ( "Init property tool" )
 
+    MessageQueue &messageQueue = MessageQueue::Instance ();
+
     _toggle = Hotkey ( eKey::KeyF1,
         false,
         false,
         false,
 
-        [ this ] () noexcept {
+        [ this, &messageQueue ] () noexcept {
             if ( !_ui )
             {
                 CreateUI ( Workspace::GetSelection ().GetActors () );
+
+                messageQueue.EnqueueBack (
+                    Message ( eMessageType::UIPrependWidget,
+                        [ ui = _ui ] () noexcept -> void * {
+                            return ui;
+                        }
+                    )
+                );
+
                 return;
             }
 
             _ui->GetRect ( _rect );
 
-            MessageQueue::Instance ().EnqueueBack (
+            messageQueue.EnqueueBack (
                 Message ( eMessageType::UIRemoveWidget,
-                    [ ui = std::exchange ( _ui, nullptr ) ] () noexcept {
+                    [ ui = std::exchange ( _ui, nullptr ) ] () noexcept -> void * {
                         return ui;
                     }
                 )
@@ -201,10 +213,18 @@ void PropertyTool::Init ( SaveState::Container const &save ) noexcept
     int32_t const bottom = ui.Read ( defaultUI._bottom );
     _rect = Rect ( left, right, top, bottom );
 
-    if ( root.Read ( CONFIG_KEY_SHOW, DEFAULT_SHOW ) )
-    {
-        CreateUI ( Workspace::GetSelection ().GetActors () );
-    }
+    if ( !root.Read ( CONFIG_KEY_SHOW, DEFAULT_SHOW ) )
+        return;
+
+    CreateUI ( Workspace::GetSelection ().GetActors () );
+
+    messageQueue.EnqueueBack (
+        Message ( eMessageType::UIPrependWidget,
+            [ ui = _ui ] () noexcept -> void * {
+                return ui;
+            }
+        )
+    );
 }
 
 void PropertyTool::Destroy ( SaveState::Container &save ) noexcept
@@ -237,22 +257,20 @@ void PropertyTool::Rebuild ( Selection::Actors const &actors ) noexcept
     if ( !_ui )
         return;
 
+    _ui->GetRect ( _rect );
+    UIPropertyDialog *old = _ui;
+    CreateUI ( actors );
+
     MessageQueue::Instance ().EnqueueBack (
-        Message ( eMessageType::InvokeUI,
-            [ this, actors ] () noexcept -> void * {
-                AV_TRACE ( "Rebuild properties" )
-                _ui->GetRect ( _rect );
-
-                MessageQueue::Instance ().EnqueueBack (
-                    Message ( eMessageType::UIRemoveWidget,
-                        [ ui = std::exchange ( _ui, nullptr ) ] () noexcept {
-                            return ui;
-                        }
-                    )
-                );
-
-                CreateUI ( actors );
-                return nullptr;
+        Message ( eMessageType::UIReplaceWidget,
+            [
+                replaceInfo = UIManager::ReplaceInfo
+                {
+                    ._old = old,
+                    ._new = _ui
+                }
+            ] () mutable noexcept -> void * {
+                return &replaceInfo;
             }
         )
     );
@@ -401,7 +419,7 @@ void PropertyTool::CreateUI ( Selection::Actors const &actors ) noexcept
 
             MessageQueue::Instance ().EnqueueBack (
                 Message ( eMessageType::UIRemoveWidget,
-                    [ ui = std::exchange ( _ui, nullptr ) ] () noexcept {
+                    [ ui = std::exchange ( _ui, nullptr ) ] () noexcept -> void * {
                         return ui;
                     }
                 )
@@ -413,17 +431,9 @@ void PropertyTool::CreateUI ( Selection::Actors const &actors ) noexcept
     _ui->SetMinSize ( MIN_WIDTH, MIN_HEIGHT );
 
     if ( !actors.empty () )
+    {
         ( *actors.cbegin () )->ShowProperties ( *this );
-
-    MessageQueue &messageQueue = MessageQueue::Instance ();
-
-    messageQueue.EnqueueBack (
-        Message ( eMessageType::UIPrependWidget,
-            [ ui = _ui ] () noexcept {
-                return ui;
-            }
-        )
-    );
+    }
 }
 
 } // namespace editor

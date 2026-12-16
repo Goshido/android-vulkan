@@ -40,6 +40,9 @@
   - [`vertical-align`](#vertical-align)
   - [`width`](#width)
   - [`height`](#height)
+  - [`border-style`](#border-style)
+  - [`border-width`](#border-width)
+  - [`border-color`](#border-color)
 
 ## <a id="brief">Brief</a>
 
@@ -153,14 +156,16 @@ Supported child elements: [`div`](#div), [`img`](#img) and [`text`](#text).
 
 Supported attributes:
 
-Attribute | Constraint
+**Attribute** | **Constraint**
 --- | ---
 `id` | _UTF-8_ string. Must be unique. _CSS_ will be applied **AFTER** styles from `class` attribute.
 `class` | _UTF-8_ string. Supports list of classes. _CSS_ will be applied in order of declaration of the classes and **BEFORE** styles from `id` attribute.
 
+Unsupported styles: _N/A_
+
 Default style:
 
-Property | Value
+**Property** | **Value**
 --- | ---
 [`background-color`](#background-color) | `transparent`
 [`background-size`](#background-size) | `100%`
@@ -186,6 +191,9 @@ Property | Value
 [`vertical-align`](#vertical-align) | `top`
 [`width`](#width) | `100%`
 [`height`](#height) | `100%`
+[`border-style`](#border-style) | `none`
+[`border-width`](#border-width) | `0px`
+[`border-color`](#border-color) | `transparent`
 
 [↬ table of content ⇧](#table-of-content)
 
@@ -195,14 +203,16 @@ Supported child elements: [`div`](#div), [`img`](#img) and [`text`](#text).
 
 Supported attributes:
 
-Attribute | Constraint
+**Attribute** | **Constraint**
 --- | ---
 `id` | _UTF-8_ string. Must be unique. _CSS_ will be applied **AFTER** styles from `class` attribute.
 `class` | _UTF-8_ string. Supports list of classes. _CSS_ will be applied in order of declaration of the classes and **BEFORE** styles from `id` attribute.
 
+Unsupported styles: _N/A_
+
 Default style:
 
-Property | Value
+**Property** | **Value**
 --- | ---
 [`background-color`](#background-color) | `transparent`
 [`background-size`](#background-size) | `100%`
@@ -228,6 +238,9 @@ Property | Value
 [`vertical-align`](#vertical-align) | `top`
 [`width`](#width) | `100%`
 [`height`](#height) | `auto`
+[`border-style`](#border-style) | `none`
+[`border-width`](#border-width) | `0px`
+[`border-color`](#border-color) | `transparent`
 
 [↬ table of content ⇧](#table-of-content)
 
@@ -237,15 +250,17 @@ Supported child elements: _N/A_.
 
 Supported attributes:
 
-Attribute | Constraint
+**Attribute** | **Constraint**
 --- | ---
 `id` | _UTF-8_ string. Must be unique. _CSS_ will be applied **AFTER** styles from `class` attribute.
 `class` | _UTF-8_ string. Supports list of classes. _CSS_ will be applied in order of declaration of the classes and **BEFORE** styles from `id` attribute.
 `src` | _UTF-8_ path to image asset. The path is relative from main _HTML_ file. Asset could be `.ktx`, `.png`, `.jpeg`, `.bmp` and `.tga`. In case of `.png` the framework will try to find `.ktx` version of the file as top priority. Such feature was implemented  for browser compatibility as a preview tool. It's because modern browsers **[2023-05-05]** are not able to render `.ktx` images which are highly optimized for mobile hardware.
 
+Unsupported styles: ⚠️ Changes to `border-style`, `border-width` and `border-color` are ignored and do not affect the visual output.
+
 Default style:
 
-Property | Value
+**Property** | **Value**
 --- | ---
 [`background-color`](#background-color) | `transparent`
 [`background-size`](#background-size) | `100%`
@@ -271,6 +286,9 @@ Property | Value
 [`vertical-align`](#vertical-align) | `top`
 [`width`](#vertical-align) | `auto`
 [`height`](#vertical-align) | `auto`
+[`border-style`](#border-style) | `none`
+[`border-width`](#border-width) | `0px`
+[`border-color`](#border-color) | `transparent`
 
 [↬ table of content ⇧](#table-of-content)
 
@@ -279,6 +297,8 @@ Property | Value
 Supported child elements: _N/A_.
 
 Supported attributes: _N/A_.
+
+Unsupported styles: _N/A_.
 
 Default style: _N/A_, all _CSS_ properties are `inherit`.
 
@@ -290,7 +310,7 @@ _UI_ system only supports the following _CSS_ entities:
 
 ### <a id="font-face">`@font-face`</a>
 
-Property | Value
+**Property** | **Value**
 --- | ---
 `font-family` | _UTF-8_ identifier. Must be unique.
 `src` | _UTF-8_ path to font asset. The path is relative current _CSS_ file. Supported formats: `.ttf`, `.otf`, `.woff` and numerous font formats which [_FreeType_](https://freetype.org/freetype2/docs/index.html) supports. Note current [_FreeType_](https://freetype.org/freetype2/docs/index.html) version is specified at [main page](../README.md) of the current project.
@@ -468,5 +488,29 @@ Supported values: `auto`, `em`, `px`, `pt`, `mm`, `%` and [`calc`](#calc).
 ### <a id="height">`height`</a>
 
 Supported values: `auto`, `em`, `px`, `pt`, `mm` and `%`.
+
+[↬ table of content ⇧](#table-of-content)
+
+### <a id="border-style">`border-style`</a>
+
+⚠️ A single value is required, as individual side overrides are not supported; the specified value applies uniformly to the top, right, bottom, and left borders.
+
+Supported values: `none` and `solid`.
+
+[↬ table of content ⇧](#table-of-content)
+
+### <a id="border-width">`border-width`</a>
+
+⚠️ A single value is required, as individual side overrides are not supported; the specified value applies uniformly to the top, right, bottom, and left borders.
+
+Supported values: `em`, `px`, `pt`, `mm` and `%`.
+
+[↬ table of content ⇧](#table-of-content)
+
+### <a id="border-color">`border-color`</a>
+
+⚠️ A single value is required, as individual side overrides are not supported; the specified value applies uniformly to the top, right, bottom, and left borders.
+
+Supported values: [_HEX_ color](https://www.w3schools.com/css/css_colors_hex.asp), [_RGB_ color](https://www.w3schools.com/css/css_colors_rgb.asp), [_HSL_ color](https://www.w3schools.com/css/css_colors_hsl.asp) and [named color](https://developer.mozilla.org/en-US/docs/Web/CSS/named-color).
 
 [↬ table of content ⇧](#table-of-content)

@@ -167,6 +167,8 @@ Default style:
 
 **Property** | **Value**
 --- | ---
+[`border-color`](#border-color) | `transparent`
+[`border-width`](#border-width) | `0px`
 [`background-color`](#background-color) | `transparent`
 [`background-size`](#background-size) | `100%`
 [`bottom`](#bottom) | `auto`
@@ -186,14 +188,12 @@ Default style:
 [`padding-left`](#padding-left) | `0px`
 [`padding-right`](#padding-right) | `0px`
 [`padding-top`](#padding-top) | `0px`
+[`border-style`](#border-style) | `none`
 [`position`](#position) | `static`
 [`text-align`](#text-align) | `left`
 [`vertical-align`](#vertical-align) | `top`
 [`width`](#width) | `100%`
 [`height`](#height) | `100%`
-[`border-style`](#border-style) | `none`
-[`border-width`](#border-width) | `0px`
-[`border-color`](#border-color) | `transparent`
 
 [↬ table of content ⇧](#table-of-content)
 
@@ -214,6 +214,8 @@ Default style:
 
 **Property** | **Value**
 --- | ---
+[`border-color`](#border-color) | `transparent`
+[`border-width`](#border-width) | `0px`
 [`background-color`](#background-color) | `transparent`
 [`background-size`](#background-size) | `100%`
 [`bottom`](#bottom) | `auto`
@@ -233,14 +235,12 @@ Default style:
 [`padding-left`](#padding-left) | `0px`
 [`padding-right`](#padding-right) | `0px`
 [`padding-top`](#padding-top) | `0px`
+[`border-style`](#border-style) | `none`
 [`position`](#position) | `static`
 [`text-align`](#text-align) | `left`
 [`vertical-align`](#vertical-align) | `top`
 [`width`](#width) | `100%`
 [`height`](#height) | `auto`
-[`border-style`](#border-style) | `none`
-[`border-width`](#border-width) | `0px`
-[`border-color`](#border-color) | `transparent`
 
 [↬ table of content ⇧](#table-of-content)
 
@@ -262,6 +262,8 @@ Default style:
 
 **Property** | **Value**
 --- | ---
+[`border-color`](#border-color) | `transparent`
+[`border-width`](#border-width) | `0px`
 [`background-color`](#background-color) | `transparent`
 [`background-size`](#background-size) | `100%`
 [`bottom`](#bottom) | `auto`
@@ -281,14 +283,12 @@ Default style:
 [`padding-left`](#padding-left) | `0px`
 [`padding-right`](#padding-right) | `0px`
 [`padding-top`](#padding-top) | `0px`
+[`border-style`](#border-style) | `none`
 [`position`](#position) | `static`
 [`text-align`](#text-align) | `left`
 [`vertical-align`](#vertical-align) | `top`
 [`width`](#vertical-align) | `auto`
 [`height`](#vertical-align) | `auto`
-[`border-style`](#border-style) | `none`
-[`border-width`](#border-width) | `0px`
-[`border-color`](#border-color) | `transparent`
 
 [↬ table of content ⇧](#table-of-content)
 

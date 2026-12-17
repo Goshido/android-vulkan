@@ -18,6 +18,8 @@ IMGHTML5Element::IMGHTML5Element ( std::u32string &&id,
 
     _cssComputedValues
     {
+        ._borderColor = ColorValue ( 0U, 0U, 0U, 0U ),
+        ._borderWidth = LengthValue ( LengthValue::eType::PX, 0.0F ),
         ._backgroundColor = ColorValue ( 0U, 0U, 0U, 0U ),
         ._backgroundSize = LengthValue ( LengthValue::eType::Percent, 100.0F ),
         ._bottom = LengthValue ( LengthValue::eType::Auto, 0.0F ),
@@ -37,6 +39,7 @@ IMGHTML5Element::IMGHTML5Element ( std::u32string &&id,
         ._paddingLeft = LengthValue ( LengthValue::eType::PX, 0.0F ),
         ._paddingRight = LengthValue ( LengthValue::eType::PX, 0.0F ),
         ._paddingTop = LengthValue ( LengthValue::eType::PX, 0.0F ),
+        ._borderStyle = BorderStyleProperty::eValue::None,
         ._position = PositionProperty::eValue::Static,
         ._textAlign = TextAlignProperty::eValue::Left,
         ._verticalAlign = VerticalAlignProperty::eValue::Top,

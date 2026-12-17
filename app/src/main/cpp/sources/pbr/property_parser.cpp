@@ -14,6 +14,9 @@ std::unordered_map<std::string_view, Property::eType> const g_properties =
 {
     { "background-color", Property::eType::BackgroundColor },
     { "background-size", Property::eType::BackgroundSize },
+    { "border-color", Property::eType::BorderColor },
+    { "border-style", Property::eType::BorderStyle },
+    { "border-width", Property::eType::BorderWidth },
     { "bottom", Property::eType::Bottom },
     { "color", Property::eType::Color },
     { "display", Property::eType::Display },
@@ -183,6 +186,15 @@ char const *PropertyParser::ToString ( Property::eType type ) noexcept
 
         case Property::eType::BackgroundSize:
         return "background-size";
+
+        case Property::eType::BorderColor:
+        return "border-color";
+
+        case Property::eType::BorderStyle:
+        return "border-style";
+
+        case Property::eType::BorderWidth:
+        return "border-width";
 
         case Property::eType::Bottom:
         return "bottom";

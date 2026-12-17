@@ -1,4 +1,5 @@
 #include <precompiled_headers.hpp>
+#include <pbr/border_style_property_checker.hpp>
 #include <pbr/color_property.hpp>
 #include <pbr/color_property_checker.hpp>
 #include <pbr/common_css_rule.hpp>
@@ -188,6 +189,18 @@ ParseResult CommonCSSRule::Parse ( char const *css, Stream stream, eType type, C
     LengthPropertyChecker heightChecker ( css, Property::eType::Height, height );
     checkers[ static_cast<size_t> ( Property::eType::Height ) ] = &heightChecker;
 
+    ColorValue borderColor {};
+    ColorPropertyChecker borderColorChecker ( css, Property::eType::BorderColor, borderColor );
+    checkers[ static_cast<size_t> ( Property::eType::BorderColor ) ] = &borderColorChecker;
+
+    BorderStyleProperty::eValue borderStyle;
+    BorderStylePropertyChecker borderStyleChecker ( css, borderStyle );
+    checkers[ static_cast<size_t> ( Property::eType::BorderStyle ) ] = &borderStyleChecker;
+
+    LengthValue borderWidth {};
+    LengthPropertyChecker borderWidthChecker ( css, Property::eType::BorderWidth, borderWidth );
+    checkers[ static_cast<size_t> ( Property::eType::BorderWidth ) ] = &borderWidthChecker;
+
     std::u32string fontFamily {};
     FontFamilyPropertyChecker fontFamilyChecker ( css, fontFamily );
     checkers[ static_cast<size_t> ( Property::eType::FontFamily ) ] = &fontFamilyChecker;
@@ -280,78 +293,87 @@ ParseResult CommonCSSRule::Parse ( char const *css, Stream stream, eType type, C
     bool shorthand = paddingChecker.IsDetected ();
 
     if ( shorthand | paddingTopChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingTop, paddingTop ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingTop, paddingTop ) );
 
     if ( shorthand | paddingRightChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingRight, paddingRight ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingRight, paddingRight ) );
 
     if ( shorthand | paddingBottomChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingBottom, paddingBottom ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingBottom, paddingBottom ) );
 
     if ( shorthand | paddingLeftChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingLeft, paddingLeft ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::PaddingLeft, paddingLeft ) );
 
     shorthand = marginChecker.IsDetected ();
 
     if ( shorthand | marginTopChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::MarginTop, marginTop ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::MarginTop, marginTop ) );
 
     if ( shorthand | marginRightChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::MarginRight, marginRight ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::MarginRight, marginRight ) );
 
     if ( shorthand | marginBottomChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::MarginBottom, marginBottom ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::MarginBottom, marginBottom ) );
 
     if ( shorthand | marginLeftChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::MarginLeft, marginLeft ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::MarginLeft, marginLeft ) );
 
     if ( topChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::Top, top ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::Top, top ) );
 
     if ( rightChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::Right, right ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::Right, right ) );
 
     if ( bottomChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::Bottom, bottom ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::Bottom, bottom ) );
 
     if ( leftChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::Left, left ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::Left, left ) );
 
     if ( widthChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::Width, width ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::Width, width ) );
+
+    if ( borderStyleChecker.IsDetected () )
+        props.push_back ( std::make_unique<BorderStyleProperty> ( borderStyle ) );
+
+    if ( borderColorChecker.IsDetected () )
+        props.push_back ( std::make_unique<ColorProperty> ( Property::eType::BorderColor, borderColor ) );
+
+    if ( borderWidthChecker.IsDetected () )
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::BorderWidth, borderWidth ) );
 
     if ( heightChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::Height, height ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::Height, height ) );
 
     if ( fontSizeChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::FontSize, fontSize ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::FontSize, fontSize ) );
 
     if ( backgroundSizeChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::BackgroundSize, backgroundSize ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::BackgroundSize, backgroundSize ) );
 
     if ( fontFamilyChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<FontFamilyProperty> ( std::move ( fontFamily ) ) );
+        props.push_back ( std::make_unique<FontFamilyProperty> ( std::move ( fontFamily ) ) );
 
     if ( positionChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<PositionProperty> ( position ) );
+        props.push_back ( std::make_unique<PositionProperty> ( position ) );
 
     if ( colorChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<ColorProperty> ( Property::eType::Color, color ) );
+        props.push_back ( std::make_unique<ColorProperty> ( Property::eType::Color, color ) );
 
     if ( backgroundColorChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<ColorProperty> ( Property::eType::BackgroundColor, backgroundColor ) );
+        props.push_back ( std::make_unique<ColorProperty> ( Property::eType::BackgroundColor, backgroundColor ) );
 
     if ( displayChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<DisplayProperty> ( display ) );
+        props.push_back ( std::make_unique<DisplayProperty> ( display ) );
 
     if ( verticalAlignChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<VerticalAlignProperty> ( verticalAlign ) );
+        props.push_back ( std::make_unique<VerticalAlignProperty> ( verticalAlign ) );
 
     if ( textAlignChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<TextAlignProperty> ( textAlign ) );
+        props.push_back ( std::make_unique<TextAlignProperty> ( textAlign ) );
 
     if ( lineHeightChecker.IsDetected () )
-        props.emplace_back ( std::make_unique<LengthProperty> ( Property::eType::LineHeight, lineHeight ) );
+        props.push_back ( std::make_unique<LengthProperty> ( Property::eType::LineHeight, lineHeight ) );
 
     cssRules.emplace ( std::move ( name ), std::move ( props ) );
     return stream;

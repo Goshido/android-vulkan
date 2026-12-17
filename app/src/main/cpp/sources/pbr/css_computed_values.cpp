@@ -62,6 +62,30 @@ class ApplyHandlers final
             CSSParser const &css
         ) noexcept;
 
+        [[nodiscard]] static bool HandleBorderColor ( char const *html,
+            CSSComputedValues &target,
+            Property const &property,
+            char const *kind,
+            std::u32string const &name,
+            CSSParser const &css
+        ) noexcept;
+
+        [[nodiscard]] static bool HandleBorderStyle ( char const *html,
+            CSSComputedValues &target,
+            Property const &property,
+            char const *kind,
+            std::u32string const &name,
+            CSSParser const &css
+        ) noexcept;
+
+        [[nodiscard]] static bool HandleBorderWidth ( char const *html,
+            CSSComputedValues &target,
+            Property const &property,
+            char const *kind,
+            std::u32string const &name,
+            CSSParser const &css
+        ) noexcept;
+
         [[nodiscard]] static bool HandleBottom ( char const *html,
             CSSComputedValues &target,
             Property const &property,
@@ -253,6 +277,9 @@ ApplyHandlers::ApplyHandlers () noexcept
 {
     _handlers[ static_cast<size_t> ( Property::eType::BackgroundColor ) ] = &ApplyHandlers::HandleBackgroundColor;
     _handlers[ static_cast<size_t> ( Property::eType::BackgroundSize ) ] = &ApplyHandlers::HandleBackgroundSize;
+    _handlers[ static_cast<size_t> ( Property::eType::BorderColor ) ] = &ApplyHandlers::HandleBorderColor;
+    _handlers[ static_cast<size_t> ( Property::eType::BorderStyle ) ] = &ApplyHandlers::HandleBorderStyle;
+    _handlers[ static_cast<size_t> ( Property::eType::BorderWidth ) ] = &ApplyHandlers::HandleBorderWidth;
     _handlers[ static_cast<size_t> ( Property::eType::Bottom ) ] = &ApplyHandlers::HandleBottom;
     _handlers[ static_cast<size_t> ( Property::eType::Color ) ] = &ApplyHandlers::HandleColor;
     _handlers[ static_cast<size_t> ( Property::eType::Display ) ] = &ApplyHandlers::HandleDisplay;
@@ -314,6 +341,45 @@ bool ApplyHandlers::HandleBackgroundSize ( char const */*html*/,
 {
     // NOLINTNEXTLINE - downcast.
     target._backgroundSize = static_cast<LengthProperty const &> ( property ).GetValue ();
+    return true;
+}
+
+bool ApplyHandlers::HandleBorderColor ( char const */*html*/,
+    CSSComputedValues &target,
+    Property const &property,
+    char const */*kind*/,
+    std::u32string const &/*name*/,
+    CSSParser const &/*css*/
+) noexcept
+{
+    // NOLINTNEXTLINE - downcast.
+    target._borderColor = static_cast<ColorProperty const &> ( property ).GetValue ();
+    return true;
+}
+
+bool ApplyHandlers::HandleBorderStyle ( char const */*html*/,
+    CSSComputedValues &target,
+    Property const &property,
+    char const */*kind*/,
+    std::u32string const &/*name*/,
+    CSSParser const &/*css*/
+) noexcept
+{
+    // NOLINTNEXTLINE - downcast.
+    target._borderStyle = static_cast<BorderStyleProperty const &> ( property ).GetValue ();
+    return true;
+}
+
+bool ApplyHandlers::HandleBorderWidth ( char const */*html*/,
+    CSSComputedValues &target,
+    Property const &property,
+    char const */*kind*/,
+    std::u32string const &/*name*/,
+    CSSParser const &/*css*/
+) noexcept
+{
+    // NOLINTNEXTLINE - downcast.
+    target._borderWidth = static_cast<LengthProperty const &> ( property ).GetValue ();
     return true;
 }
 

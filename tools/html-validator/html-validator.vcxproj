@@ -188,6 +188,8 @@
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\ascii_string.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\attribute_checker.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\attribute_parser.hpp" />
+    <ClInclude Include="..\..\app\src\main\cpp\include\pbr\border_style_property.hpp" />
+    <ClInclude Include="..\..\app\src\main\cpp\include\pbr\border_style_property_checker.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_property.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_property_checker.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_value.hpp" />
@@ -245,6 +247,8 @@
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\ascii_string.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\attribute_checker.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\attribute_parser.cpp" />
+    <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\border_style_property.cpp" />
+    <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\border_style_property_checker.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_property.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_property_checker.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_value.cpp" />

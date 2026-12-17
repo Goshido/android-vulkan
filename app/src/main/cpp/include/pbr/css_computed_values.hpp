@@ -2,6 +2,7 @@
 #define PBR_CSS_COMPUTED_VALUES_HPP
 
 
+#include "border_style_property.hpp"
 #include "color_value.hpp"
 #include "css_parser.hpp"
 #include "display_property.hpp"
@@ -23,6 +24,9 @@ namespace pbr {
 
 struct CSSComputedValues final
 {
+    ColorValue                          _borderColor;
+    LengthValue                         _borderWidth;
+
     ColorValue                          _backgroundColor;
     LengthValue                         _backgroundSize;
 
@@ -50,6 +54,7 @@ struct CSSComputedValues final
     LengthValue                         _paddingRight;
     LengthValue                         _paddingTop;
 
+    BorderStyleProperty::eValue         _borderStyle = BorderStyleProperty::eValue::None;
     PositionProperty::eValue            _position = PositionProperty::eValue::Static;
     TextAlignProperty::eValue           _textAlign = TextAlignProperty::eValue::Inherit;
     VerticalAlignProperty::eValue       _verticalAlign = VerticalAlignProperty::eValue::Top;

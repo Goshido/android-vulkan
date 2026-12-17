@@ -18,9 +18,12 @@ class Property
     public:
         enum class eType : size_t
         {
-            BackgroundColor = 0U,
+            BackgroundColor = 0UZ,
             BackgroundSize,
             Bottom,
+            BorderColor,
+            BorderStyle,
+            BorderWidth,
             Color,
             Display,
             FontFamily,
@@ -65,7 +68,7 @@ class Property
 
         [[nodiscard]] consteval static size_t GetTypeCount () noexcept
         {
-            return static_cast<size_t> ( eType::Width ) + 1U;
+            return static_cast<size_t> ( eType::Width ) + 1UZ;
         }
 
     protected:

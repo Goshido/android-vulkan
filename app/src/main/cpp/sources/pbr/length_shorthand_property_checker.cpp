@@ -71,7 +71,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process1Value ( std::u32
     _left = _top;
     _right = _top;
 
-    return true;
+    return Result { true };
 }
 
 PropertyChecker::Result LengthShorthandPropertyChecker::Process2Values ( std::list<std::u32string> const &value,
@@ -96,7 +96,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process2Values ( std::li
     _right = std::move ( *length );
     _left = _right;
 
-    return true;
+    return Result { true };
 }
 
 PropertyChecker::Result LengthShorthandPropertyChecker::Process3Values ( std::list<std::u32string> const &value,
@@ -127,7 +127,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process3Values ( std::li
         return std::nullopt;
 
     _bottom = std::move ( *length );
-    return true;
+    return Result { true };
 }
 
 PropertyChecker::Result LengthShorthandPropertyChecker::Process4Values ( std::list<std::u32string> const &value,
@@ -165,7 +165,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process4Values ( std::li
         return std::nullopt;
 
     _left = std::move ( *length );
-    return true;
+    return Result { true };
 }
 
 } // namespace pbr

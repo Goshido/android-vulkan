@@ -37,10 +37,12 @@ add_library ( android-vulkan SHARED
     app/src/main/cpp/sources/pbr/bit_field.cpp
     app/src/main/cpp/sources/pbr/border_style_property.cpp
     app/src/main/cpp/sources/pbr/border_style_property_checker.cpp
+    app/src/main/cpp/sources/pbr/border_width_property_checker.cpp
     app/src/main/cpp/sources/pbr/brightness_info.cpp
     app/src/main/cpp/sources/pbr/color_property_checker.cpp
     app/src/main/cpp/sources/pbr/color_property.cpp
     app/src/main/cpp/sources/pbr/color_value.cpp
+    app/src/main/cpp/sources/pbr/color_value_parser.cpp
     app/src/main/cpp/sources/pbr/common_css_rule.cpp
     app/src/main/cpp/sources/pbr/compute_program_base.cpp
     app/src/main/cpp/sources/pbr/css_computed_values.cpp

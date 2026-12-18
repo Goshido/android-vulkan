@@ -39,7 +39,7 @@ PropertyChecker::Result TextAlignPropertyChecker::Process ( PropertyParser::Resu
     if ( auto const findResult = VALUES.find ( v ); findResult != VALUES.cend () )
     {
         _target = findResult->second;
-        return true;
+        return Result { true };
     }
 
     std::string supported {};

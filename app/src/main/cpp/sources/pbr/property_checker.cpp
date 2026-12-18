@@ -15,12 +15,12 @@ PropertyChecker::PropertyChecker ( char const *css, Property::eType property ) n
 PropertyChecker::Result PropertyChecker::Process ( PropertyParser::Result &result ) noexcept
 {
     if ( result._property != _property )
-        return false;
+        return Result { false };
 
     if ( !_detected )
     {
         _detected = true;
-        return true;
+        return Result { true };
     }
 
     android_vulkan::LogError ( "pbr::PropertyChecker::Process - %s:%zu: Property '%s' already present.",

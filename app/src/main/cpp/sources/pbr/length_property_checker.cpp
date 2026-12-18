@@ -32,7 +32,7 @@ PropertyChecker::Result LengthPropertyChecker::Process ( PropertyParser::Result 
         return std::nullopt;
 
     _target = std::move ( *length );
-    return true;
+    return Result { true };
 }
 
 } // namespace pbr

@@ -47,7 +47,7 @@ PropertyChecker::Result FontFamilyPropertyChecker::ParseQuoted ( size_t line,
     if ( value.size () == 1UZ )
     {
         _target = start.substr ( 0UZ, start.size () - 1UZ );
-        return true;
+        return Result { true };
     }
 
     android_vulkan::LogError ( "pbr::FontFamilyPropertyChecker::ParseQuoted - %s:%zu: There is no end quotation mark "
@@ -95,7 +95,7 @@ PropertyChecker::Result FontFamilyPropertyChecker::ParseUnquoted ( size_t line,
     if ( value.empty () )
     {
         _target = start;
-        return true;
+        return Result { true };
     }
 
     android_vulkan::LogError ( "pbr::FontFamilyPropertyChecker::ParseUnquoted - %s:%zu: Expected unquoted "

@@ -111,7 +111,7 @@ PropertyChecker::Result SRCPropertyChecker::Process ( PropertyParser::Result &re
     if ( android_vulkan::File ( path ).IsExist () )
     {
         _target = std::move ( path );
-        return true;
+        return Result { true };
     }
 
     android_vulkan::LogError ( "pbr::SRCPropertyChecker::Process - %s:%zu: Can't locate resource '%s' in "

@@ -34,14 +34,25 @@ PropertyChecker::Result BorderStylePropertyChecker::Process ( PropertyParser::Re
     if ( !baseCheck || !baseCheck.value () )
         return baseCheck;
 
-    std::u32string_view const v = result._value;
+    auto const values = PropertyParser::TokenizeGeneric ( result._value );
 
-    // FUCK - check single value
+    if ( values.size () != 1UZ )
+    {
+        android_vulkan::LogError ( "pbr::BorderStylePropertyChecker::Process - %s:%zu: "
+            "the 'border-style' property must contain a single value due to current implementation constraints.",
+            _css,
+            result._newStream._line
+        );
+
+        return std::nullopt;
+    }
+
+    std::u32string_view const v = values.front ();
 
     if ( auto const findResult = VALUES.find ( v ); findResult != VALUES.cend () )
     {
         _target = findResult->second;
-        return true;
+        return Result { true };
     }
 
     std::string supported {};

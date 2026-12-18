@@ -39,13 +39,13 @@ PropertyChecker::Result LineHeightPropertyChecker::Process ( PropertyParser::Res
     if ( result._value == U"normal" )
     {
         _target = LengthValue ( LengthValue::eType::Auto, 42.0F );
-        return true;
+        return Result { true };
     }
 
     if ( result._value == U"inherit" )
     {
         _target = LengthValue ( LengthValue::eType::Inherit, 42.0F );
-        return true;
+        return Result { true };
     }
 
     auto const number = NumberParser::Parse ( _css, result._newStream._line, result._value );
@@ -56,13 +56,13 @@ PropertyChecker::Result LineHeightPropertyChecker::Process ( PropertyParser::Res
     if ( number->_tail.empty () )
     {
         _target = LengthValue ( LengthValue::eType::Unitless, number->_value );
-        return true;
+        return Result { true };
     }
 
     if ( auto const findResult = g_types.find ( number->_tail ); findResult != g_types.cend () )
     {
         _target = LengthValue ( findResult->second, number->_value );
-        return true;
+        return Result { true };
     }
 
     std::string supported {};

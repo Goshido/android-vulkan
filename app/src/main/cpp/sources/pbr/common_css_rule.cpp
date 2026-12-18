@@ -1,5 +1,6 @@
 #include <precompiled_headers.hpp>
 #include <pbr/border_style_property_checker.hpp>
+#include <pbr/border_width_property_checker.hpp>
 #include <pbr/color_property.hpp>
 #include <pbr/color_property_checker.hpp>
 #include <pbr/common_css_rule.hpp>
@@ -198,7 +199,7 @@ ParseResult CommonCSSRule::Parse ( char const *css, Stream stream, eType type, C
     checkers[ static_cast<size_t> ( Property::eType::BorderStyle ) ] = &borderStyleChecker;
 
     LengthValue borderWidth {};
-    LengthPropertyChecker borderWidthChecker ( css, Property::eType::BorderWidth, borderWidth );
+    BorderWidthPropertyChecker borderWidthChecker ( css, borderWidth );
     checkers[ static_cast<size_t> ( Property::eType::BorderWidth ) ] = &borderWidthChecker;
 
     std::u32string fontFamily {};

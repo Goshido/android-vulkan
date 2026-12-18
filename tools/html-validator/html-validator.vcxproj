@@ -190,9 +190,11 @@
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\attribute_parser.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\border_style_property.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\border_style_property_checker.hpp" />
+    <ClInclude Include="..\..\app\src\main\cpp\include\pbr\border_width_property_checker.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_property.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_property_checker.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_value.hpp" />
+    <ClInclude Include="..\..\app\src\main\cpp\include\pbr\color_value_parser.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\common_css_rule.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\css_computed_values.hpp" />
     <ClInclude Include="..\..\app\src\main\cpp\include\pbr\css_parser.hpp" />
@@ -249,9 +251,11 @@
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\attribute_parser.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\border_style_property.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\border_style_property_checker.cpp" />
+    <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\border_width_property_checker.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_property.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_property_checker.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_value.cpp" />
+    <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\color_value_parser.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\common_css_rule.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\css_computed_values.cpp" />
     <ClCompile Include="..\..\app\src\main\cpp\sources\pbr\css_parser.cpp" />

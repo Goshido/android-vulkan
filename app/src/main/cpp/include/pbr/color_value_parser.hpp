@@ -18,11 +18,19 @@ namespace pbr {
 class ColorValueParser final
 {
     public:
-        // Rules:
-        // - top level std::nullopt means the error during parsing
-        // - inner level std::nullopt means the parsing category does not matched.
-        //   Try another: named color, HEX, RGB, HSL
-        using Result = std::optional<std::optional<ColorValue>>;
+        enum class eStatus : uint8_t
+        {
+            Success,
+            Error,
+            NotMatched
+        };
+
+        struct Result final
+        {
+            ColorValue              _color {};
+            std::u32string_view     _tail {};
+            eStatus                 _status = eStatus::Error;
+        };
 
     private:
         struct ParseInfo final

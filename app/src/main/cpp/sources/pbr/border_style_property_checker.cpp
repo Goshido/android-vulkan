@@ -39,7 +39,7 @@ PropertyChecker::Result BorderStylePropertyChecker::Process ( PropertyParser::Re
     if ( values.size () != 1UZ )
     {
         android_vulkan::LogError ( "pbr::BorderStylePropertyChecker::Process - %s:%zu: "
-            "the 'border-style' property must contain a single value due to current implementation constraints.",
+            "The 'border-style' property must contain a single value due to current implementation constraints.",
             _css,
             result._newStream._line
         );

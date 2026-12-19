@@ -1,6 +1,6 @@
 #include <precompiled_headers.hpp>
-#include <pbr/border_width_property_checker.hpp>
 #include <logger.hpp>
+#include <pbr/border_width_property_checker.hpp>
 #include <pbr/length_value_parser.hpp>
 
 
@@ -34,7 +34,7 @@ PropertyChecker::Result BorderWidthPropertyChecker::Process ( PropertyParser::Re
     }
 
     android_vulkan::LogError ( "pbr::BorderWidthPropertyChecker::Process - %s:%zu: "
-        "the 'border-width' property must contain a single value due to current implementation constraints.",
+        "The 'border-width' property must contain a single value due to current implementation constraints.",
         _css,
         result._newStream._line
     );

@@ -27,7 +27,6 @@
 # Tools
 /tools/bin/html-validator.pdb
 /tools/html-validator/.vs/
-/tools/html-validator/bin/
 /tools/html-validator/build/
 /tools/html-validator/html-validator.vcxproj.user
 

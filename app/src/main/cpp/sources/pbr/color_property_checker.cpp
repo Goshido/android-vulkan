@@ -1,14 +1,18 @@
 #include <precompiled_headers.hpp>
 #include <logger.hpp>
 #include <pbr/color_property_checker.hpp>
-#include <pbr/color_value_parser.hpp>
 
 
 namespace pbr {
 
-ColorPropertyChecker::ColorPropertyChecker ( char const *css, Property::eType property, ColorValue &target ) noexcept:
+ColorPropertyChecker::ColorPropertyChecker ( char const *css,
+    Property::eType property,
+    ColorValue &target,
+    char const *tooManyColors
+) noexcept:
     PropertyChecker ( css, property ),
-    _target ( target )
+    _target ( target ),
+    _tooManyColors ( tooManyColors )
 {
     // NOTHING
 }
@@ -24,63 +28,54 @@ PropertyChecker::Result ColorPropertyChecker::Process ( PropertyParser::Result &
 
     if ( value == U"inherit" )
     {
-        _target = ColorValue{};
-        return Result{ true };
+        _target = ColorValue {};
+        return Result { true };
     }
 
+    size_t const line = result._newStream._line;
     ColorValueParser::Result res = ColorValueParser::TryNamedColor ( value );
 
-    if ( auto &color = *res; color )
-    {
-        _target = std::move ( *color );
-        return Result{ true };
-    }
+    if ( res._status != ColorValueParser::eStatus::NotMatched )
+        return CheckParseResult ( line, std::move ( res ) );
 
-    char32_t const c = value.front ();
-    size_t const l = result._newStream._line;
+    res = ColorValueParser::TryRGBColor ( _css, line, value );
 
-    if ( c == U'#' )
-    {
-        res = ColorValueParser::TryHEXColor ( _css, l, value );
+    if ( res._status != ColorValueParser::eStatus::NotMatched )
+        return CheckParseResult ( line, std::move ( res ) );
 
-        if ( !res )
-            return std::nullopt;
+    res = ColorValueParser::TryHEXColor ( _css, line, value );
 
-        if ( auto &color = *res; color )
-        {
-            _target = std::move ( *color );
-            return Result{ true };
-        }
-    }
+    if ( res._status != ColorValueParser::eStatus::NotMatched )
+        return CheckParseResult ( line, std::move ( res ) );
 
-    res = ColorValueParser::TryRGBColor ( _css, l, value );
+    res = ColorValueParser::TryHSLColor ( _css, line, value );
 
-    if ( !res )
-        return std::nullopt;
-
-    if ( auto &color = *res; color )
-    {
-        _target = std::move ( *color );
-        return Result{ true };
-    }
-
-    res = ColorValueParser::TryHSLColor ( _css, l, value );
-
-    if ( !res )
-        return std::nullopt;
-
-    if ( auto &color = *res; color )
-    {
-        _target = std::move ( *color );
-        return Result{ true };
-    }
+    if ( res._status != ColorValueParser::eStatus::NotMatched )
+        return CheckParseResult ( line, std::move ( res ) );
 
     android_vulkan::LogError ( "pbr::ColorPropertyChecker::Process - %s:%zu: Only named color, HEX, rgb, rgba, hsl "
         "and hsla color formats are supported.",
         _css,
-        l
+        line
     );
 
+    return std::nullopt;
+}
+
+ColorPropertyChecker::Result ColorPropertyChecker::CheckParseResult ( size_t line,
+    ColorValueParser::Result &&result
+) noexcept
+{
+    if ( result._status == ColorValueParser::eStatus::Error )
+        return std::nullopt;
+
+    if ( result._tail.empty () )
+    {
+        _target = std::move ( result._color );
+        return Result { true };
+    }
+
+    android_vulkan::LogError ( "pbr::ColorPropertyChecker::CheckParseResult - %s:%zu: %s", _css, line, _tooManyColors );
     return std::nullopt;
 }
 

@@ -191,7 +191,13 @@ ParseResult CommonCSSRule::Parse ( char const *css, Stream stream, eType type, C
     checkers[ static_cast<size_t> ( Property::eType::Height ) ] = &heightChecker;
 
     ColorValue borderColor {};
-    ColorPropertyChecker borderColorChecker ( css, Property::eType::BorderColor, borderColor );
+
+    ColorPropertyChecker borderColorChecker ( css,
+        Property::eType::BorderColor,
+        borderColor,
+        "The 'border-color' property must contain a single value due to current implementation constraints."
+    );
+
     checkers[ static_cast<size_t> ( Property::eType::BorderColor ) ] = &borderColorChecker;
 
     BorderStyleProperty::eValue borderStyle;
@@ -214,12 +220,20 @@ ParseResult CommonCSSRule::Parse ( char const *css, Stream stream, eType type, C
     PositionPropertyChecker positionChecker ( css, position );
     checkers[ static_cast<size_t> ( Property::eType::Position ) ] = &positionChecker;
 
+    constexpr char const *tooManyColors = "Single color value is expected.";
     ColorValue color {};
-    ColorPropertyChecker colorChecker ( css, Property::eType::Color, color );
+    ColorPropertyChecker colorChecker ( css, Property::eType::Color, color, tooManyColors );
     checkers[ static_cast<size_t> ( Property::eType::Color ) ] = &colorChecker;
 
     ColorValue backgroundColor {};
-    ColorPropertyChecker backgroundColorChecker ( css, Property::eType::BackgroundColor, backgroundColor );
+
+    ColorPropertyChecker backgroundColorChecker (
+        css,
+        Property::eType::BackgroundColor,
+        backgroundColor,
+        tooManyColors
+    );
+
     checkers[ static_cast<size_t> ( Property::eType::BackgroundColor ) ] = &backgroundColorChecker;
 
     LengthValue backgroundSize {};

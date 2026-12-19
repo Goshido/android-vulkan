@@ -173,19 +173,33 @@ ColorValueParser::Result ColorValueParser::TryHEXColor ( char const *css,
     std::u32string_view value
 ) noexcept
 {
-    size_t const count = value.size ();
+    if ( value.front () != U'#' )
+    {
+        return
+        {
+            ._color {},
+            ._tail = value,
+            ._status = eStatus::NotMatched
+        };
+    }
 
-    if ( count == 6UZ )
-        return HandleHEXColor6 ( css, line, value );
+    size_t const findResult = static_cast<size_t> ( value.find ( U' ', 0UZ ) );
+    size_t const cases[] = { value.size (), findResult };
+    size_t const count = cases[ findResult != static_cast<size_t> ( std::u32string_view::npos ) ];
 
-    if ( count == 8UZ )
-        return HandleHEXColor8 ( css, line, value );
+    // Note '#' is still a part of the string.
 
-    if ( count == 3UZ )
-        return HandleHEXColor3 ( css, line, value );
+    if ( count == 9UZ )
+        return HandleHEXColor8 ( css, line, value.substr ( 1UZ ) );
 
-    if ( count == 4UZ ) [[likely]]
-        return HandleHEXColor4 ( css, line, value );
+    if ( count == 7UZ )
+        return HandleHEXColor6 ( css, line, value.substr ( 1UZ ) );
+
+    if ( count == 4UZ )
+        return HandleHEXColor3 ( css, line, value.substr ( 1UZ ) );
+
+    if ( count == 5UZ ) [[likely]]
+        return HandleHEXColor4 ( css, line, value.substr ( 1UZ ) );
 
     android_vulkan::LogError ( "pbr::ColorValueParser::TryHEXColor - %s:%zu: Expected HEX color with "
         "3, 4, 6 or 8 symbols.",
@@ -193,7 +207,12 @@ ColorValueParser::Result ColorValueParser::TryHEXColor ( char const *css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
@@ -234,7 +253,14 @@ ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
     }
 
     if ( !same )
-        return Result { std::optional<ColorValue> { std::nullopt } };
+    {
+        return
+        {
+            ._color {},
+            ._tail = value,
+            ._status = eStatus::NotMatched
+        };
+    }
 
     value = Whitespace::Skip ( value.substr ( prefixSize ) );
 
@@ -245,19 +271,38 @@ ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
             line
         );
 
-        return std::nullopt;
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
     }
 
     GXColorRGB color {};
     auto p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     auto number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 0UZ, 0.0F, 360.0F, 1.0F, 3.6F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
@@ -267,12 +312,26 @@ ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
     p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 1UZ, 0.0F, 100.0F, 1.0e-2F, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
@@ -282,12 +341,26 @@ ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
     p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 2UZ, 0.0F, 100.0F, 1.0e-2F, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
@@ -306,10 +379,16 @@ ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
     color._data[ 1UZ ] = conv ( 8.0F );
     color._data[ 2UZ ] = conv ( 4.0F );
 
-    if ( value == U")" )
+    if ( value.front () == U')' )
     {
         color._data[ 3UZ ] = 1.0F;
-        return Result { std::optional<ColorValue> { ColorValue ( color.ToColorUNORM () ) } };
+
+        return
+        {
+            ._color { color.ToColorUNORM () },
+            ._tail = value.substr ( 1UZ ),
+            ._status = eStatus::Success
+        };
     }
 
     // Alpha component parsing.
@@ -320,32 +399,70 @@ ColorValueParser::Result ColorValueParser::TryHSLColor ( char const *css,
     p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 3UZ, 0.0F, 1.0F, 1.0F, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
-    if ( value == U")" )
-        return Result { std::optional<ColorValue> { ColorValue ( color.ToColorUNORM () ) } };
+    if ( value.front () == U')' )
+    {
+        return
+        {
+            ._color { color.ToColorUNORM () },
+            ._tail = value.substr ( 1UZ ),
+            ._status = eStatus::Success
+        };
+    }
 
     android_vulkan::LogError ( "pbr::ColorValueParser::HandleHSLColor - %s:%zu: Expected 4 component color value.",
         css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 ColorValueParser::Result ColorValueParser::TryNamedColor ( std::u32string_view value ) noexcept
 {
     if ( auto const findResult = COLOR_MAP.find ( value ); findResult != COLOR_MAP.cend () )
-        return Result { std::optional<ColorValue> { ColorValue ( findResult->second ) } };
+    {
+        return
+        {
+            ._color { findResult->second },
+            ._tail = value.substr ( findResult->first.size () ),
+            ._status = eStatus::Success
+        };
+    }
 
-    return Result { std::optional<ColorValue> { std::nullopt } };
+    return
+    {
+        ._color {},
+        ._tail = value,
+        ._status = eStatus::NotMatched
+    };
 }
 
 ColorValueParser::Result ColorValueParser::TryRGBColor ( char const *css,
@@ -386,7 +503,14 @@ ColorValueParser::Result ColorValueParser::TryRGBColor ( char const *css,
     }
 
     if ( !same )
-        return Result { std::optional<ColorValue> { std::nullopt } };
+    {
+        return
+        {
+            ._color {},
+            ._tail = value,
+            ._status = eStatus::NotMatched
+        };
+    }
 
     value = Whitespace::Skip ( value.substr ( prefixSize ) );
 
@@ -397,19 +521,38 @@ ColorValueParser::Result ColorValueParser::TryRGBColor ( char const *css,
             line
         );
 
-        return std::nullopt;
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
     }
 
     GXColorRGB color {};
     auto p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     auto number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 0UZ, 0.0F, 255.0F, GX_MATH_UNORM_FACTOR, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
@@ -419,12 +562,26 @@ ColorValueParser::Result ColorValueParser::TryRGBColor ( char const *css,
     p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 1UZ, 0.0F, 255.0F, GX_MATH_UNORM_FACTOR, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
@@ -434,19 +591,39 @@ ColorValueParser::Result ColorValueParser::TryRGBColor ( char const *css,
     p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 2UZ, 0.0F, 255.0F, GX_MATH_UNORM_FACTOR, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
-    if ( value == U")" )
+    if ( value.front () == U')' )
     {
         color._data[ 3UZ ] = 1.0F;
-        return Result { std::optional<ColorValue> { ColorValue ( color.ToColorUNORM () ) } };
+
+        return
+        {
+            ._color { color.ToColorUNORM () },
+            ._tail = value.substr ( 1UZ ),
+            ._status = eStatus::Success
+        };
     }
 
     // Alpha component parsing.
@@ -457,24 +634,50 @@ ColorValueParser::Result ColorValueParser::TryRGBColor ( char const *css,
     p = ParseParameter ( css, line, value );
 
     if ( !p )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     number = NumberParser::Parse ( css, line, p->_value );
 
     if ( !Convert ( color, number, css, line, 3UZ, 0.0F, 1.0F, 1.0F, 1.0e-2F ) )
-        return std::nullopt;
+    {
+        return
+        {
+            ._color {},
+            ._tail {},
+            ._status = eStatus::Error
+        };
+    }
 
     value = p->_tail;
 
-    if ( value == U")" )
-        return Result { std::optional<ColorValue> { ColorValue ( color.ToColorUNORM () ) } };
+    if ( value.front () == U')' )
+    {
+        return
+        {
+            ._color { color.ToColorUNORM () },
+            ._tail = value.substr ( 1UZ ),
+            ._status = eStatus::Success
+        };
+    }
 
     android_vulkan::LogError ( "pbr::ColorValueParser::TryRGBColor - %s:%zu: Expected 4 component color value.",
         css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 ColorValueParser::Result ColorValueParser::HandleHEXColor3 ( char const *css,
@@ -492,10 +695,11 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor3 ( char const *css,
 
     if ( c0 & c1 & c2 )
     {
-        return Result {
-            std::optional<ColorValue> {
-                ColorValue ( ToComponent ( r ), ToComponent ( g ), ToComponent ( b ), OPAQUE_VALUE )
-            }
+        return
+        {
+            ._color { ToComponent ( r ), ToComponent ( g ), ToComponent ( b ), OPAQUE_VALUE },
+            ._tail = value.substr ( 3UZ ),
+            ._status = eStatus::Success
         };
     }
 
@@ -505,7 +709,12 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor3 ( char const *css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 ColorValueParser::Result ColorValueParser::HandleHEXColor4 ( char const *css,
@@ -525,10 +734,11 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor4 ( char const *css,
 
     if ( c0 & c1 & c2 & c3 )
     {
-        return Result {
-            std::optional<ColorValue> {
-                ColorValue ( ToComponent ( r ), ToComponent ( g ), ToComponent ( b ), ToComponent ( a ) )
-            }
+        return
+        {
+            ._color { ToComponent ( r ), ToComponent ( g ), ToComponent ( b ), ToComponent ( a ) },
+            ._tail = value.substr ( 4UZ ),
+            ._status = eStatus::Success
         };
     }
 
@@ -538,7 +748,12 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor4 ( char const *css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 ColorValueParser::Result ColorValueParser::HandleHEXColor6 ( char const *css,
@@ -562,10 +777,11 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor6 ( char const *css,
 
     if ( c0H & c0L & c1H & c1L & c2H & c2L )
     {
-        return Result {
-            std::optional<ColorValue> {
-                ColorValue ( ToComponent ( rH, rL ), ToComponent ( gH, gL ), ToComponent ( bH, bL ), OPAQUE_VALUE )
-            }
+        return
+        {
+            ._color { ToComponent ( rH, rL ), ToComponent ( gH, gL ), ToComponent ( bH, bL ), OPAQUE_VALUE },
+            ._tail = value.substr ( 6UZ ),
+            ._status = eStatus::Success
         };
     }
 
@@ -575,7 +791,12 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor6 ( char const *css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 ColorValueParser::Result ColorValueParser::HandleHEXColor8 ( char const *css,
@@ -603,14 +824,11 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor8 ( char const *css,
 
     if ( c0H & c0L & c1H & c1L & c2H & c2L & c3H & c3L )
     {
-        return Result {
-            std::optional<ColorValue> {
-                ColorValue ( ToComponent ( rH, rL ),
-                    ToComponent ( gH, gL ),
-                    ToComponent ( bH, bL ),
-                    ToComponent ( aH, aL )
-                )
-            }
+        return
+        {
+            ._color { ToComponent ( rH, rL ), ToComponent ( gH, gL ), ToComponent ( bH, bL ), ToComponent ( aH, aL ) },
+            ._tail = value.substr ( 8UZ ),
+            ._status = eStatus::Success
         };
     }
 
@@ -620,7 +838,12 @@ ColorValueParser::Result ColorValueParser::HandleHEXColor8 ( char const *css,
         line
     );
 
-    return std::nullopt;
+    return
+    {
+        ._color {},
+        ._tail {},
+        ._status = eStatus::Error
+    };
 }
 
 bool ColorValueParser::Convert ( GXColorRGB &color,

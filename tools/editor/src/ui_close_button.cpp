@@ -11,6 +11,8 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
     _base ( parent,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -30,6 +32,7 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Right,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -43,6 +46,8 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
     _backgroundDIV ( _base,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -62,6 +67,7 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Inherit,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -77,6 +83,8 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
     _borderDIV ( _base,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -96,6 +104,7 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Inherit,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -111,6 +120,8 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
     _crossDIV ( _base,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -130,6 +141,7 @@ UICloseButton::UICloseButton ( DIVUIElement &parent, std::string &&name ) noexce
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Inherit,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,

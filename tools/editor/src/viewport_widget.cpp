@@ -35,6 +35,8 @@ constexpr ViewportWidget::eCoordinates DEFAULT_COORDINATES = ViewportWidget::eCo
 ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
     _div (
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::ZERO_LENGTH,
@@ -54,6 +56,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Static,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -67,6 +70,8 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
     _selectionBody ( _div,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::YELLOW_PAINT_TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -86,6 +91,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -99,6 +105,8 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
     _selectionTop ( _selectionBody,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::YELLOW_PAINT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -118,6 +126,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -131,6 +140,8 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
     _selectionRight ( _selectionBody,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::YELLOW_PAINT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -150,6 +161,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -163,6 +175,8 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
     _selectionBottom ( _selectionBody,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::YELLOW_PAINT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::ZERO_LENGTH,
@@ -182,6 +196,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -195,6 +210,8 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
     _selectionLeft ( _selectionBody,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::YELLOW_PAINT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -214,6 +231,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,

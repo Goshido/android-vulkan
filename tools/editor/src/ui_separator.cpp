@@ -9,6 +9,8 @@ UISeparator::UISeparator ( DIVUIElement &parent, std::string &&name ) noexcept:
     _div ( parent,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -28,6 +30,7 @@ UISeparator::UISeparator ( DIVUIElement &parent, std::string &&name ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Static,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,

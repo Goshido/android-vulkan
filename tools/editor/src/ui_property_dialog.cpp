@@ -934,6 +934,8 @@ UIPropertyDialog::UIPropertyDialog ( UICloseButton::Callback &&onClose ) noexcep
     _headerLine ( _div,
 
         {
+            ._borderColor = theme::TRANSPARENT_COLOR,
+            ._borderWidth = theme::ZERO_LENGTH,
             ._backgroundColor = theme::HEADER_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -953,6 +955,7 @@ UIPropertyDialog::UIPropertyDialog ( UICloseButton::Callback &&onClose ) noexcep
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
             ._position = pbr::PositionProperty::eValue::Relative,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,

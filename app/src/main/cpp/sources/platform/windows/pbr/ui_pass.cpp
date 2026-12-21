@@ -774,6 +774,11 @@ bool UIPass::SetBrightness ( android_vulkan::Renderer &renderer, float brightnes
     );
 }
 
+void UIPass::SubmitBorder () noexcept
+{
+    _hasChanges = true;
+}
+
 void UIPass::SubmitImage ( uint16_t image ) noexcept
 {
     _usedImages.push_back ( image );
@@ -804,6 +809,17 @@ void UIPass::UploadGPUGeometryData ( android_vulkan::Renderer &renderer, VkComma
     {
         UpdateGeometry ( commandBuffer );
     }
+}
+
+void UIPass::AppendBorder ( UIVertexStream0 */*stream0*/,
+    UIVertexStream1 */*stream1*/,
+    GXColorUNORM /*color*/,
+    GXVec2 const &/*topLeft*/,
+    GXVec2 const &/*bottomRight*/,
+    float /*width*/
+) noexcept
+{
+    // FUCK
 }
 
 void UIPass::AppendImage ( UIVertexStream0 *stream0,
@@ -924,12 +940,12 @@ void UIPass::AppendRectangle ( UIVertexStream0 *stream0,
     x5._position = topLeft;
     x5._color = color;
 
-    stream1[ 0U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 1U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 2U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 3U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 4U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 5U ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 0UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 1UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 2UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 3UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 4UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 5UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
 }
 
 void UIPass::AppendText ( UIVertexStream0 *stream0,

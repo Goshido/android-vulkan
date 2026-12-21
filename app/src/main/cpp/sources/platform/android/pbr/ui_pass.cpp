@@ -1029,22 +1029,27 @@ UIPass::UIBufferResponse UIPass::RequestUIBuffer ( size_t neededVertices ) noexc
     return _uiVertices.GetData ( nextIdx, neededVertices );
 }
 
- bool UIPass::SetBrightness ( android_vulkan::Renderer &renderer,
-     VkRenderPass renderPass,
-     uint32_t subpass,
-     float brightnessBalance
- ) noexcept
- {
-     _brightnessBalance = brightnessBalance;
-     _program.Destroy ( renderer.GetDevice () );
+bool UIPass::SetBrightness ( android_vulkan::Renderer &renderer,
+    VkRenderPass renderPass,
+    uint32_t subpass,
+    float brightnessBalance
+) noexcept
+{
+    _brightnessBalance = brightnessBalance;
+    _program.Destroy ( renderer.GetDevice () );
 
-     return _program.Init ( renderer,
-         renderPass,
-         subpass,
-         BrightnessInfo ( brightnessBalance ),
-         _currentResolution
-     );
- }
+    return _program.Init ( renderer,
+        renderPass,
+        subpass,
+        BrightnessInfo ( brightnessBalance ),
+        _currentResolution
+    );
+}
+
+void UIPass::SubmitBorder () noexcept
+{
+    SubmitNonImage ( GetVerticesPerBorder () );
+}
 
 void UIPass::SubmitImage ( Texture2DRef const &texture ) noexcept
 {
@@ -1090,6 +1095,17 @@ bool UIPass::UploadGPUData ( android_vulkan::Renderer &renderer,
         UpdateTransform ( renderer, commandBuffer );
 
     return true;
+}
+
+void UIPass::AppendBorder ( UIVertexStream0 */*stream0*/,
+    UIVertexStream1 */*stream1*/,
+    GXColorUNORM /*color*/,
+    GXVec2 const &/*topLeft*/,
+    GXVec2 const &/*bottomRight*/,
+    float /*width*/
+) noexcept
+{
+    // FUCK
 }
 
 void UIPass::AppendImage ( UIVertexStream0 *stream0,

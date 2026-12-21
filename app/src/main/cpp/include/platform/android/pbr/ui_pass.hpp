@@ -67,8 +67,8 @@ class UIPass final
                 VkBuffer                                _buffer = VK_NULL_HANDLE;
                 uint8_t                                 *_data = nullptr;
                 VkDeviceMemory                          _memory = VK_NULL_HANDLE;
-                VkDeviceSize                            _memoryOffset = 0U;
-                VkDeviceSize                            _offsets[ 2UZ ] = { 0U, 0U };
+                VkDeviceSize                            _memoryOffset = 0UZ;
+                VkDeviceSize                            _offsets[ 2UZ ] = { 0UZ, 0UZ };
 
             public:
                 explicit BufferStream () = default;
@@ -218,6 +218,7 @@ class UIPass final
             float brightnessBalance
         ) noexcept;
 
+        void SubmitBorder () noexcept;
         void SubmitImage ( Texture2DRef const &texture ) noexcept;
         void SubmitRectangle () noexcept;
         void SubmitText ( size_t usedVertices ) noexcept;
@@ -225,6 +226,14 @@ class UIPass final
         [[nodiscard]] bool UploadGPUData ( android_vulkan::Renderer &renderer,
             VkCommandBuffer commandBuffer,
             size_t framebufferIndex
+        ) noexcept;
+
+        static void AppendBorder ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
+            GXColorUNORM color,
+            GXVec2 const &topLeft,
+            GXVec2 const &bottomRight,
+            float width
         ) noexcept;
 
         static void AppendImage ( UIVertexStream0 *stream0,
@@ -254,6 +263,11 @@ class UIPass final
         static void ReleaseImage ( Texture2DRef const &image ) noexcept;
         [[nodiscard]] static std::optional<Texture2DRef const> RequestImage ( std::string const &asset ) noexcept;
 
+        [[nodiscard]] constexpr static size_t GetVerticesPerBorder () noexcept
+        {
+            return 24UZ;
+        }
+
         [[nodiscard]] constexpr static size_t GetVerticesPerRectangle () noexcept
         {
             return 6UZ;
@@ -267,4 +281,4 @@ class UIPass final
 } // namespace pbr
 
 
-#endif //  PBR_UI_PASS_HPP
+#endif // PBR_UI_PASS_HPP

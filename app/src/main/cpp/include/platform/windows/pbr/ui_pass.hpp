@@ -181,6 +181,7 @@ class UIPass final
 
         [[nodiscard]] bool SetBrightness ( android_vulkan::Renderer &renderer, float brightnessBalance ) noexcept;
 
+        void SubmitBorder () noexcept;
         void SubmitImage ( uint16_t image ) noexcept;
         void SubmitRectangle () noexcept;
         void SubmitText ( size_t usedVertices ) noexcept;
@@ -191,10 +192,23 @@ class UIPass final
 
         void UploadGPUGeometryData ( android_vulkan::Renderer &renderer, VkCommandBuffer commandBuffer ) noexcept;
 
+        [[nodiscard]] constexpr static size_t GetVerticesPerBorder () noexcept
+        {
+            return 24UZ;
+        }
+
         [[nodiscard]] constexpr static size_t GetVerticesPerRectangle () noexcept
         {
-            return 6U;
+            return 6UZ;
         }
+
+        static void AppendBorder ( UIVertexStream0 *stream0,
+            UIVertexStream1 *stream1,
+            GXColorUNORM color,
+            GXVec2 const &topLeft,
+            GXVec2 const &bottomRight,
+            float width
+        ) noexcept;
 
         static void AppendImage ( UIVertexStream0 *stream0,
             UIVertexStream1 *stream1,

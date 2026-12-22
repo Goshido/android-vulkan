@@ -1097,15 +1097,59 @@ bool UIPass::UploadGPUData ( android_vulkan::Renderer &renderer,
     return true;
 }
 
-void UIPass::AppendBorder ( UIVertexStream0 */*stream0*/,
-    UIVertexStream1 */*stream1*/,
-    GXColorUNORM /*color*/,
-    GXVec2 const &/*topLeft*/,
-    GXVec2 const &/*bottomRight*/,
-    float /*width*/
+void UIPass::AppendBorder ( UIVertexStream0 *stream0,
+    UIVertexStream1 *stream1,
+    GXColorUNORM color,
+    GXVec2 const &innerTopLeft,
+    GXVec2 const &innerBottomRight,
+    float width
 ) noexcept
 {
-    // FUCK
+    GXVec2 const w ( width, width );
+
+    GXVec2 outerTopLeft ( innerTopLeft );
+    outerTopLeft.Subtract ( outerTopLeft, w );
+
+    GXVec2 outerBottomRight ( innerBottomRight );
+    outerBottomRight.Sum ( outerBottomRight, w );
+
+    UIVertexStream0 const corner[] =
+    {
+        innerTopLeft,
+        GXVec2 ( innerBottomRight._data[ 0UZ ], innerTopLeft._data[ 1UZ ] ),
+        innerBottomRight,
+        GXVec2 ( innerTopLeft._data[ 0UZ ], innerBottomRight._data[ 1UZ ] ),
+        outerTopLeft,
+        GXVec2 ( outerBottomRight._data[ 0UZ ], outerTopLeft._data[ 1UZ ] ),
+        outerBottomRight,
+        GXVec2 ( outerTopLeft._data[ 0UZ ], outerBottomRight._data[ 1UZ ] )
+    };
+
+    UIVertexStream1 const s1
+    {
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY ),
+        ._color = color
+    };
+
+    constexpr uint32_t const idx[ GetVerticesPerBorder () ] =
+    {
+        0U, 4U, 1U,
+        1U, 4U, 5U,
+        1U, 5U, 2U,
+        2U, 5U, 6U,
+        2U, 6U, 3U,
+        3U, 6U, 7U,
+        3U, 7U, 4U,
+        3U, 4U, 0U
+    };
+
+    constexpr auto count = static_cast<uint32_t> ( std::size ( idx ) );
+
+    for ( uint32_t i = 0U; i < count; ++i )
+    {
+        stream0[ i ] = corner[ idx[ i ] ];
+        stream1[ i ] = s1;
+    }
 }
 
 void UIPass::AppendImage ( UIVertexStream0 *stream0,
@@ -1119,42 +1163,42 @@ void UIPass::AppendImage ( UIVertexStream0 *stream0,
 
     UIVertexStream1 &v0 = stream1[ 0UZ ];
     v0._uv = IMAGE_TOP_LEFT;
-    v0._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE;
+    v0._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE );
     v0._color = color;
 
     stream0[ 1UZ ] = GXVec2 ( bottomRight._data[ 0UZ ], topLeft._data[ 1UZ ] );
 
     UIVertexStream1 &v1 = stream1[ 1UZ ];
     v1._uv = android_vulkan::Half2 ( IMAGE_BOTTOM_RIGHT._data[ 0UZ ], IMAGE_TOP_LEFT._data[ 1UZ ] );
-    v1._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE;
+    v1._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE );
     v1._color = color;
 
     stream0[ 2UZ ] = bottomRight;
 
     UIVertexStream1 &v2 = stream1[ 2UZ ];
     v2._uv = IMAGE_BOTTOM_RIGHT;
-    v2._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE;
+    v2._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE );
     v2._color = color;
 
     stream0[ 3UZ ] = bottomRight;
 
     UIVertexStream1 &v3 = stream1[ 3UZ ];
     v3._uv = IMAGE_BOTTOM_RIGHT;
-    v3._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE;
+    v3._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE );
     v3._color = color;
 
     stream0[ 4UZ ] = GXVec2 ( topLeft._data[ 0UZ ], bottomRight._data[ 1UZ ] );
 
     UIVertexStream1 &v4 = stream1[ 4UZ ];
     v4._uv = android_vulkan::Half2 ( IMAGE_TOP_LEFT._data[ 0UZ ], IMAGE_BOTTOM_RIGHT._data[ 1UZ ] );
-    v4._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE;
+    v4._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE );
     v4._color = color;
 
     stream0[ 5UZ ] = topLeft;
 
     UIVertexStream1 &v5 = stream1[ 5UZ ];
     v5._uv = IMAGE_TOP_LEFT;
-    v5._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE;
+    v5._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE );
     v5._color = color;
 }
 
@@ -1168,37 +1212,37 @@ void UIPass::AppendRectangle ( UIVertexStream0 *stream0,
     stream0[ 0UZ ] = topLeft;
 
     UIVertexStream1 &v0 = stream1[ 0UZ ];
-    v0._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    v0._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
     v0._color = color;
 
     stream0[ 1UZ ] = GXVec2 ( bottomRight._data[ 0UZ ], topLeft._data[ 1UZ ] );
 
     UIVertexStream1 &v1 = stream1[ 1UZ ];
-    v1._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    v1._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
     v1._color = color;
 
     stream0[ 2UZ ] = bottomRight;
 
     UIVertexStream1 &v2 = stream1[ 2UZ ];
-    v2._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    v2._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
     v2._color = color;
 
     stream0[ 3UZ ] = bottomRight;
 
     UIVertexStream1 &v3 = stream1[ 3UZ ];
-    v3._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    v3._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
     v3._color = color;
 
     stream0[ 4UZ ] = GXVec2 ( topLeft._data[ 0UZ ], bottomRight._data[ 1UZ ] );
 
     UIVertexStream1 &v4 = stream1[ 4UZ ];
-    v4._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    v4._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
     v4._color = color;
 
     stream0[ 5UZ ] = topLeft;
 
     UIVertexStream1 &v5 = stream1[ 5UZ ];
-    v5._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    v5._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
     v5._color = color;
 }
 
@@ -1218,7 +1262,7 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     {
         ._uv = glyphTopLeft,
         ._atlasLayer = atlasLayer,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_TEXT ),
         ._color = color
     };
 
@@ -1228,7 +1272,7 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     {
         ._uv = android_vulkan::Half2 ( glyphBottomRight._data[ 0UZ ], glyphTopLeft._data[ 1UZ ] ),
         ._atlasLayer = atlasLayer,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_TEXT ),
         ._color = color
     };
 
@@ -1238,7 +1282,7 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     {
         ._uv = glyphBottomRight,
         ._atlasLayer = atlasLayer,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_TEXT ),
         ._color = color
     };
 
@@ -1248,7 +1292,7 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     {
         ._uv = glyphBottomRight,
         ._atlasLayer = atlasLayer,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_TEXT ),
         ._color = color
     };
 
@@ -1258,7 +1302,7 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     {
         ._uv = android_vulkan::Half2 ( glyphTopLeft._data[ 0UZ ], glyphBottomRight._data[ 1UZ ] ),
         ._atlasLayer = atlasLayer,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_TEXT ),
         ._color = color
     };
 
@@ -1268,7 +1312,7 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     {
         ._uv = glyphTopLeft,
         ._atlasLayer = atlasLayer,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT8_C ( PBR_UI_PRIMITIVE_TYPE_TEXT ),
         ._color = color
     };
 }

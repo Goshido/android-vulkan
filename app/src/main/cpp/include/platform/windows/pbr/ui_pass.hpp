@@ -205,8 +205,8 @@ class UIPass final
         static void AppendBorder ( UIVertexStream0 *stream0,
             UIVertexStream1 *stream1,
             GXColorUNORM color,
-            GXVec2 const &topLeft,
-            GXVec2 const &bottomRight,
+            GXVec2 const &innerTopLeft,
+            GXVec2 const &innerBottomRight,
             float width
         ) noexcept;
 

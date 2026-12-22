@@ -811,15 +811,77 @@ void UIPass::UploadGPUGeometryData ( android_vulkan::Renderer &renderer, VkComma
     }
 }
 
-void UIPass::AppendBorder ( UIVertexStream0 */*stream0*/,
-    UIVertexStream1 */*stream1*/,
-    GXColorUNORM /*color*/,
-    GXVec2 const &/*topLeft*/,
-    GXVec2 const &/*bottomRight*/,
-    float /*width*/
+void UIPass::AppendBorder ( UIVertexStream0 *stream0,
+    UIVertexStream1 *stream1,
+    GXColorUNORM color,
+    GXVec2 const &innerTopLeft,
+    GXVec2 const &innerBottomRight,
+    float width
 ) noexcept
 {
-    // FUCK
+    GXVec2 const w ( width, width );
+
+    GXVec2 outerTopLeft ( innerTopLeft );
+    outerTopLeft.Subtract ( outerTopLeft, w );
+
+    GXVec2 outerBottomRight ( innerBottomRight );
+    outerBottomRight.Sum ( outerBottomRight, w );
+
+    UIVertexStream0 const corner[] =
+    {
+        {
+            ._position = innerTopLeft,
+            ._color = color
+        },
+        {
+            ._position { innerBottomRight._data[ 0UZ ], innerTopLeft._data[ 1UZ ] },
+            ._color = color
+        },
+        {
+            ._position = innerBottomRight,
+            ._color = color
+        },
+        {
+            ._position { innerTopLeft._data[ 0UZ ], innerBottomRight._data[ 1UZ ] },
+            ._color = color
+        },
+        {
+            ._position = outerTopLeft,
+            ._color = color
+        },
+        {
+            ._position { outerBottomRight._data[ 0UZ ], outerTopLeft._data[ 1UZ ] },
+            ._color = color
+        },
+        {
+            ._position = outerBottomRight,
+            ._color = color
+        },
+        {
+            ._position { outerTopLeft._data[ 0UZ ], outerBottomRight._data[ 1UZ ] },
+            ._color = color
+        }
+    };
+
+    constexpr uint32_t const idx[ GetVerticesPerBorder () ] =
+    {
+        0U, 4U, 1U,
+        1U, 4U, 5U,
+        1U, 5U, 2U,
+        2U, 5U, 6U,
+        2U, 6U, 3U,
+        3U, 6U, 7U,
+        3U, 7U, 4U,
+        3U, 4U, 0U
+    };
+
+    constexpr auto count = static_cast<uint32_t> ( std::size ( idx ) );
+
+    for ( uint32_t i = 0U; i < count; ++i )
+    {
+        stream0[ i ] = corner[ idx[ i ] ];
+        stream1[ i ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
+    }
 }
 
 void UIPass::AppendImage ( UIVertexStream0 *stream0,
@@ -875,37 +937,37 @@ void UIPass::AppendImage ( UIVertexStream0 *stream0,
     stream1[ 0UZ ] =
     {
         ._image = image,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE )
     };
 
     stream1[ 1UZ ] =
     {
         ._image = image,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE )
     };
 
     stream1[ 2UZ ] =
     {
         ._image = image,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE )
     };
 
     stream1[ 3UZ ] =
     {
         ._image = image,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE )
     };
 
     stream1[ 4UZ ] =
     {
         ._image = image,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE )
     };
 
     stream1[ 5UZ ] =
     {
         ._image = image,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_IMAGE
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_IMAGE )
     };
 }
 
@@ -940,12 +1002,12 @@ void UIPass::AppendRectangle ( UIVertexStream0 *stream0,
     x5._position = topLeft;
     x5._color = color;
 
-    stream1[ 0UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 1UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 2UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 3UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 4UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
-    stream1[ 5UZ ]._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_GEOMETRY;
+    stream1[ 0UZ ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
+    stream1[ 1UZ ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
+    stream1[ 2UZ ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
+    stream1[ 3UZ ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
+    stream1[ 4UZ ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
+    stream1[ 5UZ ]._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_GEOMETRY );
 }
 
 void UIPass::AppendText ( UIVertexStream0 *stream0,
@@ -1003,37 +1065,37 @@ void UIPass::AppendText ( UIVertexStream0 *stream0,
     stream1[ 0UZ ] =
     {
         ._image = atlas,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT )
     };
 
     stream1[ 1UZ ] =
     {
         ._image = atlas,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT,
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT )
     };
 
     stream1[ 2UZ ] =
     {
         ._image = atlas,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT )
     };
 
     stream1[ 3UZ ] =
     {
         ._image = atlas,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT )
     };
 
     stream1[ 4UZ ] =
     {
         ._image = atlas,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT )
     };
 
     stream1[ 5UZ ] =
     {
         ._image = atlas,
-        ._uiPrimitiveType = PBR_UI_PRIMITIVE_TYPE_TEXT
+        ._uiPrimitiveType = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT )
     };
 }
 

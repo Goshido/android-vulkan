@@ -30,8 +30,8 @@ struct UIVertexStream0 final
 
 struct UIVertexStream1 final
 {
-    uint16_t                    _image: UI_IMAGE_BITS = 0U;
-    uint16_t                    _uiPrimitiveType: ( 16 - UI_IMAGE_BITS ) = PBR_UI_PRIMITIVE_TYPE_TEXT;
+    uint16_t                    _image: UI_IMAGE_BITS = UINT16_C ( 0 );
+    uint16_t                    _uiPrimitiveType: ( 16 - UI_IMAGE_BITS ) = UINT16_C ( PBR_UI_PRIMITIVE_TYPE_TEXT );
 };
 
 #pragma pack ( pop )

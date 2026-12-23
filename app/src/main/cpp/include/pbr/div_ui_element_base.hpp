@@ -33,15 +33,17 @@ class DIVUIElementBase final : public E
         GXVec2                  _canvasTopLeftOffset {};
 
         std::deque<E *>         _children {};
-        bool                    _hasBackground = false;
-        bool                    _hasChanges = false;
         GXVec2                  _marginTopLeft {};
+        float                   _borderWidth = 0.0F;
 
         std::vector<float>      _lineHeights {};
         size_t                  _parentLine = 0UZ;
 
-        S0                      _stream0[ U::GetVerticesPerRectangle() ] {};
-        S1                      _stream1[ U::GetVerticesPerRectangle() ] {};
+        S0                      _stream0[ U::GetVerticesPerBorder () + U::GetVerticesPerRectangle () ] {};
+        S1                      _stream1[ U::GetVerticesPerBorder () + U::GetVerticesPerRectangle () ] {};
+
+        bool                    _hasBackground = false;
+        bool                    _hasChanges = false;
 
     public:
         DIVUIElementBase () = delete;

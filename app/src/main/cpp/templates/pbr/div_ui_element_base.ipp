@@ -45,6 +45,17 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         E::ResolvePixelLength ( E::_css._marginTop, canvasSize._data[ 1UZ ], true )
     );
 
+    float const borderWidthCases[] =
+    {
+        0.0F,
+
+        // [2026/12/23] Tech debt. In case of '%' units the implementation will use width of parent element.
+        E::ResolvePixelLength ( E::_css._borderWidth, canvasSize._data[ 0UZ ], false )
+    };
+
+    auto const hasBorder = static_cast<uint32_t> ( E::_css._borderStyle != BorderStyleProperty::eValue::None );
+    _borderWidth = borderWidthCases[ hasBorder ];
+
     GXVec2 const paddingTopLeft ( E::ResolvePixelLength ( E::_css._paddingLeft, canvasSize._data[ 0UZ ], false ),
         E::ResolvePixelLength ( E::_css._paddingTop, canvasSize._data[ 1UZ ], true )
     );
@@ -58,6 +69,9 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
     );
 
     _canvasTopLeftOffset.Sum ( _marginTopLeft, paddingTopLeft );
+
+    GXVec2 const borderMetrics ( _borderWidth, _borderWidth );
+    _canvasTopLeftOffset.Sum ( _canvasTopLeftOffset, borderMetrics );
     GXVec2 pen {};
 
     auto const newLine = [ & ] () noexcept {
@@ -117,7 +131,7 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
     };
 
     bool const isAutoWidth = E::_css._width.GetType () == LengthValue::eType::Auto;
-    auto selector = static_cast<size_t> ( isAutoWidth | ( E::_css._display == DisplayProperty::eValue::None ) );
+    auto selector = static_cast<uint32_t> ( isAutoWidth | ( E::_css._display == DisplayProperty::eValue::None ) );
 
     _canvasSize = GXVec2 ( widthCases[ selector ],
         E::ResolvePixelLength ( E::_css._height, referenceSize._data[ 1U ], true )
@@ -128,7 +142,7 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         // Trying to resolve recursion with 'auto' width from parent and 'percentage' width from child.
         bool const isPercent = E::_css._width.GetType () == LengthValue::eType::Percent;
         float const cases[] = { 0.0F, 1.0e-2F * parentWidth * E::_css._width.GetValue () };
-        _canvasSize._data[ 0UZ ] = cases[ static_cast<size_t> ( isPercent & !isInlineBlock ) ];
+        _canvasSize._data[ 0UZ ] = cases[ static_cast<uint32_t> ( isPercent & !isInlineBlock ) ];
     }
 
     _lineHeights.clear ();
@@ -169,9 +183,9 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
         widthCases[ 1UZ ]
     };
 
-    selector = ( static_cast<size_t> ( isInlineBlock ) << 2U ) |
-        ( static_cast<size_t> ( isAutoWidth ) << 1U ) |
-        static_cast<size_t> ( _lineHeights.size () > 1UZ );
+    selector = ( static_cast<uint32_t> ( isInlineBlock ) << 2U ) |
+        ( static_cast<uint32_t> ( isAutoWidth ) << 1U ) |
+        static_cast<uint32_t> ( _lineHeights.size () > 1UZ );
 
     _canvasSize._data[ 0UZ ] = finalWidth[ selector ];
 
@@ -186,16 +200,19 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
 
     // Opaque background requires rectangle (two triangles).
 
-    size_t const vertices[] =
+    constexpr size_t const vertices[] =
     {
-        childInfo._vertices,
-        childInfo._vertices + U::GetVerticesPerRectangle ()
+        0UZ,
+        U::GetVerticesPerBorder (),
+        U::GetVerticesPerRectangle (),
+        U::GetVerticesPerBorder () + U::GetVerticesPerRectangle ()
     };
 
     bool const hasBackgroundColor = E::_css._backgroundColor.GetSRGB()._data[ 3UZ ] != 0U;
     bool const hasBackgroundArea = sizeCheck ( _borderSize );
     _hasBackground = hasBackgroundColor & hasBackgroundArea;
-    info._vertices += vertices[ static_cast<size_t> ( _hasBackground ) ];
+    selector = hasBorder | ( static_cast<uint32_t> ( _hasBackground ) << 1U );
+    info._vertices += childInfo._vertices + vertices[ selector ];
 
     GXVec2 beta {};
     beta.Sum ( _canvasSize, _canvasTopLeftOffset );
@@ -204,6 +221,7 @@ void DIVUIElementBase<E, S0, S1, U>::ApplyLayout ( E::ApplyInfo &info ) noexcept
     gamma.Sum ( marginBottomRight, paddingBottomRight );
 
     _blockSize.Sum ( beta, gamma );
+    _blockSize.Sum ( _blockSize, borderMetrics );
 
     if ( E::_css._position == PositionProperty::eValue::Absolute )
     {
@@ -272,23 +290,40 @@ void DIVUIElementBase<E, S0, S1, U>::Submit ( E::SubmitInfo &info ) noexcept
     if ( !E::_visible )
         return;
 
+    S0 *stream0 = _stream0;
+    S1 *stream1 = _stream1;
+    auto &streams = info._uiBufferStreams;
+    auto &s0 = streams._stream0;
+    auto &s1 = streams._stream1;
+
     if ( _hasBackground )
     {
         constexpr size_t vertices = U::GetVerticesPerRectangle ();
         constexpr size_t stream0Bytes = vertices * sizeof ( S0 );
         constexpr size_t stream1Bytes = vertices * sizeof ( S1 );
 
-        auto &streams = info._uiBufferStreams;
-        auto &s0 = streams._stream0;
-        auto &s1 = streams._stream1;
-
-        std::memcpy ( s0.data (), _stream0, stream0Bytes );
-        std::memcpy ( s1.data (), _stream1, stream1Bytes );
+        std::memcpy ( s0.data (), std::exchange ( stream0, stream0 + vertices ), stream0Bytes );
+        std::memcpy ( s1.data (), std::exchange ( stream1, stream1 + vertices ), stream1Bytes );
 
         s0 = s0.subspan ( vertices );
         s1 = s1.subspan ( vertices );
 
         info._uiPass->SubmitRectangle ();
+    }
+
+    if ( E::_css._borderStyle != BorderStyleProperty::eValue::None )
+    {
+        constexpr size_t vertices = U::GetVerticesPerBorder ();
+        constexpr size_t stream0Bytes = vertices * sizeof ( S0 );
+        constexpr size_t stream1Bytes = vertices * sizeof ( S1 );
+
+        std::memcpy ( s0.data (), stream0, stream0Bytes );
+        std::memcpy ( s1.data (), stream1, stream1Bytes );
+
+        s0 = s0.subspan ( vertices );
+        s1 = s1.subspan ( vertices );
+
+        info._uiPass->SubmitBorder ();
     }
 
     for ( auto *child : _children )
@@ -376,8 +411,9 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
 
     pen._data[ 1UZ ] = verticalAlign ( pen._data[ 1UZ ], parentHeight, _blockSize._data[ 1UZ ] );
 
-    GXVec2 topLeft {};
-    topLeft.Sum ( pen, _marginTopLeft );
+    GXVec2 topLeft ( _borderWidth, _borderWidth );
+    topLeft.Sum ( topLeft, pen );
+    topLeft.Sum ( topLeft, _marginTopLeft );
 
     // [2026/11/07] The goal is to maintain visual consistency of thin objects:
     // https://github.com/Goshido/android-vulkan/issues/113#issuecomment-6677138688
@@ -395,16 +431,21 @@ bool DIVUIElementBase<E, S0, S1, U>::UpdateCache ( E::UpdateInfo &info ) noexcep
     tl[ 0UZ ] = casesX[ jndX ];
     tl[ 1UZ ] = casesY[ jndY ];
     absoluteBottomRight.Sum ( absoluteTopLeft, _borderSize );
+    S0 *s0 = _stream0;
+    S1 *s1 = _stream1;
 
     if ( _hasBackground )
     {
-        U::AppendRectangle ( _stream0,
-            _stream1,
+        U::AppendRectangle ( std::exchange ( s0, s0 + U::GetVerticesPerRectangle () ),
+            std::exchange ( s1, s1 + U::GetVerticesPerRectangle () ),
             E::_css._backgroundColor.GetSRGB (),
             absoluteTopLeft,
             absoluteBottomRight
         );
     }
+
+    if ( E::_css._borderStyle != BorderStyleProperty::eValue::None )
+        U::AppendBorder ( s0, s1, E::_css._borderColor.GetSRGB (), absoluteTopLeft, absoluteBottomRight, _borderWidth );
 
     float const casesPenX[] = { outPen[ 0UZ ], std::floor ( outPen[ 0UZ ] ) };
     float const casesPenY[] = { outPen[ 1UZ ], std::floor ( outPen[ 1UZ ] ) };

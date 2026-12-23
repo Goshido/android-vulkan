@@ -503,6 +503,8 @@ Supported values: `none` and `solid`.
 
 ⚠️ A single value is required, as individual side overrides are not supported; the specified value applies uniformly to the top, right, bottom, and left borders.
 
+⚠️ Due to internal implementation limitations, `%` units resolve against the width of the parent element rather than the target property's default reference box.
+
 Supported values: `em`, `px`, `pt`, `mm` and `%`.
 
 [↬ table of content ⇧](#table-of-content)

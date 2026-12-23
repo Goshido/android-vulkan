@@ -54,12 +54,7 @@ class ViewportWidget final : public Widget
         Handler                             _toolMouseMove = &ViewportWidget::OnMoveToolMouseMove;
 
         DIVUIElement                        _div;
-
-        DIVUIElement                        _selectionBody;
-        DIVUIElement                        _selectionTop;
-        DIVUIElement                        _selectionRight;
-        DIVUIElement                        _selectionBottom;
-        DIVUIElement                        _selectionLeft;
+        DIVUIElement                        _selectionDIV;
 
         MoveTool                            _moveTool {};
         Hotkey                              _useMoveTool {};

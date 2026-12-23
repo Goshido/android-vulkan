@@ -67,11 +67,11 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
         "viewport"
     ),
 
-    _selectionBody ( _div,
+    _selectionDIV ( _div,
 
         {
-            ._borderColor = theme::TRANSPARENT_COLOR,
-            ._borderWidth = theme::ZERO_LENGTH,
+            ._borderColor = theme::YELLOW_PAINT_COLOR,
+            ._borderWidth = pbr::LengthValue ( pbr::LengthValue::eType::PX, 1.0F ),
             ._backgroundColor = theme::YELLOW_PAINT_TRANSPARENT_COLOR,
             ._backgroundSize = theme::ZERO_LENGTH,
             ._bottom = theme::AUTO_LENGTH,
@@ -91,7 +91,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._paddingLeft = theme::ZERO_LENGTH,
             ._paddingRight = theme::ZERO_LENGTH,
             ._paddingTop = theme::ZERO_LENGTH,
-            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
+            ._borderStyle = pbr::BorderStyleProperty::eValue::Solid,
             ._position = pbr::PositionProperty::eValue::Absolute,
             ._textAlign = pbr::TextAlignProperty::eValue::Left,
             ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
@@ -99,147 +99,7 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
             ._height = pbr::LengthValue ( pbr::LengthValue::eType::PX, 200.0F )
         },
 
-        "Selection (body)"
-    ),
-
-    _selectionTop ( _selectionBody,
-
-        {
-            ._borderColor = theme::TRANSPARENT_COLOR,
-            ._borderWidth = theme::ZERO_LENGTH,
-            ._backgroundColor = theme::YELLOW_PAINT_COLOR,
-            ._backgroundSize = theme::ZERO_LENGTH,
-            ._bottom = theme::AUTO_LENGTH,
-            ._left = theme::ZERO_LENGTH,
-            ._right = theme::AUTO_LENGTH,
-            ._top = theme::ZERO_LENGTH,
-            ._color = theme::TRANSPARENT_COLOR,
-            ._display = pbr::DisplayProperty::eValue::Block,
-            ._fontFile { theme::NORMAL_FONT_FAMILY.data (), theme::NORMAL_FONT_FAMILY.size () },
-            ._fontSize = theme::NORMAL_FONT_SIZE,
-            ._lineHeight = theme::AUTO_LENGTH,
-            ._marginBottom = theme::ZERO_LENGTH,
-            ._marginLeft = theme::ZERO_LENGTH,
-            ._marginRight = theme::ZERO_LENGTH,
-            ._marginTop = theme::ZERO_LENGTH,
-            ._paddingBottom = theme::ZERO_LENGTH,
-            ._paddingLeft = theme::ZERO_LENGTH,
-            ._paddingRight = theme::ZERO_LENGTH,
-            ._paddingTop = theme::ZERO_LENGTH,
-            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
-            ._position = pbr::PositionProperty::eValue::Absolute,
-            ._textAlign = pbr::TextAlignProperty::eValue::Left,
-            ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
-            ._width = theme::WHOLE_LENGTH,
-            ._height = pbr::LengthValue ( pbr::LengthValue::eType::PX, 1.0F )
-        },
-
-        "Selection (top)"
-    ),
-
-    _selectionRight ( _selectionBody,
-
-        {
-            ._borderColor = theme::TRANSPARENT_COLOR,
-            ._borderWidth = theme::ZERO_LENGTH,
-            ._backgroundColor = theme::YELLOW_PAINT_COLOR,
-            ._backgroundSize = theme::ZERO_LENGTH,
-            ._bottom = theme::AUTO_LENGTH,
-            ._left = theme::AUTO_LENGTH,
-            ._right = theme::ZERO_LENGTH,
-            ._top = theme::ZERO_LENGTH,
-            ._color = theme::TRANSPARENT_COLOR,
-            ._display = pbr::DisplayProperty::eValue::Block,
-            ._fontFile { theme::NORMAL_FONT_FAMILY.data (), theme::NORMAL_FONT_FAMILY.size () },
-            ._fontSize = theme::NORMAL_FONT_SIZE,
-            ._lineHeight = theme::AUTO_LENGTH,
-            ._marginBottom = theme::ZERO_LENGTH,
-            ._marginLeft = theme::ZERO_LENGTH,
-            ._marginRight = theme::ZERO_LENGTH,
-            ._marginTop = theme::ZERO_LENGTH,
-            ._paddingBottom = theme::ZERO_LENGTH,
-            ._paddingLeft = theme::ZERO_LENGTH,
-            ._paddingRight = theme::ZERO_LENGTH,
-            ._paddingTop = theme::ZERO_LENGTH,
-            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
-            ._position = pbr::PositionProperty::eValue::Absolute,
-            ._textAlign = pbr::TextAlignProperty::eValue::Left,
-            ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
-            ._width = pbr::LengthValue ( pbr::LengthValue::eType::PX, 1.0F ),
-            ._height = theme::WHOLE_LENGTH
-        },
-
-        "Selection (right)"
-    ),
-
-    _selectionBottom ( _selectionBody,
-
-        {
-            ._borderColor = theme::TRANSPARENT_COLOR,
-            ._borderWidth = theme::ZERO_LENGTH,
-            ._backgroundColor = theme::YELLOW_PAINT_COLOR,
-            ._backgroundSize = theme::ZERO_LENGTH,
-            ._bottom = theme::ZERO_LENGTH,
-            ._left = theme::ZERO_LENGTH,
-            ._right = theme::AUTO_LENGTH,
-            ._top = theme::AUTO_LENGTH,
-            ._color = theme::TRANSPARENT_COLOR,
-            ._display = pbr::DisplayProperty::eValue::Block,
-            ._fontFile { theme::NORMAL_FONT_FAMILY.data (), theme::NORMAL_FONT_FAMILY.size () },
-            ._fontSize = theme::NORMAL_FONT_SIZE,
-            ._lineHeight = theme::AUTO_LENGTH,
-            ._marginBottom = theme::ZERO_LENGTH,
-            ._marginLeft = theme::ZERO_LENGTH,
-            ._marginRight = theme::ZERO_LENGTH,
-            ._marginTop = theme::ZERO_LENGTH,
-            ._paddingBottom = theme::ZERO_LENGTH,
-            ._paddingLeft = theme::ZERO_LENGTH,
-            ._paddingRight = theme::ZERO_LENGTH,
-            ._paddingTop = theme::ZERO_LENGTH,
-            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
-            ._position = pbr::PositionProperty::eValue::Absolute,
-            ._textAlign = pbr::TextAlignProperty::eValue::Left,
-            ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
-            ._width = theme::WHOLE_LENGTH,
-            ._height = pbr::LengthValue ( pbr::LengthValue::eType::PX, 1.0F )
-        },
-
-        "Selection (bottom)"
-    ),
-
-    _selectionLeft ( _selectionBody,
-
-        {
-            ._borderColor = theme::TRANSPARENT_COLOR,
-            ._borderWidth = theme::ZERO_LENGTH,
-            ._backgroundColor = theme::YELLOW_PAINT_COLOR,
-            ._backgroundSize = theme::ZERO_LENGTH,
-            ._bottom = theme::AUTO_LENGTH,
-            ._left = theme::ZERO_LENGTH,
-            ._right = theme::AUTO_LENGTH,
-            ._top = theme::ZERO_LENGTH,
-            ._color = theme::TRANSPARENT_COLOR,
-            ._display = pbr::DisplayProperty::eValue::Block,
-            ._fontFile { theme::NORMAL_FONT_FAMILY.data (), theme::NORMAL_FONT_FAMILY.size () },
-            ._fontSize = theme::NORMAL_FONT_SIZE,
-            ._lineHeight = theme::AUTO_LENGTH,
-            ._marginBottom = theme::ZERO_LENGTH,
-            ._marginLeft = theme::ZERO_LENGTH,
-            ._marginRight = theme::ZERO_LENGTH,
-            ._marginTop = theme::ZERO_LENGTH,
-            ._paddingBottom = theme::ZERO_LENGTH,
-            ._paddingLeft = theme::ZERO_LENGTH,
-            ._paddingRight = theme::ZERO_LENGTH,
-            ._paddingTop = theme::ZERO_LENGTH,
-            ._borderStyle = pbr::BorderStyleProperty::eValue::None,
-            ._position = pbr::PositionProperty::eValue::Absolute,
-            ._textAlign = pbr::TextAlignProperty::eValue::Left,
-            ._verticalAlign = pbr::VerticalAlignProperty::eValue::Top,
-            ._width = pbr::LengthValue ( pbr::LengthValue::eType::PX, 1.0F ),
-            ._height = theme::WHOLE_LENGTH
-        },
-
-        "Selection (left)"
+        "Selection"
     )
 {
     SaveState::Container const &root = save.ReadContainer ( CONFIG_KEY_SECTION );
@@ -270,13 +130,8 @@ ViewportWidget::ViewportWidget ( SaveState::Container const &save ) noexcept:
         break;
     }
 
-    _selectionBody.AppendChildElement ( _selectionTop );
-    _selectionBody.AppendChildElement ( _selectionRight );
-    _selectionBody.AppendChildElement ( _selectionBottom );
-    _selectionBody.AppendChildElement ( _selectionLeft );
-
-    _div.AppendChildElement ( _selectionBody );
-    _selectionBody.Hide ();
+    _div.AppendChildElement ( _selectionDIV );
+    _selectionDIV.Hide ();
 }
 
 void ViewportWidget::Init () noexcept
@@ -515,11 +370,7 @@ Widget::LayoutStatus ViewportWidget::ApplyLayout ( android_vulkan::Renderer &ren
 void ViewportWidget::DumpLayout ( pbr::SVGWriter &writer ) const noexcept
 {
     _div.DumpLayout ( writer );
-    _selectionBody.DumpLayout ( writer );
-    _selectionTop.DumpLayout ( writer );
-    _selectionRight.DumpLayout ( writer );
-    _selectionBottom.DumpLayout ( writer );
-    _selectionLeft.DumpLayout ( writer );
+    _selectionDIV.DumpLayout ( writer );
 }
 
 void ViewportWidget::Submit ( pbr::UIElement::SubmitInfo &info ) noexcept
@@ -679,14 +530,14 @@ void ViewportWidget::UpdateSelection ( int32_t left, int32_t top, int32_t width,
                 width = pbr::LengthValue ( pbr::LengthValue::eType::PX, scale * static_cast<float> ( width ) ),
                 height = pbr::LengthValue ( pbr::LengthValue::eType::PX, scale * static_cast<float> ( height ) )
             ] () noexcept -> void * {
-                pbr::CSSComputedValues &css = _selectionBody.GetCSS ();
+                pbr::CSSComputedValues &css = _selectionDIV.GetCSS ();
                 css._left = left;
                 css._top = top;
                 css._width = width;
                 css._height = height;
 
                 // NOLINTNEXTLINE - downcast
-                static_cast<pbr::DIVUIElement &> ( _selectionBody.GetNativeElement () ).Update ();
+                static_cast<pbr::DIVUIElement &> ( _selectionDIV.GetNativeElement () ).Update ();
                 return nullptr;
             }
         )
@@ -891,7 +742,7 @@ void ViewportWidget::OnSelectionStateEnter () noexcept
     _selectionMode = cases[ _state._ctrl | _state._shift ];
     Workspace::GetSelection ().Begin ( _mouseNow, _selectionMode );
 
-    _selectionBody.Show ();
+    _selectionDIV.Show ();
     UpdateSelection ( _mouseNow.x, _mouseNow.y, 0, 0 );
     CaptureMouse ();
     SetFocus ();
@@ -915,7 +766,7 @@ void ViewportWidget::StopSelection ( bool cancel ) noexcept
 
     ReleaseMouse ();
     KillFocus ();
-    _selectionBody.Hide ();
+    _selectionDIV.Hide ();
     _selectionDrag = false;
 }
 

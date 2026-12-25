@@ -372,6 +372,12 @@ UIPropertyDialog::EditBoxInfo::EditBoxInfo ( DIVUIElement &root,
         }
     );
 
+    editBox.ConnectOnChange (
+        [ &editBox ] ( std::string const &value ) mutable noexcept {
+            editBox.SetText ( value );
+        }
+    );
+
     _connection = property.Connect (
         [ &editBox, &property ] () noexcept {
             editBox.SetText ( property );

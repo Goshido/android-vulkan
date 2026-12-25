@@ -61,7 +61,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process1Value ( std::u32
     size_t line
 ) noexcept
 {
-    auto length = LengthValueParser::Parse ( _css, line, value, false );
+    auto length = LengthValueParser::Parse ( _css, line, value, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -79,7 +79,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process2Values ( std::li
 ) noexcept
 {
     auto it = value.cbegin ();
-    auto length = LengthValueParser::Parse ( _css, line, *it, false );
+    auto length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -88,7 +88,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process2Values ( std::li
     _bottom = _top;
 
     ++it;
-    length = LengthValueParser::Parse ( _css, line, *it, false );
+    length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -104,7 +104,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process3Values ( std::li
 ) noexcept
 {
     auto it = value.cbegin ();
-    auto length = LengthValueParser::Parse ( _css, line, *it, false );
+    auto length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -112,7 +112,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process3Values ( std::li
     _top = std::move ( *length );
 
     ++it;
-    length = LengthValueParser::Parse ( _css, line, *it, false );
+    length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -121,7 +121,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process3Values ( std::li
     _left = _right;
 
     ++it;
-    length = LengthValueParser::Parse ( _css, line, *it, false );
+    length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -135,7 +135,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process4Values ( std::li
 ) noexcept
 {
     auto it = value.cbegin ();
-    auto length = LengthValueParser::Parse ( _css, line, *it, false );
+    auto length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -143,7 +143,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process4Values ( std::li
     _top = std::move ( *length );
 
     ++it;
-    length = LengthValueParser::Parse ( _css, line, *it, false );
+    length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -151,7 +151,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process4Values ( std::li
     _right = std::move ( *length );
 
     ++it;
-    length = LengthValueParser::Parse ( _css, line, *it, false );
+    length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;
@@ -159,7 +159,7 @@ PropertyChecker::Result LengthShorthandPropertyChecker::Process4Values ( std::li
     _bottom = std::move ( *length );
 
     ++it;
-    length = LengthValueParser::Parse ( _css, line, *it, false );
+    length = LengthValueParser::Parse ( _css, line, *it, false, true );
 
     if ( !length )
         return std::nullopt;

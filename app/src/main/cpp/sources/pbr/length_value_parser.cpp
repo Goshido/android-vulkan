@@ -10,13 +10,15 @@ namespace pbr {
 
 namespace {
 
+constexpr std::u32string_view PERCENT = U"%";
+
 std::unordered_map<std::u32string_view, LengthValue::eType> const g_types =
 {
     { U"em", LengthValue::eType::EM },
     { U"mm", LengthValue::eType::MM },
     { U"pt", LengthValue::eType::PT },
     { U"px", LengthValue::eType::PX },
-    { U"%", LengthValue::eType::Percent }
+    { PERCENT, LengthValue::eType::Percent }
 };
 
 } // end of anonymous namespace
@@ -26,7 +28,8 @@ std::unordered_map<std::u32string_view, LengthValue::eType> const g_types =
 std::optional<LengthValue> LengthValueParser::Parse ( char const *css,
     size_t line,
     std::u32string_view value,
-    bool allowCalc
+    bool allowCalc,
+    bool allowPercent
 ) noexcept
 {
     if ( value == U"auto" )
@@ -43,10 +46,16 @@ std::optional<LengthValue> LengthValueParser::Parse ( char const *css,
     if ( !number ) [[unlikely]]
         return std::nullopt;
 
+    if ( !allowPercent & number->_tail == PERCENT ) [[unlikely]]
+    {
+        ReportError ( css, line, false, true, number->_tail, "Parse" );
+        return std::nullopt;
+    }
+
     if ( auto const findResult = g_types.find ( number->_tail ); findResult != g_types.cend () ) [[likely]]
         return LengthValue ( findResult->second, number->_value );
 
-    ReportError ( css, line, true, number->_tail, "Parse" );
+    ReportError ( css, line, true, true, number->_tail, "Parse" );
     return std::nullopt;
 }
 
@@ -119,7 +128,7 @@ std::optional<LengthValue> LengthValueParser::ParseCalc ( char const *css,
 
     if ( firstType == g_types.cend () ) [[unlikely]]
     {
-        ReportError ( css, line, false, firstNumber->_tail, "ParseCalc" );
+        ReportError ( css, line, true, false, firstNumber->_tail, "ParseCalc" );
         return std::nullopt;
     }
 
@@ -158,7 +167,7 @@ std::optional<LengthValue> LengthValueParser::ParseCalc ( char const *css,
 
         if ( findResult == g_types.cend () ) [[unlikely]]
         {
-            ReportError ( css, line, false, number->_tail, "ParseCalc" );
+            ReportError ( css, line, true, false, number->_tail, "ParseCalc" );
             return std::nullopt;
         }
 
@@ -175,7 +184,8 @@ std::optional<LengthValue> LengthValueParser::ParseCalc ( char const *css,
 
 void LengthValueParser::ReportError ( char const *css,
     size_t line,
-    bool includeSpecialTypes,
+    bool allowPercent,
+    bool allowSpecialTypes,
     std::u32string_view errorType,
     char const *where
 ) noexcept
@@ -187,9 +197,14 @@ void LengthValueParser::ReportError ( char const *css,
     supported += *UTF8Parser::ToUTF8 ( type->first );
 
     for ( auto const end = g_types.cend (); type != end; ++type )
-        supported += separator + *UTF8Parser::ToUTF8 ( type->first );
+    {
+        if ( std::u32string_view const t = type->first; allowPercent | ( t != PERCENT ) )
+        {
+            supported += separator + *UTF8Parser::ToUTF8 ( t );
+        }
+    }
 
-    if ( includeSpecialTypes )
+    if ( allowSpecialTypes )
         supported += " | auto | inherit";
 
     android_vulkan::LogError ( "pbr::LengthValueParser::%s - %s:%zu: Unsupported length unit '%s' was detected. "

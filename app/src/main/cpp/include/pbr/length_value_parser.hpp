@@ -31,7 +31,8 @@ class LengthValueParser final
         [[nodiscard]] static std::optional<LengthValue> Parse ( char const *css,
             size_t line,
             std::u32string_view value,
-            bool allowCalc
+            bool allowCalc,
+            bool allowPercent
         ) noexcept;
 
     private:
@@ -42,7 +43,8 @@ class LengthValueParser final
 
         static void ReportError ( char const *css,
             size_t line,
-            bool includeSpecialTypes,
+            bool allowPercent,
+            bool allowSpecialTypes,
             std::u32string_view errorType,
             char const *where
         ) noexcept;

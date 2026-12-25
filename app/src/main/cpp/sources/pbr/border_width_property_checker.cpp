@@ -24,7 +24,7 @@ PropertyChecker::Result BorderWidthPropertyChecker::Process ( PropertyParser::Re
 
     if ( values.size () == 1UZ )
     {
-        auto length = LengthValueParser::Parse ( _css, result._newStream._line, values.front (), false );
+        auto length = LengthValueParser::Parse ( _css, result._newStream._line, values.front (), false, false );
 
         if ( !length )
             return std::nullopt;

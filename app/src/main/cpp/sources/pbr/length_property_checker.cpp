@@ -25,7 +25,8 @@ PropertyChecker::Result LengthPropertyChecker::Process ( PropertyParser::Result 
     auto length = LengthValueParser::Parse ( _css,
         result._newStream._line,
         result._value,
-        _property == Property::eType::Width
+        _property == Property::eType::Width,
+        true
     );
 
     if ( !length )

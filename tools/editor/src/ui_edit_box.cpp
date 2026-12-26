@@ -496,6 +496,7 @@ void UIEditBox::OnMouseLeave () noexcept
 void UIEditBox::OnTyping ( char32_t character ) noexcept
 {
     AV_TRACE ( "Edit box: typing" )
+
     if ( character >= U' ' ) [[likely]]
     {
         Append ( character );
